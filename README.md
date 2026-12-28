@@ -21,3 +21,5 @@ Node24, LOOKBOM_interactive에서 npm ci → npm run check → npm test → npm 
 키·토큰·.env.local·개인 사진·설치 의존성은 소스/Drive/Telegram에 공유하지 않습니다. 별도 OpenAI 사진 분석·합성은 크레딧 소진 이후 성공 미검증이며 이번 유료 호출은0회입니다. 기존 Snap 자체 Lens는 미발행이고 기본 경로는 브라우저입니다.
 
 기준 Site 소스:875ab70790c007716eda540f5c0e95f8fb67622c. GitHub는 공동 수정용이며 자동 운영 배포가 아닙니다.
+
+[v6 클라우드 검사 성공](https://github.com/KHANABBA/lookbom/actions/runs/52264162254): 앱111개·기존제작플러그인mock4개·빌드·기하검사 통과. 검사 커밋 067283b6ba428cd8a3390b13eedbe7dd57d599c3 이후 안내문·검증 증거만 갱신했습니다.

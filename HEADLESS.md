@@ -1,6 +1,6 @@
 # 현재 기본 구조: 브라우저 실시간 미리보기
 
-사용자가 무설치 브라우저 엔진을 선택하여 v5 기본 provider를 lookbom-web-ar로 변경했습니다. 실제 SDK VIDEO·Three·자체 bob의 합성 영상 통합 검사를 완료했고, 스마트폰 카메라 실검증은 남아 있습니다. API 키나 Lens Studio 설치 없이 동작합니다. GitHub CI는 소스 검사이며 실제 얼굴 시험은 아닙니다.
+사용자가 무설치 브라우저 엔진을 선택하여 v6 기본 provider를 lookbom-web-ar로 변경했습니다. 실제 SDK VIDEO·Three·여섯 사진 머릿결과 부분 머리 정리의 합성 영상 통합 검사를 완료했고, 스마트폰 카메라 실검증은 남아 있습니다. API 키나 Lens Studio 설치 없이 동작합니다. GitHub CI는 소스 검사이며 실제 얼굴 시험은 아닙니다.
 
 아래는 대체 이전 Snap 경로의 진단 기록입니다.
 
@@ -33,3 +33,4 @@ Lens Studio에는 headless·CLI 모드가 존재합니다. 다만 Camera Kit Web
 - HTML ZIP 방식 Web Lens는 Snapchat의 별도 실행 환경이며 카메라 접근이 없어 현재 실시간 헤어 AR 대안이 아닙니다. [Web Lens 기능](https://developers.snap.com/web-lenses/capabilities)
 
 이전 Snap 경로에서 남은 제작 단계는 자체 헤어 모델·얼굴 맞춤·가림을 완성하고, 허가된 Lens Studio 제작 환경에서 웹 호환 Lens를 만들고 발행한 뒤 실기기에서 검증하는 것입니다. [Camera Kit Lens 업로드](https://docs.lensstudio.com/develop/camera-kit/ar-content/upload-lenses)
+

@@ -61,7 +61,15 @@
     "userFaceHeadTrackingVerified": false,
     "mobilePerformanceMeasured": false,
     "openaiPaidCallLastStatus": "api_billing_required",
-    "paidCallsMadeThisRelease": 0
+    "paidCallsMadeThisRelease": 0,
+    "ci": {
+      "status": "completed",
+      "conclusion": "success",
+      "run": "https://github.com/KHANABBA/lookbom/actions/runs/52264162254",
+      "testedCommit": "067283b6ba428cd8a3390b13eedbe7dd57d599c3",
+      "appTestsPassed": 111,
+      "authoringMockTestsPassed": 4
+    }
   },
   "drive": {
     "projectFolder": "1m9GH_b1hqmJXafMeV1fqwzUmsPZkh3Ht",
@@ -94,10 +102,11 @@
   },
   "headless": {
     "automatedSourceChecksConfigured": true,
-    "automatedSourceChecksVerified": false,
-    "verifiedRun": null,
+    "automatedSourceChecksVerified": true,
+    "verifiedRun": "https://github.com/KHANABBA/lookbom/actions/runs/52264162254",
     "customCameraKitLensHeadlessBuildVerified": false,
     "automaticPaidAPICalls": false,
-    "cameraAccessInCI": false
+    "cameraAccessInCI": false,
+    "testedSourceCommit": "067283b6ba428cd8a3390b13eedbe7dd57d599c3"
   }
 }

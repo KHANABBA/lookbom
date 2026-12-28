@@ -30,8 +30,8 @@
     },
     {
       "path": "HEADLESS.md",
-      "bytes": 4684,
-      "sha256": "fc598b7b90c51aa871c231f95d7a2206fc4b3828ff863a76be8c0b067dd53e15"
+      "bytes": 4722,
+      "sha256": "03815390e8ce9f59e5bb19fa65c94b73f210dd8a9c461ffd9bd1d2f1398d477f"
     },
     {
       "path": "LOOKBOM_AI_camera_market.md",
@@ -50,13 +50,13 @@
     },
     {
       "path": "LOOKBOM_TEAM_INTAKE.json",
-      "bytes": 486,
-      "sha256": "7c54d76b6f0bed90391a74fa6cac11f2753efdfccb4c5ddd97ea6d46dcf56375"
+      "bytes": 490,
+      "sha256": "9be96e2ac7f4ca6ac697d4960be570217e0cbec09bec1b2acc34d054fdd73de2"
     },
     {
       "path": "LOOKBOM_integration_status.json",
-      "bytes": 3632,
-      "sha256": "7c621ee40a829db6d659f248b8898f44c42900467cb6700d4fd5111f9cafcd89"
+      "bytes": 4046,
+      "sha256": "c3ce844cf001d6b0bdd3270d80d9225f9c56628b26a6f4b4fc8e18bef2c20f95"
     },
     {
       "path": "LOOKBOM_interactive/.env.example",
@@ -490,13 +490,13 @@
     },
     {
       "path": "LOOKBOM_팀원_업로드_안내.md",
-      "bytes": 3538,
-      "sha256": "d69546af41b1fe0c6f3568900b8794f60476ef7a4ad6e0fadc69f9c190c4cf93"
+      "bytes": 3576,
+      "sha256": "2aadc25e489a38edc5f66ee674895ace4a4236a95c168d864252718376967de2"
     },
     {
       "path": "README.md",
-      "bytes": 2869,
-      "sha256": "7c63278fa4b67fb0caeae27f923490b2870b6f516f1b696e71bd39d8dad61021"
+      "bytes": 3149,
+      "sha256": "1c05e2b6a44bd19fedf3b5cf53863bd2f91e611e20f65977d2337d763f649713"
     },
     {
       "path": "TELEGRAM_HANDOFF.md",
