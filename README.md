@@ -1,10 +1,14 @@
-# LOOKBOM · 룩봄 v6
+# LOOKBOM · 룩봄 v7
 
 방문 전 원하는 헤어스타일을 준비하고 상담하는 앱·플랫폼의 공동 개발 소스입니다.
 
 [공개 앱](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site) · [Drive 공동 프로젝트](https://drive.google.com/drive/folders/1m9GH_b1hqmJXafMeV1fqwzUmsPZkh3Ht) · [팀원 업로드](https://drive.google.com/drive/folders/1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD)
 
-## v6 상태
+## v7 상담 흐름
+
+AI 없이 사진으로 카드를 만들고, 고객 원래 선택을 보존한 제안→질문/재요청→상호 확정→실제 시술 기록까지 연결합니다. 방문 희망일·최근 시술·모질5항목을 함께 보고 매장 메모는 고객/함께보기/내보내기에서 제외합니다. 고객·매장 연결은 같은 브라우저 체험입니다. 새 자동 검사18개를 더해129개와 빌드 통과,390px 고객/1024px 매장 UI 검증을 마쳤습니다.
+
+## 유지한 v6 실시간 상태
 
 쇄골 레이어드·슬릭 보브·내추럴 가르마·소프트 단발·에어리 웨이브·애쉬 브라운 여섯 스타일을 선택·전환·촬영합니다. 기존 룩봄 사진의 머리만 기기에서 분리해 얼굴 자세에 맞춘 **정면 중심2.5D 사진 머릿결**을 우선 사용하고, 사진 준비가 안 되면 각 스타일의 독립3D 헤어 카드를 사용합니다. API 키·유료 AR SDK·Lens Studio 설치가 필요하지 않습니다.
 
@@ -20,6 +24,8 @@ Node24, LOOKBOM_interactive에서 npm ci → npm run check → npm test → npm 
 
 키·토큰·.env.local·개인 사진·설치 의존성은 소스/Drive/Telegram에 공유하지 않습니다. 별도 OpenAI 사진 분석·합성은 크레딧 소진 이후 성공 미검증이며 이번 유료 호출은0회입니다. 기존 Snap 자체 Lens는 미발행이고 기본 경로는 브라우저입니다.
 
-기준 Site 소스:875ab70790c007716eda540f5c0e95f8fb67622c. GitHub는 공동 수정용이며 자동 운영 배포가 아닙니다.
+현재 Site v7 소스:8ebb1bf8f26689d8f4d26c315acd259860b84828. GitHub는 공동 수정용이며 자동 운영 배포가 아닙니다.
 
 [v6 클라우드 검사 성공](https://github.com/KHANABBA/lookbom/actions/runs/52264162254): 앱111개·기존제작플러그인mock4개·빌드·기하검사 통과. 검사 커밋 067283b6ba428cd8a3390b13eedbe7dd57d599c3 이후 안내문·검증 증거만 갱신했습니다.
+
+[v7 클라우드 검사 성공](https://github.com/KHANABBA/lookbom/actions/runs/52270800664): 기능 커밋 9e1cb716955aec8678b39998d1617d91ccc6a0de, 앱129개·제작플러그인mock4개·빌드·기하검사 통과. 운영 v7 배포 성공, 기존 공개 범위 유지.

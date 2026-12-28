@@ -1,12 +1,23 @@
 {
   "project": "LOOKBOM",
-  "siteVersion": 6,
-  "sourceSiteCommit": "875ab70790c007716eda540f5c0e95f8fb67622c",
+  "siteVersion": 7,
+  "sourceSiteCommit": "8ebb1bf8f26689d8f4d26c315acd259860b84828",
   "inboxFolderId": "1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD",
   "reviewFolderId": "1jaFJA389iRvrASdie-o_d56QlXP-vhK_",
-  "lastCheck": "2026-12-28T09:17:23.067Z",
-  "newSubmissionsFound": 0,
-  "items": [],
+  "lastCheck": "2026-12-28T09:57:47.302Z",
+  "newSubmissionsFound": 1,
+  "items": [
+    {
+      "folderId": "1FOTP8GV9-fh642cUtMTwsFNhrTjIteZQ",
+      "title": "2026-12-28_개선시안",
+      "status": "deployed",
+      "sourceSiteCommit": "8ebb1bf8f26689d8f4d26c315acd259860b84828",
+      "sourcePublicCommit": "9e1cb716955aec8678b39998d1617d91ccc6a0de",
+      "tests": 129,
+      "deployment": "appgdep_6b323251763081919648836ec53a36a1",
+      "remaining": "폰OTP·다른기기전송·예약·동의정책·스마트폰실기기 품질검증"
+    }
+  ],
   "automaticScheduleCreated": true,
   "workflow": "Read incoming submission, preserve original, compare base, review diff, implement, test, deploy, record hashes and outcome.",
   "automation": {

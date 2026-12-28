@@ -1,14 +1,15 @@
 {
   "project": "LOOKBOM",
   "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-  "sourceVersion": "6.0.0",
-  "sourceBaseCommit": "875ab70790c007716eda540f5c0e95f8fb67622c",
+  "sourceVersion": "7.0.0",
+  "sourceBaseCommit": "8ebb1bf8f26689d8f4d26c315acd259860b84828",
   "deployment": {
     "status": "succeeded",
-    "version": 6,
-    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_fecef493fe2481919712c4ce1ee7cdf3",
-    "deploymentId": "appgdep_6b32272f1b9081919135a9fecbe7fa72",
-    "audience": "public"
+    "version": 7,
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_49bb7684ed3c819188a3eb78b6a25ff4",
+    "deploymentId": "appgdep_6b323251763081919648836ec53a36a1",
+    "audience": "public",
+    "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site"
   },
   "browserAR": {
     "provider": "lookbom-web-ar",
@@ -40,7 +41,7 @@
     "residualEdgesRemain": true
   },
   "verification": {
-    "automatedTestsPassed": 111,
+    "automatedTestsPassed": 129,
     "syntaxCheckPassed": true,
     "buildPassed": true,
     "actualSixPhotoReferencesRendered": true,
@@ -63,12 +64,31 @@
     "openaiPaidCallLastStatus": "api_billing_required",
     "paidCallsMadeThisRelease": 0,
     "ci": {
+      "testedCommit": "9e1cb716955aec8678b39998d1617d91ccc6a0de",
+      "authoringMockTestsPassed": 4,
+      "conclusion": "success",
+      "status": "completed",
+      "appTestsPassed": 129,
+      "run": "https://github.com/KHANABBA/lookbom/actions/runs/52270800664"
+    },
+    "previousCI": {
       "status": "completed",
       "conclusion": "success",
       "run": "https://github.com/KHANABBA/lookbom/actions/runs/52264162254",
       "testedCommit": "067283b6ba428cd8a3390b13eedbe7dd57d599c3",
       "appTestsPassed": 111,
       "authoringMockTestsPassed": 4
+    },
+    "consultationV7": {
+      "sourcePhotoReloadPassed": true,
+      "proposalKeepsOriginal": true,
+      "questionAndAcceptancePassed": true,
+      "completionReloadPassed": true,
+      "salonMemoHiddenInSharedViews": true,
+      "customerWidth": 390,
+      "salonWidth": 1024,
+      "brokenImages": 0,
+      "cardDownloadFileReceiptVerified": false
     }
   },
   "drive": {
@@ -115,10 +135,32 @@
   "headless": {
     "automatedSourceChecksConfigured": true,
     "automatedSourceChecksVerified": true,
-    "verifiedRun": "https://github.com/KHANABBA/lookbom/actions/runs/52264162254",
+    "verifiedRun": "https://github.com/KHANABBA/lookbom/actions/runs/52270800664",
     "customCameraKitLensHeadlessBuildVerified": false,
     "automaticPaidAPICalls": false,
     "cameraAccessInCI": false,
-    "testedSourceCommit": "067283b6ba428cd8a3390b13eedbe7dd57d599c3"
+    "testedSourceCommit": "9e1cb716955aec8678b39998d1617d91ccc6a0de"
+  },
+  "previousDeployment": {
+    "status": "succeeded",
+    "version": 6,
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_fecef493fe2481919712c4ce1ee7cdf3",
+    "deploymentId": "appgdep_6b32272f1b9081919135a9fecbe7fa72",
+    "audience": "public"
+  },
+  "consultation": {
+    "sameBrowserOnly": true,
+    "serverSalonMessaging": false,
+    "phoneOTP": false,
+    "booking": false,
+    "localPhotosMax": 6,
+    "mutualAgreement": true,
+    "privateMemoUIOnly": true
+  },
+  "teamSubmission": {
+    "folderId": "1FOTP8GV9-fh642cUtMTwsFNhrTjIteZQ",
+    "originalsPreserved": true,
+    "remoteMD5Verified": true,
+    "implementedScope": 5
   }
 }
