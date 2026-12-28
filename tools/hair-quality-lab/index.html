@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' blob: data:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>LOOKBOM · Hair Quality Lab</title><link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <header><a class="brand" href="#">LOOKBOM<span>HAIR QUALITY LAB · 01</span></a><span class="pill">LOCAL · NO CAMERA · NO API</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">자연스러움을 만드는 조건, 하나씩 검증하기</p><h1>가발처럼 보이는 이유를<br>눈으로 확인하고, 수치로 분리하기.</h1><p>합성 인물과 정답 마스크를 사용하는 <strong>2D 합성 진단 시뮬레이터</strong>입니다. 실제 룩봄 렌더러가 아니며, 여기서의 개선은 실제 얼굴의 자연스러움 개선을 입증하지 않습니다.</p></section>
+    <div class="workspace">
+      <aside>
+        <h2>같은 조건으로 비교</h2>
+        <label>스타일<select id="style"></select></label>
+        <label>시험 장면<select id="scenario"></select></label>
+        <label>원래 머리<select id="source"><option value="long">긴머리 → 다른 스타일</option><option value="short">짧은 머리 → 다른 스타일</option></select></label>
+        <label>합성 피부색<select id="skin"><option value="#d3a17f">미디엄</option><option value="#f0c9ad">라이트</option><option value="#80583f">딥</option></select></label>
+        <hr><h2>오른쪽 처리 설정</h2>
+        <label>추적 지연 <output id="delayOut">60 ms</output><input id="delay" type="range" min="0" max="400" step="10" value="60"></label>
+        <label>모델 크기 <output id="scaleOut">1.00×</output><input id="scale" type="range" min="80" max="125" step="1" value="100"></label>
+        <label>위치 오프셋 <output id="liftOut">0 px</output><input id="lift" type="range" min="-35" max="35" step="1" value="0"></label>
+        <label>에지 블렌딩 <output id="edgeOut">1.4 px</output><input id="edge" type="range" min="0" max="40" step="1" value="14"></label>
+        <label class="check"><input id="occlusion" type="checkbox" checked> 얼굴·손 가림 순서 적용</label>
+        <label class="check"><input id="lighting" type="checkbox" checked> 합성 장면의 밝기 적용</label>
+        <label>기존 머리 처리<select id="cleanup"><option value="off">제거 안 함</option><option value="partial">바깥 부분만 근사 정리</option><option value="oracle">정답 clean plate로 복원 · 합성 시험 전용</option></select></label>
+        <p class="warning">정답 clean plate는 시뮬레이터만 가진 정보입니다. 실제 카메라에는 가려진 피부·옷·배경의 정답이 없습니다.</p>
+      </aside>
+      <div class="stage">
+        <div class="toolbar"><div><span class="dot"></span><span id="playStatus">일시 정지</span><small id="time">0.00 s</small></div><div class="buttons"><button id="play" class="primary">재생</button><button id="reset">처음</button><button id="suite">30개 조건 자율 실행</button></div></div>
+        <div class="comparisons">
+          <figure><figcaption><b>가림 미적용 · 고정 크기</b><span>지연 180ms / 크기 1.12 / 기존 머리 유지</span></figcaption><canvas id="baseline" width="640" height="800" aria-label="가림 미적용 합성 시뮬레이션"></canvas></figure>
+          <figure><figcaption><b>가림·에지 처리 · 조절 가능</b><span id="candidateLabel">합성 시험 · 실제 룩봄 엔진과 다름</span></figcaption><canvas id="candidate" width="640" height="800" aria-label="가림 에지 처리 합성 시뮬레이션"></canvas></figure>
+        </div>
+        <p class="canvas-note">그래픽 인물·헤어 실루엣은 코드로 그립니다. 머릿결·두피 복원·실사 렌더링 결과가 아닙니다.</p>
+        <div class="scrub"><label for="scrub">장면 시간</label><input id="scrub" type="range" min="0" max="4000" value="0" step="20"></div>
+        <section class="measurements"><div class="section-title"><h2>이번 프레임의 실측값</h2><span>정답이 있는 합성 장면 한정</span></div><table><thead><tr><th scope="col">측정 항목</th><th scope="col">가림 미적용</th><th scope="col">가림·에지 처리</th></tr></thead><tbody id="metrics"></tbody></table><p class="metric-note">기존 머리 잔여율: 목표 헤어 밖의 원래 머리 중 아직 노출된 픽셀 비율. 얼굴 침범율: 보호 얼굴 영역 중 헤어가 침범한 비율. 에지 오차: 합성 정답 알파와의 경계 MAE(0–255). 자연스러움 점수는 계산하지 않습니다.</p></section>
+        <div class="exports"><button id="frame">비교 프레임 PNG</button><button id="report">측정 JSON</button><p id="resultStatus" role="status"></p></div>
+        <section class="suite"><div class="section-title"><h2>반복 시험 기록</h2><span id="suiteStatus">아직 실행하지 않음</span></div><p>6개 스타일 × 5개 장면 × 5개 고정 시각 = 150 프레임을 같은 설정으로 비교합니다. 각 조건의 실제 측정값을 기록하고 전체 평균으로 실패를 숨기지 않습니다.</p><div id="suiteResults"></div></section>
+        <section class="next"><h2>이후 검증</h2><p>이 도구는 합성 순서·추적 지연·크기 오차를 분리하는 설계 실험입니다. 실제 엔진은 동일 동영상 재생 검사 → 정답 마스크 평가 → 동의 받은 얼굴 영상의 블라인드 품질 평가 → 스마트폰 장시간 시험을 따로 통과해야 합니다.</p><a href="README.md">실행 범위와 검증 계획 읽기 ↗</a></section>
+      </div>
+    </div>
+  </main><footer>LOOKBOM RESEARCH PROTOTYPE · 사진을 전송하거나 카메라를 사용하지 않습니다.</footer><script type="module" src="lab.mjs"></script>
+</body></html>

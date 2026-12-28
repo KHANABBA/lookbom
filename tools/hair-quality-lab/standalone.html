@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-71enyFrepjA6fCYJGC0js9NQvdNlnvc7cy3kd+LQ19o='; script-src 'sha256-hQCC0PBDkhT0vhkUsd25tluJNAroLtrW3LO+loEBeX0='; img-src blob: data:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>LOOKBOM · Hair Quality Lab</title><style>:root{font-family:Arial,'Malgun Gothic',sans-serif;color:#283541;background:#f7f6fa;line-height:1.6;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button{cursor:pointer;min-height:42px;border:1px solid #d7d7e2;background:white;color:#283541;border-radius:11px;padding:9px 14px;font-size:13px;font-weight:600}button:hover{background:#f1edf8}button:disabled{opacity:.5;cursor:wait}button.primary{background:#283541;color:white;border-color:#283541}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #8b73be;outline-offset:3px}header{display:flex;justify-content:space-between;align-items:center;max-width:1540px;margin:auto;padding:28px 44px;border-bottom:1px solid #e3e1ea}.brand{font-size:23px;letter-spacing:-1px;color:#283541;text-decoration:none;font-weight:800;display:flex;align-items:center;gap:20px}.brand span{font-size:10px;letter-spacing:2px;font-weight:600;color:#787a88}.pill{font-size:10px;letter-spacing:1px;color:#6c657d;background:#ece7f4;border:1px solid #ded5ed;padding:6px 10px;border-radius:20px}main{max-width:1540px;margin:auto;padding:32px 44px 70px}.intro{max-width:760px;padding:16px 0 30px}.eyebrow{font-size:12px;font-weight:700;color:#8771a9;letter-spacing:1px}h1{font-size:36px;line-height:1.35;letter-spacing:-1.5px;margin:10px 0 18px}h2{font-size:14px;letter-spacing:-.3px;margin:0 0 17px}p{font-size:13px;color:#6c7080}.intro>p:last-child{max-width:710px;line-height:1.9}.workspace{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}aside{background:#fff;border:1px solid #e4e1ec;border-radius:18px;padding:23px;position:sticky;top:18px}label{display:block;font-size:12px;font-weight:600;margin:0 0 16px;color:#48505d}select{display:block;width:100%;font-size:13px;min-height:42px;margin-top:7px;border:1px solid #dcdce6;border-radius:9px;padding:8px 10px;background:#faf9fc;color:#283541}input[type=range]{display:block;width:100%;accent-color:#8e79b3;margin:9px 0 0}output{float:right;font-size:11px;color:#8771a9;font-weight:600}hr{border:0;border-top:1px solid #eeecf3;margin:23px 0}.check{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.5}.check input{accent-color:#8970ae;width:16px;height:16px}.warning{font-size:10px;line-height:1.7;margin:8px 0 0;color:#896d60;background:#faf6ef;border:1px solid #ebe1d4;padding:10px;border-radius:9px}.stage{min-width:0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.toolbar>div:first-child{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600}.toolbar small{color:#92909d;margin-left:8px;font-weight:400;font-variant-numeric:tabular-nums}.dot{background:#b4a7ca;width:7px;height:7px;border-radius:50%}.buttons{display:flex;flex-wrap:wrap;gap:7px}.comparisons{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0;background:white;border:1px solid #e4e1ec;border-radius:17px;overflow:hidden}figcaption{display:flex;flex-direction:column;padding:17px 20px 14px;gap:3px}figcaption b{font-size:13px}figcaption span{font-size:10px;color:#8b8997}canvas{display:block;width:100%;height:auto;background:#e5e0dc}.canvas-note{font-size:11px;text-align:center;color:#8a8794;margin:11px 0}.scrub{display:flex;align-items:center;gap:16px;padding:8px 2px 18px}.scrub label{white-space:nowrap;margin:0;font-size:11px;color:#96929f}.scrub input{margin:0}.measurements,.suite,.next{background:white;border:1px solid #e4e1ec;padding:22px;border-radius:15px;margin-top:13px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.section-title h2{margin:0}.section-title span{font-size:10px;color:#918a9d}table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}td,th{padding:9px 5px;border-bottom:1px solid #efedf4}thead th{font-size:10px;color:#898293;font-weight:500}td:nth-child(n+2),th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}td:last-child{color:#78608e;font-weight:600}.metric-note{font-size:10px;margin-bottom:0}.exports{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:15px}.exports p{font-size:11px;margin:0 0 0 5px}.suite p,.next p{font-size:11px;margin-bottom:0}.next{background:#eeebf5}.next a{font-size:11px;color:#745b94;display:inline-block;margin-top:12px}.suite table{margin-top:14px;font-size:10px}.suite table td,.suite table th{padding:6px 4px}.suite #suiteResults{max-height:390px;overflow:auto}footer{font-size:10px;color:#96909f;text-align:center;border-top:1px solid #e3e1ea;padding:24px} @media(max-width:1050px){header,main{padding-left:22px;padding-right:22px}.workspace{grid-template-columns:225px minmax(0,1fr);gap:16px}aside{padding:18px}.toolbar{flex-direction:column;align-items:flex-start}.buttons button{font-size:11px;padding:8px 10px}.brand span{display:none}h1{font-size:30px}.comparisons{gap:8px}figcaption{padding:12px 12px 10px}figcaption b{font-size:11px}figcaption span{font-size:8px}}@media(max-width:740px){header{padding:20px 16px}.pill{font-size:8px;letter-spacing:0}main{padding:20px 14px 45px}.workspace{grid-template-columns:1fr}.intro{padding:0 2px 15px}h1{font-size:27px}aside{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 14px;padding:18px}aside h2,aside hr,aside .warning{grid-column:1/-1}aside hr{width:100%;margin:5px 0 15px}aside label{font-size:11px;margin-bottom:13px}.comparisons{gap:7px}.toolbar{flex-direction:row;align-items:center;flex-wrap:wrap}figcaption{padding:10px 8px}figcaption b{font-size:10px}figcaption span{font-size:8px;line-height:1.5}.measurements,.suite,.next{padding:15px}.section-title{align-items:flex-start}.section-title span{font-size:9px;text-align:right}.section-title h2{font-size:12px}td{font-size:11px}.canvas-note{font-size:9px}.suite table{min-width:560px}.warning{font-size:10px}footer{padding:22px 16px;font-size:9px}}
+</style>
+</head>
+<body>
+  <header><a class="brand" href="#">LOOKBOM<span>HAIR QUALITY LAB · 01</span></a><span class="pill">LOCAL · NO CAMERA · NO API</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">자연스러움을 만드는 조건, 하나씩 검증하기</p><h1>가발처럼 보이는 이유를<br>눈으로 확인하고, 수치로 분리하기.</h1><p>합성 인물과 정답 마스크를 사용하는 <strong>2D 합성 진단 시뮬레이터</strong>입니다. 실제 룩봄 렌더러가 아니며, 여기서의 개선은 실제 얼굴의 자연스러움 개선을 입증하지 않습니다.</p></section>
+    <div class="workspace">
+      <aside>
+        <h2>같은 조건으로 비교</h2>
+        <label>스타일<select id="style"></select></label>
+        <label>시험 장면<select id="scenario"></select></label>
+        <label>원래 머리<select id="source"><option value="long">긴머리 → 다른 스타일</option><option value="short">짧은 머리 → 다른 스타일</option></select></label>
+        <label>합성 피부색<select id="skin"><option value="#d3a17f">미디엄</option><option value="#f0c9ad">라이트</option><option value="#80583f">딥</option></select></label>
+        <hr><h2>오른쪽 처리 설정</h2>
+        <label>추적 지연 <output id="delayOut">60 ms</output><input id="delay" type="range" min="0" max="400" step="10" value="60"></label>
+        <label>모델 크기 <output id="scaleOut">1.00×</output><input id="scale" type="range" min="80" max="125" step="1" value="100"></label>
+        <label>위치 오프셋 <output id="liftOut">0 px</output><input id="lift" type="range" min="-35" max="35" step="1" value="0"></label>
+        <label>에지 블렌딩 <output id="edgeOut">1.4 px</output><input id="edge" type="range" min="0" max="40" step="1" value="14"></label>
+        <label class="check"><input id="occlusion" type="checkbox" checked> 얼굴·손 가림 순서 적용</label>
+        <label class="check"><input id="lighting" type="checkbox" checked> 합성 장면의 밝기 적용</label>
+        <label>기존 머리 처리<select id="cleanup"><option value="off">제거 안 함</option><option value="partial">바깥 부분만 근사 정리</option><option value="oracle">정답 clean plate로 복원 · 합성 시험 전용</option></select></label>
+        <p class="warning">정답 clean plate는 시뮬레이터만 가진 정보입니다. 실제 카메라에는 가려진 피부·옷·배경의 정답이 없습니다.</p>
+      </aside>
+      <div class="stage">
+        <div class="toolbar"><div><span class="dot"></span><span id="playStatus">일시 정지</span><small id="time">0.00 s</small></div><div class="buttons"><button id="play" class="primary">재생</button><button id="reset">처음</button><button id="suite">30개 조건 자율 실행</button></div></div>
+        <div class="comparisons">
+          <figure><figcaption><b>가림 미적용 · 고정 크기</b><span>지연 180ms / 크기 1.12 / 기존 머리 유지</span></figcaption><canvas id="baseline" width="640" height="800" aria-label="가림 미적용 합성 시뮬레이션"></canvas></figure>
+          <figure><figcaption><b>가림·에지 처리 · 조절 가능</b><span id="candidateLabel">합성 시험 · 실제 룩봄 엔진과 다름</span></figcaption><canvas id="candidate" width="640" height="800" aria-label="가림 에지 처리 합성 시뮬레이션"></canvas></figure>
+        </div>
+        <p class="canvas-note">그래픽 인물·헤어 실루엣은 코드로 그립니다. 머릿결·두피 복원·실사 렌더링 결과가 아닙니다.</p>
+        <div class="scrub"><label for="scrub">장면 시간</label><input id="scrub" type="range" min="0" max="4000" value="0" step="20"></div>
+        <section class="measurements"><div class="section-title"><h2>이번 프레임의 실측값</h2><span>정답이 있는 합성 장면 한정</span></div><table><thead><tr><th scope="col">측정 항목</th><th scope="col">가림 미적용</th><th scope="col">가림·에지 처리</th></tr></thead><tbody id="metrics"></tbody></table><p class="metric-note">기존 머리 잔여율: 목표 헤어 밖의 원래 머리 중 아직 노출된 픽셀 비율. 얼굴 침범율: 보호 얼굴 영역 중 헤어가 침범한 비율. 에지 오차: 합성 정답 알파와의 경계 MAE(0–255). 자연스러움 점수는 계산하지 않습니다.</p></section>
+        <div class="exports"><button id="frame">비교 프레임 PNG</button><button id="report">측정 JSON</button><p id="resultStatus" role="status"></p></div>
+        <section class="suite"><div class="section-title"><h2>반복 시험 기록</h2><span id="suiteStatus">아직 실행하지 않음</span></div><p>6개 스타일 × 5개 장면 × 5개 고정 시각 = 150 프레임을 같은 설정으로 비교합니다. 각 조건의 실제 측정값을 기록하고 전체 평균으로 실패를 숨기지 않습니다.</p><div id="suiteResults"></div></section>
+        <section class="next"><h2>이후 검증</h2><p>이 도구는 합성 순서·추적 지연·크기 오차를 분리하는 설계 실험입니다. 실제 엔진은 동일 동영상 재생 검사 → 정답 마스크 평가 → 동의 받은 얼굴 영상의 블라인드 품질 평가 → 스마트폰 장시간 시험을 따로 통과해야 합니다.</p><details><summary>이 파일의 사용 범위·측정값 안내</summary><p>이 파일은 외부 파일이나 인터넷 없이 동작하는 2D 합성 실험입니다. 실제 룩봄 엔진·카메라·AI 모델·개인 얼굴을 사용하지 않습니다.</p><p>왼쪽은 의도적으로 넣은 지연 180ms·크기 1.12배·위치 -12px·가림 미적용 조건입니다. 현재 룩봄의 측정값이 아닙니다. 오른쪽 설정은 알려진 합성 포즈에 직접 적용합니다.</p><p>기존 머리 잔여율·얼굴 침범율은 160×200 정답 마스크와 알파 임계값20으로 계산합니다. 기준점 오차는 합성 정답 포즈 대비 거리이며, 에지 MAE는 반투명 경계 알파의 차이입니다. 피부·모발 RGB의 자연스러움, 실제 카메라 추론 정확도, 스마트폰 FPS는 평가하지 않습니다.</p><p>정답 clean plate는 가려진 피부·옷·배경까지 알고 있는 합성 시험 전용 상한선입니다. 실제 카메라에는 이 정보가 없습니다. 부분 정리는 단색 덧칠에 불과하므로 잔여율만 줄어도 실제 복원 성공이 아닙니다.</p><p>자율 실행은 6스타일 × 5장면 × 5시각, 총150프레임을 처리별로 측정합니다. JSON은 모든 조건과 한계를 포함합니다. PNG·JSON 버튼은 다운로드를 요청하며 파일 수신은 브라우저에서 확인하세요. 자동 업로드·외부 API 요청·개인 사진 저장은 없습니다.</p><p>실제 품질 판단에는 동일 동영상의 실제 엔진 replay, 정답 마스크 평가, 동의 받은 성인 얼굴의 블라인드 비교와 스마트폰 장시간 검증이 별도로 필요합니다. 이 파일은 자연스러움 합격이나 실서비스 완성을 판정하지 않습니다.</p></details></section>
+      </div>
+    </div>
+  </main><footer>LOOKBOM RESEARCH PROTOTYPE · 사진을 전송하거나 카메라를 사용하지 않습니다.</footer><script type="module">/** Synthetic ground-truth diagnostics only. No learned/photorealistic quality score. */
+function maskDiagnostics({ sourceHair, targetHair, appliedHair, cleanup, protectedFace, alphaThreshold = 20 }) {
+  const masks = [sourceHair, targetHair, appliedHair, cleanup, protectedFace];
+  if (!Number.isInteger(alphaThreshold) || alphaThreshold < 0 || alphaThreshold > 255 || !masks.every(a => a instanceof Uint8ClampedArray) || !masks.every(a => a.length === masks[0].length) || !masks[0].length) throw new TypeError('Equal non-empty Uint8ClampedArray masks required');
+  let eligibleOriginal = 0, residualOriginal = 0, protectedPixels = 0, intrudedFace = 0, edgeCount = 0, edgeAbsoluteError = 0;
+  for (let i = 0; i < sourceHair.length; i++) {
+    if (sourceHair[i] > alphaThreshold && targetHair[i] <= alphaThreshold) {
+      eligibleOriginal++;
+      if (sourceHair[i] * (1 - cleanup[i] / 255) > alphaThreshold && appliedHair[i] <= alphaThreshold) residualOriginal++;
+    }
+    if (protectedFace[i] > alphaThreshold) {
+      protectedPixels++;
+      if (appliedHair[i] > alphaThreshold) intrudedFace++;
+    }
+    if ((targetHair[i] > 0 && targetHair[i] < 255) || (appliedHair[i] > 0 && appliedHair[i] < 255)) {
+      edgeCount++;
+      edgeAbsoluteError += Math.abs(targetHair[i] - appliedHair[i]);
+    }
+  }
+  return { eligibleOriginalPixels: eligibleOriginal, residualOriginalPixels: residualOriginal, residualOriginalRatio: eligibleOriginal ? residualOriginal / eligibleOriginal : null, protectedFacePixels: protectedPixels, intrudedFacePixels: intrudedFace, faceIntrusionRatio: protectedPixels ? intrudedFace / protectedPixels : null, edgeSamplePixels: edgeCount, syntheticEdgeAlphaMAE: edgeCount ? edgeAbsoluteError / edgeCount : null };
+}
+
+function anchorError(actual, expected, faceWidth) {
+  if (!actual || !expected || ![actual.x, actual.y, expected.x, expected.y, faceWidth].every(Number.isFinite) || faceWidth <= 0) return null;
+  return Math.hypot(actual.x - expected.x, actual.y - expected.y) / faceWidth;
+}
+
+/** Cleanup strength is coverage of restoration, not a second source-hair alpha. */
+function cleanupAlpha({mode,sourceHair,targetHair,width,height}) {
+  if(!['off','partial','oracle'].includes(mode)||!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||!(sourceHair instanceof Uint8ClampedArray)||!(targetHair instanceof Uint8ClampedArray)||sourceHair.length!==width*height||targetHair.length!==width*height)throw new TypeError('Invalid cleanup inputs');
+  const output=new Uint8ClampedArray(sourceHair.length);
+  if(mode==='off')return output;
+  for(let i=0;i<sourceHair.length;i++){
+    if(!sourceHair[i])continue;
+    // Oracle is an upper bound: all source hair, including soft edges, is
+    // replaced by the known clean plate. Reusing source alpha here would mix
+    // remaining original hair into a second semi-transparent restoration.
+    if(mode==='oracle'){output[i]=255;continue;}
+    const x=i%width,y=Math.floor(i/width),outsideCore=x<width*.28||x>width*.72||y>height*.69;
+    if(targetHair[i]<230&&outsideCore)output[i]=Math.min(sourceHair[i],200);
+  }
+  return output;
+}
+
+function summarize(values) {
+  const valid = values.filter(Number.isFinite).sort((a,b) => a-b);
+  if (!valid.length) return { count: 0, mean: null, p95: null, max: null };
+  return { count: valid.length, mean: valid.reduce((a,b) => a+b,0)/valid.length, p95: valid[Math.max(0,Math.ceil(valid.length*.95)-1)], max: valid.at(-1) };
+}
+
+const STYLES = Object.freeze([
+  { id:'layered', label:'쇄골 레이어드', length:255, width:157, wave:7, color:'#49372f', fringe:26 },
+  { id:'bob', label:'슬릭 보브', length:133, width:153, wave:0, color:'#2b2422', fringe:44 },
+  { id:'parting', label:'내추럴 가르마', length:53, width:139, wave:5, color:'#352923', fringe:20 },
+  { id:'softbob', label:'소프트 단발', length:123, width:158, wave:4, color:'#4f3a30', fringe:30 },
+  { id:'wave', label:'에어리 웨이브', length:340, width:168, wave:17, color:'#4e382c', fringe:32 },
+  { id:'color', label:'소프트 애쉬 브라운', length:290, width:155, wave:4, color:'#958371', fringe:18 },
+]);
+
+const SCENARIOS = Object.freeze([
+  { id:'still', label:'정지 · 미세 흔들림', duration:3 },
+  { id:'turn', label:'고개 좌우 돌리기', duration:4 },
+  { id:'distance', label:'가까이 · 멀리', duration:4 },
+  { id:'occlusion', label:'손이 얼굴 앞을 통과', duration:4 },
+  { id:'lighting', label:'좌우 조명 변화', duration:4 },
+]);
+
+/** Analytic fixture has known pose; real camera ground truth is not inferred here. */
+function fixturePose(time, scenario) {
+  const base = { x:320, y:319, scale:1, yaw:0, roll:0, handX:null, light:0.85 };
+  if (scenario === 'still') return { ...base, x:320+Math.sin(time*2)*.7, y:319+Math.cos(time*2.7)*.6 };
+  if (scenario === 'turn') return { ...base, x:320+Math.sin(time*1.5)*35, yaw:Math.sin(time*1.5)*.65, roll:Math.sin(time*.9)*.08 };
+  if (scenario === 'distance') return { ...base, scale:1+Math.sin(time*1.5)*.22, y:319+Math.sin(time*.8)*14 };
+  if (scenario === 'occlusion') return { ...base, handX:130+(Math.sin(time*1.5)+1)*190, yaw:Math.sin(time)*.12 };
+  if (scenario === 'lighting') return { ...base, light:.68+(Math.sin(time*1.4)+1)*.24 };
+  throw new TypeError('Unknown synthetic scenario');
+}
+
+function delayedPose(time, scenario, delay, scale, lift) {
+  if (![time,delay,scale,lift].every(Number.isFinite) || delay < 0 || scale <= 0) throw new TypeError('Invalid pose parameters');
+  const pose = fixturePose(Math.max(0,time-delay),scenario);
+  return { ...pose, scale:pose.scale*scale, y:pose.y+lift };
+}
+
+const $ = id => document.getElementById(id);
+const W = 640, H = 800, MW = 160, MH = 200;
+const baselineCanvas = $('baseline'), candidateCanvas = $('candidate');
+const mask = () => { const c = document.createElement('canvas'); c.width = MW; c.height = MH; return c; };
+const bitmap = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+const buffers = { source:mask(), target:mask(), applied:mask(), cleanup:mask(), face:mask(), clean:bitmap(), original:bitmap(), colored:bitmap(), restoration:bitmap() };
+let time = 0, playing = false, lastTick = null, raf = null, lastMetrics = null, lastRun = null, suiteRunning = false;
+const renderTimes = [];
+const scenarioOptions = SCENARIOS.map(s => new Option(s.label,s.id));
+$('scenario').append(...scenarioOptions); $('style').append(...STYLES.map(s => new Option(s.label,s.id)));
+$('style').value = 'bob'; $('scenario').value = 'turn';
+const styleById = id => STYLES.find(s => s.id === id);
+const pct = value => value === null ? 'N/A' : (100*value).toFixed(2)+'%';
+const num = value => value === null ? 'N/A' : value.toFixed(2);
+const clone = value => JSON.parse(JSON.stringify(value));
+function settings() {
+  return { delay:Number($('delay').value)/1000, scale:Number($('scale').value)/100, lift:Number($('lift').value), edge:Number($('edge').value)/10, occlusion:$('occlusion').checked, lighting:$('lighting').checked, cleanup:$('cleanup').value };
+}
+function clear(canvas) { const ctx = canvas.getContext('2d',{willReadFrequently:canvas.width===MW}); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,canvas.width,canvas.height); return ctx; }
+function transform(ctx, pose, scale=1) {
+  ctx.translate(pose.x*scale,pose.y*scale); ctx.rotate(pose.roll);
+  ctx.scale(pose.scale*scale*(1-Math.abs(pose.yaw)*.25),pose.scale*scale);
+  ctx.translate(pose.yaw*13,0);
+}
+function ellipse(ctx,x,y,rx,ry,color) { ctx.fillStyle=color; ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill(); }
+function protect(canvas,pose) {
+  const ctx=clear(canvas); ctx.save();transform(ctx,pose,MW/W);ellipse(ctx,0,48,81,109,'white');ctx.restore();
+  if (pose.handX !== null) { ctx.save();ctx.scale(MW/W,MH/H);ellipse(ctx,pose.handX,330,51,135,'white');ctx.restore(); }
+}
+function hairMask(canvas,pose,style,{edge=0,occlusion=false,facePose=pose}={}) {
+  const ctx=clear(canvas), factor=MW/W;
+  ctx.save(); transform(ctx,pose,factor); ctx.fillStyle='white';ctx.filter=edge ? `blur(${edge*factor}px)` : 'none';
+  const end=style.length, width=style.width, wave=style.wave;
+  ctx.beginPath();ctx.moveTo(-width+16,-39);ctx.bezierCurveTo(-width-13,-219,width+15,-223,width-14,-36);
+  for(let i=0;i<=20;i++){const y=-36+(end+36)*i/20;ctx.lineTo(width-16+Math.sin(i*1.8)*wave,y);}
+  ctx.quadraticCurveTo(width-35,end+20,width-65,end-3);ctx.lineTo(-width+62,end+5);ctx.quadraticCurveTo(-width+12,end+20,-width+9,end-9);
+  for(let i=20;i>=0;i--){const y=-36+(end+36)*i/20;ctx.lineTo(-width+15+Math.sin(i*1.8+.7)*wave,y);}
+  ctx.closePath();ctx.fill();
+  ctx.filter='none'; ctx.globalCompositeOperation='destination-out';ellipse(ctx,0,55,102,137,'white');
+  ctx.globalCompositeOperation='source-over';ctx.filter=edge ? `blur(${edge*factor}px)` : 'none';
+  ctx.beginPath();ctx.moveTo(-115,-88);ctx.bezierCurveTo(-83,-145,-24,-139,-7,-133);ctx.bezierCurveTo(-38,-80,-27,-49,-66,style.fringe-38);ctx.bezierCurveTo(-65,-61,-84,-71,-115,-46);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(8,-135);ctx.bezierCurveTo(61,-163,111,-102,118,-38);ctx.bezierCurveTo(82,-73,70,-33,61,style.fringe-39);ctx.bezierCurveTo(41,-63,25,-91,8,-135);ctx.closePath();ctx.fill();
+  ctx.restore();
+  if(occlusion){ctx.globalCompositeOperation='destination-out';ctx.drawImage(buffers.face,0,0);ctx.globalCompositeOperation='source-over';}
+}
+function alphas(canvas) {const data=canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,MW,MH).data; const alpha=new Uint8ClampedArray(MW*MH);for(let i=0;i<alpha.length;i++)alpha[i]=data[i*4+3];return alpha;}
+function cleanPlate(canvas,pose,skin) {
+  const ctx=clear(canvas),bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#e3ddd9');bg.addColorStop(1,'#c9c1bd');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,.32)';ctx.fillRect(31,24,578,752);
+  ctx.save();transform(ctx,pose);
+  const shirt=ctx.createLinearGradient(0,190,0,480);shirt.addColorStop(0,'#9092a3');shirt.addColorStop(1,'#626779');ctx.fillStyle=shirt;
+  ctx.beginPath();ctx.moveTo(-185,455);ctx.quadraticCurveTo(-205,203,-62,198);ctx.lineTo(65,198);ctx.quadraticCurveTo(200,205,190,455);ctx.closePath();ctx.fill();
+  ellipse(ctx,0,171,44,74,skin);ellipse(ctx,-105,34,19,35,skin);ellipse(ctx,105,34,19,35,skin);
+  const face=ctx.createLinearGradient(-110,-130,100,135);face.addColorStop(0,skin);face.addColorStop(1,shade(skin,.82*pose.light+.16));
+  ellipse(ctx,0,14,108,150,face);
+  ctx.strokeStyle=shade(skin,.55);ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-64,-22);ctx.quadraticCurveTo(-43,-31,-23,-23);ctx.moveTo(24,-23);ctx.quadraticCurveTo(46,-31,66,-21);ctx.stroke();
+  ellipse(ctx,-43,-6,17,9,'#f5ebe1');ellipse(ctx,43,-6,17,9,'#f5ebe1');ellipse(ctx,-41+pose.yaw*6,-6,6,7,'#3c342e');ellipse(ctx,45+pose.yaw*6,-6,6,7,'#3c342e');
+  ctx.strokeStyle=shade(skin,.64);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(pose.yaw*14+2,11);ctx.lineTo(pose.yaw*14-7,44);ctx.quadraticCurveTo(2,50,14,44);ctx.stroke();
+  ctx.strokeStyle='#9b6261';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-21,83);ctx.quadraticCurveTo(0,93,22,82);ctx.stroke();ctx.restore();
+  if(pose.handX!==null){ctx.save();ctx.translate(pose.handX,330);ctx.rotate(-.14);ellipse(ctx,0,0,46,117,skin);for(let i=0;i<4;i++)ellipse(ctx,-31+i*20,-96+(i%3)*5,12,58,skin);ctx.restore();}
+  ctx.fillStyle='#8f8794';ctx.font='11px Arial';ctx.fillText('SYNTHETIC FIXTURE · NOT A PERSON',36,756);
+}
+function shade(hex,factor) {const rgb=hex.match(/[a-f\d]{2}/gi).map(v=>Math.max(0,Math.min(255,Math.round(parseInt(v,16)*factor))));return `rgb(${rgb.join(',')})`;}
+function coloredHair(ctx,alpha,color,light) {
+  const off=clear(buffers.colored);const grad=off.createLinearGradient(130,0,490,200);grad.addColorStop(0,shade(color,.62*light));grad.addColorStop(.35,shade(color,1.12*light));grad.addColorStop(.6,shade(color,.9*light));grad.addColorStop(1,shade(color,.57*light));off.fillStyle=grad;off.fillRect(0,0,W,H);
+  off.lineWidth=.7;for(let i=0;i<105;i++){off.strokeStyle=i%4===0?'rgba(255,255,255,.16)':'rgba(0,0,0,.10)';off.beginPath();const x=140+i*3.6;off.moveTo(320+(x-320)*.35,120);off.bezierCurveTo(x,180,x+Math.sin(i)*9,400,x+Math.sin(i*.6)*12,720);off.stroke();}
+  off.globalCompositeOperation='destination-in';off.imageSmoothingEnabled=true;off.drawImage(alpha,0,0,W,H);off.globalCompositeOperation='source-over';ctx.drawImage(buffers.colored,0,0);
+}
+function cleanupMask(mode,sourceAlpha,targetAlpha) {
+  const ctx=clear(buffers.cleanup),data=ctx.createImageData(MW,MH);
+  const alpha=cleanupAlpha({mode,sourceHair:sourceAlpha,targetHair:targetAlpha,width:MW,height:MH});
+  for(let i=0;i<alpha.length;i++) {
+    data.data[i*4]=data.data[i*4+1]=data.data[i*4+2]=255;data.data[i*4+3]=alpha[i];
+  }
+  ctx.putImageData(data,0,0);
+}
+function drawBranch(canvas,{t,scenario,style,source,skin},config) {
+  const begin=performance.now(),pose=fixturePose(t,scenario),predicted=delayedPose(t,scenario,config.delay,config.scale,config.lift);
+  protect(buffers.face,pose);cleanPlate(buffers.clean,pose,skin);
+  const originalStyle={...STYLES[4],length:source==='long'?348:52,width:source==='long'?167:146,wave:source==='long'?7:1,fringe:24};
+  hairMask(buffers.source,pose,originalStyle,{edge:1.2,occlusion:true});
+  hairMask(buffers.target,pose,style,{edge:1.4,occlusion:true});
+  hairMask(buffers.applied,predicted,style,{edge:config.edge,occlusion:config.occlusion});
+  const sourceAlpha=alphas(buffers.source),targetAlpha=alphas(buffers.target),appliedAlpha=alphas(buffers.applied),protectedAlpha=alphas(buffers.face);
+  cleanupMask(config.cleanup,sourceAlpha,targetAlpha);
+  const originalCtx=clear(buffers.original);originalCtx.drawImage(buffers.clean,0,0);coloredHair(originalCtx,buffers.source,'#352b28',pose.light);
+  const ctx=clear(canvas);ctx.drawImage(buffers.original,0,0);
+  if(config.cleanup==='oracle') {
+    // Use the actual full clean plate rather than interpolate a low-resolution
+    // mask a second time. The hidden content is privileged synthetic truth.
+    ctx.drawImage(buffers.clean,0,0);
+  } else if(config.cleanup!=='off') {
+    const restore=clear(buffers.restoration);
+    restore.fillStyle='#d5ceca';restore.fillRect(0,0,W,H);
+    restore.globalCompositeOperation='destination-in';restore.drawImage(buffers.cleanup,0,0,W,H);restore.globalCompositeOperation='source-over';ctx.drawImage(buffers.restoration,0,0);
+  }
+  coloredHair(ctx,buffers.applied,style.color,config.lighting?pose.light:1);
+  ctx.strokeStyle='rgba(153,93,197,.8)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pose.x-6,pose.y-103*pose.scale);ctx.lineTo(pose.x+6,pose.y-103*pose.scale);ctx.moveTo(pose.x,pose.y-109*pose.scale);ctx.lineTo(pose.x,pose.y-97*pose.scale);ctx.stroke();
+  const diagnostics=maskDiagnostics({sourceHair:sourceAlpha,targetHair:targetAlpha,appliedHair:appliedAlpha,cleanup:alphas(buffers.cleanup),protectedFace:protectedAlpha});
+  const expected={x:pose.x,y:pose.y-103*pose.scale},actual={x:predicted.x,y:predicted.y-103*predicted.scale};
+  return {...diagnostics,anchorErrorFaceWidth:anchorError(actual,expected,216*pose.scale),syntheticLightFactorError:Math.abs((config.lighting?pose.light:1)-pose.light),renderAndMeasureMs:performance.now()-begin,cleanupMode:config.cleanup};
+}
+const baselineSettings={delay:.18,scale:1.12,lift:-12,edge:0,occlusion:false,lighting:false,cleanup:'off'};
+function frame({t=time,scenario=$('scenario').value,style=styleById($('style').value),config=settings(),sourceHair=$('source').value,syntheticSkin=$('skin').value,update=true}={}) {
+  const input={t,scenario,style,source:sourceHair,skin:syntheticSkin};
+  const a=drawBranch(baselineCanvas,input,baselineSettings),b=drawBranch(candidateCanvas,input,config);
+  if(update){lastMetrics={timeSeconds:t,scenario,styleId:style.id,sourceHair:input.source,syntheticSkin:input.skin,left:a,right:b,settings:config};renderTimes.push(a.renderAndMeasureMs+b.renderAndMeasureMs);if(renderTimes.length>300)renderTimes.shift();updateMetrics(a,b);$('time').textContent=t.toFixed(2)+' s';$('scrub').value=Math.round(t*1000);}
+  return {timeSeconds:t,scenario,styleId:style.id,left:a,right:b};
+}
+function updateMetrics(a,b){
+  const rows=[['헤어라인 기준점 오차 / 얼굴 폭',pct(a.anchorErrorFaceWidth),pct(b.anchorErrorFaceWidth)],['노출된 기존 머리 잔여율',pct(a.residualOriginalRatio),pct(b.residualOriginalRatio)],['보호 얼굴·손 영역 침범율',pct(a.faceIntrusionRatio),pct(b.faceIntrusionRatio)],['합성 정답 대비 에지 알파 MAE',num(a.syntheticEdgeAlphaMAE),num(b.syntheticEdgeAlphaMAE)],['합성 조명 계수 오차',num(a.syntheticLightFactorError),num(b.syntheticLightFactorError)],['렌더 + 측정 시간',num(a.renderAndMeasureMs)+' ms',num(b.renderAndMeasureMs)+' ms']];
+  $('metrics').replaceChildren(...rows.map(row=>{const tr=document.createElement('tr');row.forEach((text,i)=>{const cell=document.createElement(i?'td':'th');cell.textContent=text;if(!i)cell.scope='row';tr.append(cell);});return tr;}));
+}
+function syncControls(){ $('delayOut').value=$('delay').value+' ms';$('scaleOut').value=(Number($('scale').value)/100).toFixed(2)+'×';$('liftOut').value=$('lift').value+' px';$('edgeOut').value=(Number($('edge').value)/10).toFixed(1)+' px';$('scrub').max=SCENARIOS.find(s=>s.id===$('scenario').value).duration*1000;time=Math.min(time,Number($('scrub').max)/1000);$('candidateLabel').textContent=$('cleanup').value==='oracle'?'정답 복원 사용 · 실제 카메라 적용 불가':'합성 시험 · 실제 룩봄 엔진과 다름';frame();}
+function stop(){playing=false;lastTick=null;if(raf!==null)cancelAnimationFrame(raf);raf=null;$('play').textContent='재생';$('playStatus').textContent='일시 정지';}
+function tick(timestamp){if(!playing)return;if(lastTick!==null)time+=(timestamp-lastTick)/1000;lastTick=timestamp;const duration=SCENARIOS.find(s=>s.id===$('scenario').value).duration;time%=duration;frame();raf=requestAnimationFrame(tick);}
+$('play').addEventListener('click',()=>{if(playing){stop();return;}playing=true;lastTick=null;$('play').textContent='일시 정지';$('playStatus').textContent='합성 장면 재생 중';raf=requestAnimationFrame(tick);});
+$('reset').addEventListener('click',()=>{stop();time=0;frame();});
+for(const id of ['style','scenario','source','skin','delay','scale','lift','edge','occlusion','lighting','cleanup'])$(id).addEventListener('input',syncControls);
+$('scrub').addEventListener('input',()=>{stop();time=Number($('scrub').value)/1000;frame();});
+function download(blob,name){const link=document.createElement('a'),url=URL.createObjectURL(blob);link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('resultStatus').textContent='다운로드 요청됨 · 브라우저에서 파일 수신을 확인하세요.';}
+$('frame').addEventListener('click',()=>{const result=document.createElement('canvas');result.width=W*2;result.height=H+105;const ctx=result.getContext('2d');ctx.fillStyle='#f7f6fa';ctx.fillRect(0,0,result.width,result.height);ctx.fillStyle='#283541';ctx.font='bold 19px Arial';ctx.fillText('LOOKBOM SYNTHETIC COMPOSITING LAB — NOT PRODUCTION RENDERER',20,30);ctx.font='13px Arial';ctx.fillText('Left: no occlusion / fixed scale | Right: adjustable occlusion and edge treatment',20,57);ctx.fillText('Known clean plate may be used. This image does not prove photorealism on real faces.',20,81);ctx.drawImage(baselineCanvas,0,105);ctx.drawImage(candidateCanvas,W,105);result.toBlob(blob=>download(blob,'LOOKBOM_synthetic_comparison.png'),'image/png');});
+function report(){return {schema:'lookbom-synthetic-compositing-lab-1',createdAt:new Date().toISOString(),scope:{syntheticOnly:true,productionRenderer:false,realCamera:false,paidAPI:false,networkInference:false,naturalnessValidated:false,groundTruthAvailableOnlyForSyntheticFixture:true},limitations:['2D analytic masks and cartoon fixture, not real hair or skin reconstruction','Thresholds/metrics are diagnostics, not a pass/fail of photorealism','Oracle clean plate mode uses hidden content unavailable in live camera','Timing includes CPU diagnostic pixel readbacks and is not production mobile FPS'],currentFrame:clone(lastMetrics),renderPairTimingMs:summarize(renderTimes),suite:lastRun};}
+$('report').addEventListener('click',()=>download(new Blob([JSON.stringify(report(),null,2)],{type:'application/json'}),'LOOKBOM_synthetic_measurements.json'));
+$('suite').addEventListener('click',async()=>{
+  if(suiteRunning)return;stop();suiteRunning=true;$('suite').disabled=true;$('suiteStatus').textContent='실행 중';$('suiteResults').replaceChildren();
+  const config=settings(),sourceHair=$('source').value,syntheticSkin=$('skin').value,records=[],began=performance.now();
+  try{for(const style of STYLES)for(const scenario of SCENARIOS){
+    const frames=[];for(let i=0;i<5;i++)frames.push(frame({t:scenario.duration*i/5,scenario:scenario.id,style,config,sourceHair,syntheticSkin,update:false}));
+    records.push({styleId:style.id,scenario:scenario.id,frames,left:{anchorErrorFaceWidth:summarize(frames.map(f=>f.left.anchorErrorFaceWidth)),residualOriginalRatio:summarize(frames.map(f=>f.left.residualOriginalRatio)),faceIntrusionRatio:summarize(frames.map(f=>f.left.faceIntrusionRatio))},right:{anchorErrorFaceWidth:summarize(frames.map(f=>f.right.anchorErrorFaceWidth)),residualOriginalRatio:summarize(frames.map(f=>f.right.residualOriginalRatio)),faceIntrusionRatio:summarize(frames.map(f=>f.right.faceIntrusionRatio))}});
+    $('suiteStatus').textContent=records.length+' / 30 조건';await new Promise(resolve=>setTimeout(resolve,0));
+  }
+  lastRun={startedSettings:config,sourceHair,syntheticSkin,conditions:records.length,framesPerBranch:records.length*5,durationMs:performance.now()-began,records};
+  const table=document.createElement('table'),thead=document.createElement('thead'),head=document.createElement('tr');for(const label of ['스타일 / 장면','기준점 오차(좌→우)','머리 잔여율(좌→우)','얼굴·손 침범(좌→우)']){const th=document.createElement('th');th.textContent=label;head.append(th);}thead.append(head);table.append(thead);const body=document.createElement('tbody');
+  for(const row of records){const tr=document.createElement('tr');const values=[styleById(row.styleId).label+' / '+SCENARIOS.find(s=>s.id===row.scenario).label,pct(row.left.anchorErrorFaceWidth.mean)+' → '+pct(row.right.anchorErrorFaceWidth.mean),pct(row.left.residualOriginalRatio.mean)+' → '+pct(row.right.residualOriginalRatio.mean),pct(row.left.faceIntrusionRatio.mean)+' → '+pct(row.right.faceIntrusionRatio.mean)];for(const v of values){const td=document.createElement('td');td.textContent=v;tr.append(td);}body.append(tr);}table.append(body);$('suiteResults').append(table);$('suiteStatus').textContent='30 조건 · 150 프레임 / 처리 · 완료';
+  }catch(error){$('suiteStatus').textContent='실패: '+error.message;}
+  finally{suiteRunning=false;$('suite').disabled=false;frame();}
+});
+window.addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+window.__LOOKBOM_QUALITY_LAB__={report,frame,styles:STYLES.map(s=>s.id),scenarios:SCENARIOS.map(s=>s.id)};
+syncControls();
+</script>
+</body></html>
