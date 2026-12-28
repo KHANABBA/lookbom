@@ -40,6 +40,10 @@ const statusText={draft:'작성 중',pending:'디자이너 확인 전',proposed:
 function showAbout(){
  openModal(`<div class="about-modal"><p class="eyebrow">LOOKBOM · AI HAIR STUDIO</p><h2>사진 속 나에게,<br>다음 스타일을 입혀보세요.</h2><p>스타일을 고르고 내 사진을 올리면 OpenAI 이미지 편집으로 헤어스타일을 합성합니다. 결과를 상담 카드에 담아 디자이너와 함께 확인해 보세요.</p><div class="about-grid"><div><strong>실제 AI 사진 합성</strong>사진 선택 → 처리 동의 → AI 합성 → 원본 비교 → 결과 저장·상담 카드 적용</div><div><strong>상담을 위한 미리보기</strong>얼굴의 세부나 사진의 일부가 달라질 수 있어요. 모질은 자기 기입 정보이며, 실제 시술 가능 범위는 디자이너와 확인해 주세요.</div></div><p>합성 버튼을 누를 때 원본과 스타일 참조 사진이 서버를 거쳐 OpenAI로 전송됩니다. 이 앱 서버는 사진을 별도로 보관하지 않습니다. 결과와 원본은 이 브라우저에 보관되며, 사진 관리에서 삭제할 수 있어요.</p><p>고객·매장 화면의 연결은 같은 브라우저 안에서 제공됩니다. 다른 기기와의 기록 동기화·예약·결제는 포함하지 않습니다.</p><button class="btn btn-primary" id="about-close">룩봄 시작하기</button></div>`,{onMount:el=>el.querySelector('#about-close').addEventListener('click',closeModal)});
 }
+function openMobile(){
+ const url='https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer';
+ openModal(`<section class="mobile-share"><p class="eyebrow">LOOKBOM · ON YOUR PHONE</p><h2>휴대폰에서 이어서 만나보세요.</h2><p>카메라로 QR코드를 비추거나 아래 링크를 열어주세요.</p><img src="./assets/mobile-qr.png" alt="룩봄 모바일 전용 화면 QR코드" width="280" height="280"><a class="btn btn-primary" href="${url}" target="_blank" rel="noopener">모바일 전용 화면 열기</a><p>iPhone은 Safari, Android는 Chrome에서 열어주세요. 브라우저 메뉴의 ‘홈 화면에 추가’로 룩봄을 가까이 둘 수 있어요.</p><small>사진과 상담 기록은 열었던 기기·브라우저에 보관돼요.</small></section>`);
+}
 function clearDemo(){
  openModal(`<div class="about-modal"><p class="eyebrow">RESET LOOKBOM</p><h2>처음부터 다시 시작하기</h2><p>이 브라우저의 상담 내용, 보관한 스타일과 AI 합성 원본·결과 사진을 지우고 예시 데이터로 되돌립니다.</p><button class="btn btn-primary" id="reset-confirm">사진과 상담 내용 초기화</button></div>`,{onMount:el=>el.querySelector('#reset-confirm').addEventListener('click',async e=>{
   if(ai?.getState().busy||ctx.advisor?.getState().busy){toast('AI 처리가 끝난 뒤 초기화해 주세요.');return;}
@@ -75,7 +79,7 @@ ctx.arCamera=createARCamera(ctx);
 ctx.openAR=(styleId)=>ctx.arCamera.open({styleId:styleId||ctx.getState().selectedStyle,onCapture:payload=>ai.importARResult(payload)});
 ai.hydrate();
 let mode='',cleanup;
-function journey(){return `<aside class="journey"><p class="eyebrow">YOUR NEXT LOOK, IN BLOOM</p><h1>어떤 머리 하고 싶어?<br>이젠, <em>보여주면 되니까.</em></h1><p>막연했던 스타일을 나의 언어로.<br>룩봄에서 고르고 디자이너와 함께 완성해요.</p><div class="journey-steps"><div class="journey-step"><span class="step-icon">${icon('compass',17)}</span><div><h3>마음에 드는 스타일 발견하기</h3><p>길이와 분위기로 찾고, 나의 보관함에 담아요.</p></div></div><div class="journey-step"><span class="step-icon">${icon('face',18)}</span><div><h3>비교하고 내 조건 더하기</h3><p>내 모질과 손질 습관까지 상담에 담아요.</p></div></div><div class="journey-step"><span class="step-icon">${icon('cards',18)}</span><div><h3>한 장으로 디자이너와 이야기하기</h3><p>원하는 점과 피하고 싶은 점을 명확하게 전해요.</p></div></div></div><button class="journey-link" id="go-salon">${icon('tablet',19)}미용실 화면도 둘러보기</button><div class="journey-sync"><span>${icon('cards',21)}</span><div><strong id="journey-status"></strong><span id="journey-detail"></span></div></div><div class="journey-note">내 사진으로 AI 헤어 합성을 체험할 수 있어요.<br>사진과 상담 기록은 이 브라우저에서 저장·연결됩니다.<br><button id="reset-demo">사진·상담 내용을 지우고 처음부터</button></div></aside>`;}
+function journey(){return `<aside class="journey"><p class="eyebrow">YOUR NEXT LOOK, IN BLOOM</p><h1>어떤 머리 하고 싶어?<br>이젠, <em>보여주면 되니까.</em></h1><p>막연했던 스타일을 나의 언어로.<br>룩봄에서 고르고 디자이너와 함께 완성해요.</p><div class="journey-steps"><div class="journey-step"><span class="step-icon">${icon('compass',17)}</span><div><h3>마음에 드는 스타일 발견하기</h3><p>길이와 분위기로 찾고, 나의 보관함에 담아요.</p></div></div><div class="journey-step"><span class="step-icon">${icon('face',18)}</span><div><h3>비교하고 내 조건 더하기</h3><p>내 모질과 손질 습관까지 상담에 담아요.</p></div></div><div class="journey-step"><span class="step-icon">${icon('cards',18)}</span><div><h3>한 장으로 디자이너와 이야기하기</h3><p>원하는 점과 피하고 싶은 점을 명확하게 전해요.</p></div></div></div><button class="journey-link" id="go-salon">${icon('tablet',19)}미용실 화면도 둘러보기</button><button class="journey-link journey-mobile" id="open-mobile">${icon('share',19)}휴대폰에서 열어보기</button><div class="journey-sync"><span>${icon('cards',21)}</span><div><strong id="journey-status"></strong><span id="journey-detail"></span></div></div><div class="journey-note">내 사진으로 AI 헤어 합성을 체험할 수 있어요.<br>사진과 상담 기록은 이 브라우저에서 저장·연결됩니다.<br><button id="reset-demo">사진·상담 내용을 지우고 처음부터</button></div></aside>`;}
 function updateJourney(){const title=document.querySelector('#journey-status');if(!title)return;const s=getState();const selected=styles.find(x=>x.id===s.card.styleId)||styles[0];title.textContent=statusText[s.card.status]||'작성 중';document.querySelector('#journey-detail').textContent=`${selected.name} · ${s.card.sent?s.card.salon:'상담 카드를 작성해 매장에 전달해 보세요.'}`;}
 function renderMode(next){
  mode=next==='salon'?'salon':'customer';cleanup?.();cleanup=null;closeModal();
@@ -86,6 +90,7 @@ function renderMode(next){
  workspace.innerHTML=`<div class="customer-stage"><section class="phone-app" id="customer-root" aria-label="룩봄 고객 앱"></section>${journey()}</div>`;
  cleanup=mountCustomer(document.querySelector('#customer-root'),ctx);
  document.querySelector('#go-salon').addEventListener('click',()=>renderMode('salon'));
+ document.querySelector('#open-mobile')?.addEventListener('click',openMobile);
  document.querySelector('#reset-demo').addEventListener('click',clearDemo);updateJourney();
  }else{workspace.innerHTML='<section class="salon-stage" id="salon-root" aria-label="룩봄 미용실 플랫폼"></section>';cleanup=mountSalon(document.querySelector('#salon-root'),ctx);}
  window.scrollTo({top:0});

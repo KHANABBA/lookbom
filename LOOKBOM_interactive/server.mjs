@@ -10,7 +10,7 @@ const root=fileURLToPath(new URL('./web/',import.meta.url));
 const csp=contentSecurityPolicy(await readFile(path.join(root,'index.html'),'utf8'));
 const port=Number(process.env.PORT)||4173;
 if(!Number.isInteger(port)||port<1||port>65535)throw new Error('Invalid preview port');
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.obj':'text/plain; charset=utf-8','.mtl':'text/plain; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json; charset=utf-8','.txt':'text/plain; charset=utf-8','.obj':'text/plain; charset=utf-8','.mtl':'text/plain; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
 const server=http.createServer(async(req,res)=>{try{
  const url=new URL(req.url,`http://127.0.0.1:${port}`);
  if(url.pathname.startsWith('/api/')){

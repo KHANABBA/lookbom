@@ -1,0 +1,12 @@
+{
+  "id": "/mobile",
+  "name": "룩봄 · 나에게 어울리는 다음",
+  "short_name": "룩봄",
+  "lang": "ko",
+  "start_url": "/mobile.html#customer",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#283541",
+  "icons": [{"src": "/assets/app-icon.png", "sizes": "1254x1254", "type": "image/png", "purpose": "any"}]
+}

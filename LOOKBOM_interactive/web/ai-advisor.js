@@ -1,4 +1,5 @@
-const SIGN_IN_PATH = '/signin-with-chatgpt?return_to=%2F%23customer';
+import {signInURL} from './navigation.mjs';
+const SIGN_IN_PATH = signInURL(globalThis.location?.pathname);
 const NETWORK_MESSAGE = '서버 연결이 끊겼어요. 연결을 확인한 뒤 다시 시도해 주세요.';
 const PRESETS = [
   '내 모질에 맞춰 손질이 쉬운 스타일을 추천해 주세요.',

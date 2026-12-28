@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#283541">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="룩봄">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="방문 전 나의 스타일을 고르고, 디자이너와 함께 완성하는 룩봄.">
+  <title>룩봄 모바일 · 나에게 어울리는 다음</title>
+  <link rel="icon" href="./assets/app-icon.png">
+  <link rel="apple-touch-icon" href="./assets/app-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./client.css">
+  <link rel="stylesheet" href="./salon.css">
+  <link rel="stylesheet" href="./consultation-salon.css">
+  <link rel="stylesheet" href="./ai.css">
+  <link rel="stylesheet" href="./ai-features.css">
+  <link rel="stylesheet" href="./ai-advisor.css">
+  <link rel="stylesheet" href="./camera.css">
+  <link rel="stylesheet" href="./ar-camera.css">
+  <link rel="stylesheet" href="./mobile.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+</head>
+<body class="lookbom-mobile">
+  <a href="#workspace" class="skip-link">본문으로 이동</a>
+  <header class="experience-header">
+    <a class="experience-brand" href="#customer" aria-label="룩봄 고객 앱"><img src="./assets/logo-english.png" alt="lookbom"><span>AI HAIR STUDIO</span></a>
+    <nav class="mode-switch" aria-label="고객과 미용실 화면 선택">
+      <button type="button" data-mode="customer" class="active" aria-pressed="true">고객</button>
+      <button type="button" data-mode="salon" aria-pressed="false">미용실</button>
+    </nav>
+    <button class="experience-info icon-btn" id="about-demo" aria-label="룩봄 이용 안내"></button>
+  </header>
+  <main id="workspace" tabindex="-1"></main>
+  <div class="toast-region" aria-live="polite" aria-atomic="true" id="toast-region"></div>
+  <dialog id="modal" aria-label="상세 보기"><button class="modal-close icon-btn" aria-label="닫기" type="button"></button><div id="modal-content"></div></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
