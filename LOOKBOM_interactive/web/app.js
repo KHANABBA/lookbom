@@ -1,5 +1,6 @@
 import {styles,getState,setState,updateCard,consultationAction,subscribe,reset} from './store.js';
 import {publicConsultationDetails} from './consultation-export.mjs';
+import {isRealtimeHair} from './media-kind.mjs';
 import {icon} from './icons.js';
 import {mountCustomer} from './client.js';
 import {mountSalon} from './salon.js';
@@ -17,9 +18,9 @@ function photo(styleId,className='',attrs=''){
  const image=(src,label,contain=false,current=false)=>`<div role="img" aria-label="${escape(label)}" class="portrait ${contain?'portrait--contain ':''}${current?'portrait--current ':''}${escape(className)}" ${attrs}><img class="portrait-image" src="${escape(src)}" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>`;
  let url='',label='';
  if(styleId==='card-source'){url=ai?.getCardSourceURL(card)||'';label='고객 원본 사진';}
- if(styleId==='card-result'&&validRecord){url=record.resultURL;label='AI 헤어스타일 합성 결과';}
+ if(styleId==='card-result'&&validRecord){url=record.resultURL;label=isRealtimeHair(record)?'실시간 헤어 체험 사진':'AI 헤어스타일 합성 결과';}
  if(styleId==='ai-source'){url=ai?.getSourceURL()||'';label='내 사진 원본';}
- if(styleId==='ai-result'){url=ai?.getResultURL(ai.getState().currentResultId)||'';label='AI 헤어스타일 합성 결과';}
+ if(styleId==='ai-result'){url=ai?.getResultURL(ai.getState().currentResultId)||'';label=isRealtimeHair(ai?.getResult(ai.getState().currentResultId))?'실시간 헤어 체험 사진':'AI 헤어스타일 합성 결과';}
  if(url&&url.startsWith('blob:'))return image(url,label,true,true);
  if(['card-source','ai-source'].includes(styleId))styleId='current';
  if(['card-result','ai-result'].includes(styleId))styleId=card.styleId;
@@ -59,9 +60,9 @@ function exportCard(){
  const real=record&&record.styleId===card.styleId&&card.aiSourceId===record.id;
  const sourceURL=ai?.getCardSourceURL(card)||'';
  const leftTitle=sourceURL?'내 원본 사진':'지금 머리 · 예시';
- const rightTitle=real?'AI 스타일 미리보기':selected.name+' · 예시';
+ const rightTitle=real?(isRealtimeHair(record)?'헤어 체험 사진':'AI 스타일 미리보기'):selected.name+' · 예시';
  const details=publicConsultationDetails(card,state.hair,styles).map(([label,value])=>`<dt>${escape(label)}</dt><dd>${escape(value)}</dd>`).join('');
- const notice=real?'AI가 생성한 스타일 미리보기입니다. 얼굴의 세부가 달라질 수 있으며, 실제 시술 결과를 보장하지 않습니다.':'스타일 사진은 설명을 위한 예시이며, 실제 결과를 보장하지 않습니다.';
+ const notice=real?(isRealtimeHair(record)?'기기에서 헤어를 겹쳐 촬영한 미리보기입니다. 실제 시술 결과를 보장하지 않습니다.':'AI가 생성한 스타일 미리보기입니다. 얼굴의 세부가 달라질 수 있으며, 실제 시술 결과를 보장하지 않습니다.'):'스타일 사진은 설명을 위한 예시이며, 실제 결과를 보장하지 않습니다.';
  openModal(`<div class="export-preview"><p class="eyebrow">MY STYLE CARD · ${escape(card.id)}</p><h2>${escape(card.customerName)}님의 상담 카드</h2><span class="badge">${statusText[card.status]||'작성 중'}</span><div class="export-images"><div><p>${leftTitle}</p>${photo(sourceURL?'card-source':'current')}</div><div><p>${rightTitle}</p>${photo(real?'card-result':selected.id)}</div></div><dl>${details}</dl><button class="btn btn-primary" id="download-card">${icon('download',18)}상담 카드 파일 저장</button><small>${notice} 저장된 HTML을 열어 인쇄하거나 태블릿에 띄워 볼 수 있어요.</small></div>`,{onMount:el=>el.querySelector('#download-card').addEventListener('click',async e=>{
   const button=e.currentTarget;button.disabled=true;button.textContent='카드 정리 중…';
   try{

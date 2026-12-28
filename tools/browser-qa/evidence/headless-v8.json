@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "browser": "Chrome/159.0.8154.113",
+  "headless": true,
+  "isolatedProfile": true,
+  "securityBypassFlags": false,
+  "configuration": {
+    "provider": "lookbom-web-ar",
+    "ready": true,
+    "styles": [
+      "layered",
+      "bob",
+      "parting",
+      "softbob",
+      "wave",
+      "color"
+    ],
+    "hasApiToken": false
+  },
+  "faceFound": true,
+  "realSDK": {
+    "sdk": "1.5.0",
+    "three": "0.188.0",
+    "delegate": "GPU",
+    "engine": "lookbom-web-ar-2"
+  },
+  "styles": [
+    {
+      "id": "layered",
+      "faceDetected": true,
+      "activeLens": true,
+      "representation": "photo-2.5d",
+      "rendered": true,
+      "renderedTriangles": 4,
+      "hairTriangles": 2,
+      "inferenceMs": 12.3
+    },
+    {
+      "id": "bob",
+      "faceDetected": true,
+      "activeLens": true,
+      "representation": "photo-2.5d",
+      "rendered": true,
+      "renderedTriangles": 4,
+      "hairTriangles": 2,
+      "inferenceMs": 17.2
+    },
+    {
+      "id": "parting",
+      "faceDetected": true,
+      "activeLens": true,
+      "representation": "photo-2.5d",
+      "rendered": true,
+      "renderedTriangles": 4,
+      "hairTriangles": 2,
+      "inferenceMs": 10.5
+    },
+    {
+      "id": "softbob",
+      "faceDetected": true,
+      "activeLens": true,
+      "representation": "photo-2.5d",
+      "rendered": true,
+      "renderedTriangles": 4,
+      "hairTriangles": 2,
+      "inferenceMs": 10.9
+    },
+    {
+      "id": "wave",
+      "faceDetected": true,
+      "activeLens": true,
+      "representation": "photo-2.5d",
+      "rendered": true,
+      "renderedTriangles": 4,
+      "hairTriangles": 2,
+      "inferenceMs": 20
+    },
+    {
+      "id": "color",
+      "faceDetected": true,
+      "activeLens": true,
+      "representation": "photo-2.5d",
+      "rendered": true,
+      "renderedTriangles": 4,
+      "hairTriangles": 2,
+      "inferenceMs": 11.8
+    }
+  ],
+  "capture": {
+    "styleId": "color",
+    "provider": "lookbom-web-ar",
+    "model": "LOOKBOM WebAR",
+    "width": 720,
+    "height": 960,
+    "sourceBytes": 97403,
+    "resultBytes": 97220,
+    "sourceStreamEnded": true,
+    "driverStatus": "stopped"
+  },
+  "syntheticInputOnly": true,
+  "physicalPhoneCamera": false,
+  "paidAPICalls": 0,
+  "uncaughtExceptions": 0,
+  "productionMirrorCommit": "e630a05db84005fcaa22be30f726d722501232d0",
+  "hashes": [
+    {
+      "path": "web/browser-ar.js",
+      "mirrorSHA256": "fac6791f495bdb15831b90d7c2720f4ca73de2698c35812fba5c67b089b0bfd2",
+      "workingSourceSHA256": "fac6791f495bdb15831b90d7c2720f4ca73de2698c35812fba5c67b089b0bfd2"
+    },
+    {
+      "path": "web/browser-hair/engine.mjs",
+      "mirrorSHA256": "6fe90848f4f3f161032ce59fabbcb8805e049f217c393535887991941823ce6d",
+      "workingSourceSHA256": "6fe90848f4f3f161032ce59fabbcb8805e049f217c393535887991941823ce6d"
+    },
+    {
+      "path": "web/assets/current.png",
+      "mirrorSHA256": "14172c3932e6bc6876db7fab1411dc0a0bd6afb0c885fe99880639710ac9fc93",
+      "workingSourceSHA256": "14172c3932e6bc6876db7fab1411dc0a0bd6afb0c885fe99880639710ac9fc93"
+    }
+  ],
+  "consoleNotes": "19 events: 8 graph lifecycle logs; 2 XNNPACK INFO lines emitted on error channel; 4 CSP blocks plus 4 related fetch warnings; 1 test harness favicon 404. No token error.",
+  "ownedProcessesStopped": true,
+  "reportedPhoneTokenErrorReproduced": false,
+  "exactPhoneErrorMessagePending": true
+}

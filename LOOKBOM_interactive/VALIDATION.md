@@ -1,3 +1,17 @@
+# 룩봄 v9 · 실시간 촬영 안내 교정과 헤드리스 검증
+
+운영 /api/ar/config는 lookbom-web-ar/ready:true/6스타일이며 apiToken을 반환하지 않습니다. 운영환경에 OpenAI사진용 키는 설정되어 있고 Snap provider 설정은 없습니다. 무료 실시간 카메라는 AI 토큰이나 로그인이 필요하지 않습니다. 사진 합성·분석·상담은 별도 인증·전송 동의·API크레딧 경로입니다.
+
+## 실제 Chrome 헤드리스 결과
+
+Chrome159 격리 프로필, production driver·MediaPipe1.5·Three0.188 실제엔진과 기존 합성예시720×960을 움직인canvas영상으로 시험했습니다. SDK mock·실제카메라권한·유료API·브라우저보안우회는 사용하지 않았습니다. 얼굴·자세감지,여섯스타일의photo-2.5d렌더/activeLens,원본토글촬영차단,동일프레임JPEG촬영(source97403/result97220bytes), sourceStreamEnded=true·driver stopped를 확인했습니다. 미처리예외와토큰오류는0건이며브라우저/서버를종료했습니다. SDK의telemetry4건이기존CSP에차단됐지만추적/렌더/촬영은통과했습니다. CSP를넓히지않았습니다.
+
+드라이버·엔진·합성예시파일의Git/작업소스SHA256이동일함을검사했습니다. 이번v9는이실행코드변경없이표기만교정합니다. 자체WebAR사진을서버AI합성으로잘못분류하던고객·매장·다운로드문구를수정하고기본카메라의토큰불필요를명시했습니다.
+
+구문·131개검사·빌드통과. 실제스마트폰키보드/성능/모발자연스러움과선택적기존머리정리는이번헤드리스검증범위가아닙니다. 사용자휴대폰의'AI토큰없음'문구는운영실행에서재현되지않았으며정확한오류문구를기다립니다. 이교정이해당기기오류를해결했다고주장하지않습니다.
+
+## 이전 기록
+
 # 검증 기록 · 룩봄 v8
 
 [모바일 전용 화면 열기](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer)

@@ -1,4 +1,5 @@
 import {transitionCard} from './consultation.mjs';
+import {isRealtimeHair} from './media-kind.mjs';
 
 const seedCards = [
   {id:'demo-seojun',customerName:'이서준',styleId:'parting',wants:'과하지 않은 볼륨 · 자연스러운 가르마',avoids:'옆머리가 뜨는 느낌',salon:'봄결 헤어 성수',sent:true,status:'pending',designerNote:'',clientNote:'평소 드라이만 가볍게 해요.',time:'15:30',service:'커트 · 다운펌',texture:'직모',thickness:'굵음'},
@@ -21,7 +22,7 @@ export function mountSalon(root, ctx) {
   const cardPortrait = card => aiResultFor(card) ? 'card-result' : card.styleId;
   const generatedDate = value => {
     const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? '저장한 생성 결과' : new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(date);
+    return Number.isNaN(date.getTime()) ? '저장한 사진' : new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(date);
   };
   const allCards = () => {
     const state = ctx.getState();
@@ -65,6 +66,7 @@ export function mountSalon(root, ctx) {
   function renderDetail(c, focus=false) {
     const style = styleFor(c.styleId), key = mainKey(c), note = draftNotes[key] ?? c.proposal?.note ?? c.designerNote ?? '';
     const aiResult = aiResultFor(c);
+    const realtime = isRealtimeHair(aiResult);
     const sourceURL = c.main ? ctx.ai?.getCardSourceURL?.(c) : '';
     const hasSource = Boolean(aiResult || sourceURL);
     const sourcePhoto = hasSource ? 'card-source' : c.main ? 'current' : c.styleId;
@@ -77,9 +79,9 @@ export function mountSalon(root, ctx) {
     return `<div class="s-detail-heading"><div><p class="eyebrow">${e(c.id)} · ${c.main?'고객 앱 연결':'예시 고객'}</p><h2>${e(c.customerName)}님의 스타일 카드 ${badge(c)}</h2></div><div class="s-detail-tools">${!focus?`<button class="btn btn-secondary s-tablet-btn" type="button" data-action="tablet" aria-label="태블릿에서 열기">${ico('tablet',18)}<span>함께 보기</span></button>`:''}<button type="button" class="icon-btn" data-action="export" aria-label="상담 카드 저장">${ico('download',20)}</button></div></div>
       ${!c.sent?`<div class="s-draft-banner">${ico('info',20)}<div><strong>고객 앱과 연결된 미리보기 카드예요.</strong><p>고객 앱에서 전달하면 검토 대기로 바뀝니다.</p></div><button class="btn btn-secondary" type="button" data-action="customer">고객 앱 열기</button></div>`:''}
       <p class="s-local-notice">${ico('info',16)}같은 브라우저의 고객 앱과 연결되는 체험입니다. 방문 희망일은 예약 확정이 아니에요.</p>
-      ${aiResult?`<div class="s-ai-context"><span class="s-ai-badge">AI 생성</span><time datetime="${e(aiResult.createdAt || '')}">${e(generatedDate(aiResult.createdAt))}</time><p>고객이 올린 원본과 생성한 스타일을 함께 확인해 주세요.</p></div>`:''}
-      <div class="s-comparison"><figure><figcaption><span>${hasSource?'고객 원본 사진':'지금 머리 · 예시'}</span><small>${hasSource?'고객 업로드':'사진 미첨부'}</small></figcaption>${ctx.photo(sourcePhoto,photoClass)}</figure><figure><figcaption><span>${aiResult?'AI 스타일 미리보기':'고객이 고른 스타일'}</span><small>${e(style.name)}</small></figcaption>${ctx.photo(resultPhoto,photoClass)}<span class="s-photo-label">${aiResult?'AI · ':''}${e(style.name)}</span></figure></div>
-      ${aiResult?'<p class="s-ai-disclaimer">AI 이미지는 얼굴의 세부가 달라질 수 있어요. 실제 모질·손상도와 시술 가능 여부는 최종 상담에서 확인해 주세요.</p>':''}
+      ${aiResult?`<div class="s-ai-context"><span class="s-ai-badge">${realtime?'체험 촬영':'AI 생성'}</span><time datetime="${e(aiResult.createdAt || '')}">${e(generatedDate(aiResult.createdAt))}</time><p>${realtime?'기기에서 촬영한 원본과 헤어 체험 사진을 함께 확인해 주세요.':'고객이 올린 원본과 AI가 생성한 스타일을 함께 확인해 주세요.'}</p></div>`:''}
+      <div class="s-comparison"><figure><figcaption><span>${hasSource?'고객 원본 사진':'지금 머리 · 예시'}</span><small>${hasSource?realtime?'체험 촬영 원본':'고객 업로드':'사진 미첨부'}</small></figcaption>${ctx.photo(sourcePhoto,photoClass)}</figure><figure><figcaption><span>${aiResult?realtime?'헤어 체험 사진':'AI 스타일 미리보기':'고객이 고른 스타일'}</span><small>${e(style.name)}</small></figcaption>${ctx.photo(resultPhoto,photoClass)}<span class="s-photo-label">${aiResult?realtime?'체험 · ':'AI · ':''}${e(style.name)}</span></figure></div>
+      ${aiResult?`<p class="s-ai-disclaimer">${realtime?'헤어 체험용 미리보기이며 실제 시술 결과와 다를 수 있어요. 모질·손상도와 시술 가능 여부는 최종 상담에서 확인해 주세요.':'AI 이미지는 얼굴의 세부가 달라질 수 있어요. 실제 모질·손상도와 시술 가능 여부는 최종 상담에서 확인해 주세요.'}</p>`:''}
       <div class="s-consult-data"><div><span>방문 희망일</span><p>${e(preferredDate(c))} · 예약 전 요청</p></div><div><span>최근 1년 시술 이력</span><p>${e(c.treatmentHistory || '미입력 · 상담 시 확인')}</p></div><div><span>원하는 점</span><p>${e(c.wants || '아직 작성하지 않았어요.')}</p></div><div><span>피하고 싶은 점</span><p>${e(c.avoids || '아직 작성하지 않았어요.')}</p></div><div><span>모질 · 굵기</span><p>${e(c.texture || '미입력')} · ${e(c.thickness || '미입력')}</p></div><div><span>숱 · 손상도</span><p>${e(c.density || '미입력')} · ${e(c.damage || '미입력')}</p></div><div><span>아침 손질 시간</span><p>${e(c.careTime || '미입력')}</p></div>${c.clientNote?`<div><span>고객의 요청 · 질문</span><p>${e(c.clientNote)}</p></div>`:''}</div>
       ${proposal?`<section class="s-proposal-panel" aria-label="디자이너 제안 비교"><div class="s-section-title"><h3>고객의 선택과 제안</h3><span>${c.customerApproved?'고객 확인 완료':'고객 확인 대기'}</span></div><div class="s-comparison"><figure><figcaption>고객이 고른 스타일</figcaption>${ctx.photo(c.styleId,'s-proposal-photo')}<p>${e(style.name)}</p></figure><figure><figcaption>디자이너의 제안</figcaption>${ctx.photo(proposal.id,'s-proposal-photo')}<p>${e(proposal.name)}</p></figure></div><p class="s-proposal-note">${e(c.proposal.note)}</p><p class="s-section-help">고객이 수락하기 전에는 고객의 선택과 사진이 바뀌지 않아요.</p></section>`:''}
       <div class="s-agreement" aria-label="상담 합의 상태"><span class="${c.customerApproved?'approved':''}">${ico(c.customerApproved?'check-circle':'user',17)}고객 ${c.customerApproved?'동의 완료':'확인 전'}</span><span class="${c.salonApproved?'approved':''}">${ico(c.salonApproved?'check-circle':'scissors',17)}디자이너 ${c.salonApproved?'제안 확인':'검토 전'}</span><p>고객의 동의 후에 상담 내용이 확정됩니다.</p></div>
