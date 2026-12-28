@@ -30,8 +30,8 @@
     },
     {
       "path": "LOOKBOM_AI_camera_market.md",
-      "bytes": 15323,
-      "sha256": "7cc7b6679fa520e0e8020abedaeb87674f1cf9c7fdf4b1588ff87e7dd8f92642"
+      "bytes": 15216,
+      "sha256": "787f17195bf2e0220925385c5e88c4c78da132ba78a25d8360b8a2733312f227"
     },
     {
       "path": "LOOKBOM_START_HERE.md",
@@ -50,8 +50,8 @@
     },
     {
       "path": "LOOKBOM_interactive/.env.example",
-      "bytes": 317,
-      "sha256": "226a8777127de668ae0e039a3b8103d3411ab314ef4975dc6b62304866b07ad6"
+      "bytes": 310,
+      "sha256": "2bdd95dbb315edd7793189561b45c4e1bbf271a25e6995e2a2879223faff0312"
     },
     {
       "path": "LOOKBOM_interactive/.gitignore",
@@ -70,18 +70,18 @@
     },
     {
       "path": "LOOKBOM_interactive/README.md",
-      "bytes": 8483,
-      "sha256": "23dde1d98073694a4c4f5f05f7c375c7d287cd70ee0f2ce1021d5e3dff7d0c4b"
+      "bytes": 8397,
+      "sha256": "bd940b29886928090039acf08643620de3fc7cb76714aa6e2cadebf2e7c0d9ad"
     },
     {
       "path": "LOOKBOM_interactive/VALIDATION.md",
-      "bytes": 8107,
-      "sha256": "caf5efcb4dd2b88feffd7065c6613158942b75be26749428abe1c403ea3fb835"
+      "bytes": 8006,
+      "sha256": "9fd3210595947b4fb4f50cd51c9846b63bb77d886a407724abda1a985d25b50f"
     },
     {
       "path": "LOOKBOM_interactive/build.mjs",
-      "bytes": 3779,
-      "sha256": "7084fdd43f628cbab91bb321c28013a60bb4896aa508e054f16c625734c7047a"
+      "bytes": 3753,
+      "sha256": "321f3096ba5ec3538fd948f6f7996d5e66db49476ccf6a46714d8273ea58f249"
     },
     {
       "path": "LOOKBOM_interactive/package-lock.json",
@@ -90,8 +90,8 @@
     },
     {
       "path": "LOOKBOM_interactive/package.json",
-      "bytes": 710,
-      "sha256": "0a20b46f4b6291d87e90a579a9d4a124f333fe0373fb3d23ace6b082f76919ec"
+      "bytes": 709,
+      "sha256": "275cc506d0ddaca41c11cb7fb6194bc01ea4b3f9f22181e78b0501782c615039"
     },
     {
       "path": "LOOKBOM_interactive/sdk/snap-entry.js",
@@ -100,8 +100,8 @@
     },
     {
       "path": "LOOKBOM_interactive/server.mjs",
-      "bytes": 2485,
-      "sha256": "50b453676c24d8d27d9f92c10c533ebfba1473cd90be9bdc0fc53d6bd69334ec"
+      "bytes": 2459,
+      "sha256": "49fa2a0ee333cd8028b81d665a4dc50086298030fb2441f0cc88522d29847f9c"
     },
     {
       "path": "LOOKBOM_interactive/start.cmd",
@@ -135,13 +135,13 @@
     },
     {
       "path": "LOOKBOM_interactive/web/ai-advisor.css",
-      "bytes": 18731,
-      "sha256": "41b7fec7306eda72b77226aa37aa0d00908f647b69a114ee7cac8215d1ce3aaa"
+      "bytes": 18724,
+      "sha256": "9cfee5ffc5fb17948f32f301fb540691e0daaa2eddd0dec63f2a584ee89419c0"
     },
     {
       "path": "LOOKBOM_interactive/web/ai-advisor.js",
-      "bytes": 28279,
-      "sha256": "4d15194e694e21877d6a341470ab48fa6ea3795d2a959875ed1188ab48bb9355"
+      "bytes": 27986,
+      "sha256": "58cde17e1b7a603247ea4c28e7a97e68923508bce0837456f1a4e99c6a80681d"
     },
     {
       "path": "LOOKBOM_interactive/web/ai-features.css",
@@ -150,18 +150,18 @@
     },
     {
       "path": "LOOKBOM_interactive/web/ai-ui.js",
-      "bytes": 37870,
-      "sha256": "a2c5887961225a64ba2e1d545fdec7907282bc44b011dc5fdb645a40ad080cb8"
+      "bytes": 37432,
+      "sha256": "f6978525ce386e40ea8f9c1e1fead1f973f9c7a8da8a58fc3ce27eb9ba45867d"
     },
     {
       "path": "LOOKBOM_interactive/web/ai.css",
-      "bytes": 9869,
-      "sha256": "9c8d7aeba081789212c5bb2f0c629566ede947d41b6e540b3315181263b130b3"
+      "bytes": 9865,
+      "sha256": "afef5b6474a658cec98f8bd471d51876a08400d6fbd2d8fc0c6d0ab9e7437c3f"
     },
     {
       "path": "LOOKBOM_interactive/web/app.js",
-      "bytes": 14463,
-      "sha256": "30a25cd4251dc714fca8074f8c8ed376f93b518b75648358c4c3c54b2a1f78b0"
+      "bytes": 14367,
+      "sha256": "e1ba6046e0084c6148a588cbef36c709f7444569e776ef018d233640cd7e2e04"
     },
     {
       "path": "LOOKBOM_interactive/web/ar-camera.css",
@@ -170,8 +170,8 @@
     },
     {
       "path": "LOOKBOM_interactive/web/ar-camera.js",
-      "bytes": 15815,
-      "sha256": "2707c68e929cd5b28faa776bd391e5f51342029a484ee8686bd494f16b351378"
+      "bytes": 15644,
+      "sha256": "0664555f12bb88245d2e378a77dea25dfffea15f5d578eca514db4912f018480"
     },
     {
       "path": "LOOKBOM_interactive/web/assets/app-icon.png",
@@ -240,13 +240,13 @@
     },
     {
       "path": "LOOKBOM_interactive/web/client.css",
-      "bytes": 21461,
-      "sha256": "eab895d414cd8708383355a17e19bb8f438145b6befaa2a85b940bbf4df3357f"
+      "bytes": 21451,
+      "sha256": "f8ba22ff309cf6bde686e39307d1803280a29cbf2bb827943ad84ded64826339"
     },
     {
       "path": "LOOKBOM_interactive/web/client.js",
-      "bytes": 32948,
-      "sha256": "fece4dc96c840231b871e629967fc042ab32af34160b1f4660c3838959cb4924"
+      "bytes": 32612,
+      "sha256": "e37d4443ea7e75e3a604b7cdb6d7bbc43919b83d1dd62afda8d053cd255eb943"
     },
     {
       "path": "LOOKBOM_interactive/web/icons.js",
@@ -255,18 +255,18 @@
     },
     {
       "path": "LOOKBOM_interactive/web/index.html",
-      "bytes": 1876,
-      "sha256": "a72a98bfbaa384e2f6de855d52c3e87c6cf8d29655db1742f35a469c8d3df0e7"
+      "bytes": 1842,
+      "sha256": "73efee52d7881991fcb6469b0ba968d0750ddadb7d1414253e4f0fb411ce09e7"
     },
     {
       "path": "LOOKBOM_interactive/web/salon.css",
-      "bytes": 22235,
-      "sha256": "ced1f94eddfd7c47dad7185f8a386f27ec8672dc67c7067c5e019934a635e7b7"
+      "bytes": 22226,
+      "sha256": "fd90f04c64ec2b6b733a50ad91bb82b7017d4477199a44ad00f9e4525908327f"
     },
     {
       "path": "LOOKBOM_interactive/web/salon.js",
-      "bytes": 21008,
-      "sha256": "1200c9c6e3f55e7aa476fc82a136d19aadaa1c294eb2fad75734c9d889526eba"
+      "bytes": 21005,
+      "sha256": "0842396c0a6e6d1a8bd8700445f81a2c6d943ff0c47c0400b14b8c55ba41ee7a"
     },
     {
       "path": "LOOKBOM_interactive/web/snap-ar.js",
@@ -280,8 +280,8 @@
     },
     {
       "path": "LOOKBOM_interactive/web/styles.css",
-      "bytes": 9319,
-      "sha256": "f2e2bf1a4137d190a5930ebb6e69ca5bc68258a0e3a1a3d880371ccce083c997"
+      "bytes": 9304,
+      "sha256": "5e3bba9a718ed872762fb55d1b5ecd2b293b90b3da69adb7c2fc50502a46fbf1"
     },
     {
       "path": "LOOKBOM_interactive/web/vendor/snap-camera-kit-LICENSE.txt",
