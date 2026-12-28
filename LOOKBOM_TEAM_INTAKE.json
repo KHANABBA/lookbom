@@ -1,7 +1,7 @@
 {
   "project": "LOOKBOM",
-  "siteVersion": 7,
-  "sourceSiteCommit": "8ebb1bf8f26689d8f4d26c315acd259860b84828",
+  "siteVersion": 8,
+  "sourceSiteCommit": "2c131d9fbb807542b76fdf0782b95449a28a1d88",
   "inboxFolderId": "1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD",
   "reviewFolderId": "1jaFJA389iRvrASdie-o_d56QlXP-vhK_",
   "lastCheck": "2026-12-28T09:57:47.302Z",
@@ -32,5 +32,6 @@
     "configuredAt": "2026-12-28T09:39:20.252Z",
     "verified": true
   },
-  "localCanonicalLedger": "work/LOOKBOM_automation/STATE.json"
+  "localCanonicalLedger": "work/LOOKBOM_automation/STATE.json",
+  "mobile": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer"
 }

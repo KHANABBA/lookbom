@@ -1,13 +1,13 @@
 {
   "project": "LOOKBOM",
   "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-  "sourceVersion": "7.0.0",
-  "sourceBaseCommit": "8ebb1bf8f26689d8f4d26c315acd259860b84828",
+  "sourceVersion": "8.0.0",
+  "sourceBaseCommit": "2c131d9fbb807542b76fdf0782b95449a28a1d88",
   "deployment": {
     "status": "succeeded",
-    "version": 7,
-    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_49bb7684ed3c819188a3eb78b6a25ff4",
-    "deploymentId": "appgdep_6b323251763081919648836ec53a36a1",
+    "version": 8,
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_d5225e8bb99881918401f2ee36891d6d",
+    "deploymentId": "appgdep_6b3234a748f481919725c3f9b21e4555",
     "audience": "public",
     "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site"
   },
@@ -41,7 +41,7 @@
     "residualEdgesRemain": true
   },
   "verification": {
-    "automatedTestsPassed": 129,
+    "automatedTestsPassed": 130,
     "syntaxCheckPassed": true,
     "buildPassed": true,
     "actualSixPhotoReferencesRendered": true,
@@ -64,20 +64,20 @@
     "openaiPaidCallLastStatus": "api_billing_required",
     "paidCallsMadeThisRelease": 0,
     "ci": {
+      "status": "completed",
+      "run": "https://github.com/KHANABBA/lookbom/actions/runs/52272432212",
+      "testedCommit": "4ddad872bddce60e1e8edc27d4ff03a2d2104848",
+      "conclusion": "success",
+      "appTestsPassed": 130,
+      "authoringMockTestsPassed": 4
+    },
+    "previousCI": {
       "testedCommit": "9e1cb716955aec8678b39998d1617d91ccc6a0de",
       "authoringMockTestsPassed": 4,
       "conclusion": "success",
       "status": "completed",
       "appTestsPassed": 129,
       "run": "https://github.com/KHANABBA/lookbom/actions/runs/52270800664"
-    },
-    "previousCI": {
-      "status": "completed",
-      "conclusion": "success",
-      "run": "https://github.com/KHANABBA/lookbom/actions/runs/52264162254",
-      "testedCommit": "067283b6ba428cd8a3390b13eedbe7dd57d599c3",
-      "appTestsPassed": 111,
-      "authoringMockTestsPassed": 4
     },
     "consultationV7": {
       "sourcePhotoReloadPassed": true,
@@ -135,18 +135,19 @@
   "headless": {
     "automatedSourceChecksConfigured": true,
     "automatedSourceChecksVerified": true,
-    "verifiedRun": "https://github.com/KHANABBA/lookbom/actions/runs/52270800664",
+    "verifiedRun": "https://github.com/KHANABBA/lookbom/actions/runs/52272432212",
     "customCameraKitLensHeadlessBuildVerified": false,
     "automaticPaidAPICalls": false,
     "cameraAccessInCI": false,
-    "testedSourceCommit": "9e1cb716955aec8678b39998d1617d91ccc6a0de"
+    "testedSourceCommit": "4ddad872bddce60e1e8edc27d4ff03a2d2104848"
   },
   "previousDeployment": {
     "status": "succeeded",
-    "version": 6,
-    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_fecef493fe2481919712c4ce1ee7cdf3",
-    "deploymentId": "appgdep_6b32272f1b9081919135a9fecbe7fa72",
-    "audience": "public"
+    "version": 7,
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_49bb7684ed3c819188a3eb78b6a25ff4",
+    "deploymentId": "appgdep_6b323251763081919648836ec53a36a1",
+    "audience": "public",
+    "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site"
   },
   "consultation": {
     "sameBrowserOnly": true,
@@ -162,5 +163,35 @@
     "originalsPreserved": true,
     "remoteMD5Verified": true,
     "implementedScope": 5
+  },
+  "mobile": {
+    "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer",
+    "entry": "mobile.html",
+    "manifest": true,
+    "serviceWorker": false,
+    "offlineCache": false,
+    "QRDecodedAndMatched": true,
+    "loginReturnsToMobile": true,
+    "sameOriginBrowserStorage": true,
+    "viewportsVerified": [
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "overflow": false,
+    "brokenImages": 0,
+    "inputFont": "16px",
+    "phoneCameraVerified": false,
+    "phoneKeyboardVerified": false,
+    "homeScreenLaunchVerified": false
   }
 }

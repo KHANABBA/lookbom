@@ -1,6 +1,14 @@
-# 룩봄 개발자 인계 · v7
+# 룩봄 개발자 인계 · v8
 
 룩봄은 고객이 방문 전 헤어스타일을 체험하고 상담 카드로 미용실과 소통하는 앱·플랫폼입니다. 현재 버전은 브라우저 실시간 헤어 체험 여섯 종과 별도의 사진 AI 체험을 연결합니다.
+
+## v8 모바일 전용 화면
+
+[모바일 링크](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer) · [모바일 테스트 안내](https://drive.google.com/file/d/1OZsxO2RxZ8uTea4Q6QmkikeuwYE6PSzB/view) · [QR코드](https://drive.google.com/file/d/1Jj1LZ9xOCcIsAM7-IgnXo-7qcus9v8Cy/view)
+
+web/mobile.html+mobile.css는 같은앱을 좁은화면으로 보여주며 같은origin 저장소를 사용합니다. 로그인후복귀는 navigation.mjs의 고정2경로입니다. build/server에 manifest MIME, 모든HTML CSP와 같은 importmap검증을 적용했습니다. QR readback일치·130tests·build·320/390/844viewport검증통과. 실제폰카메라·키보드·홈화면독립실행은 미검증입니다. 오프라인/SW캐시는없습니다.
+
+Site v8 배포ID: appgdep_6b3234a748f481919725c3f9b21e4555, 공동소스기능커밋: 4ddad872bddce60e1e8edc27d4ff03a2d2104848.
 
 ## v7 팀 제출 반영
 
@@ -18,7 +26,7 @@ Site v7 배포 성공: `appgdep_6b323251763081919648836ec53a36a1`. 공동 소스
 
 | 항목 | 내용 |
 | --- | --- |
-| 배포 기준 커밋 | `8ebb1bf8f26689d8f4d26c315acd259860b84828` |
+| 배포 기준 커밋 | `2c131d9fbb807542b76fdf0782b95449a28a1d88` |
 | 실행 화면 | [룩봄 앱·미용실 플랫폼](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/) |
 | 로컬 소스 | `outputs/LOOKBOM_interactive` — 기존 경로 유지 |
 | 공유 기준 자료 | [00_현재버전](https://drive.google.com/drive/folders/15Uno9p866TSjjMLqVd84oiPxxgpmkSmU) |
