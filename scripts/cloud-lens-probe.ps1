@@ -34,6 +34,19 @@ if ($LASTEXITCODE -ne 0) { throw 'Official installer extraction failed.' }
 $executables = @(Get-ChildItem -LiteralPath $extractRoot -File -Recurse | Where-Object { $_.Name -in @('Lens Studio.exe', 'LensStudio.exe') })
 Write-Output ('Lens Studio executable candidates: ' + $executables.Count)
 $executables | ForEach-Object { Write-Output $_.FullName.Substring($probeRoot.Length) }
+if ($executables.Count -eq 0 -and ($listing -join "`n") -match 'Inno Setup') {
+  $installRoot = Join-Path $probeRoot 'installed'
+  $installLog = Join-Path $probeRoot 'installer.log'
+  Write-Output 'The signed official package is Inno Setup; installing into the temporary cloud runner only.'
+  $installArgs = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', ('/DIR="' + $installRoot + '"'), ('/LOG="' + $installLog + '"'))
+  $setup = Start-Process -FilePath $installerPath -ArgumentList $installArgs -WindowStyle Hidden -PassThru
+  if (-not $setup.WaitForExit(600000)) { $setup.Kill($true); throw 'Temporary cloud installer timed out.' }
+  Write-Output ('Temporary installer exit code: ' + $setup.ExitCode)
+  if ($setup.ExitCode -notin @(0, 3010)) { throw 'The official cloud installer did not finish successfully.' }
+  $executables = @(Get-ChildItem -LiteralPath $installRoot -File -Recurse | Where-Object { $_.Name -in @('Lens Studio.exe', 'LensStudio.exe') })
+  Write-Output ('Installed Lens Studio executable candidates: ' + $executables.Count)
+  $executables | ForEach-Object { Write-Output $_.FullName.Substring($probeRoot.Length) }
+}
 if ($executables.Count -ne 1) { throw 'One verified Lens Studio executable is required before running a probe.' }
 $studio = $executables[0].FullName
 
