@@ -79,7 +79,19 @@
     "linkAccess": "anyone_writer",
     "signInRequiredToEdit": true,
     "sharingVerifiedViaUIAndMetadata": true,
-    "automaticMonitoringScheduleCreated": false
+    "automaticMonitoringScheduleCreated": true,
+    "automation": {
+      "id": "52d77a40-1eca-4be4-b0c5-3fa107084b8b",
+      "name": "룩봄 Drive 자동 검토·배포",
+      "kind": "heartbeat",
+      "status": "ACTIVE",
+      "intervalMinutes": 30,
+      "timezone": "Asia/Seoul",
+      "deviceOnly": true,
+      "targetThreadId": "01a2a738-62a8-77f3-a5f3-7ead8d0cf72c",
+      "configuredAt": "2026-12-28T09:39:20.252Z",
+      "verified": true
+    }
   },
   "nextRequiredWork": [
     "Review incoming team submissions against the source baseline and record file IDs/checksums.",

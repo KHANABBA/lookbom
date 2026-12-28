@@ -16,7 +16,7 @@
 
 Node24, LOOKBOM_interactive에서 npm ci → npm run check → npm test → npm run build → npm start. 로컬 http://localhost:4173. 기본 실시간 기능에는 키가 필요하지 않습니다. 실제 SDK 합성 영상 검사: tools/browser-qa/README.md. 실행 범위·증거·한계는 앱 README와 VALIDATION.md를 참고하세요.
 
-팀원은 Drive 01_팀원업로드에 수정 코드·참고 자료·테스트 결과를 제출하거나 GitHub Fork→브랜치→PR을 사용합니다. 검토·diff·시험 후 기존 Site에 반영하고 02_검토기록에 결과를 남깁니다. Drive 편집 권한이 운영 Site/GitHub 배포 권한을 뜻하지 않습니다. 이번 세션은 주기 자동 감시를 예약하지 않았습니다.
+팀원은 Drive 01_팀원업로드에 수정 코드·참고 자료·테스트 결과를 제출하거나 GitHub Fork→브랜치→PR을 사용합니다. 검토·diff·시험 후 기존 Site에 반영하고 02_검토기록에 결과를 남깁니다. Drive 편집 권한이 운영 Site/GitHub 배포 권한을 뜻하지 않습니다. 이 PC와 Codex가 실행 가능한 동안 30분마다 팀원 제출을 확인하고 검토·개선·테스트·배포하는 로컬 자동화가 활성화돼 있습니다. 별도 업로드 통보는 필요하지 않습니다.
 
 키·토큰·.env.local·개인 사진·설치 의존성은 소스/Drive/Telegram에 공유하지 않습니다. 별도 OpenAI 사진 분석·합성은 크레딧 소진 이후 성공 미검증이며 이번 유료 호출은0회입니다. 기존 Snap 자체 Lens는 미발행이고 기본 경로는 브라우저입니다.
 

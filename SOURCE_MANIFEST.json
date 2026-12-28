@@ -50,13 +50,13 @@
     },
     {
       "path": "LOOKBOM_TEAM_INTAKE.json",
-      "bytes": 490,
-      "sha256": "9be96e2ac7f4ca6ac697d4960be570217e0cbec09bec1b2acc34d054fdd73de2"
+      "bytes": 937,
+      "sha256": "ede263ed5de3153e52b095c0fd8e95cd7942b422276894cba9749e3caef99cf0"
     },
     {
       "path": "LOOKBOM_integration_status.json",
-      "bytes": 4046,
-      "sha256": "c3ce844cf001d6b0bdd3270d80d9225f9c56628b26a6f4b4fc8e18bef2c20f95"
+      "bytes": 4453,
+      "sha256": "7f9bfa9545445404d363e490a0d49606dec31b6507060494b64f015576134d21"
     },
     {
       "path": "LOOKBOM_interactive/.env.example",
@@ -480,8 +480,8 @@
     },
     {
       "path": "LOOKBOM_개발자_인계.md",
-      "bytes": 7217,
-      "sha256": "96859b5b7d3e709f9280c782fdd776088b76be27e573c0114c60cc0df348ab24"
+      "bytes": 7514,
+      "sha256": "9275b0708411fa73b4187b8aec93287b3630e6504eaae6a5d55fc629ab878963"
     },
     {
       "path": "LOOKBOM_작업_제출_양식.md",
@@ -490,13 +490,13 @@
     },
     {
       "path": "LOOKBOM_팀원_업로드_안내.md",
-      "bytes": 3576,
-      "sha256": "2aadc25e489a38edc5f66ee674895ace4a4236a95c168d864252718376967de2"
+      "bytes": 3788,
+      "sha256": "e80ccd7651110e0835db48ac31c3ce9af3a67b64396c58a0007a0592d463bf76"
     },
     {
       "path": "README.md",
-      "bytes": 3149,
-      "sha256": "1c05e2b6a44bd19fedf3b5cf53863bd2f91e611e20f65977d2337d763f649713"
+      "bytes": 3304,
+      "sha256": "35dd12e74ee5bfb15666b07c6ef2286ada9ca04c0d5aed15d4b5ee40ede6a73e"
     },
     {
       "path": "TELEGRAM_HANDOFF.md",
