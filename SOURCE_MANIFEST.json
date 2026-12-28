@@ -40,8 +40,8 @@
     },
     {
       "path": "LOOKBOM_START_HERE.md",
-      "bytes": 2270,
-      "sha256": "e86cec6f72521d442ce048812c059d389ad4161837ab9afd3b7d1cd1edd6ee31"
+      "bytes": 1155,
+      "sha256": "5a83dc438f18f72fe60a652e3c62af3e7a50cfc421a8264b95865426b449bf58"
     },
     {
       "path": "LOOKBOM_Snap_setup.md",
@@ -50,8 +50,8 @@
     },
     {
       "path": "LOOKBOM_integration_status.json",
-      "bytes": 3320,
-      "sha256": "5685ffcea0fe9a1a9353b6e90c813541899d224ccba4b404395e0d85e934c29d"
+      "bytes": 3737,
+      "sha256": "dcd49c54a5698ad4962438a7d1939b8f6f1ab93b5141df8912bfdf81228df8fd"
     },
     {
       "path": "LOOKBOM_interactive/.env.example",
@@ -435,8 +435,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3148,
-      "sha256": "ad250e06ffcf2cd5d0c6cc2e065ed72b8ede2f1b852a35a93ae9db6a76cf98db"
+      "bytes": 3453,
+      "sha256": "84e8208ca4b8b4f5ea41efd720b8e128adf7feb7ad9ba4b4dbf110c66628b67a"
     },
     {
       "path": "TELEGRAM_HANDOFF.md",

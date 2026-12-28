@@ -29,3 +29,5 @@ GitHub Actions는 구문 검사·자동 테스트·빌드·bob 기하 검사·�
 기본 경로는 브라우저 엔진입니다. 기존 Snap 드라이버와 제작 소스는 보존했지만 자체 Lens는 발행되지 않았습니다. 임시 GitHub Windows에서 Lens Studio 설치·도움말은 성공했고 실제 내보내기는 GPU 부재로 실패했습니다. 사용자 PC에는 설치하지 않았습니다. [진단 기록](HEADLESS.md)
 
 별도 OpenAI 사진 분석·합성·상담은 API 크레딧 소진 이후 성공 미검증입니다. 키·토큰·.env.local·개인 사진은 저장소·Telegram에 공유하지 마세요. 이 저장소는 배포 Site 소스 b2fe533cfd3ef88d913aaac9a4b21e4c5ffda16d를 바탕으로 하며 운영 자격증명은 포함하지 않습니다.
+
+[v5 클라우드 검사 성공 기록](https://github.com/KHANABBA/lookbom/actions/runs/52256967573): 앱73개·제작 플러그인mock4개·빌드·기하 검사가 통과했습니다. 검사 대상 커밋은 4358e8fba54c70d8145a85575cfa87979c5a9d23이며 이후 인계문/증거만 갱신했습니다.
