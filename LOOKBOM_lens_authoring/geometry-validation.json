@@ -1,0 +1,42 @@
+{
+  "asset": "LOOKBOM original low-poly bob authoring mesh",
+  "styleId": "bob",
+  "styleName": "슬릭 보브",
+  "designReference": "Existing LOOKBOM web/assets/style-bob.webp, visual silhouette review only; no pixels embedded",
+  "status": "geometry_validated_editor_and_device_unverified",
+  "units": "centimeter_artist_convention_obj_has_no_unit_metadata",
+  "vertices": 338,
+  "triangles": 672,
+  "uvCoordinates": 2016,
+  "finiteCoordinates": true,
+  "validIndices": true,
+  "nonDegenerateTriangles": true,
+  "minTriangleAreaCm2": 0.27261492,
+  "manifoldEdges": true,
+  "consistentEdgeWinding": true,
+  "eulerCharacteristic": 2,
+  "boundsCm": {
+    "x": {
+      "min": -10.59632998366924,
+      "max": 9.698373615886766
+    },
+    "y": {
+      "min": -9.825714285714286,
+      "max": 12.2
+    },
+    "z": {
+      "min": -9.757751918853076,
+      "max": 9.357751864599168
+    }
+  },
+  "externalAssets": [],
+  "notValidated": [
+    "self_intersection",
+    "anatomical_fit",
+    "Lens_Studio_import",
+    "material_conversion",
+    "tracking",
+    "Camera_Kit_delivery",
+    "existing_hair_removal"
+  ]
+}

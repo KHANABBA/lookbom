@@ -1,0 +1,34 @@
+# Original flat-color materials. No texture files or external dependencies.
+# Lens Studio material conversion must be checked in the editor.
+newmtl Espresso
+Ka 0.020 0.015 0.010
+Kd 0.035000 0.027000 0.023000
+Ks 0.080 0.065 0.050
+Ns 18
+d 1.0
+illum 2
+
+newmtl Cocoa
+Ka 0.020 0.015 0.010
+Kd 0.060000 0.044000 0.035000
+Ks 0.080 0.065 0.050
+Ns 18
+d 1.0
+illum 2
+
+newmtl SoftHighlight
+Ka 0.020 0.015 0.010
+Kd 0.090000 0.067000 0.053000
+Ks 0.080 0.065 0.050
+Ns 18
+d 1.0
+illum 2
+
+newmtl DeepShade
+Ka 0.020 0.015 0.010
+Kd 0.020000 0.015000 0.013000
+Ks 0.080 0.065 0.050
+Ns 18
+d 1.0
+illum 2
+

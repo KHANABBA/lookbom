@@ -1,0 +1,24 @@
+{
+  "mode": "built-in image_gen",
+  "gridPrompt": "Use case: photorealistic-natural. Asset type: six-portrait hairstyle sprite sheet for a Korean beauty app. Primary request: create one perfectly regular 3-column by 2-row photo grid, total landscape 1536x1024. Every cell is exactly one third of width and one half of height, no gutters, no margins, no dividers, no text, no UI. Each of the six equal square cells contains a separate high-quality photorealistic adult Korean hairstyle editorial head-and-shoulders portrait against identical pale neutral gray studio background. Every head including top and sides of hair fully within its own square, shoulders at bottom, similar size and lens. Natural skin texture, tasteful black or white fashion top, soft diffused fashion studio lighting, calm effortless expression. Row 1 left: woman age around 27, collarbone-length dark brown natural layered cut, airy loose curtain bangs, black sleeveless top, three-quarter view. Row 1 center: woman around 29, sleek chin-length dark bob, no bangs, black blazer, three-quarter view. Row 1 right: man around 28, dark loose center-part textured hair with natural volume, black knit, front three-quarter view. Row 2 left: woman around 30, soft airy short rounded bob, wispy side fringe, white blouse, slight smile. Row 2 center: woman around 27 resembling the woman in top-left, long dark brown loose S waves reaching shoulders, black sleeveless top. Row 2 right: woman around 29 with smooth medium-long straight hair colored subtle ash brown, white top, front three-quarter view. Composition constraints: exact evenly sized 3x2 rectangular grid only, full bleed individual photos, do not add collage frames, do not merge people across cells, no brand name, no labels, no symbols, no watermark. Realistic individual hair strands and contemporary Seoul salon campaign photography.",
+  "currentPrompt": "Use case: photorealistic-natural. Asset type: current hairstyle sample portrait for a Korean salon consultation app. Primary request: square high quality realistic editorial head-and-shoulders photo of one adult Korean woman age around 27 with natural long straight dark brown hair, no styled curls, loose center part with subtle flyaways, black sleeveless ribbed fashion top. Calm neutral expression, front slight three-quarter view. Full top and sides of hair visible, shoulders at bottom, chest-length hair showing. Pale neutral gray studio backdrop, soft diffused studio lighting, natural skin texture and hair strands, minimal makeup, contemporary Seoul salon campaign photography. No text, UI, border, collage, logo or watermark.",
+  "assets": [
+    {
+      "file": "dist/assets/portraits.png",
+      "source": "C:/Users/parkjinwoo/.codex/generated_images/01a2b9c8-043e-7012-bd2c-698a8f7e340d/exec-b8ffc938-ce75-45d0-826e-3eb63ce54bd1.png",
+      "grid": "3 columns x 2 rows, equal square cells",
+      "order": [
+        "layered",
+        "bob",
+        "parting",
+        "softbob",
+        "wave",
+        "color"
+      ]
+    },
+    {
+      "file": "dist/assets/current.png",
+      "source": "C:/Users/parkjinwoo/.codex/generated_images/01a2b9c8-043e-7012-bd2c-698a8f7e340d/exec-9863afe5-a1e1-4d4b-8f1e-f52ab2e28d88.png"
+    }
+  ]
+}

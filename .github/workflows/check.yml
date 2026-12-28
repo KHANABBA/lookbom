@@ -1,0 +1,51 @@
+name: Source checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'LOOKBOM_interactive/**'
+      - 'LOOKBOM_lens_authoring/**'
+      - '.github/workflows/**'
+  pull_request:
+    paths:
+      - 'LOOKBOM_interactive/**'
+      - 'LOOKBOM_lens_authoring/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        working-directory: LOOKBOM_interactive
+        run: npm ci --no-audit --no-fund
+      - name: Check JavaScript
+        working-directory: LOOKBOM_interactive
+        run: npm run check
+      - name: Run automated tests
+        working-directory: LOOKBOM_interactive
+        run: npm test
+      - name: Build application
+        working-directory: LOOKBOM_interactive
+        run: npm run build
+      - name: Validate original bob geometry
+        run: node LOOKBOM_lens_authoring/generate-bob.mjs
