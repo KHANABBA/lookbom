@@ -15,6 +15,7 @@ test('published import map is pinned and its exact bytes are allowed by the page
   assert.equal(csp.includes("'unsafe-eval'"), false);
   assert.equal(/(?:^|\s)https:\/\/\*(?:[;\s]|$)/.test(csp), false);
   assert.ok(csp.includes('https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/'));
+  assert.ok(csp.includes('https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/'));
 });
 
 test('a missing or duplicate import map cannot silently produce a deployable policy', () => {

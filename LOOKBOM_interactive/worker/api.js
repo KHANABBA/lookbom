@@ -161,12 +161,13 @@ function arConfiguration(env) {
   if (provider === 'snap') return snapConfiguration(env);
   const base = { provider: 'lookbom-web-ar', ready: false, status: 'configuration_invalid', styles: [] };
   if (provider !== undefined && provider !== null && provider !== '' && provider !== 'lookbom-web-ar') return base;
-  // This describes implemented original assets, not a successful device test.
+  // This describes implemented original profiles, not a successful device test.
   // Browser tracking has no API token and never inherits server/Snap credentials.
   return {
     provider: 'lookbom-web-ar', ready: true, status: 'available', experimental: true,
     trackerVersion: '1.5.0', rendererVersion: '0.188.0',
-    styles: [{ styleId: 'bob', modelUrl: '/assets/hair/lookbom_bob.obj', materialUrl: '/assets/hair/lookbom_bob.mtl' }]
+    assetVersion: 'lookbom-hair-3',
+    styles: Object.keys(STYLE_PROMPTS).map(styleId => ({ styleId, profileId: styleId }))
   };
 }
 

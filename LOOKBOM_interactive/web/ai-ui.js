@@ -398,7 +398,7 @@ export function createAI(ctx) {
     if(busy||preparing)throw new Error('진행 중인 사진 처리를 마친 뒤 다시 시도해 주세요.');
     const arModel=provider==='lookbom-web-ar'?'LOOKBOM WebAR':provider==='snap'?'Snap Camera Kit AR':null;
     if(!arModel||(model!==undefined&&model!==arModel))throw new Error('헤어 체험 사진의 정보를 확인하지 못했어요. 다시 촬영해 주세요.');
-    if(styleFor(styleId)?.id!==styleId||(provider==='lookbom-web-ar'&&styleId!=='bob')||!(source instanceof Blob)||!(result instanceof Blob)||!ALLOWED_TYPES.has(source.type)||!ALLOWED_TYPES.has(result.type)||!source.size||!result.size||source.size>MAX_OUTGOING_BYTES||result.size>MAX_OUTGOING_BYTES)throw new Error('AR 촬영 결과를 읽지 못했어요. 다시 촬영해 주세요.');
+    if(styleFor(styleId)?.id!==styleId||!(source instanceof Blob)||!(result instanceof Blob)||!ALLOWED_TYPES.has(source.type)||!ALLOWED_TYPES.has(result.type)||!source.size||!result.size||source.size>MAX_OUTGOING_BYTES||result.size>MAX_OUTGOING_BYTES)throw new Error('AR 촬영 결과를 읽지 못했어요. 다시 촬영해 주세요.');
     sourceVersion++;
     if(sourceURL)URL.revokeObjectURL(sourceURL);
     sourceFile=new File([source],'lookbom-ar-original.jpg',{type:source.type});

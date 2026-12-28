@@ -4,13 +4,13 @@ import { createBrowserARDriver } from '../web/browser-ar.js';
 
 const config = {
   provider:'lookbom-web-ar', ready:true,
-  styles:[{ styleId:'bob', modelUrl:'/assets/hair/lookbom_bob.obj', materialUrl:'/assets/hair/lookbom_bob.mtl' }],
+  styles:['layered','bob','parting','softbob','wave','color'].map(styleId => ({styleId,profileId:styleId})),
 };
 function deferred() { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; }
 async function until(check) { for (let i = 0; i < 50; i++) { if (check()) return; await Promise.resolve(); } assert.fail('Asynchronous stage was not reached'); }
 
 function fixture(options = {}) {
-  const calls = { imported:0, created:0, media:0, stopped:0, disposed:0, rendered:[], redrawn:[], draw:[], constraints:[], encoded:[], signals:[] };
+  const calls = { imported:0, created:0, media:0, stopped:0, disposed:0, rendered:[], redrawn:[], draw:[], constraints:[], encoded:[], signals:[], styles:[], initialStyles:[] };
   const order = [];
   const frames = new Map();
   const states = [];
@@ -63,10 +63,17 @@ function fixture(options = {}) {
   }
   const target = createCanvas();
   let engine;
-  const module = { async createBrowserHairEngine({ canvas, signal, modelUrl, materialUrl }) {
+  const module = { async createBrowserHairEngine({ canvas, signal, styleId }) {
     calls.created++; calls.signals.push(signal);
-    assert.equal(modelUrl, config.styles[0].modelUrl); assert.equal(materialUrl, config.styles[0].materialUrl);
+    assert.ok(config.styles.some(entry => entry.styleId === styleId)); calls.initialStyles.push(styleId);
     let lastTimestamp = -Infinity;
+    let lastSource = null, lastParams = null, processedSource = null;
+    function prepareBase(params) {
+      processedSource = options.cleanupBase && params.removeHair && params.showHair && lastSource
+        ? {kind:'canvas', width:params.width || lastParams.width, height:params.height || lastParams.height, pixels:'cleaned:' + lastSource.pixels}
+        : null;
+      if (processedSource && options.wrongCleanupDimensions) processedSource.width++;
+    }
     const concrete = {
       canvas,
       async setMode(mode) { assert.equal(mode, 'VIDEO'); },
@@ -77,10 +84,13 @@ function fixture(options = {}) {
         lastTimestamp = params.timestamp;
         canvas.width = params.width; canvas.height = params.height;
         canvas.pixels = 'overlay:' + source.pixels;
+        lastSource = source; lastParams = params; prepareBase(params);
         calls.rendered.push({ source, pixels:source.pixels, params }); order.push('engine-process');
         return { ...stats, rawLandmarks:'never expose this', poseMatrix:[1, 2, 3] };
       },
-      redraw(params) { calls.redrawn.push(params); return { ...stats }; },
+      redraw(params) { calls.redrawn.push(params); prepareBase(params); return { ...stats }; },
+      setStyle(id) { assert.ok(config.styles.some(entry => entry.styleId === id)); calls.styles.push(id); },
+      getProcessedSource() { return processedSource; },
       dispose() { calls.disposed++; order.push('engine-dispose'); return options.disposePromise; },
     };
     engine = concrete;
@@ -104,9 +114,9 @@ function fixture(options = {}) {
 test('driver construction and unsupported styles request no model or camera', async () => {
   const f = fixture();
   assert.equal(f.calls.imported, 0); assert.equal(f.calls.media, 0);
-  await assert.rejects(f.driver.start({ config, canvas:f.target, styleId:'wave' }), error => error.code === 'style_unavailable');
+  await assert.rejects(f.driver.start({ config, canvas:f.target, styleId:'unknown' }), error => error.code === 'style_unavailable');
   assert.equal(f.calls.imported, 0); assert.equal(f.calls.media, 0);
-  await assert.rejects(f.driver.start({ config:{ ...config, styles:[{ ...config.styles[0], modelUrl:'https://invalid.example/lookbom_bob.obj' }] }, canvas:f.target, styleId:'bob' }), error => error.code === 'setup_required');
+  await assert.rejects(f.driver.start({ config:{ ...config, styles:[{ styleId:'bob', profileId:'wave' }] }, canvas:f.target, styleId:'bob' }), error => error.code === 'setup_required');
   assert.equal(f.calls.media, 0);
 });
 
@@ -197,7 +207,7 @@ test('original toggle disables capture without discarding the categorical pose s
   await assert.rejects(f.driver.capture(), error => error.code === 'capture_unavailable');
   f.driver.setShowHair(true);
   assert.equal(f.driver.getState().activeLens, true);
-  await assert.rejects(f.driver.applyStyle('layered'), error => error.code === 'style_unavailable');
+  await assert.rejects(f.driver.applyStyle('unknown'), error => error.code === 'style_unavailable');
   assert.equal(f.driver.getState().styleId, 'bob');
   await f.driver.stop();
 });
@@ -282,7 +292,7 @@ test('manual alignment redraws the same frozen frame and is used for subsequent 
   assert.equal(updated.alignmentScale, 1.23); assert.equal(updated.alignmentLift, 2.5);
   assert.equal(f.calls.rendered.length, processed, 'manual placement redraw does not infer another frame');
   assert.equal(f.target.pixels, 'camera-frame-A+overlay:camera-frame-A');
-  assert.deepEqual(f.calls.redrawn.at(-1), { showHair:true, occlusion:true, scale:1.23, lift:2.5 });
+  assert.deepEqual(f.calls.redrawn.at(-1), { showHair:true, removeHair:false, occlusion:true, scale:1.23, lift:2.5 });
   assert.equal(f.states.at(-1).alignmentScale, 1.23);
   f.driver.setShowHair(false);
   assert.equal(f.calls.redrawn.at(-1).scale, 1.23); assert.equal(f.calls.redrawn.at(-1).lift, 2.5);
@@ -327,7 +337,7 @@ test('alignment boundaries and partial updates work without a face while capture
 
 test('alignment is blocked during capture and each new start restores owned defaults', async () => {
   const f = fixture({ delayEncoding:true });
-  await f.driver.start({ config:{ ...config, styles:[{ ...config.styles[0], alignment:{ scale:.8, lift:-2 } }] }, canvas:f.target, styleId:'bob' });
+  await f.driver.start({ config:{ ...config, alignment:{ scale:.8, lift:-2 } }, canvas:f.target, styleId:'bob' });
   assert.equal(f.calls.rendered[0].params.scale, 1.08, 'server style configuration cannot override the owned placement defaults');
   f.driver.setAlignment({ scale:1.2, lift:3 });
   const capturing = f.driver.capture();
@@ -341,4 +351,106 @@ test('alignment is blocked during capture and each new start restores owned defa
   await f.driver.start({ config, canvas:f.target, styleId:'bob' });
   assert.equal(f.driver.getState().alignmentScale, 1.08); assert.equal(f.driver.getState().alignmentLift, 1.4);
   await f.driver.dispose();
+});
+
+test('all six profiles initialize and capture their exact catalog style identity', async () => {
+  for (const {styleId} of config.styles) {
+    const f = fixture();
+    await f.driver.start({config, canvas:f.target, styleId});
+    assert.deepEqual(f.calls.initialStyles, [styleId]);
+    assert.equal(f.driver.getState().styleId, styleId);
+    const result = await f.driver.capture();
+    assert.equal(result.styleId, styleId);
+    assert.equal(result.provider, 'lookbom-web-ar');
+    assert.equal(f.calls.stopped, 1);
+  }
+});
+
+test('switching all six profiles redraws the same frame without a new camera request or inference', async () => {
+  const f = fixture();
+  await f.driver.start({config, canvas:f.target, styleId:'layered'});
+  const processed = f.calls.rendered.length;
+  f.video.pixels = 'unprocessed-frame';
+  for (const {styleId} of config.styles) {
+    const state = await f.driver.applyStyle(styleId);
+    assert.equal(state.styleId, styleId);
+    assert.equal(f.target.pixels, 'camera-frame-A+overlay:camera-frame-A');
+    assert.equal(f.calls.rendered.length, processed);
+  }
+  assert.deepEqual(f.calls.styles, config.styles.map(entry => entry.styleId));
+  assert.equal(f.calls.media, 1); assert.equal(f.calls.created, 1);
+  assert.equal((await f.driver.capture()).styleId, 'color');
+});
+
+test('invalid or duplicated profiles and external asset fields never initialize the renderer', async () => {
+  for (const styles of [
+    [{styleId:'bob',profileId:'wave'}], [{styleId:'bob',profileId:'unknown'}],
+    [{styleId:'bob',profileId:'bob',modelUrl:'https://untrusted.invalid/model.obj'}],
+    [{styleId:'bob',profileId:'bob'}, {styleId:'bob',profileId:'bob'}],
+  ]) {
+    const f = fixture();
+    await assert.rejects(f.driver.start({config:{...config,styles},canvas:f.target,styleId:'bob'}), error => error.code === 'setup_required');
+    assert.equal(f.calls.imported, 0); assert.equal(f.calls.media, 0);
+  }
+  const f = fixture();
+  await f.driver.start({config,canvas:f.target,styleId:'wave'});
+  await assert.rejects(f.driver.applyStyle('unknown'), error => error.code === 'style_unavailable');
+  assert.equal(f.driver.getState().styleId, 'wave'); assert.equal(f.calls.styles.length, 0);
+  await f.driver.stop();
+});
+
+test('style and cleanup changes cannot race an asynchronous capture', async () => {
+  const f = fixture({delayEncoding:true});
+  await f.driver.start({config,canvas:f.target,styleId:'softbob'});
+  const pending = f.driver.capture();
+  await until(() => f.encoders.length === 2);
+  await assert.rejects(f.driver.applyStyle('color'), error => error.code === 'capture_unavailable');
+  assert.throws(() => f.driver.setHairCleanup(true), error => error.code === 'busy');
+  f.encoders.splice(0).forEach(complete => complete());
+  const payload = await pending;
+  assert.equal(payload.styleId, 'softbob'); assert.equal(f.calls.styles.length, 0);
+});
+
+test('hair cleanup redraw and capture use a same-frame processed base while saved source stays untouched', async () => {
+  const f = fixture({cleanupBase:true});
+  f.setStats({faces:1,state:'tracked',rendered:true,hairCleanupStatus:'ready',hairCleanupApplied:true,mask:'private pixels'});
+  await f.driver.start({config,canvas:f.target,styleId:'parting'});
+  assert.equal(f.driver.getState().removeHair, false);
+  assert.equal(f.driver.getState().hairCleanupStatus, 'off');
+  f.video.pixels = 'next-not-yet-processed';
+  f.driver.setHairCleanup(true);
+  assert.equal(f.target.pixels, 'cleaned:camera-frame-A+overlay:camera-frame-A');
+  assert.equal(f.calls.rendered.length, 1);
+  assert.equal(f.driver.getState().hairCleanupStatus, 'ready');
+  assert.equal(f.driver.getState().hairCleanupApplied, true);
+  assert.equal('mask' in f.driver.getState(), false);
+  f.driver.setShowHair(false);
+  assert.equal(f.target.pixels, 'camera-frame-A+overlay:camera-frame-A', 'original comparison never uses the cleanup canvas');
+  f.driver.setShowHair(true);
+  const payload = await f.driver.capture();
+  const original = JSON.parse(await payload.sourceFile.text());
+  const result = JSON.parse(await payload.resultFile.text());
+  assert.equal(original.pixels, 'next-not-yet-processed');
+  assert.equal(result.pixels, 'cleaned:next-not-yet-processed+overlay:next-not-yet-processed');
+  assert.equal(f.calls.rendered.at(-1).params.removeHair, true);
+  assert.equal(f.driver.getState().hairCleanupStatus, 'off');
+});
+
+test('cleanup status is categorical and unavailable or malformed processed bases fall back to the current source', async () => {
+  for (const wrongCleanupDimensions of [false, true]) {
+    const f = fixture({cleanupBase:wrongCleanupDimensions,wrongCleanupDimensions});
+    await f.driver.start({config,canvas:f.target,styleId:'color'});
+    f.setStats({faces:1,state:'tracked',rendered:true,hairCleanupStatus:'unknown-private-detail',hairCleanupApplied:false});
+    f.driver.setHairCleanup(true);
+    assert.equal(f.driver.getState().hairCleanupStatus, 'unavailable');
+    assert.equal(f.driver.getState().hairCleanupApplied, false);
+    assert.equal(f.target.pixels, 'camera-frame-A+overlay:camera-frame-A');
+    f.setStats({faces:1,state:'tracked',rendered:true,hairCleanupStatus:'partial',hairCleanupApplied:true});
+    f.frame();
+    assert.equal(f.driver.getState().hairCleanupStatus, 'partial');
+    f.driver.setHairCleanup(false);
+    assert.equal(f.driver.getState().hairCleanupStatus, 'off');
+    assert.equal(f.driver.getState().hairCleanupApplied, false);
+    await f.driver.stop();
+  }
 });

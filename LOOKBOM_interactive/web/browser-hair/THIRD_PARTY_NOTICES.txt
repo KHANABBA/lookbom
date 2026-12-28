@@ -1,6 +1,6 @@
 # Third-party notices
 
-이 목록은 독립적인 룩봄 브라우저 AR 실험실에서 사용하는 외부 엔진·모델·앵커 자료의 출처를 기록합니다. 오리지널 단발 OBJ/MTL의 이용 조건은 [assets/LICENSE.txt](assets/LICENSE.txt)에 별도로 있습니다. Snap SDK나 Snap 서비스의 라이선스를 대신하지 않습니다.
+이 목록은 룩봄 브라우저 헤어 미리보기에서 사용하는 외부 엔진·모델·앵커 자료의 출처를 기록합니다. 오리지널 단발 OBJ/MTL의 이용 조건은 [assets/LICENSE.txt](assets/LICENSE.txt)에 별도로 있습니다. Snap SDK나 Snap 서비스의 라이선스를 대신하지 않습니다.
 
 ## MediaPipe Tasks Vision
 
@@ -27,7 +27,7 @@
 
 ## Three.js
 
-- 구성 요소: `three`, **0.188.0 (r188)**. 코어 렌더러와 같은 버전의 OBJLoader/MTLLoader를 사용합니다.
+- 구성 요소: `three`, **0.188.0 (r188)**. 코어 렌더러·재질·텍스처·자체 헤어 카드와 사진 머릿결 평면을 사용합니다.
 - 프로젝트: [mrdoob/three.js](https://github.com/mrdoob/three.js), [고정 버전 배포](https://cdn.jsdelivr.net/npm/three@0.188.0/).
 - 라이선스: MIT. 고정 버전 패키지의 [원본 LICENSE](https://cdn.jsdelivr.net/npm/three@0.188.0/LICENSE)를 수정 없이 [LICENSES/Three-MIT.txt](LICENSES/Three-MIT.txt)에 복사했습니다. [공식 r188 원문](https://raw.githubusercontent.com/mrdoob/three.js/r188/LICENSE)도 공개되어 있습니다.
 - Copyright © 2010–2026 three.js authors. 원본 저작권·허가 고지는 라이선스 파일에 그대로 보존했습니다.
@@ -37,3 +37,11 @@
 `assets/current.png`는 기존 작업에서 제공된 정적 검증 fixture입니다. 제3자 엔진·모델 라이선스나 오리지널 헤어 메시 이용 허가는 이 사진에 대한 별도의 재배포 허가를 뜻하지 않습니다. 이 실험에서는 기존 작업의 로컬 검토에만 사용합니다.
 
 외부 스크립트·WASM·모델은 로컬 설치 없이 브라우저로 다운로드됩니다. 전체 npm 패키지나 source map을 사용자 사진과 함께 업로드하는 구조는 만들지 않았습니다. 라이브러리 버전을 바꾸거나 배포 범위를 확대할 때는 해당 버전의 LICENSE와 모델 카드·NOTICE도 함께 유지해야 합니다.
+
+## Selfie Multiclass segmentation 모델
+
+Google 공식 Image Segmenter의 고정 selfie_multiclass_256x256 float32 version1 모델을 브라우저에서 실행합니다. [모델 카드](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Multiclass%20Segmentation.pdf)는 Apache2.0입니다. [원본 모델](https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite), [공식 API·모델 안내](https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter). 클래스는 background, hair, body-skin, face-skin, clothes, others 순서입니다. 원본16,371,837bytes를 최초 실행 시 내려받으며 카메라/참조 사진의 머리 분류를 기기에서 처리합니다. 생성형 이미지 복원 모델이 아니며 가려진 옷·피부를 복구하지 못합니다.
+
+## 룩봄 원본 스타일 자산
+
+기존 web/assets/style-*.webp 여섯 스타일을 참조해 자체 절차적 헤어 카드·재질을 만들고, 같은 앱의 기존 사진에서 머리 영역만 분리해 사진 머릿결 미리보기에 사용합니다. 사진 속 다른 인물의 얼굴·피부·옷은 마스크로 제외합니다. 참조 사진 자체를 새 사용자 얼굴로 교체하거나 사용자 얼굴 프레임을 서버에 보내지 않습니다. 참조 사진 기반 평면은 정면 중심의2.5D 미리보기이며 완전한3D 두상 스캔이나 모든 각도의 실사 재구성을 의미하지 않습니다.

@@ -1,33 +1,23 @@
-# LOOKBOM · 룩봄 v5
+# LOOKBOM · 룩봄 v6
 
-고객이 미용실 방문 전에 원하는 헤어스타일을 준비하고 상담하는 앱·플랫폼의 공동 개발 소스입니다.
+방문 전 원하는 헤어스타일을 준비하고 상담하는 앱·플랫폼의 공동 개발 소스입니다.
 
-**v5 배포 완료:** [앱 열기](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site). 무설치 브라우저 얼굴 추적에 자체 bob 1종을 연결했습니다. 현재는 실험적인 3D 겹쳐보기이며 실사 모발·기존 긴머리 제거·나머지 스타일은 미완입니다. 스마트폰 전면 카메라 실사용 품질 검증이 필요합니다.
+[공개 앱](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site) · [Drive 공동 프로젝트](https://drive.google.com/drive/folders/1m9GH_b1hqmJXafMeV1fqwzUmsPZkh3Ht) · [팀원 업로드](https://drive.google.com/drive/folders/1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD)
 
-- [개발자 인계·기기 테스트](LOOKBOM_개발자_인계.md)
-- [Telegram 전달문](TELEGRAM_HANDOFF.md)
-- [검증 기록](LOOKBOM_interactive/VALIDATION.md)
-- [현재 상태 JSON](LOOKBOM_integration_status.json)
-- [공동 수정 방법](CONTRIBUTING.md)
-- [자체 bob 생성 코드](LOOKBOM_lens_authoring/README.md)
-- [실제 SDK를 사용하는 로컬 검증 영상](tools/browser-qa/README.md)
+## v6 상태
 
-## 실행
+쇄골 레이어드·슬릭 보브·내추럴 가르마·소프트 단발·에어리 웨이브·애쉬 브라운 여섯 스타일을 선택·전환·촬영합니다. 기존 룩봄 사진의 머리만 기기에서 분리해 얼굴 자세에 맞춘 **정면 중심2.5D 사진 머릿결**을 우선 사용하고, 사진 준비가 안 되면 각 스타일의 독립3D 헤어 카드를 사용합니다. API 키·유료 AR SDK·Lens Studio 설치가 필요하지 않습니다.
 
-Node.js 24 환경에서 LOOKBOM_interactive 폴더로 이동하여 npm ci → npm run check → npm test → npm run build → npm start 순서로 실행합니다. 로컬 주소는 http://localhost:4173 입니다. 스마트폰은 운영 HTTPS 링크를 Safari/Chrome에서 여세요. 기본 실시간 체험에는 API 키가 필요하지 않습니다.
+**기존 머리 정리는 실험적 부분 정리**입니다. 원래 긴 머리가 옷이나 피부를 가린 영역은 남고 경계 흔적도 있습니다. 완전제거·모든 각도에서 자연스러운 입체 모발·개인 모질·실제 시술 결과를 보장하지 않습니다. 기본 off이며 같은 프레임 원본 비교가 가능합니다.
 
-MediaPipe Tasks Vision 1.5.0과 Three.js 0.188.0을 사용합니다. 실제 카메라 프레임·얼굴 좌표는 기기에서 처리합니다. 최초 실행 시 고정 버전 CDN 런타임·모델을 다운로드합니다. 원본/헤어 비교·크기/높이 조절·동일 프레임 촬영·브라우저 사진 기록·상담 카드 연결을 구현했습니다. 자세한 범위는 앱 README를 참고하세요.
+실제 SDK·WebGL로6종 사진 렌더, 합성 예시 VIDEO에서 bob→wave→color 전환/부분 정리/원본 복귀/720×960 촬영/IndexedDB·상담 카드 연결/새로고침 복원을 확인했습니다. 로컬 구문 검사·테스트111개·빌드 통과. **실제 스마트폰 전면 카메라와 사용자 얼굴의 속도·발열·추종 품질은 미검증**입니다.
 
-## 공동 수정
+## 개발과 공동 수정
 
-외부 작업자는 Fork → 작업 브랜치 → Pull Request로 변경을 제안합니다. 공개 소스 링크가 운영 사이트 편집·배포 권한을 부여하지 않습니다. 직접 write 권한은 초대하지 않았습니다. 소유자가 검토·병합하고 기존 Sites 절차로 배포합니다. GitHub main 푸시는 운영 자동 배포가 아닙니다.
+Node24, LOOKBOM_interactive에서 npm ci → npm run check → npm test → npm run build → npm start. 로컬 http://localhost:4173. 기본 실시간 기능에는 키가 필요하지 않습니다. 실제 SDK 합성 영상 검사: tools/browser-qa/README.md. 실행 범위·증거·한계는 앱 README와 VALIDATION.md를 참고하세요.
 
-GitHub Actions는 구문 검사·자동 테스트·빌드·bob 기하 검사·기존 Lens 플러그인 mock을 실행하며 유료 API·카메라는 사용하지 않습니다. v5 로컬 검사 73개 통과와 실제 SDK의 합성 영상 통합 시험은 실제 스마트폰 검증과 구분합니다.
+팀원은 Drive 01_팀원업로드에 수정 코드·참고 자료·테스트 결과를 제출하거나 GitHub Fork→브랜치→PR을 사용합니다. 검토·diff·시험 후 기존 Site에 반영하고 02_검토기록에 결과를 남깁니다. Drive 편집 권한이 운영 Site/GitHub 배포 권한을 뜻하지 않습니다. 이번 세션은 주기 자동 감시를 예약하지 않았습니다.
 
-## 이전 Snap 작업
+키·토큰·.env.local·개인 사진·설치 의존성은 소스/Drive/Telegram에 공유하지 않습니다. 별도 OpenAI 사진 분석·합성은 크레딧 소진 이후 성공 미검증이며 이번 유료 호출은0회입니다. 기존 Snap 자체 Lens는 미발행이고 기본 경로는 브라우저입니다.
 
-기본 경로는 브라우저 엔진입니다. 기존 Snap 드라이버와 제작 소스는 보존했지만 자체 Lens는 발행되지 않았습니다. 임시 GitHub Windows에서 Lens Studio 설치·도움말은 성공했고 실제 내보내기는 GPU 부재로 실패했습니다. 사용자 PC에는 설치하지 않았습니다. [진단 기록](HEADLESS.md)
-
-별도 OpenAI 사진 분석·합성·상담은 API 크레딧 소진 이후 성공 미검증입니다. 키·토큰·.env.local·개인 사진은 저장소·Telegram에 공유하지 마세요. 이 저장소는 배포 Site 소스 b2fe533cfd3ef88d913aaac9a4b21e4c5ffda16d를 바탕으로 하며 운영 자격증명은 포함하지 않습니다.
-
-[v5 클라우드 검사 성공 기록](https://github.com/KHANABBA/lookbom/actions/runs/52256967573): 앱73개·제작 플러그인mock4개·빌드·기하 검사가 통과했습니다. 검사 대상 커밋은 4358e8fba54c70d8145a85575cfa87979c5a9d23이며 이후 인계문/증거만 갱신했습니다.
+기준 Site 소스:875ab70790c007716eda540f5c0e95f8fb67622c. GitHub는 공동 수정용이며 자동 운영 배포가 아닙니다.

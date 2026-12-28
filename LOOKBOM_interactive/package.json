@@ -1,13 +1,13 @@
 {
   "name": "lookbom-a3-interactive",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
     "build": "node build.mjs",
     "test": "node --test test/*.test.mjs",
-    "check": "node --check web/app.js && node --check web/store.js && node --check web/icons.js && node --check web/client.js && node --check web/salon.js && node --check web/ai-ui.js && node --check web/ai-advisor.js && node --check web/camera.js && node --check web/snap-ar.js && node --check web/ar-camera.js && node --check worker/api.js && node --check server.mjs && node --check build.mjs && node --check web/browser-ar.js && node --check web/browser-hair/engine.mjs && node --check web/browser-hair/fit.mjs && node --check security.mjs"
+    "check": "node --check web/app.js && node --check web/store.js && node --check web/icons.js && node --check web/client.js && node --check web/salon.js && node --check web/ai-ui.js && node --check web/ai-advisor.js && node --check web/camera.js && node --check web/snap-ar.js && node --check web/ar-camera.js && node --check worker/api.js && node --check server.mjs && node --check build.mjs && node --check web/browser-ar.js && node --check web/browser-hair/engine.mjs && node --check web/browser-hair/fit.mjs && node --check security.mjs && node --check web/browser-hair/styles.mjs && node --check web/browser-hair/geometry.mjs && node --check web/browser-hair/material.mjs && node --check web/browser-hair/renderer.mjs && node --check web/browser-hair/cleanup.mjs && node --check web/browser-hair/photo-hair.mjs"
   },
   "dependencies": {
     "@snap/camera-kit": "1.24.1"

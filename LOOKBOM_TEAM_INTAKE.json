@@ -1,0 +1,12 @@
+{
+  "project": "LOOKBOM",
+  "siteVersion": 6,
+  "sourceSiteCommit": "875ab70790c007716eda540f5c0e95f8fb67622c",
+  "inboxFolderId": "1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD",
+  "reviewFolderId": "1jaFJA389iRvrASdie-o_d56QlXP-vhK_",
+  "lastCheck": "2026-12-28T09:16:00Z",
+  "newSubmissionsFound": 0,
+  "items": [],
+  "automaticScheduleCreated": false,
+  "workflow": "Read incoming submission, preserve original, compare base, review diff, implement, test, deploy, record hashes and outcome."
+}

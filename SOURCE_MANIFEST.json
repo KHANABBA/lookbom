@@ -1,5 +1,5 @@
 {
-  "baselineSiteCommit": "b2fe533cfd3ef88d913aaac9a4b21e4c5ffda16d",
+  "baselineSiteCommit": "875ab70790c007716eda540f5c0e95f8fb67622c",
   "repository": "https://github.com/KHANABBA/lookbom",
   "secretPatternScanPassed": true,
   "files": [
@@ -40,8 +40,8 @@
     },
     {
       "path": "LOOKBOM_START_HERE.md",
-      "bytes": 1155,
-      "sha256": "5a83dc438f18f72fe60a652e3c62af3e7a50cfc421a8264b95865426b449bf58"
+      "bytes": 772,
+      "sha256": "7f2a132c5d22cf05d2397421bcca3fe37c31623f33c7e4ad15fe61bd9623a756"
     },
     {
       "path": "LOOKBOM_Snap_setup.md",
@@ -49,9 +49,14 @@
       "sha256": "72ff1400e9f8f401abd91bb5049580c1fd8cdb96a9105b26900c6737a1b55af1"
     },
     {
+      "path": "LOOKBOM_TEAM_INTAKE.json",
+      "bytes": 486,
+      "sha256": "7c54d76b6f0bed90391a74fa6cac11f2753efdfccb4c5ddd97ea6d46dcf56375"
+    },
+    {
       "path": "LOOKBOM_integration_status.json",
-      "bytes": 3737,
-      "sha256": "dcd49c54a5698ad4962438a7d1939b8f6f1ab93b5141df8912bfdf81228df8fd"
+      "bytes": 3632,
+      "sha256": "7c621ee40a829db6d659f248b8898f44c42900467cb6700d4fd5111f9cafcd89"
     },
     {
       "path": "LOOKBOM_interactive/.env.example",
@@ -75,13 +80,13 @@
     },
     {
       "path": "LOOKBOM_interactive/README.md",
-      "bytes": 4337,
-      "sha256": "f8f30ec83c842f33d5450a5a886681fc8985a1818d03c879abc9b15dda376876"
+      "bytes": 4699,
+      "sha256": "3909ca63e4f556d5fa09d629fd3f6070055a8ea1ffda164875090221f65f4ba6"
     },
     {
       "path": "LOOKBOM_interactive/VALIDATION.md",
-      "bytes": 3483,
-      "sha256": "14f124c8a9feaef9ec2e15bee1ba86ae0ea84c2a7d66f002da1c5e55213a6aae"
+      "bytes": 8588,
+      "sha256": "c17c6367ef2185e8bd5e137fa9155448877bb8ae304f3de221bfb2390defb842"
     },
     {
       "path": "LOOKBOM_interactive/build.mjs",
@@ -91,12 +96,12 @@
     {
       "path": "LOOKBOM_interactive/package-lock.json",
       "bytes": 19506,
-      "sha256": "96f385875e6d3220827d488f05e290e26cfc1951560e8bbab4d619a0f4d8ca8b"
+      "sha256": "af02dfca6bbf4717d8514b15a2d2c611d03e87f550725230178bb329d4481387"
     },
     {
       "path": "LOOKBOM_interactive/package.json",
-      "bytes": 957,
-      "sha256": "af1ab23d75264d7b6af3cc19fd7ba836ebf48ee458d4b287d08c4c08e03f7b86"
+      "bytes": 1232,
+      "sha256": "cc5b6599b95cea930c56f3ece6cc42df6c303c0359ae7762d47d3d4e0e98e067"
     },
     {
       "path": "LOOKBOM_interactive/sdk/snap-entry.js",
@@ -105,8 +110,8 @@
     },
     {
       "path": "LOOKBOM_interactive/security.mjs",
-      "bytes": 1076,
-      "sha256": "1f901066c00db91153c99d46ee60c1842b78ccb58c4aa8bf680203e192b36ebf"
+      "bytes": 1219,
+      "sha256": "d6d2674efaa3945e240c0ab8f4672ba7dabab58e5d82a265b46a6b2919c56d5c"
     },
     {
       "path": "LOOKBOM_interactive/server.mjs",
@@ -130,13 +135,13 @@
     },
     {
       "path": "LOOKBOM_interactive/test/ar-config.test.mjs",
-      "bytes": 8282,
-      "sha256": "938fcde3c3163a64e0d1fe41f4bbd6c05983cbab79cc4c5f7481e1d473be4fc9"
+      "bytes": 8399,
+      "sha256": "e4597e7b628613be36af75a0fe0541be3322c213587230cd884ac6d89dded6a9"
     },
     {
       "path": "LOOKBOM_interactive/test/browser-ar.test.mjs",
-      "bytes": 18434,
-      "sha256": "a2c352af7dfa2456b22cf74b274481740a03cf7dae06301f27946fabb442cdda"
+      "bytes": 24588,
+      "sha256": "06baec25c931263db75f38b823531dab5f3923a38be16e87962bf33addfb49eb"
     },
     {
       "path": "LOOKBOM_interactive/test/browser-fit.test.mjs",
@@ -149,14 +154,29 @@
       "sha256": "b2b5e0239d7dd7544a46ad3f707623f7e2a0e1fec805cda6b4f68fd37b1e5113"
     },
     {
+      "path": "LOOKBOM_interactive/test/hair-cleanup.test.mjs",
+      "bytes": 15881,
+      "sha256": "27a992e1669b75aa9a5ced8e34cdc5bef9c8b2644175fb70b99814d5c22397a7"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/hair-geometry.test.mjs",
+      "bytes": 3144,
+      "sha256": "8660bcfd86ff93756ffeb096ed4233a119585266362539008909e396c60b0b14"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/photo-hair.test.mjs",
+      "bytes": 4910,
+      "sha256": "216fa87f7c3835a7c878570e98b9215381e03b94d72982fa2f1e99a10ef055a8"
+    },
+    {
       "path": "LOOKBOM_interactive/test/snap-ar.test.mjs",
       "bytes": 7637,
       "sha256": "0c470926e3c206b512628fc3bce700399f48ad2e2d31ed078f57e3b17620dfd7"
     },
     {
       "path": "LOOKBOM_interactive/test/web-ar-policy.test.mjs",
-      "bytes": 1330,
-      "sha256": "2c217638351943a44544aa90ded858dd0561ef2b973ccc339bb4536544f5fe01"
+      "bytes": 1461,
+      "sha256": "c3a0da99d2420ac5dca2444e53eba80ef102132c8cd63fa3b50691aef86b69bf"
     },
     {
       "path": "LOOKBOM_interactive/web/ai-advisor.css",
@@ -175,8 +195,8 @@
     },
     {
       "path": "LOOKBOM_interactive/web/ai-ui.js",
-      "bytes": 38240,
-      "sha256": "934092f4936b334a75f50b6ed90a6333683e230df75a084cbd63970096830285"
+      "bytes": 38192,
+      "sha256": "c693b3339bbcc66d9c237e1bbef145d05d483a8432d9342d177d79059811d5f1"
     },
     {
       "path": "LOOKBOM_interactive/web/ai.css",
@@ -190,13 +210,13 @@
     },
     {
       "path": "LOOKBOM_interactive/web/ar-camera.css",
-      "bytes": 9154,
-      "sha256": "0cad6e37465c7455ebd2f6d5eccb9af69945b231b763a2d224e662363f01b7b3"
+      "bytes": 9789,
+      "sha256": "48decfd19c6d43ac781b42a8c79f96ab38400f5cbcc4acddcadf5f337c2fbfa5"
     },
     {
       "path": "LOOKBOM_interactive/web/ar-camera.js",
-      "bytes": 29405,
-      "sha256": "86903e111dd24a513ffe676b0238abbb6439da141efd0067951d547e9bfc6016"
+      "bytes": 31575,
+      "sha256": "bbd64c061cb8a4a5de4d4860a23e8f4fe98275a58a2ed5a733ce2ba069fae2b9"
     },
     {
       "path": "LOOKBOM_interactive/web/assets/app-icon.png",
@@ -270,8 +290,8 @@
     },
     {
       "path": "LOOKBOM_interactive/web/browser-ar.js",
-      "bytes": 25364,
-      "sha256": "5354077037710030da8491c29db898eed4859a09d346cd7e8a78911413fa6329"
+      "bytes": 27677,
+      "sha256": "fac6791f495bdb15831b90d7c2720f4ca73de2698c35812fba5c67b089b0bfd2"
     },
     {
       "path": "LOOKBOM_interactive/web/browser-hair/LICENSES/Apache-2.0.txt",
@@ -285,18 +305,48 @@
     },
     {
       "path": "LOOKBOM_interactive/web/browser-hair/THIRD_PARTY_NOTICES.txt",
-      "bytes": 4913,
-      "sha256": "d74748bd389c5c049efd767e9f3585a9acc85e54219f981ee7e3a669d7eae087"
+      "bytes": 6454,
+      "sha256": "d2d540d8d44005b07dd8f25d600697ad99779be5306c8dc8f10fd785670fb18b"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/cleanup.mjs",
+      "bytes": 21901,
+      "sha256": "111b7c201a5d09d37b03cb8fc6b0ea1af0ab30679b31e00b35e0e9f33b4ddca8"
     },
     {
       "path": "LOOKBOM_interactive/web/browser-hair/engine.mjs",
-      "bytes": 9311,
-      "sha256": "10328415ef7299e88ba59a9f52e4ade4b9b8183a049524f1ee5fb00a72dd9f1a"
+      "bytes": 12317,
+      "sha256": "6fe90848f4f3f161032ce59fabbcb8805e049f217c393535887991941823ce6d"
     },
     {
       "path": "LOOKBOM_interactive/web/browser-hair/fit.mjs",
       "bytes": 5969,
       "sha256": "9ebf0bdac143030ea8f0a338535575a730637d25cd687e09a1b6b95b3c7178aa"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/geometry.mjs",
+      "bytes": 7995,
+      "sha256": "182518ec51b72e9391315de1d92e025929a77e9319fbd32d774def037a9ff539"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/material.mjs",
+      "bytes": 3042,
+      "sha256": "4b48a5eeca42d788d842525aed9a9b3c418c6517824f12ca7a337160d154783e"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/photo-hair.mjs",
+      "bytes": 14953,
+      "sha256": "9f53b4a9dab76b230c1ea05450e0551b2a6a300b0b7699f105671f7d1b9d74b3"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/renderer.mjs",
+      "bytes": 1604,
+      "sha256": "f9424b63b67b94a0c77919376f0e1b8b85ba47580ce6e85f2af9284cd6590275"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/styles.mjs",
+      "bytes": 2450,
+      "sha256": "ed1893900e893a73f44e3a1706febded7998d19d77a8669a564948f2cc570583"
     },
     {
       "path": "LOOKBOM_interactive/web/camera.css",
@@ -365,8 +415,8 @@
     },
     {
       "path": "LOOKBOM_interactive/worker/api.js",
-      "bytes": 36805,
-      "sha256": "9a4e9d16f323513d28964a81fbd9c96f22943fef0c41fb7be5504087766e5c53"
+      "bytes": 36812,
+      "sha256": "8acb9d3133c879f5150af80f6883c91db0c7e1673281c8132eb2c1ef9fed9a3b"
     },
     {
       "path": "LOOKBOM_lens_authoring/LICENSE.txt",
@@ -430,18 +480,28 @@
     },
     {
       "path": "LOOKBOM_개발자_인계.md",
-      "bytes": 4704,
-      "sha256": "c1290c6446dacf1da31e5f5d80b4cccede41543a28cff238e62203143f772678"
+      "bytes": 7217,
+      "sha256": "96859b5b7d3e709f9280c782fdd776088b76be27e573c0114c60cc0df348ab24"
+    },
+    {
+      "path": "LOOKBOM_작업_제출_양식.md",
+      "bytes": 2473,
+      "sha256": "47e373ff22dec3271c2971ca9f6db1723298dec5e1112146681fa31e6c123772"
+    },
+    {
+      "path": "LOOKBOM_팀원_업로드_안내.md",
+      "bytes": 3538,
+      "sha256": "d69546af41b1fe0c6f3568900b8794f60476ef7a4ad6e0fadc69f9c190c4cf93"
     },
     {
       "path": "README.md",
-      "bytes": 3453,
-      "sha256": "84e8208ca4b8b4f5ea41efd720b8e128adf7feb7ad9ba4b4dbf110c66628b67a"
+      "bytes": 2869,
+      "sha256": "7c63278fa4b67fb0caeae27f923490b2870b6f516f1b696e71bd39d8dad61021"
     },
     {
       "path": "TELEGRAM_HANDOFF.md",
-      "bytes": 3365,
-      "sha256": "8e97337ea152accd63af706bd3354b503a34815b573262822b3e5861c2736d24"
+      "bytes": 944,
+      "sha256": "13a322864b50a4a51de7b959a11d2aa2871e122f53fd7e85f76a0277a294bd93"
     },
     {
       "path": "scripts/cloud-lens-probe.ps1",
@@ -455,13 +515,13 @@
     },
     {
       "path": "tools/browser-qa/index.html",
-      "bytes": 1791,
-      "sha256": "09243dcd5daa75a14b850bf907b49ef905fd63a58f05d350dac6814e40cdbd12"
+      "bytes": 2330,
+      "sha256": "da305a4b6fed5eddbe98b35811cd787490442989fccbc5925dd407682594b1eb"
     },
     {
       "path": "tools/browser-qa/qa.mjs",
-      "bytes": 3647,
-      "sha256": "08d471b1778b8dd7ce13be5b79afb2c83a686961d07014af208387d41763576c"
+      "bytes": 7230,
+      "sha256": "0cb92174bdd3e714686675e50cc99dfd89c2df4cc38bee15421c4442cefaf0f2"
     },
     {
       "path": "tools/browser-qa/serve.mjs",

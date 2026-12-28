@@ -1,81 +1,84 @@
 {
   "project": "LOOKBOM",
   "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-  "sourceVersion": "5.0.0",
-  "sourceBaseCommit": "b2fe533cfd3ef88d913aaac9a4b21e4c5ffda16d",
+  "sourceVersion": "6.0.0",
+  "sourceBaseCommit": "875ab70790c007716eda540f5c0e95f8fb67622c",
   "deployment": {
     "status": "succeeded",
-    "version": 5,
-    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_4e56780f82808191aa1af266b948be6d",
-    "deploymentId": "appgdep_6b321d3f07648191b2db833762ee8a3a",
+    "version": 6,
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_fecef493fe2481919712c4ce1ee7cdf3",
+    "deploymentId": "appgdep_6b32272f1b9081919135a9fecbe7fa72",
     "audience": "public"
   },
-  "productRequirement": "Original LOOKBOM hairstyles; no local Lens Studio installation.",
   "browserAR": {
     "provider": "lookbom-web-ar",
     "tracker": "MediaPipe Tasks Vision 1.5.0",
     "renderer": "Three.js 0.188.0",
     "requiresAPIKey": false,
     "styles": [
-      "bob"
+      "layered",
+      "bob",
+      "parting",
+      "softbob",
+      "wave",
+      "color"
     ],
+    "primaryRepresentation": "segmented-reference-photo-2.5d",
+    "fallbackRepresentation": "independent-procedural-3d-hair-cards",
+    "full3DReconstruction": false,
     "experimental": true,
-    "existingHairRemovalImplemented": false,
-    "photorealisticQualityVerified": false,
     "liveCameraFramesSentToServer": false
   },
-  "originalHairAsset": {
-    "styleId": "bob",
-    "vertices": 2434,
-    "triangles": 4864,
-    "modelVersion": 2,
-    "otherStylesMappedToThisMesh": false
+  "hairCleanup": {
+    "default": false,
+    "status": "experimental_partial",
+    "model": "SelfieMulticlass-256-float32-v1",
+    "generativeInpainting": false,
+    "faceSkinClothesProtected": true,
+    "coveredBodyPreserved": true,
+    "completeLongHairRemoval": false,
+    "residualEdgesRemain": true
   },
   "verification": {
-    "automatedTestsPassed": 73,
+    "automatedTestsPassed": 111,
     "syntaxCheckPassed": true,
     "buildPassed": true,
+    "actualSixPhotoReferencesRendered": true,
     "actualSDKVideoWithSyntheticInputPassed": true,
+    "actualStyleSwitches": [
+      "bob",
+      "wave",
+      "color"
+    ],
     "sameFrameCapturePassed": true,
     "captureRatio": [
       720,
       960
     ],
     "sourceStreamEndedBeforeReturn": true,
+    "actualIndexedDBCardImportAndReloadPassed": true,
     "phoneFrontCameraVerified": false,
     "userFaceHeadTrackingVerified": false,
     "mobilePerformanceMeasured": false,
     "openaiPaidCallLastStatus": "api_billing_required",
-    "paidCallsMadeThisRelease": 0,
-    "ci": {
-      "status": "completed",
-      "conclusion": "success",
-      "run": "https://github.com/KHANABBA/lookbom/actions/runs/52256967573",
-      "testedCommit": "4358e8fba54c70d8145a85575cfa87979c5a9d23",
-      "appTestsPassed": 73,
-      "lensAuthoringMockTestsPassed": 4
-    }
+    "paidCallsMadeThisRelease": 0
   },
-  "snap": {
-    "legacyOptInOnly": true,
-    "cloudLensStudioInstalledTemporarily": true,
-    "userPCInstallation": false,
-    "cloudExportFailedBecause": "No Graphics Card is detected; runtime system requirement failed",
-    "customLensPublished": false,
-    "diagnosticRun": "https://github.com/KHANABBA/lookbom/actions/runs/52252326283"
-  },
-  "storage": {
-    "photos": "browser IndexedDB, up to 4 records",
-    "cards": "browser localStorage",
-    "crossDeviceSync": false,
-    "externalSalonMessaging": false
+  "drive": {
+    "projectFolder": "1m9GH_b1hqmJXafMeV1fqwzUmsPZkh3Ht",
+    "currentFolder": "15Uno9p866TSjjMLqVd84oiPxxgpmkSmU",
+    "inboxFolder": "1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD",
+    "reviewFolder": "1jaFJA389iRvrASdie-o_d56QlXP-vhK_",
+    "linkAccess": "anyone_writer",
+    "signInRequiredToEdit": true,
+    "sharingVerifiedViaUIAndMetadata": true,
+    "automaticMonitoringScheduleCreated": false
   },
   "nextRequiredWork": [
-    "Test real smartphone front camera, permissions, tracking, capture, reload and cleanup.",
-    "Improve original hair material and fit; validate yaw, pitch, lighting, glasses and device performance.",
-    "Implement and evaluate existing-hair removal / background reconstruction if required.",
-    "Author and validate the remaining five styles separately.",
-    "Recheck separate paid photo AI after API credits are available."
+    "Review incoming team submissions against the source baseline and record file IDs/checksums.",
+    "Verify actual smartphone camera permissions, tracking, capture, performance and heat.",
+    "Improve complete existing-hair removal through appropriate generation of hidden clothing/skin/background.",
+    "Validate frontal 2.5D limits and develop multi-angle original models if needed.",
+    "Recheck separate paid photo AI once API credits are available."
   ],
   "secretsIncluded": false,
   "collaboration": {
@@ -91,11 +94,10 @@
   },
   "headless": {
     "automatedSourceChecksConfigured": true,
-    "automatedSourceChecksVerified": true,
-    "verifiedRun": "https://github.com/KHANABBA/lookbom/actions/runs/52256967573",
+    "automatedSourceChecksVerified": false,
+    "verifiedRun": null,
     "customCameraKitLensHeadlessBuildVerified": false,
     "automaticPaidAPICalls": false,
-    "cameraAccessInCI": false,
-    "testedSourceCommit": "4358e8fba54c70d8145a85575cfa87979c5a9d23"
+    "cameraAccessInCI": false
   }
 }
