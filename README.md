@@ -1,8 +1,12 @@
-# LOOKBOM · 룩봄 v8
+# LOOKBOM · 룩봄 v9
 
 방문 전 원하는 헤어스타일을 준비하고 상담하는 앱·플랫폼의 공동 개발 소스입니다.
 
 [공개 앱](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site) · [Drive 공동 프로젝트](https://drive.google.com/drive/folders/1m9GH_b1hqmJXafMeV1fqwzUmsPZkh3Ht) · [팀원 업로드](https://drive.google.com/drive/folders/1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD)
+
+## 실시간 카메라 검증과 안내
+
+실제Chrome159헤드리스·productionMediaPipe/Three·합성영상으로토큰없이6스타일얼굴추적/렌더/촬영/종료를확인했습니다. 카메라촬영을서버AI합성으로잘못부르던문구를교정했습니다.131개검사통과. 사용자휴대폰의토큰오류는미재현이며정확한문구확인대기입니다.
 
 ## 모바일 전용 화면
 
@@ -28,10 +32,12 @@ Node24, LOOKBOM_interactive에서 npm ci → npm run check → npm test → npm 
 
 키·토큰·.env.local·개인 사진·설치 의존성은 소스/Drive/Telegram에 공유하지 않습니다. 별도 OpenAI 사진 분석·합성은 크레딧 소진 이후 성공 미검증이며 이번 유료 호출은0회입니다. 기존 Snap 자체 Lens는 미발행이고 기본 경로는 브라우저입니다.
 
-현재 Site v8 소스:2c131d9fbb807542b76fdf0782b95449a28a1d88. GitHub는 공동 수정용이며 자동 운영 배포가 아닙니다.
+현재 Site v9 소스:4d0dc4f95a950ce1a9dc86ab170f8aa40303e70c. GitHub는 공동 수정용이며 자동 운영 배포가 아닙니다.
 
 [v6 클라우드 검사 성공](https://github.com/KHANABBA/lookbom/actions/runs/52264162254): 앱111개·기존제작플러그인mock4개·빌드·기하검사 통과. 검사 커밋 067283b6ba428cd8a3390b13eedbe7dd57d599c3 이후 안내문·검증 증거만 갱신했습니다.
 
 [v7 클라우드 검사 성공](https://github.com/KHANABBA/lookbom/actions/runs/52270800664): 기능 커밋 9e1cb716955aec8678b39998d1617d91ccc6a0de, 앱129개·제작플러그인mock4개·빌드·기하검사 통과. 운영 v7 배포 성공, 기존 공개 범위 유지.
 
 [v8 클라우드 검사 성공](https://github.com/KHANABBA/lookbom/actions/runs/52272432212): 기능 커밋 4ddad872bddce60e1e8edc27d4ff03a2d2104848, 앱130개·제작플러그인mock4개·빌드·기하검사 통과. 모바일 전용 v8 배포 성공.
+
+[v9 CI 성공](https://github.com/KHANABBA/lookbom/actions/runs/52274257012): 앱131개·기하·제작plugin mock·빌드 통과. 실시간모델의 실제헤드리스 결과는별도evidence 참조.
