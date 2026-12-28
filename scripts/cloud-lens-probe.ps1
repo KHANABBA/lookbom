@@ -53,6 +53,8 @@ $studio = $executables[0].FullName
 function Invoke-StudioProbe([string]$Label, [string[]]$StudioArgs) {
   $stdoutPath = Join-Path $probeRoot ($Label + '-stdout.txt')
   $stderrPath = Join-Path $probeRoot ($Label + '-stderr.txt')
+  $studioLogPath = Join-Path $probeRoot ($Label + '-studio.txt')
+  $StudioArgs = @($StudioArgs) + @('--log-file', ('"' + $studioLogPath + '"'))
   Write-Host ('Probe arguments: ' + ($StudioArgs -join ' '))
   $process = Start-Process -FilePath $studio -ArgumentList $StudioArgs -WorkingDirectory (Split-Path -Parent $studio) -WindowStyle Hidden -RedirectStandardOutput $stdoutPath -RedirectStandardError $stderrPath -PassThru
   if (-not $process.WaitForExit(30000)) {
@@ -65,10 +67,21 @@ function Invoke-StudioProbe([string]$Label, [string[]]$StudioArgs) {
   if ($stdout) { Write-Host $stdout.Substring(0, [Math]::Min(18000, $stdout.Length)) }
   Write-Host 'STDERR:'
   if ($stderr) { Write-Host $stderr.Substring(0, [Math]::Min(6000, $stderr.Length)) }
+  if (Test-Path -LiteralPath $studioLogPath) {
+    Write-Host 'Selected Studio diagnostics:'
+    Get-Content -LiteralPath $studioLogPath -Tail 100 | Where-Object { $_ -match 'command|error|fail|config|plugin|OpenGL|graphics' } | ForEach-Object {
+      $safeLine = $_ -replace 'https://[^\s?]+\?[^\s]+', '[URL query omitted]' -replace '[A-Za-z0-9_.~-]{100,}', '[LONG VALUE OMITTED]'
+      Write-Host $safeLine
+    }
+  }
   return @{ stdout = $stdout; stderr = $stderr }
 }
 $help = Invoke-StudioProbe -Label 'help' -StudioArgs @('--help')
-if ($help.stdout -match '--exec') { [void](Invoke-StudioProbe -Label 'commands' -StudioArgs @('--exec', 'help')) }
+if ($help.stdout -match '--exec') {
+  [void](Invoke-StudioProbe -Label 'export-options' -StudioArgs @('--exec', 'export-lens', '--help'))
+  [void](Invoke-StudioProbe -Label 'export-string-options' -StudioArgs @('--exec', '"export-lens --help"'))
+  [void](Invoke-StudioProbe -Label 'dump-options' -StudioArgs @('--dump', 'true', '--with-gui', 'false'))
+}
 Write-Output 'Installed plugin/configuration directory names:'
 Get-ChildItem -LiteralPath (Split-Path -Parent $studio) -Directory | Select-Object -ExpandProperty Name | Write-Output
 Write-Output 'Installed configuration template paths:'
