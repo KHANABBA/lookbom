@@ -345,8 +345,8 @@
     },
     {
       "path": "scripts/cloud-lens-probe.ps1",
-      "bytes": 4345,
-      "sha256": "568d4082994e4922225a1b174cc44b0ae71c013955389e6d59fb055712cb196c"
+      "bytes": 4427,
+      "sha256": "7e7c216e2da74e501623c53c40456c9c73a47170018031964d5e743cffbfe8a0"
     }
   ]
 }

@@ -14,7 +14,7 @@ $metadata = Invoke-RestMethod -Uri 'https://lensstudio.com/_api/ls-download' -Me
 $downloadUri = [Uri]$metadata.url
 if ($downloadUri.Scheme -ne 'https' -or $downloadUri.Host -ne 'storage.googleapis.com' -or -not $downloadUri.AbsolutePath.StartsWith('/binary-releases-prod/')) { throw 'Unexpected official installer origin.' }
 Write-Output 'Downloading the official installer to the temporary cloud runner. No local PC installation.'
-Invoke-WebRequest -Uri $downloadUri.AbsoluteUri -OutFile $installerPath
+try { Invoke-WebRequest -Uri $downloadUri.AbsoluteUri -OutFile $installerPath } catch { throw 'Official installer download failed; temporary URL details suppressed.' }
 Write-Output ('Installer bytes: ' + (Get-Item -LiteralPath $installerPath).Length)
 $signature = Get-AuthenticodeSignature -LiteralPath $installerPath
 Write-Output ('Installer signature: ' + $signature.Status)
@@ -40,18 +40,18 @@ $studio = $executables[0].FullName
 function Invoke-StudioProbe([string]$Label, [string[]]$StudioArgs) {
   $stdoutPath = Join-Path $probeRoot ($Label + '-stdout.txt')
   $stderrPath = Join-Path $probeRoot ($Label + '-stderr.txt')
-  Write-Output ('Probe arguments: ' + ($StudioArgs -join ' '))
+  Write-Host ('Probe arguments: ' + ($StudioArgs -join ' '))
   $process = Start-Process -FilePath $studio -ArgumentList $StudioArgs -WorkingDirectory (Split-Path -Parent $studio) -WindowStyle Hidden -RedirectStandardOutput $stdoutPath -RedirectStandardError $stderrPath -PassThru
   if (-not $process.WaitForExit(30000)) {
     $process.Kill($true)
-    Write-Output 'Probe timed out after 30 seconds; terminated this probe process tree.'
-  } else { Write-Output ('Probe exit code: ' + $process.ExitCode) }
+    Write-Host 'Probe timed out after 30 seconds; terminated this probe process tree.'
+  } else { Write-Host ('Probe exit code: ' + $process.ExitCode) }
   $stdout = if (Test-Path -LiteralPath $stdoutPath) { Get-Content -LiteralPath $stdoutPath -Raw } else { '' }
   $stderr = if (Test-Path -LiteralPath $stderrPath) { Get-Content -LiteralPath $stderrPath -Raw } else { '' }
-  Write-Output 'STDOUT:'
-  if ($stdout) { Write-Output $stdout.Substring(0, [Math]::Min(18000, $stdout.Length)) }
-  Write-Output 'STDERR:'
-  if ($stderr) { Write-Output $stderr.Substring(0, [Math]::Min(6000, $stderr.Length)) }
+  Write-Host 'STDOUT:'
+  if ($stdout) { Write-Host $stdout.Substring(0, [Math]::Min(18000, $stdout.Length)) }
+  Write-Host 'STDERR:'
+  if ($stderr) { Write-Host $stderr.Substring(0, [Math]::Min(6000, $stderr.Length)) }
   return @{ stdout = $stdout; stderr = $stderr }
 }
 $help = Invoke-StudioProbe -Label 'help' -StudioArgs @('--help')
