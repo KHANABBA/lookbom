@@ -1,3 +1,5 @@
+import {normalizeCard,transitionCard} from './consultation.mjs';
+
 export const styles = [
  {id:'layered',name:'쇄골 레이어드',category:'커트',length:'중간 길이',bangs:'시스루',care:'10분',mood:'내추럴',gender:'여성',photo:0,tags:['묶이는 길이','가벼운 층','자연스러운'],description:'쇄골에 닿는 길이에 자연스러운 층을 더했어요. 묶었을 때도 편안하고, 가볍게 말려도 흐르는 실루엣을 만들 수 있어요.'},
  {id:'bob',name:'슬릭 보브',category:'커트',length:'짧은 길이',bangs:'없음',care:'5분',mood:'시크',gender:'여성',photo:1,tags:['단정한','매끈한','턱선'],description:'턱선을 따라 떨어지는 간결한 보브. 정돈된 선과 가벼운 끝선이 포인트예요. 모질에 따라 매직이나 드라이가 필요할 수 있어요.'},
@@ -7,14 +9,18 @@ export const styles = [
  {id:'color',name:'소프트 애쉬 브라운',category:'컬러',length:'긴 길이',bangs:'없음',care:'5분',mood:'차분한',gender:'여성',photo:5,tags:['애쉬 브라운','차분한','톤 다운'],description:'차분한 브라운에 부드러운 애쉬를 더한 컬러. 현재 모발 색과 염색 이력에 따라 실제 발색과 시술 과정은 달라질 수 있어요.'}
 ];
 const KEY='lookbom-interactive-a3-v1';
-const defaults=()=>({saved:['bob'],selectedStyle:'layered',hair:{texture:'반곱슬',thickness:'보통',density:'보통',damage:'보통',time:'10분 이내'},card:{id:'LB-0006',customerName:'김하늘',styleId:'layered',wants:'묶이는 길이 · 자연스러운 층',avoids:'과한 숱 정리',salon:'봄결 헤어 성수',sent:false,status:'draft',designerNote:'',clientNote:'',updatedAt:''}});
+const defaultCard=()=>({id:'LB-0006',customerName:'김하늘',styleId:'layered',wants:'묶이는 길이 · 자연스러운 층',avoids:'과한 숱 정리',salon:'봄결 헤어 성수',sent:false,status:'draft',designerNote:'',clientNote:'',updatedAt:''});
+const defaultHair=()=>({texture:'반곱슬',thickness:'보통',density:'보통',damage:'보통',time:'10분 이내'});
+const defaults=()=>({saved:['bob'],selectedStyle:'layered',hair:defaultHair(),card:normalizeCard(defaultCard())});
+function restore(saved){const base=defaults();return saved&&saved.card&&Array.isArray(saved.saved)?{...base,...saved,hair:{...defaultHair(),...saved.hair},card:normalizeCard({...defaultCard(),...saved.card})}:base;}
 let state=defaults();
-try {const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&saved.card&&Array.isArray(saved.saved)){state={...state,...saved,hair:{...state.hair,...saved.hair},card:{...state.card,...saved.card}};}} catch{}
+try {state=restore(JSON.parse(localStorage.getItem(KEY)));} catch{}
 const listeners=new Set();
 function notify(){listeners.forEach(fn=>fn(state));}
 export function getState(){return state;}
-export function setState(update){const partial=typeof update==='function'?update(state):update;state={...state,...partial};try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}notify();return state;}
-export function updateCard(patch){return setState({card:{...state.card,...patch,updatedAt:new Date().toISOString()}});}
+export function setState(update){const partial=typeof update==='function'?update(state):update;state={...state,...partial,card:normalizeCard(partial?.card||state.card),hair:{...defaultHair(),...state.hair,...partial?.hair}};try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}notify();return state;}
+export function updateCard(patch){return setState({card:normalizeCard({...state.card,...patch,updatedAt:new Date().toISOString()})});}
+export function consultationAction(action,payload={}){return updateCard(transitionCard(state.card,action,payload));}
 export function subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);}
 export function reset(){state=defaults();try{localStorage.removeItem(KEY);}catch{}notify();}
-window.addEventListener('storage',e=>{if(e.key===KEY){try{const next=JSON.parse(e.newValue);state=next?.card?next:defaults();notify();}catch{}}});
+window.addEventListener('storage',e=>{if(e.key===KEY){try{state=restore(JSON.parse(e.newValue));notify();}catch{}}});

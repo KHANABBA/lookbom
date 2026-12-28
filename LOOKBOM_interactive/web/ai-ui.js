@@ -88,9 +88,12 @@ export function createAI(ctx) {
 
   const styleFor = id => ctx.styles.find(style => style.id === id) || ctx.styles[0];
   const isARRecord = record => ['lookbom-web-ar','snap'].includes(record?.provider);
-  const publicRecord = record => record ? {id:record.id, styleId:record.styleId, provider:record.provider||'', model:record.model, requestId:record.requestId, createdAt:record.createdAt, bangs:record.bangs, tone:record.tone, referenceMode:record.referenceMode||'catalog', sourceURL:record.sourceURL, resultURL:record.resultURL} : null;
+  const isResult = record => record?.resultBlob instanceof Blob;
+  const publicRecord = record => record ? {id:record.id, kind:record.kind||'result', styleId:record.styleId, provider:record.provider||'', model:record.model, requestId:record.requestId, createdAt:record.createdAt, bangs:record.bangs, tone:record.tone, referenceMode:record.referenceMode||'catalog', sourceURL:record.sourceURL, resultURL:record.resultURL} : null;
   const sortedRecords = () => Array.from(records.values()).sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
-  function getState() { return {ready, authenticated, checking, busy, preparing, error, sourceURL, sourceName, currentResultId, storageWarning, results:sortedRecords().map(publicRecord)}; }
+  const sortedResults = () => sortedRecords().filter(isResult);
+  const getCardSourceURL = (card=ctx.getState().card) => [card?.photoId,card?.aiSourceId,card?.aiResultId].map(id=>records.get(id)?.sourceURL).find(Boolean)||'';
+  function getState() { return {ready, authenticated, checking, busy, preparing, error, sourceURL, sourceName, currentResultId, storageWarning, results:sortedResults().map(publicRecord)}; }
   function notify() { if (!disposed) listeners.forEach(fn => fn(getState())); }
   function isPanelOpen() { const host=document.querySelector('[data-ai-root]'); return !!host&&host.closest('dialog')?.open===true; }
   function rerender() { if (!disposed && isPanelOpen()) render(); }
@@ -147,7 +150,7 @@ export function createAI(ctx) {
   function remember(record) {
     const previous = records.get(record.id);
     if (previous) return previous;
-    const entry = {...record, sourceURL:URL.createObjectURL(record.sourceBlob), resultURL:URL.createObjectURL(record.resultBlob)};
+    const entry = {...record, sourceURL:URL.createObjectURL(record.sourceBlob), resultURL:isResult(record)?URL.createObjectURL(record.resultBlob):''};
     records.set(entry.id,entry);recordRevision++;
     return entry;
   }
@@ -159,9 +162,9 @@ export function createAI(ctx) {
 
   async function prune() {
     const epoch=storageEpoch;
-    const protectedId = ctx.getState().card?.aiResultId;
+    const card = ctx.getState().card;
     const ordered = sortedRecords();
-    const keep = new Set([...(records.has(protectedId)?[protectedId]:[]), ...(records.has(currentResultId)?[currentResultId]:[]), ...ordered.map(record => record.id)].filter((id,index,array) => array.indexOf(id) === index).slice(0,4));
+    const keep = new Set([card?.photoId,card?.aiSourceId,card?.aiResultId,currentResultId,sourceResultId,...ordered.map(record => record.id)].filter(id=>records.has(id)).filter((id,index,array) => array.indexOf(id) === index).slice(0,6));
     const remove = ordered.filter(record => !keep.has(record.id)).map(record => record.id);
     if (remove.length) {
       try {
@@ -181,7 +184,7 @@ export function createAI(ctx) {
       try {
         const saved = await readSaved();
         if (disposed || epoch!==storageEpoch) return getState();
-        const valid = saved.filter(record => record?.id && record.sourceBlob instanceof Blob && record.resultBlob instanceof Blob && styleFor(record.styleId)?.id === record.styleId);
+        const valid = saved.filter(record => record?.id && record.sourceBlob instanceof Blob && (isResult(record)||record.kind==='consultation-photo') && styleFor(record.styleId)?.id === record.styleId);
         const incoming = new Set(valid.map(record => record.id));
         // Do not discard a successful memory-only result after a storage failure.
         if (!storageWarning && revision===recordRevision) Array.from(records.keys()).filter(id => !incoming.has(id) && !unsavedIds.has(id)).forEach(release);
@@ -189,9 +192,11 @@ export function createAI(ctx) {
         if (currentResultId && !records.has(currentResultId)) currentResultId=null;
         // A fresh upload must stay a fresh upload instead of showing an older person's result.
         if (!sourceFile) {
-          const match=sortedRecords().find(record=>record.styleId===panel.styleId&&record.bangs===panel.bangs&&record.tone===panel.tone&&(record.referenceMode||'catalog')===panel.referenceMode&&(panel.referenceMode!=='custom'||record.referenceId===referenceId));
-          currentResultId=match?.id||null;
-          const latest = match||sortedRecords()[0];
+          const match=sortedResults().find(record=>record.styleId===panel.styleId&&record.bangs===panel.bangs&&record.tone===panel.tone&&(record.referenceMode||'catalog')===panel.referenceMode&&(panel.referenceMode!=='custom'||record.referenceId===referenceId));
+          const card=ctx.getState().card;
+          const attached=[card?.photoId,card?.aiSourceId,card?.aiResultId].map(id=>records.get(id)).find(Boolean);
+          currentResultId=attached?(attached.id===match?.id?match.id:null):match?.id||null;
+          const latest = attached||match||sortedRecords()[0];
           if(latest){
           sourceFile = new File([latest.sourceBlob], 'lookbom-photo.jpg', {type:latest.sourceBlob.type});
           sourceURL = URL.createObjectURL(sourceFile); sourceName = '저장한 원본 사진';
@@ -226,7 +231,7 @@ export function createAI(ctx) {
   }
 
   function selectResult(id) {
-    const record = records.get(id); if (!record || busy) return;
+    const record = records.get(id); if (!isResult(record) || busy) return;
     currentResultId = id;
     restoreReference(record);
     panel = {...panel,styleId:record.styleId,bangs:record.bangs || '기본',tone:record.tone || '내추럴',compare:50,consent:false};
@@ -239,7 +244,7 @@ export function createAI(ctx) {
 
   function currentMatchingResult() {
     const record = records.get(currentResultId);
-    return record && record.styleId === panel.styleId && record.bangs === panel.bangs && record.tone === panel.tone && (record.referenceMode||'catalog')===panel.referenceMode && (panel.referenceMode!=='custom'||record.referenceId===referenceId) ? record : null;
+    return isResult(record) && record.styleId === panel.styleId && record.bangs === panel.bangs && record.tone === panel.tone && (record.referenceMode||'catalog')===panel.referenceMode && (panel.referenceMode!=='custom'||record.referenceId===referenceId) ? record : null;
   }
 
   function imageUploadHTML() {
@@ -281,7 +286,7 @@ export function createAI(ctx) {
     const style = styleFor(panel.styleId), result = currentMatchingResult();
     const optionsDisabled = busy || preparing;
     const statusText = checking ? 'AI 연결 확인 중' : authenticated===false ? 'AI 생성은 로그인 후 사용할 수 있어요' : ready ? 'AI 합성 요청 준비됨' : 'AI 연결 설정을 마무리 중이에요';
-    ctx.openModal(`<section class="ai-modal" data-ai-root aria-labelledby="ai-heading"><header class="ai-heading"><span class="ai-kicker">LOOKBOM · AI HAIR STUDIO</span><h2 id="ai-heading">내 사진으로,<br class="ai-mobile-break"> 다음 스타일을 만나보세요.</h2><p>얼굴과 표정을 유지하도록 요청하고, 고른 헤어스타일을 사진에 적용해요.</p></header><div class="ai-workspace"><div class="ai-photo-column">${result?comparisonHTML(result):imageUploadHTML()}${result?`<div class="ai-photo-meta"><span>${isARRecord(result)?'카메라로 담은 실시간 헤어 체험':'AI로 생성한 스타일 미리보기'}</span><button type="button" class="ai-text-button" data-ai="replace" ${optionsDisabled?'disabled':''}>다른 사진으로 합성</button></div>`:''}</div><div class="ai-options">${referenceHTML(style,optionsDisabled)}<label class="ai-select-label">${panel.referenceMode==='custom'?'상담 카드 스타일 분류':'헤어스타일'}<select id="ai-style-choice" ${optionsDisabled?'disabled':''}>${ctx.styles.map(item=>`<option value="${e(item.id)}" ${panel.styleId===item.id?'selected':''}>${e(item.name)}</option>`).join('')}</select></label><div class="ai-select-row"><label class="ai-select-label">앞머리<select id="ai-bangs-choice" ${optionsDisabled?'disabled':''}>${BANGS.map(value=>`<option ${panel.bangs===value?'selected':''}>${e(value)}</option>`).join('')}</select></label><label class="ai-select-label">컬러<select id="ai-tone-choice" ${optionsDisabled?'disabled':''}>${TONES.map(value=>`<option ${panel.tone===value?'selected':''}>${e(value)}</option>`).join('')}</select></label></div><div class="ai-connection ${ready?'is-ready':''}">${icon(ready?'check-circle':'info',17)}<span>${statusText}</span>${!ready&&!checking?'<button type="button" data-ai="check">다시 확인</button>':''}</div>${authenticated===false?'<a class="btn btn-secondary ai-signin" href="/signin-with-chatgpt?return_to=%2F%23customer" target="_top">ChatGPT로 로그인하고 AI 사용하기</a>':''}${preparing?'<div class="ai-preparing" role="status"><span class="ai-spinner"></span>사진을 준비하고 있어요.</div>':''}${busy?`<div class="ai-progress" role="status"><div><span class="ai-spinner"></span><strong>나에게 맞춰 합성하고 있어요.</strong><span id="ai-elapsed">${elapsedText()}</span></div><div class="ai-progress-track"><span></span></div><p>사진에 따라 시간이 걸릴 수 있어요.<br>이 안내창을 닫아도 합성은 계속돼요.<br>브라우저 탭은 열린 상태로 유지해 주세요.</p><button type="button" class="ai-text-button" data-ai="cancel">응답 대기 종료</button></div>`:`<label class="ai-consent"><input id="ai-consent" type="checkbox" ${panel.consent?'checked':''}><span>원본·참고 사진을 OpenAI에 전송해 AI 합성하는 데 동의합니다</span></label><p class="ai-privacy">본인 사진 또는 사용 허락을 받은 사진만 올려주세요. 사진을 선택할 때는 전송하지 않으며, 아래 합성 버튼을 누를 때 OpenAI에 전송합니다.</p><button type="button" class="btn btn-primary ai-generate" data-ai="generate" ${!sourceFile||!ready||authenticated!==true||!referenceReady()||!panel.consent||optionsDisabled?'disabled':''}>${icon('sparkles',19)}${result?'이 조건으로 다시 합성':'AI 헤어 합성하기'}</button><p class="ai-fee-note">이미지 생성 시 연결한 OpenAI API 사용료가 발생합니다.</p>`}${error?`<div class="ai-error" role="alert">${icon('info',18)}<p>${e(error)}</p></div>`:''}${result?`<div class="ai-result-actions"><button type="button" class="btn btn-lilac" data-ai="use-result">이 결과로 상담 카드 만들기</button><button type="button" class="btn btn-secondary" data-ai="download">${icon('download',17)}${isARRecord(result)?'체험 사진 저장':'합성 사진 저장'}</button></div>`:''}<p class="ai-result-caution">AI 미리보기는 얼굴의 세부가 달라질 수 있어요. 실제 모질·손상도와 시술 가능 범위는 디자이너와 확인해 주세요.</p></div></div>${records.size?`<div class="ai-history"><div><strong>이 브라우저에 저장한 결과</strong><span>최대 4개 · 원본도 함께 보관</span></div><div class="ai-history-items">${sortedRecords().map(record=>`<button type="button" data-ai-result="${e(record.id)}" class="${record.id===currentResultId?'active':''}" ${optionsDisabled?'disabled':''} aria-label="${e(styleFor(record.styleId).name)} 저장 결과 보기"><img src="${e(record.resultURL)}" alt=""><span>${e(styleFor(record.styleId).name)}</span></button>`).join('')}</div></div>`:''}<footer class="ai-storage-footer"><span>${storageWarning?e(storageWarning):'원본과 결과는 이 브라우저에 저장되며 다른 기기에 자동 공유되지 않아요.'}</span>${sourceURL||records.size?'<button type="button" class="ai-text-button" data-ai="clear" '+(optionsDisabled?'disabled':'')+'>사진과 결과 지우기</button>':''}</footer></section>`, {wide:true,onMount:bindPanel});
+    ctx.openModal(`<section class="ai-modal" data-ai-root aria-labelledby="ai-heading"><header class="ai-heading"><span class="ai-kicker">LOOKBOM · AI HAIR STUDIO</span><h2 id="ai-heading">내 사진으로,<br class="ai-mobile-break"> 다음 스타일을 만나보세요.</h2><p>얼굴과 표정을 유지하도록 요청하고, 고른 헤어스타일을 사진에 적용해요.</p></header><div class="ai-workspace"><div class="ai-photo-column">${result?comparisonHTML(result):imageUploadHTML()}${result?`<div class="ai-photo-meta"><span>${isARRecord(result)?'카메라로 담은 실시간 헤어 체험':'AI로 생성한 스타일 미리보기'}</span><button type="button" class="ai-text-button" data-ai="replace" ${optionsDisabled?'disabled':''}>다른 사진으로 합성</button></div>`:''}</div><div class="ai-options">${referenceHTML(style,optionsDisabled)}<label class="ai-select-label">${panel.referenceMode==='custom'?'상담 카드 스타일 분류':'헤어스타일'}<select id="ai-style-choice" ${optionsDisabled?'disabled':''}>${ctx.styles.map(item=>`<option value="${e(item.id)}" ${panel.styleId===item.id?'selected':''}>${e(item.name)}</option>`).join('')}</select></label><div class="ai-select-row"><label class="ai-select-label">앞머리<select id="ai-bangs-choice" ${optionsDisabled?'disabled':''}>${BANGS.map(value=>`<option ${panel.bangs===value?'selected':''}>${e(value)}</option>`).join('')}</select></label><label class="ai-select-label">컬러<select id="ai-tone-choice" ${optionsDisabled?'disabled':''}>${TONES.map(value=>`<option ${panel.tone===value?'selected':''}>${e(value)}</option>`).join('')}</select></label></div><div class="ai-connection ${ready?'is-ready':''}">${icon(ready?'check-circle':'info',17)}<span>${statusText}</span>${!ready&&!checking?'<button type="button" data-ai="check">다시 확인</button>':''}</div>${authenticated===false?'<a class="btn btn-secondary ai-signin" href="/signin-with-chatgpt?return_to=%2F%23customer" target="_top">ChatGPT로 로그인하고 AI 사용하기</a>':''}${preparing?'<div class="ai-preparing" role="status"><span class="ai-spinner"></span>사진을 준비하고 있어요.</div>':''}${busy?`<div class="ai-progress" role="status"><div><span class="ai-spinner"></span><strong>나에게 맞춰 합성하고 있어요.</strong><span id="ai-elapsed">${elapsedText()}</span></div><div class="ai-progress-track"><span></span></div><p>사진에 따라 시간이 걸릴 수 있어요.<br>이 안내창을 닫아도 합성은 계속돼요.<br>브라우저 탭은 열린 상태로 유지해 주세요.</p><button type="button" class="ai-text-button" data-ai="cancel">응답 대기 종료</button></div>`:`<label class="ai-consent"><input id="ai-consent" type="checkbox" ${panel.consent?'checked':''}><span>원본·참고 사진을 OpenAI에 전송해 AI 합성하는 데 동의합니다</span></label><p class="ai-privacy">본인 사진 또는 사용 허락을 받은 사진만 올려주세요. 사진을 선택할 때는 전송하지 않으며, 아래 합성 버튼을 누를 때 OpenAI에 전송합니다.</p><button type="button" class="btn btn-primary ai-generate" data-ai="generate" ${!sourceFile||!ready||authenticated!==true||!referenceReady()||!panel.consent||optionsDisabled?'disabled':''}>${icon('sparkles',19)}${result?'이 조건으로 다시 합성':'AI 헤어 합성하기'}</button><p class="ai-fee-note">이미지 생성 시 연결한 OpenAI API 사용료가 발생합니다.</p>`}${error?`<div class="ai-error" role="alert">${icon('info',18)}<p>${e(error)}</p></div>`:''}${result?`<div class="ai-result-actions"><button type="button" class="btn btn-lilac" data-ai="use-result">이 결과로 상담 카드 만들기</button><button type="button" class="btn btn-secondary" data-ai="download">${icon('download',17)}${isARRecord(result)?'체험 사진 저장':'합성 사진 저장'}</button></div>`:''}<p class="ai-result-caution">AI 미리보기는 얼굴의 세부가 달라질 수 있어요. 실제 모질·손상도와 시술 가능 범위는 디자이너와 확인해 주세요.</p></div></div>${sortedResults().length?`<div class="ai-history"><div><strong>이 브라우저에 저장한 결과</strong><span>최근 결과 · 상담 사진 포함 최대 6개 보관</span></div><div class="ai-history-items">${sortedResults().map(record=>`<button type="button" data-ai-result="${e(record.id)}" class="${record.id===currentResultId?'active':''}" ${optionsDisabled?'disabled':''} aria-label="${e(styleFor(record.styleId).name)} 저장 결과 보기"><img src="${e(record.resultURL)}" alt=""><span>${e(styleFor(record.styleId).name)}</span></button>`).join('')}</div></div>`:''}<footer class="ai-storage-footer"><span>${storageWarning?e(storageWarning):'원본과 결과는 이 브라우저에 저장되며 다른 기기에 자동 공유되지 않아요.'}</span>${sourceURL||records.size?'<button type="button" class="ai-text-button" data-ai="clear" '+(optionsDisabled?'disabled':'')+'>사진과 결과 지우기</button>':''}</footer></section>`, {wide:true,onMount:bindPanel});
   }
 
   function elapsedText() { const seconds = Math.max(0,Math.floor((performance.now()-startedAt)/1000)); return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`; }
@@ -383,13 +388,14 @@ export function createAI(ctx) {
 
   function useResult() {
     const record=currentMatchingResult();if(!record||busy)return;
-    ctx.updateCard({styleId:record.styleId,aiResultId:record.id,aiSourceId:record.id,aiModel:record.model,aiGeneratedAt:record.createdAt,status:'draft',sent:false,designerNote:''});
+    const patch={styleId:record.styleId,photoId:record.id,aiResultId:record.id,aiSourceId:record.id,aiModel:record.model,aiGeneratedAt:record.createdAt};
+    if(ctx.consultationAction)ctx.consultationAction('edit',patch);else ctx.updateCard({...patch,status:'draft',sent:false,designerNote:''});
     ctx.setState({selectedStyle:record.styleId});
     ctx.closeModal();ctx.toast(isARRecord(record)?'헤어 체험 사진을 상담 카드에 담았어요.':'합성 결과를 상담 카드에 담았어요.');
   }
 
   function downloadResult(id=currentResultId) {
-    const record=records.get(id);if(!record)return;
+    const record=records.get(id);if(!isResult(record))return;
     const anchor=document.createElement('a');anchor.href=record.resultURL;anchor.download=`lookbom-${record.styleId}-${record.id.slice(0,8)}.${record.resultBlob.type==='image/png'?'png':record.resultBlob.type==='image/jpeg'?'jpg':'webp'}`;
     document.body.append(anchor);anchor.click();anchor.remove();ctx.toast(isARRecord(record)?'헤어 체험 사진을 저장했어요.':'AI 합성 사진을 저장했어요.');
   }
@@ -420,7 +426,8 @@ export function createAI(ctx) {
     if(sourceURL)URL.revokeObjectURL(sourceURL);
     sourceFile=null;sourceURL='';sourceName='';sourceResultId=null;currentResultId=null;error='';preparing=false;panel.consent=false;
     storageWarning=failed?'브라우저 저장소를 지우지 못했을 수 있어요. 브라우저의 사이트 데이터 설정에서도 확인해 주세요.':'';
-    ctx.updateCard({aiResultId:null,aiSourceId:null,aiModel:null,aiGeneratedAt:null});
+    const patch={photoId:null,aiResultId:null,aiSourceId:null,aiModel:null,aiGeneratedAt:null};
+    if(ctx.consultationAction)ctx.consultationAction('edit',patch);else ctx.updateCard(patch);
     channel?.postMessage({type:'cleared'});notify();return !failed;
   }
 
@@ -429,7 +436,7 @@ export function createAI(ctx) {
     if(!busy){
       if(['catalog','custom'].includes(options.referenceMode))panel.referenceMode=options.referenceMode;
       panel={...panel,styleId:styleFor(options.styleId||ctx.getState().selectedStyle).id,bangs:BANGS.includes(options.bangs)?options.bangs:'기본',tone:TONES.includes(options.tone)?options.tone:'내추럴',consent:false,compare:50};
-      const match=sortedRecords().find(record=>record.styleId===panel.styleId&&record.bangs===panel.bangs&&record.tone===panel.tone&&(record.referenceMode||'catalog')===panel.referenceMode&&(panel.referenceMode!=='custom'||record.referenceId===referenceId));
+      const match=sortedResults().find(record=>record.styleId===panel.styleId&&record.bangs===panel.bangs&&record.tone===panel.tone&&(record.referenceMode||'catalog')===panel.referenceMode&&(panel.referenceMode!=='custom'||record.referenceId===referenceId));
       currentResultId=match&&(!sourceFile||sourceResultId===match.id)?match.id:null;
       error='';
     }
@@ -438,5 +445,23 @@ export function createAI(ctx) {
 
   function dispose(){disposed=true;controller?.abort();clearInterval(ticker);sourceVersion++;referenceVersion++;if(referenceURL)URL.revokeObjectURL(referenceURL);Array.from(records.keys()).forEach(release);if(sourceURL)URL.revokeObjectURL(sourceURL);listeners.clear();channel?.close();databasePromise?.then(database=>database.close()).catch(()=>{});}
 
-  return {open,getState,importARResult,getSourceFile(){return sourceFile;},async setSourceFile(file){const prepared=await selectFile(file);if(!prepared)throw new Error(error||'사진 준비를 마친 뒤 다시 시도해 주세요.');return prepared;},subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);},getResultURL(id){return records.get(id)?.resultURL||'';},getSourceURL(id){return id?records.get(id)?.sourceURL||'':sourceURL;},getResult(id){return publicRecord(records.get(id));},hydrate,clear,downloadResult,dispose};
+  async function saveSourceForCard() {
+    if(busy||preparing)throw new Error('사진 처리가 끝난 뒤 상담 카드를 만들어 주세요.');
+    await hydrate();
+    if(!sourceFile)throw new Error('상담 카드에 담을 내 사진을 먼저 선택해 주세요.');
+    const existing=records.get(sourceResultId);
+    if(existing)return publicRecord(existing);
+    const epoch=storageEpoch,version=sourceVersion;
+    const record={id:crypto.randomUUID(),kind:'consultation-photo',provider:'user-photo',styleId:styleFor(ctx.getState().selectedStyle).id,sourceBlob:sourceFile,createdAt:new Date().toISOString()};
+    try{await saveRecord(record);}catch{throw new Error('사진을 브라우저에 저장하지 못했어요. 저장 공간과 사이트 데이터 권한을 확인해 주세요.');}
+    if(disposed||epoch!==storageEpoch||version!==sourceVersion){
+      await removeRecords([record.id]).catch(()=>{});
+      throw new Error('사진이 바뀌었어요. 현재 사진을 확인하고 다시 담아 주세요.');
+    }
+    const entry=remember(record);sourceResultId=record.id;
+    await prune();channel?.postMessage({type:'saved'});notify();
+    return publicRecord(entry);
+  }
+
+  return {open,getState,importARResult,saveSourceForCard,getCardSourceURL,getSourceFile(){return sourceFile;},async setSourceFile(file){const prepared=await selectFile(file);if(!prepared)throw new Error(error||'사진 준비를 마친 뒤 다시 시도해 주세요.');return prepared;},subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);},getResultURL(id){return records.get(id)?.resultURL||'';},getSourceURL(id){return id?records.get(id)?.sourceURL||'':sourceURL;},getResult(id){const record=records.get(id);return isResult(record)?publicRecord(record):null;},hydrate,clear,downloadResult,dispose};
 }

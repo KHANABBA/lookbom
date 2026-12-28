@@ -1,4 +1,5 @@
-import {styles,getState,setState,updateCard,subscribe,reset} from './store.js';
+import {styles,getState,setState,updateCard,consultationAction,subscribe,reset} from './store.js';
+import {publicConsultationDetails} from './consultation-export.mjs';
 import {icon} from './icons.js';
 import {mountCustomer} from './client.js';
 import {mountSalon} from './salon.js';
@@ -15,7 +16,7 @@ function photo(styleId,className='',attrs=''){
  const validRecord=record&&record.styleId===card.styleId&&card.aiSourceId===record.id;
  const image=(src,label,contain=false,current=false)=>`<div role="img" aria-label="${escape(label)}" class="portrait ${contain?'portrait--contain ':''}${current?'portrait--current ':''}${escape(className)}" ${attrs}><img class="portrait-image" src="${escape(src)}" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>`;
  let url='',label='';
- if(styleId==='card-source'&&validRecord){url=record.sourceURL;label='고객 원본 사진';}
+ if(styleId==='card-source'){url=ai?.getCardSourceURL(card)||'';label='고객 원본 사진';}
  if(styleId==='card-result'&&validRecord){url=record.resultURL;label='AI 헤어스타일 합성 결과';}
  if(styleId==='ai-source'){url=ai?.getSourceURL()||'';label='내 사진 원본';}
  if(styleId==='ai-result'){url=ai?.getResultURL(ai.getState().currentResultId)||'';label='AI 헤어스타일 합성 결과';}
@@ -52,20 +53,21 @@ function exportCard(){
  const state=getState(),card=state.card,selected=styles.find(s=>s.id===card.styleId)||styles[0];
  const record=ai?.getResult(card.aiResultId);
  const real=record&&record.styleId===card.styleId&&card.aiSourceId===record.id;
- const leftTitle=real?'내 원본 사진':'지금 머리 · 예시';
+ const sourceURL=ai?.getCardSourceURL(card)||'';
+ const leftTitle=sourceURL?'내 원본 사진':'지금 머리 · 예시';
  const rightTitle=real?'AI 스타일 미리보기':selected.name+' · 예시';
- const details=`<dt>원하는 점</dt><dd>${escape(card.wants)||'상담하며 정할게요'}</dd><dt>피하고 싶은 점</dt><dd>${escape(card.avoids)||'없음'}</dd><dt>고객 확인 모질</dt><dd>${escape(state.hair.texture)} · ${escape(state.hair.thickness)} 굵기</dd><dt>아침 손질</dt><dd>${escape(state.hair.time)}</dd>${card.clientNote?`<dt>추가 요청</dt><dd>${escape(card.clientNote)}</dd>`:''}<dt>상담 미용실</dt><dd>${escape(card.salon)}</dd>${card.designerNote?`<dt>디자이너 제안</dt><dd>${escape(card.designerNote)}</dd>`:''}`;
+ const details=publicConsultationDetails(card,state.hair,styles).map(([label,value])=>`<dt>${escape(label)}</dt><dd>${escape(value)}</dd>`).join('');
  const notice=real?'AI가 생성한 스타일 미리보기입니다. 얼굴의 세부가 달라질 수 있으며, 실제 시술 결과를 보장하지 않습니다.':'스타일 사진은 설명을 위한 예시이며, 실제 결과를 보장하지 않습니다.';
- openModal(`<div class="export-preview"><p class="eyebrow">MY STYLE CARD · ${escape(card.id)}</p><h2>${escape(card.customerName)}님의 상담 카드</h2><span class="badge">${statusText[card.status]||'작성 중'}</span><div class="export-images"><div><p>${leftTitle}</p>${photo(real?'card-source':'current')}</div><div><p>${rightTitle}</p>${photo(real?'card-result':selected.id)}</div></div><dl>${details}</dl><button class="btn btn-primary" id="download-card">${icon('download',18)}상담 카드 파일 저장</button><small>${notice} 저장된 HTML을 열어 인쇄하거나 태블릿에 띄워 볼 수 있어요.</small></div>`,{onMount:el=>el.querySelector('#download-card').addEventListener('click',async e=>{
+ openModal(`<div class="export-preview"><p class="eyebrow">MY STYLE CARD · ${escape(card.id)}</p><h2>${escape(card.customerName)}님의 상담 카드</h2><span class="badge">${statusText[card.status]||'작성 중'}</span><div class="export-images"><div><p>${leftTitle}</p>${photo(sourceURL?'card-source':'current')}</div><div><p>${rightTitle}</p>${photo(real?'card-result':selected.id)}</div></div><dl>${details}</dl><button class="btn btn-primary" id="download-card">${icon('download',18)}상담 카드 파일 저장</button><small>${notice} 저장된 HTML을 열어 인쇄하거나 태블릿에 띄워 볼 수 있어요.</small></div>`,{onMount:el=>el.querySelector('#download-card').addEventListener('click',async e=>{
   const button=e.currentTarget;button.disabled=true;button.textContent='카드 정리 중…';
   try{
-   const [logo,current,result]=await Promise.all(['./assets/logo-english.png',real?record.sourceURL:'./assets/current.png',real?record.resultURL:`./assets/style-${selected.id}.webp`].map(toDataURL));
+   const [logo,current,result]=await Promise.all(['./assets/logo-english.png',sourceURL||'./assets/current.png',real?record.resultURL:`./assets/style-${selected.id}.webp`].map(toDataURL));
    const html=`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>룩봄 · ${escape(card.customerName)}님의 상담 카드</title><style>*{box-sizing:border-box}body{font:16px/1.8 -apple-system,"Malgun Gothic",sans-serif;color:#283541;max-width:720px;margin:40px auto;padding:24px}header img{width:155px;height:auto;max-width:100%}.tag{display:inline-block;background:#eeeaf8;border-radius:7px;padding:3px 12px;font-size:13px}.pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;break-inside:avoid}.pictures>div{min-width:0}.photo{position:relative;width:100%;min-width:0;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#eeeef0}.photo img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;min-width:0;object-fit:cover;object-position:center top}.photo--contain img{object-fit:contain;object-position:center}dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:15px;padding-top:20px}dt{font-weight:700}dd{min-width:0;margin:0;overflow-wrap:anywhere}small{color:#77808b}button{padding:14px 24px;background:#283541;color:white;border:0;border-radius:12px;margin-top:20px}@media print{button{display:none}body{margin:0}.photo{break-inside:avoid}}@media(max-width:500px){body{margin:0;padding:20px}dl{grid-template-columns:100px minmax(0,1fr)}}</style><header><img src="${logo}" alt="lookbom"></header><h1>${escape(card.customerName)}님의 스타일 카드</h1><p class="tag">${statusText[card.status]||'작성 중'} · ${escape(card.id)}</p><h2>${escape(selected.name)}</h2><div class="pictures"><div><p>${escape(leftTitle)}</p><div class="photo photo--contain"><img src="${current}" alt="${escape(leftTitle)}"></div></div><div><p>${escape(rightTitle)}</p><div class="photo ${real?'photo--contain':''}"><img src="${result}" alt="${escape(rightTitle)}"></div></div></div><dl>${details}</dl><small>${notice}<br>모질은 자기 기입 정보입니다. 방문 시 디자이너와 길이·손상도·시술 이력을 함께 확인해 주세요.</small><br><button onclick="window.print()">인쇄 / PDF 저장</button></html>`;
    const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`lookbom-${card.id}-상담카드.html`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('상담 카드 파일을 저장했어요.');
   }catch{toast('파일을 저장하지 못했어요. 다시 시도해 주세요.');}finally{button.disabled=false;button.innerHTML=icon('download',18)+'상담 카드 파일 저장';}
  })});
 }
-const ctx={styles,getState,setState,updateCard,subscribe,icon,photo,escape,toast,openModal,closeModal,navigateMode:renderMode,exportCard,clearDemo};
+const ctx={styles,getState,setState,updateCard,consultationAction,subscribe,icon,photo,escape,toast,openModal,closeModal,navigateMode:renderMode,exportCard,clearDemo};
 ai=createAI(ctx);ctx.ai=ai;
 ctx.advisor=createAdvisor(ctx);
 ctx.camera=createCamera(ctx);
