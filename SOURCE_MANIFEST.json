@@ -10,8 +10,8 @@
     },
     {
       "path": ".github/workflows/check.yml",
-      "bytes": 1432,
-      "sha256": "037086c371dd8924ed422e426a94135493ea9e41d6030c7bd481ccc9cca7d59a"
+      "bytes": 1686,
+      "sha256": "d30098d83dedd31ed24e284a54fee5919d1a57be19ab89437b17872fbcd20269"
     },
     {
       "path": ".github/workflows/cloud-lens-probe.yml",
@@ -30,8 +30,8 @@
     },
     {
       "path": "HEADLESS.md",
-      "bytes": 2836,
-      "sha256": "eee58e220288c871343f06546a83f7b8091b2a0655d8d57c7c2ee72b09b32e65"
+      "bytes": 4155,
+      "sha256": "f0b977cce29fbf1cb4267f14747f7cc51bb7d1822e1a08f186db0b8fd05717bd"
     },
     {
       "path": "LOOKBOM_AI_camera_market.md",

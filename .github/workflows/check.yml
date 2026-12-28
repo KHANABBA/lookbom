@@ -49,3 +49,7 @@ jobs:
         run: npm run build
       - name: Validate original bob geometry
         run: node LOOKBOM_lens_authoring/generate-bob.mjs
+      - name: Check Lens Studio authoring plugin source and mock behavior
+        run: |
+          node --check LOOKBOM_lens_authoring/cloud_plugin/main.js
+          node --experimental-vm-modules --test LOOKBOM_lens_authoring/cloud_plugin/main.test.mjs

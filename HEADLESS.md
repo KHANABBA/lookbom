@@ -1,5 +1,13 @@
 # 헤드리스 작업 범위
 
+## 클라우드 Lens Studio 실측
+
+사용자 동의를 받아 공식 Lens Studio 5.26을 임시 GitHub Windows 실행 환경에만 설치했습니다. 공식 설치 파일의 Snap Inc. 서명 검증과 기본 `--help` 실행은 성공했습니다. 실제 CLI 실행·내보내기 모드는 그래픽 장치를 확인하는 단계에서 `No Graphics Card is detected` 오류로 종료됐습니다. **도움말 실행 성공은 Lens 빌드 성공을 의미하지 않습니다.** [실측 로그](https://github.com/KHANABBA/lookbom/actions/runs/52252326283)
+
+해당 작업의 녹색 상태는 진단 스크립트가 결과를 수집했다는 뜻입니다. 내부 Lens Studio 내보내기 프로세스는 종료 코드 1이었으며, 자체 헤어 Lens가 생성·발행되지 않았습니다. 현재 원인은 표준 Windows 실행 환경의 GPU 부재입니다. 전 세계 모든 클라우드 환경이 불가능하다는 결론으로 확대하지 않습니다.
+
+`LOOKBOM_lens_authoring/cloud_plugin/`은 기본 프로젝트 생성, 자체 bob import, HeadCenter 부착, 깊이 가림, 스크립트 검사와 프로젝트 저장을 위한 소스입니다. mock Editor 테스트 4개는 통과했지만 실제 Lens Studio에서 이 플러그인을 실행하거나 완성 Lens를 내보낸 결과는 아직 없습니다.
+
 앱 코드·모델 파일·공유 저장소는 화면 조작 없이 개발하고 검사할 수 있습니다. GitHub Actions의 표준 Ubuntu 러너에서 외부 작업자의 PR과 main 변경을 검사합니다. 현재 워크플로는 구문 검사, 모의 API·SDK 자동 테스트, 앱 빌드, 자체 bob 기하 검사를 실행합니다. 운영 배포·유료 AI 요청·카메라 접근은 포함하지 않습니다.
 
 공개 저장소의 표준 GitHub 호스팅 러너는 현행 안내상 무료입니다. 큰 유료 러너나 캐시·빌드 산출물 업로드를 이 워크플로에 설정하지 않았습니다. [GitHub 비용 안내](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
