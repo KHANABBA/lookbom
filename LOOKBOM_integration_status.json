@@ -1,13 +1,13 @@
 {
   "project": "LOOKBOM",
   "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-  "sourceVersion": "9.0.0",
-  "sourceBaseCommit": "4d0dc4f95a950ce1a9dc86ab170f8aa40303e70c",
+  "sourceVersion": "10.0.0",
+  "sourceBaseCommit": "4bb11e7c592ed58784f48ed86d240ddaa255d747",
   "deployment": {
     "status": "succeeded",
-    "version": 9,
-    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_ae57a8de21708191aa5ebdbb8ba0db31",
-    "deploymentId": "appgdep_6b32373bca68819181e59a040a0b1961",
+    "version": 10,
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_75dcf59efe18819186dfd89f4ba88575",
+    "deploymentId": "appgdep_6b323b1dbea08191872b40fd5266422e",
     "audience": "public",
     "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site"
   },
@@ -41,7 +41,7 @@
     "residualEdgesRemain": true
   },
   "verification": {
-    "automatedTestsPassed": 131,
+    "automatedTestsPassed": 137,
     "syntaxCheckPassed": true,
     "buildPassed": true,
     "actualSixPhotoReferencesRendered": true,
@@ -66,17 +66,17 @@
     "ci": {
       "status": "completed",
       "conclusion": "success",
-      "run": "https://github.com/KHANABBA/lookbom/actions/runs/52274257012",
-      "testedCommit": "d1348c4452ef1191b1dfb3a1c00c04ba914c8e83",
-      "appTestsPassed": 131,
+      "run": "https://github.com/KHANABBA/lookbom/actions/runs/52276878945",
+      "testedCommit": "f2628e438861df2b6aba5218c4e15abcdd2416f2",
+      "appTestsPassed": 137,
       "authoringMockTestsPassed": 4
     },
     "previousCI": {
       "status": "completed",
-      "run": "https://github.com/KHANABBA/lookbom/actions/runs/52272432212",
-      "testedCommit": "4ddad872bddce60e1e8edc27d4ff03a2d2104848",
       "conclusion": "success",
-      "appTestsPassed": 130,
+      "run": "https://github.com/KHANABBA/lookbom/actions/runs/52274257012",
+      "testedCommit": "d1348c4452ef1191b1dfb3a1c00c04ba914c8e83",
+      "appTestsPassed": 131,
       "authoringMockTestsPassed": 4
     },
     "consultationV7": {
@@ -106,7 +106,34 @@
       "paidAPICalls": 0,
       "securityBypass": false,
       "physicalPhone": false,
-      "evidence": "tools/browser-qa/evidence/headless-v8.json"
+      "permissionBeforeModels": true,
+      "startupTiming": {
+        "getUserMediaFixtureCalledMs": 97,
+        "engineInitializeCalledMs": 126,
+        "firstOnLoadStage": "renderer",
+        "firstOnLoadMs": 127,
+        "permissionBeforeEngineInitialization": true,
+        "permissionBeforeModelOnLoad": true,
+        "startupStages": [
+          {
+            "startupStage": "permission",
+            "ms": 97
+          },
+          {
+            "startupStage": "models",
+            "ms": 126
+          },
+          {
+            "startupStage": "video",
+            "ms": 11869
+          },
+          {
+            "startupStage": "video",
+            "ms": 12974
+          }
+        ]
+      },
+      "evidence": "tools/browser-qa/evidence/headless-v10.json"
     }
   },
   "drive": {
@@ -153,17 +180,17 @@
   "headless": {
     "automatedSourceChecksConfigured": true,
     "automatedSourceChecksVerified": true,
-    "verifiedRun": "https://github.com/KHANABBA/lookbom/actions/runs/52274257012",
+    "verifiedRun": "https://github.com/KHANABBA/lookbom/actions/runs/52276878945",
     "customCameraKitLensHeadlessBuildVerified": false,
     "automaticPaidAPICalls": false,
     "cameraAccessInCI": false,
-    "testedSourceCommit": "d1348c4452ef1191b1dfb3a1c00c04ba914c8e83"
+    "testedSourceCommit": "f2628e438861df2b6aba5218c4e15abcdd2416f2"
   },
   "previousDeployment": {
     "status": "succeeded",
-    "version": 8,
-    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_d5225e8bb99881918401f2ee36891d6d",
-    "deploymentId": "appgdep_6b3234a748f481919725c3f9b21e4555",
+    "version": 9,
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_ae57a8de21708191aa5ebdbb8ba0db31",
+    "deploymentId": "appgdep_6b32373bca68819181e59a040a0b1961",
     "audience": "public",
     "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site"
   },
@@ -213,17 +240,29 @@
     "homeScreenLaunchVerified": false
   },
   "cameraTokenIssue": {
-    "reportedIn": "real-time camera",
-    "productionConfig": {
-      "provider": "lookbom-web-ar",
-      "ready": true,
-      "styles": 6,
-      "apiToken": false
-    },
-    "productionBrowserObserved": "camera_missing after real SDK initialization",
-    "headlessTokenError": false,
-    "exactPhoneErrorMessagePending": true,
+    "reportedIn": "photo AI synthesis (user screenshot confirmed)",
+    "classification": "credit_balance_exhausted",
+    "diagnosisConfirmed": true,
+    "missingKey": false,
     "resolved": false,
-    "copyMisclassificationCorrected": true
+    "requiresAPICredits": true,
+    "automaticPaidRetry": false,
+    "liveCameraNeedsAPICredits": false
+  },
+  "cameraPermissionIssue": {
+    "reportedVariant": "cannot change browser/phone permission",
+    "confirmedCodeIssue": "heavy models loaded before permission request",
+    "requestOrderingFixed": true,
+    "startupStages": [
+      "permission",
+      "models",
+      "video"
+    ],
+    "permissionHelpAndFixedURLCopy": true,
+    "blockedTopLevelPolicyDetected": true,
+    "permissionAndPlaybackErrorsSeparate": true,
+    "physicalPhonePermissionVerified": false,
+    "deviceSettingsStillRequired": true,
+    "clipboardOnPhoneVerified": false
   }
 }

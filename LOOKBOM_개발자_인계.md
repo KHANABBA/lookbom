@@ -1,10 +1,20 @@
-# 룩봄 개발자 인계 · v9
+# 룩봄 개발자 인계 · v10
 
 [모바일 전용](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer) · [일반 앱·매장](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site) · [공동소스](https://github.com/KHANABBA/lookbom)
 
-Site source: 4d0dc4f95a950ce1a9dc86ab170f8aa40303e70c
-공동소스기능커밋: d1348c4452ef1191b1dfb3a1c00c04ba914c8e83
-배포성공: appgdep_6b32373bca68819181e59a040a0b1961
+Site source: 4bb11e7c592ed58784f48ed86d240ddaa255d747
+공동소스기능커밋: f2628e438861df2b6aba5218c4e15abcdd2416f2
+배포성공: appgdep_6b323b1dbea08191872b40fd5266422e
+
+## v10 권한 요청 개선
+
+버튼을누르면getUserMedia권한요청부터실행하고그다음무거운모델을준비합니다. driver.startupStage permission/models/video로구분하고권한/재생/policy오류도분리합니다. 첫모델12초후허용창이나오던문제를고쳤습니다. 권한차단/모델실패/취소/늦은스트림과엔진반환/재시작의정리를검증했습니다.
+
+137개검사·구문·빌드통과. 실제Chrome159헤드리스에서permissionfixture97ms→modelinit126ms/6스타일/촬영/종료성공. 실제폰permission팝업과OS설정변경을증명하지않습니다. 도움말과주소복사를표시하며앱내브라우저/OS정책을우회하지않습니다.
+
+사용자스크린샷은사진AI의API선불크레딧소진으로확인됐습니다. 기존문구대기진단을이결론으로정정합니다. 키재생성/자동충전/유료재시도는없고사진AI잔액확인은사용자가필요합니다. 실시간기능에는API토큰/잔액이필요없습니다.
+
+[권한안내](https://drive.google.com/file/d/1b938-rT3HBH4_iJIA93v1Ko6C7oJIwqj/view) · [새헤드리스증거](https://drive.google.com/file/d/1lqk8qT0gyW75EHeuPDn90pSkePHdJqIc/view)
 
 ## 구성과 실행
 
@@ -12,11 +22,11 @@ Node24에서 LOOKBOM_interactive 디렉터리의 npm ci → npm run check → np
 
 실시간6스타일·기존머리부분정리·정면중심2.5D표현은v6기반이며자연스러운모발/모든회전/기존머리완전제거/실제스마트폰성능은미검증입니다. v7는AI없이사진카드,원선택보존제안과상호확정,희망일/이력/5모질,메모UI분리,시술기록. v8는mobile.html/CSS/QR/manifest와모바일로그인복귀. v9는WebAR/Snap체험사진을서버AI와구분하는안내교정입니다.
 
-## 이번 검증
+## 이전 v9 검증 (참고)
 
 131개검사·구문·빌드통과. 실제Chrome159헤드리스에서토큰없는configuration,실제MediaPipe1.5/Three0.188초기화,합성영상얼굴/자세감지,6스타일렌더,원본토글,720×960동일프레임촬영,트랙종료통과. 실제드라이버/엔진/예시의Git대조SHA를기록했습니다. 보안우회·카메라권한·유료API는없었습니다. 상세는 tools/browser-qa/evidence/headless-v8.json.
 
-운영직접실행에서는모델초기화후연결된데스크톱의camera_missing을확인했고토큰오류는없었습니다. 사용자가보고한휴대폰토큰오류는아직재현되지않았으며정확한문구가필요합니다. 이번문구교정을해당오류해결로표현하지마세요.
+이전v9실행의토큰오류미재현상태는위스크린샷진단으로정정합니다. 새권한우선순서에서연결된데스크톱의camera_missing을모델초기화전에즉시확인했습니다. 실제휴대폰에서설정변경후허용/촬영을재확인해야합니다.
 
 ## 인계와 저장
 
