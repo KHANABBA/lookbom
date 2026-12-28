@@ -26,9 +26,9 @@
 | 헤어 AR | 실제 카메라에서 헤어 모양 변경·움직임 추종 성공 **미검증** |
 | 일반 카메라 | 촬영·전후면·미리보기 반전·비율 보존·스트림 정리 코드 포함. 하드웨어 실측 미검증 |
 | 사진 AI | 분석·참조 합성·텍스트 상담 경로 포함. 가장 최근 기록된 실제 분석 요청은 크레딧 소진 오류 |
-| 공동 소스 저장소 | [KHANABBA/lookbom](https://github.com/KHANABBA/lookbom) **공개 저장소 생성 완료**. 이 문서 갱신 시점에는 최초 소스 push 전 |
+| 공동 소스 저장소 | [KHANABBA/lookbom](https://github.com/KHANABBA/lookbom) **공개 소스 게시 완료**. 외부 작업자는 Fork·브랜치·PR로 참여 가능 |
 | 다른 작업자 인계 | 비밀을 제외한 소스 ZIP **62개 파일·약 7.6 MB 생성 및 검증 완료**. 외부 작업자는 Fork·브랜치·PR로 참여하며 직접 write 권한 초대는 없음 |
-| 클라우드 CI | headless CI 추가 및 최초 실행 예정. 실행 성공·통과 기록은 아직 없음 |
+| 클라우드 CI | 첫 headless CI 성공: 의존성 설치·구문 검사·자동 테스트·앱 빌드·자체 bob 기하 검사. [실행 기록](https://github.com/KHANABBA/lookbom/actions/runs/52248418851) |
 
 **사이트 공개 열람, Snap Staging 활성화, 설정 ready, 실제 헤어 AR 성공은 서로 다른 상태입니다.** 일반 카메라 영상이나 일반 테스트 Lens의 표시만으로 커트 변형 성공을 기록하지 않습니다.
 
@@ -160,7 +160,7 @@ Snap 경로의 계정·그룹·환경 설정 순서는 [Snap 연결 안내](LOOK
 
 ## 6. 여러 작업자가 함께 수정할 때
 
-공동 소스용 **공개 GitHub 저장소 [KHANABBA/lookbom](https://github.com/KHANABBA/lookbom) 생성이 완료**됐습니다. 이 문서 갱신 시점에는 최초 소스 push 전이므로 코드 게시가 완료된 뒤 아래 절차를 사용합니다. 기존 배포 Site는 별도로 유지되며, GitHub 저장소 생성이 Site의 편집·배포 권한을 바꾸지는 않습니다.
+공동 소스용 **공개 GitHub 저장소 [KHANABBA/lookbom](https://github.com/KHANABBA/lookbom) 생성이 완료**됐습니다. 소스 게시를 마쳤으며 아래 절차로 수정안을 보낼 수 있습니다. 기존 배포 Site는 별도로 유지되며, GitHub 저장소 생성이 Site의 편집·배포 권한을 바꾸지는 않습니다.
 
 공개 저장소의 소스는 링크로 열람할 수 있습니다. **외부 작업자는 자신의 GitHub 계정에서 Fork → 작업 브랜치 → Pull Request로 변경을 제안**합니다. 저장소에 직접 push하는 write 권한 초대는 아직 실행하지 않았습니다.
 
@@ -170,7 +170,7 @@ Snap 경로의 계정·그룹·환경 설정 순서는 [Snap 연결 안내](LOOK
 4. PR에 재현 문제, 바뀐 동작, 검사 결과, 남은 실제 장치·Lens 한계를 적습니다. 환경변수는 이름만 적고 실제 값·업로드 사진·개인 상담 기록을 넣지 않습니다.
 5. 소유자가 PR을 검토·병합하고 기존 Site의 정식 배포 흐름으로 반영합니다. 병합한 커밋·배포 ID·URL을 기록합니다.
 
-클라우드 headless CI는 추가 후 최초 실행할 예정입니다. 현재는 CI 성공이나 브라우저 자동 검증 통과를 주장하지 않습니다. CI가 실행돼도 실제 장치 카메라·자체 헤어 Lens 검증 결과와는 구분합니다.
+클라우드 headless CI의 첫 실행이 성공했습니다. 의존성 설치·구문 검사·자동 테스트·앱 빌드·자체 bob 기하 검사가 포함됩니다. [실행 기록](https://github.com/KHANABBA/lookbom/actions/runs/52248418851). 실제 장치 카메라·자체 헤어 Lens·브라우저 화면 검증은 이 결과에 포함되지 않습니다.
 
 ### Site 편집 권한
 
@@ -214,10 +214,10 @@ ZIP은 초기 테스트용 전달 수단이며 GitHub write 권한이나 Site �
 | Snap 자체 헤어 Lens Folder | `LOOKBOM Hair AR` |
 | 해당 Lens Folder ID | `e806783f-409c-4ce0-861e-579873078944` |
 | Demo Group 확인 | SDK로 23개 실제 조회 성공 / Hair Color 포함 / 헤어 모양 변경 Lens 없음 |
-| 공개 소스 저장소 | [KHANABBA/lookbom](https://github.com/KHANABBA/lookbom) / 최초 소스 push 전 |
+| 공개 소스 저장소 | [KHANABBA/lookbom](https://github.com/KHANABBA/lookbom) / 공개 소스 게시 완료 |
 | Site URL | `https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site` |
 | Site 프로젝트 ID | `appgprj_6b319b755f4481919ecbe6244311e6c3` |
 | v4 배포 커밋 | `cc487fbf6d4422b883a849c7210dc6f869e0dafa` |
 | v4 배포 ID | `appgdep_6b31c7f849348191a71d3066a6f0a68e` |
 
-인수자는 실제 배포 소스와 이 커밋이 일치하는지 소유자 권한으로 확인한 뒤 작업 기준점을 정합니다. 이 문서 갱신은 새 빌드·배포, 클라우드 CI 성공, 실제 카메라·Lens 시험을 실행했다는 기록이 아닙니다.
+인수자는 실제 배포 소스와 이 커밋이 일치하는지 소유자 권한으로 확인한 뒤 작업 기준점을 정합니다. 첫 클라우드 CI 성공은 위 실행 링크로 확인했습니다. 기존 Site에 기능을 새로 배포하거나 실제 카메라·Lens 시험을 완료한 기록은 아닙니다.

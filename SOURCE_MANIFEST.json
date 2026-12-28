@@ -45,8 +45,8 @@
     },
     {
       "path": "LOOKBOM_integration_status.json",
-      "bytes": 3100,
-      "sha256": "3517a2e8193f02b3dbaf9cbcccd695677d05d82f572f0708459ec7c2c306127d"
+      "bytes": 3157,
+      "sha256": "45a230ea5b5ac1d42df17b37ed0d8246702ce503db3364950f3833dcddb2e50c"
     },
     {
       "path": "LOOKBOM_interactive/.env.example",
@@ -330,8 +330,8 @@
     },
     {
       "path": "LOOKBOM_개발자_인계.md",
-      "bytes": 23317,
-      "sha256": "2343ef867cbb96942a6c7a992f36184bd5379fe317d0eafca96edcfc80abca7b"
+      "bytes": 23529,
+      "sha256": "77fe09567db9ea931cc340ce4115dceacdd8c13cac4f15ac181a0ac51c54e30f"
     },
     {
       "path": "README.md",

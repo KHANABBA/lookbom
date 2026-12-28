@@ -63,8 +63,8 @@
   "secretsIncluded": false,
   "headless": {
     "automatedSourceChecksConfigured": true,
-    "automatedSourceChecksVerified": false,
-    "verifiedRun": null,
+    "automatedSourceChecksVerified": true,
+    "verifiedRun": "https://github.com/KHANABBA/lookbom/actions/runs/52248418851",
     "customCameraKitLensHeadlessBuildVerified": false,
     "automaticPaidAPICalls": false,
     "cameraAccessInCI": false
