@@ -1,54 +1,75 @@
 {
   "project": "LOOKBOM",
   "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-  "sourceBaseCommit": "cc487fbf6d4422b883a849c7210dc6f869e0dafa",
-  "sourceVersion": "4.0.0",
-  "productRequirement": "Use original LOOKBOM hairstyle designs, not stock wigs or hair-color filters as finished product features.",
-  "enginePreference": "Snap engine if no SDK license cost; no large local software installation on the user's PC.",
-  "snap": {
-    "organizationId": "dd01cf5c-0465-4c3f-bdd4-6dc353817327",
-    "appId": "e441cbf5-8bf8-4b50-afe0-6bb51c52da4c",
-    "staging": "enabled",
-    "production": "version_unset",
-    "demoLensListing": "23 authorized lenses retrieved using official SDK",
-    "hairShapeLensAvailable": false,
-    "ownedLensFolderName": "LOOKBOM Hair AR",
-    "ownedLensFolderId": "e806783f-409c-4ce0-861e-579873078944",
-    "localTrustedOrigins": [
-      "http://localhost:4173",
-      "http://localhost:4174"
+  "sourceVersion": "5.0.0",
+  "sourceBaseCommit": "b2fe533cfd3ef88d913aaac9a4b21e4c5ffda16d",
+  "deployment": {
+    "status": "succeeded",
+    "version": 5,
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_4e56780f82808191aa1af266b948be6d",
+    "deploymentId": "appgdep_6b321d3f07648191b2db833762ee8a3a",
+    "audience": "public"
+  },
+  "productRequirement": "Original LOOKBOM hairstyles; no local Lens Studio installation.",
+  "browserAR": {
+    "provider": "lookbom-web-ar",
+    "tracker": "MediaPipe Tasks Vision 1.5.0",
+    "renderer": "Three.js 0.188.0",
+    "requiresAPIKey": false,
+    "styles": [
+      "bob"
     ],
-    "lensStudioInstalled": false,
-    "stockLensPublished": false,
-    "largeLocalInstallationAllowed": false
+    "experimental": true,
+    "existingHairRemovalImplemented": false,
+    "photorealisticQualityVerified": false,
+    "liveCameraFramesSentToServer": false
   },
   "originalHairAsset": {
     "styleId": "bob",
-    "styleName": "슬릭 보브",
-    "path": "LOOKBOM_lens_authoring/lookbom_bob.obj",
-    "status": "geometry_validated_proof_of_concept",
-    "cameraTrackingVerified": false,
-    "photorealisticQualityVerified": false,
-    "existingHairRemovalImplemented": false,
+    "vertices": 2434,
+    "triangles": 4864,
+    "modelVersion": 2,
     "otherStylesMappedToThisMesh": false
   },
   "verification": {
-    "lastReportedAutomatedTestsPassed": 44,
-    "appSourceChangedDuringAccountSetup": false,
-    "actualCustomHairLensCompiled": false,
-    "actualCustomHairLensApplied": false,
-    "cameraHeadTrackingVerified": false,
-    "publicRealTimeHairReady": false,
-    "openaiPaidCallLastStatus": "api_billing_required"
+    "automatedTestsPassed": 73,
+    "syntaxCheckPassed": true,
+    "buildPassed": true,
+    "actualSDKVideoWithSyntheticInputPassed": true,
+    "sameFrameCapturePassed": true,
+    "captureRatio": [
+      720,
+      960
+    ],
+    "sourceStreamEndedBeforeReturn": true,
+    "phoneFrontCameraVerified": false,
+    "userFaceHeadTrackingVerified": false,
+    "mobilePerformanceMeasured": false,
+    "openaiPaidCallLastStatus": "api_billing_required",
+    "paidCallsMadeThisRelease": 0
+  },
+  "snap": {
+    "legacyOptInOnly": true,
+    "cloudLensStudioInstalledTemporarily": true,
+    "userPCInstallation": false,
+    "cloudExportFailedBecause": "No Graphics Card is detected; runtime system requirement failed",
+    "customLensPublished": false,
+    "diagnosticRun": "https://github.com/KHANABBA/lookbom/actions/runs/52252326283"
+  },
+  "storage": {
+    "photos": "browser IndexedDB, up to 4 records",
+    "cards": "browser localStorage",
+    "crossDeviceSync": false,
+    "externalSalonMessaging": false
   },
   "nextRequiredWork": [
-    "Provide an authorized Lens Studio workstation or remote desktop with sufficient capacity.",
-    "Refine and fit the original bob mesh; implement occlusion and evaluate existing-hair handling.",
-    "Compile and publish an owned web-compatible Lens into the owned Lens Folder and Lens Group.",
-    "Map only verified original styles to actual Lens IDs.",
-    "Verify live camera tracking, capture and cleanup on real devices.",
-    "Complete Snap Production review and configure approved production settings before public operation."
+    "Test real smartphone front camera, permissions, tracking, capture, reload and cleanup.",
+    "Improve original hair material and fit; validate yaw, pitch, lighting, glasses and device performance.",
+    "Implement and evaluate existing-hair removal / background reconstruction if required.",
+    "Author and validate the remaining five styles separately.",
+    "Recheck separate paid photo AI after API credits are available."
   ],
+  "secretsIncluded": false,
   "collaboration": {
     "sourceHandoffAvailable": true,
     "repository": "https://github.com/KHANABBA/lookbom",
@@ -60,11 +81,10 @@
     "sameWorkspaceSiteEditorSupported": true,
     "githubAutomaticallyDeploysProduction": false
   },
-  "secretsIncluded": false,
   "headless": {
     "automatedSourceChecksConfigured": true,
-    "automatedSourceChecksVerified": true,
-    "verifiedRun": "https://github.com/KHANABBA/lookbom/actions/runs/52248418851",
+    "automatedSourceChecksVerified": false,
+    "verifiedRun": null,
     "customCameraKitLensHeadlessBuildVerified": false,
     "automaticPaidAPICalls": false,
     "cameraAccessInCI": false

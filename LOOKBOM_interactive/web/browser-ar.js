@@ -1,0 +1,478 @@
+const COPY = {
+  setup_required:'실시간 헤어 체험을 준비 중이에요.',
+  style_unavailable:'이 스타일의 실시간 체험은 아직 준비 중이에요. 슬릭 보브를 선택해 주세요.',
+  cancelled:'카메라 작업이 중단됐어요.',
+  busy:'진행 중인 카메라 작업이 끝난 뒤 다시 눌러 주세요.',
+  camera_permission:'카메라 권한이 허용되지 않았어요. 브라우저의 사이트 설정에서 카메라를 허용해 주세요.',
+  camera_missing:'사용할 수 있는 카메라를 찾지 못했어요. 카메라가 연결된 기기에서 열어 주세요.',
+  camera_busy:'카메라를 시작하지 못했어요. 다른 앱에서 카메라를 사용 중인지 확인해 주세요.',
+  camera_unavailable:'선택한 카메라를 사용할 수 없어요. 다른 카메라로 다시 시도해 주세요.',
+  camera_ended:'카메라 연결이 끝났어요. 다시 켤 수 있어요.',
+  camera_frame:'카메라 영상을 읽지 못했어요. 카메라를 다시 켜 주세요.',
+  ar_unsupported:'이 기기에서 실시간 헤어 체험을 실행하지 못했어요. 최신 브라우저에서 열거나 사진 AI 체험을 이용해 주세요.',
+  ar_network:'헤어 체험 파일을 불러오지 못했어요. 연결 상태를 확인한 뒤 다시 켜 주세요.',
+  face_required:'얼굴과 머리 전체가 화면에서 확인될 때 촬영해 주세요.',
+  fit_rejected:'머리 위치를 맞추지 못했어요. 정면을 보고 얼굴 전체가 보이도록 맞춰 주세요.',
+  capture_unavailable:'헤어스타일이 얼굴에 적용된 상태에서 촬영해 주세요.',
+  capture_failed:'AR 사진을 저장하지 못했어요. 체험 화면을 확인한 뒤 다시 촬영해 주세요.',
+  alignment_invalid:'크기와 높이는 표시된 조절 범위 안의 숫자로 선택해 주세요.',
+};
+
+// Manual placement controls, not a biometric measurement or inferred head size.
+const DEFAULT_ALIGNMENT = Object.freeze({ scale:1.08, lift:1.4 });
+
+export class BrowserARError extends Error {
+  constructor(code) {
+    super(COPY[code] || COPY.ar_unsupported);
+    this.name = 'BrowserARError';
+    this.code = code;
+  }
+}
+
+function safeError(reason, fallback = 'ar_unsupported') {
+  if (reason instanceof BrowserARError) return reason;
+  const name = reason?.name;
+  if (['NotAllowedError','PermissionDeniedError','SecurityError'].includes(name)) return new BrowserARError('camera_permission');
+  if (['NotFoundError','DevicesNotFoundError'].includes(name)) return new BrowserARError('camera_missing');
+  if (['NotReadableError','TrackStartError'].includes(name)) return new BrowserARError('camera_busy');
+  if (name === 'OverconstrainedError') return new BrowserARError('camera_unavailable');
+  if (name === 'AbortError') return new BrowserARError('cancelled');
+  if (reason?.code === 'initialization_cancelled') return new BrowserARError('cancelled');
+  if (['asset_origin_rejected','external_material_asset_rejected'].includes(reason?.code)) return new BrowserARError('setup_required');
+  if (reason?.code === 'mesh_unavailable' || name === 'TypeError') return new BrowserARError('ar_network');
+  return new BrowserARError(fallback);
+}
+
+function assetURL(value, extension) {
+  if (typeof value !== 'string' || value.length > 1200 || /[\r\n\u0000]/.test(value)) throw new BrowserARError('setup_required');
+  const base = globalThis.location?.href || 'https://lookbom.invalid/';
+  let url;
+  try { url = new URL(value, base); } catch { throw new BrowserARError('setup_required'); }
+  if (url.origin !== new URL(base).origin || url.search || url.hash ||
+      url.pathname !== '/assets/hair/lookbom_bob.' + extension) throw new BrowserARError('setup_required');
+  return value;
+}
+
+function configuredStyle(config, styleId) {
+  if (config?.provider !== 'lookbom-web-ar' || config.ready === false || !Array.isArray(config.styles)) throw new BrowserARError('setup_required');
+  if (styleId !== 'bob') throw new BrowserARError('style_unavailable');
+  const entry = config.styles.find(item => item?.styleId === 'bob');
+  if (!entry) throw new BrowserARError('style_unavailable');
+  return { styleId: 'bob', modelUrl: assetURL(entry.modelUrl, 'obj'), materialUrl: assetURL(entry.materialUrl, 'mtl') };
+}
+
+function defaultVideo() {
+  const video = document.createElement('video');
+  video.setAttribute('aria-hidden', 'true');
+  video.setAttribute('playsinline', '');
+  video.tabIndex = -1;
+  Object.assign(video.style, { position:'fixed', left:'-10000px', top:'0', width:'1px', height:'1px', opacity:'0', pointerEvents:'none' });
+  document.body.append(video);
+  return video;
+}
+
+function stopTracks(stream) {
+  for (const track of stream?.getTracks?.() || []) { try { track.stop(); } catch {} }
+}
+
+async function disposeEngine(engine) { try { await engine?.dispose(); } catch {} }
+
+function frameSize(video) {
+  const width = Number(video?.videoWidth) || 0, height = Number(video?.videoHeight) || 0;
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1 ||
+      width > 8192 || height > 8192 || width * height > 16_777_216) return { width:0, height:0 };
+  return { width, height };
+}
+
+function photoSize(width, height) {
+  const ratio = Math.min(1, 1536 / Math.max(width, height));
+  return { width: Math.max(1, Math.round(width * ratio)), height: Math.max(1, Math.round(height * ratio)) };
+}
+
+/** Lazy, on-device bob preview. Creating a driver requests no camera or model. */
+export function createBrowserARDriver(options = {}) {
+  const importEngine = options.importEngine || (() => import('./browser-hair/engine.mjs'));
+  const getUserMedia = options.getUserMedia || (constraints => {
+    if (!globalThis.navigator?.mediaDevices?.getUserMedia) throw new BrowserARError('ar_unsupported');
+    return navigator.mediaDevices.getUserMedia(constraints);
+  });
+  const createVideo = options.createVideo || defaultVideo;
+  const createCanvas = options.createCanvas || (() => document.createElement('canvas'));
+  const requestFrame = options.requestFrame || (callback => requestAnimationFrame(callback));
+  const cancelFrame = options.cancelFrame || (id => cancelAnimationFrame(id));
+  const now = options.now || (() => performance.now());
+  const onState = typeof options.onState === 'function' ? options.onState : () => {};
+  const intervalMs = Number.isFinite(options.intervalMs) ? Math.max(0, options.intervalMs) : 50;
+  let current = null, epoch = 0, disposed = false;
+  const pendingCleanups = new Set();
+  let state = {
+    status:'idle', activeLens:false, styleId:null, facing:'user', width:0, height:0,
+    errorCode:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', showHair:true,
+    alignmentScale:DEFAULT_ALIGNMENT.scale, alignmentLift:DEFAULT_ALIGNMENT.lift,
+  };
+
+  function getState() { return { ...state }; }
+  function publish(patch) {
+    if (!Object.keys(patch).some(key => state[key] !== patch[key])) return;
+    state = { ...state, ...patch };
+    try { onState(getState()); } catch {}
+  }
+  function owns(resource) { return !disposed && current === resource && resource.ticket === epoch && !resource.closed; }
+  function guard(resource) { if (!owns(resource)) throw new BrowserARError('cancelled'); }
+  function liveStream(resource) { return resource.stream?.getVideoTracks?.().some(track => track.readyState !== 'ended') === true; }
+  function running(resource) { return owns(resource) && resource.engine && resource.video && liveStream(resource); }
+  function timestamp(resource) {
+    const next = Number(now());
+    resource.lastTimestamp = Math.max(resource.lastTimestamp + 1, Number.isFinite(next) ? next : 0);
+    return resource.lastTimestamp;
+  }
+
+  function cleanup(resource) {
+    if (!resource) return Promise.all([...pendingCleanups]).then(() => {});
+    if (resource.cleanupPromise) return resource.cleanupPromise;
+    resource.closed = true;
+    resource.controller.abort();
+    if (resource.frame !== null) { cancelFrame(resource.frame); resource.frame = null; }
+    resource.cleanups.splice(0).forEach(remove => { try { remove(); } catch {} });
+    resource.waiters.forEach(cancel => cancel()); resource.waiters.clear();
+    // Hardware is released synchronously, before awaiting model/renderer teardown.
+    stopTracks(resource.stream); resource.stream = null;
+    if (resource.video) {
+      try { resource.video.pause(); } catch {}
+      resource.video.srcObject = null;
+      resource.video.remove?.();
+      resource.video = null;
+    }
+    for (const canvas of [resource.frameCanvas, resource.overlayCanvas]) {
+      if (canvas) { canvas.width = 0; canvas.height = 0; }
+    }
+    if (resource.mirrorApplied && resource.canvas?.style) {
+      resource.canvas.style.transform = resource.previousTransform;
+      resource.canvas.style.transformOrigin = resource.previousTransformOrigin;
+    }
+    const engine = resource.engine;
+    resource.engine = null; resource.config = null; resource.lastStats = null; resource.lastSize = null;
+    resource.cleanupPromise = disposeEngine(engine);
+    pendingCleanups.add(resource.cleanupPromise);
+    void resource.cleanupPromise.then(() => pendingCleanups.delete(resource.cleanupPromise));
+    return resource.cleanupPromise;
+  }
+
+  function fail(resource, code) {
+    if (!owns(resource)) return;
+    ++epoch; current = null;
+    publish({ status:'error', activeLens:false, styleId:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:code });
+    void cleanup(resource);
+  }
+
+  function listen(resource, target, type, handler) {
+    target?.addEventListener?.(type, handler);
+    resource.cleanups.push(() => target?.removeEventListener?.(type, handler));
+  }
+
+  async function readyVideo(resource) {
+    const video = resource.video;
+    if (frameSize(video).width && video.readyState >= 2) return;
+    await new Promise((resolve, reject) => {
+      let finished = false;
+      const finish = error => {
+        if (finished) return;
+        finished = true; clearTimeout(timeout);
+        video.removeEventListener('loadedmetadata', check);
+        video.removeEventListener('canplay', check);
+        video.removeEventListener('error', bad);
+        resource.waiters.delete(cancel);
+        error ? reject(error) : resolve();
+      };
+      const check = () => {
+        if (!owns(resource)) return finish(new BrowserARError('cancelled'));
+        if (frameSize(video).width && video.readyState >= 2) finish();
+      };
+      const bad = () => finish(new BrowserARError('camera_frame'));
+      const cancel = () => finish(new BrowserARError('cancelled'));
+      const timeout = setTimeout(bad, 12000);
+      resource.waiters.add(cancel);
+      video.addEventListener('loadedmetadata', check); video.addEventListener('canplay', check); video.addEventListener('error', bad);
+      check();
+    });
+  }
+
+  function tracking(resource, stats) {
+    const faces = Number.isInteger(stats?.faces) && stats.faces > 0 ? stats.faces : 0;
+    const faceDetected = faces > 0;
+    const poseValid = faces === 1 && stats?.state === 'tracked';
+    const trackingStatus = !faceDetected ? 'no_face' : poseValid ? 'tracked' : 'fit_rejected';
+    const activeLens = poseValid && stats?.rendered === true && resource.showHair;
+    // Only categorical tracking state is exposed; no landmarks, pose, or face images.
+    resource.lastStats = { faceDetected, poseValid, activeLens, trackingStatus };
+    const recovered = activeLens && ['face_required','fit_rejected','capture_unavailable'].includes(state.errorCode);
+    publish({ ...resource.lastStats, showHair:resource.showHair, ...(recovered ? { errorCode:null } : {}) });
+    return resource.lastStats;
+  }
+
+  function compose(resource, source, size) {
+    if (resource.canvas.width !== size.width) resource.canvas.width = size.width;
+    if (resource.canvas.height !== size.height) resource.canvas.height = size.height;
+    const drawing = resource.canvas.getContext('2d', { alpha:false });
+    if (!drawing) throw new BrowserARError('ar_unsupported');
+    drawing.drawImage(source, 0, 0, size.width, size.height);
+    drawing.drawImage(resource.overlayCanvas, 0, 0, size.width, size.height);
+  }
+
+  function process(resource, source, size) {
+    guard(resource);
+    const stats = resource.engine.process(source, {
+      width:size.width, height:size.height, timestamp:timestamp(resource),
+      showHair:resource.showHair, occlusion:true,
+      scale:resource.alignment.scale, lift:resource.alignment.lift,
+    });
+    if (resource.overlayCanvas.width !== size.width || resource.overlayCanvas.height !== size.height) throw new BrowserARError('camera_frame');
+    // The reusable engine emits transparent 3D pixels. Compose the original in a
+    // separate 2D target; never ask one canvas to own both WebGL and 2D contexts.
+    compose(resource, source, size);
+    if (source !== resource.frameCanvas) {
+      resource.frameCanvas.width = size.width; resource.frameCanvas.height = size.height;
+      const drawing = resource.frameCanvas.getContext('2d', { alpha:false });
+      if (!drawing) throw new BrowserARError('camera_frame');
+      drawing.drawImage(source, 0, 0, size.width, size.height);
+    }
+    resource.lastSize = size;
+    return tracking(resource, stats);
+  }
+
+  function processVideo(resource, size) {
+    const snapshot = resource.frameCanvas;
+    if (snapshot.width !== size.width) snapshot.width = size.width;
+    if (snapshot.height !== size.height) snapshot.height = size.height;
+    const drawing = snapshot.getContext('2d', { alpha:false });
+    if (!drawing) throw new BrowserARError('camera_frame');
+    drawing.drawImage(resource.video, 0, 0, size.width, size.height);
+    return process(resource, snapshot, size);
+  }
+
+  function loop(resource) {
+    const tick = () => {
+      resource.frame = null;
+      if (!owns(resource) || resource.capturing) return;
+      if (!liveStream(resource)) return fail(resource, 'camera_ended');
+      const size = frameSize(resource.video);
+      if (!size.width || resource.video.readyState < 2) return fail(resource, 'camera_frame');
+      const time = now();
+      if (time - resource.lastProcessedAt >= intervalMs) {
+        try {
+          processVideo(resource, size);
+          resource.lastProcessedAt = time;
+          publish({ width:size.width, height:size.height });
+        } catch (_) { fail(resource, 'camera_frame'); return; }
+      }
+      if (owns(resource)) resource.frame = requestFrame(tick);
+    };
+    if (owns(resource) && !resource.capturing && resource.frame === null) resource.frame = requestFrame(tick);
+  }
+
+  async function start({ config, canvas, styleId, facing = 'user' } = {}) {
+    if (disposed) throw new BrowserARError('cancelled');
+    let entry;
+    try { entry = configuredStyle(config, styleId); }
+    catch (reason) {
+      const stopping = stop(), failureEpoch = epoch;
+      await stopping;
+      const error = safeError(reason, 'setup_required');
+      if (!disposed && epoch === failureEpoch) publish({ status:'error', errorCode:error.code });
+      throw error;
+    }
+    if (!canvas) throw new BrowserARError('ar_unsupported');
+    const previous = current;
+    const resource = {
+      ticket:++epoch, canvas, config, engine:null, stream:null, video:null,
+      controller:new AbortController(), cleanups:[], waiters:new Set(), cleanupPromise:null,
+      frame:null, closed:false, capturing:false, busy:true, showHair:true, lastStats:null,
+      lastTimestamp:-1, lastProcessedAt:-Infinity, mirrorApplied:false,
+      overlayCanvas:null, frameCanvas:null, lastSize:null,
+      alignment:{ ...DEFAULT_ALIGNMENT },
+      facing:facing === 'environment' ? 'environment' : 'user', styleId:'bob',
+    };
+    current = resource;
+    publish({ status:'starting', activeLens:false, styleId:'bob', facing:resource.facing, width:0, height:0,
+      faceDetected:false, poseValid:false, trackingStatus:'loading', errorCode:null, showHair:true,
+      alignmentScale:DEFAULT_ALIGNMENT.scale, alignmentLift:DEFAULT_ALIGNMENT.lift });
+    listen(resource, globalThis.document, 'visibilitychange', () => { if (globalThis.document?.visibilityState === 'hidden') void stop(); });
+    listen(resource, globalThis.window, 'pagehide', () => { void stop(); });
+    if (globalThis.document?.visibilityState === 'hidden') void stop();
+    await cleanup(previous);
+    await cleanup(null);
+    try {
+      guard(resource);
+      const module = await importEngine(); guard(resource);
+      if (typeof module.createBrowserHairEngine !== 'function') throw new BrowserARError('ar_unsupported');
+      resource.overlayCanvas = createCanvas(); resource.frameCanvas = createCanvas();
+      if (!canvas.getContext('2d', { alpha:false })) throw new BrowserARError('ar_unsupported');
+      const engine = await module.createBrowserHairEngine({
+        canvas:resource.overlayCanvas, signal:resource.controller.signal, modelUrl:entry.modelUrl, materialUrl:entry.materialUrl,
+      });
+      if (!owns(resource)) { await disposeEngine(engine); throw new BrowserARError('cancelled'); }
+      resource.engine = engine;
+      await engine.setMode('VIDEO'); guard(resource);
+      const stream = await getUserMedia({ audio:false, video:{ facingMode:{ ideal:resource.facing }, width:{ ideal:1280 }, height:{ ideal:960 } } });
+      if (!owns(resource)) { stopTracks(stream); throw new BrowserARError('cancelled'); }
+      resource.stream = stream;
+      const track = stream.getVideoTracks()[0];
+      if (!track) throw new BrowserARError('camera_missing');
+      const actualFacing = track.getSettings?.().facingMode;
+      if (actualFacing === 'user' || actualFacing === 'environment') resource.facing = actualFacing;
+      listen(resource, track, 'ended', () => fail(resource, 'camera_ended'));
+      const video = createVideo(); resource.video = video;
+      video.muted = true; video.playsInline = true; video.srcObject = stream;
+      await video.play(); guard(resource);
+      await readyVideo(resource); guard(resource);
+      if (canvas.style) {
+        resource.previousTransform = canvas.style.transform || '';
+        resource.previousTransformOrigin = canvas.style.transformOrigin || '';
+        resource.mirrorApplied = true;
+        canvas.style.transform = resource.facing === 'user' ? 'scaleX(-1)' : '';
+        canvas.style.transformOrigin = 'center';
+      }
+      const size = frameSize(video);
+      processVideo(resource, size);
+      guard(resource);
+      resource.busy = false;
+      publish({ status:'playing', styleId:'bob', facing:resource.facing, width:size.width, height:size.height, errorCode:null });
+      loop(resource);
+      return getState();
+    } catch (reason) {
+      const error = safeError(reason, 'ar_unsupported');
+      if (owns(resource)) {
+        current = null; ++epoch;
+        publish({ status:'error', activeLens:false, styleId:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:error.code });
+      }
+      await cleanup(resource);
+      throw error;
+    }
+  }
+
+  async function applyStyle(styleId) {
+    if (styleId !== 'bob') throw new BrowserARError('style_unavailable');
+    const resource = current;
+    if (!resource || !running(resource) || resource.busy || resource.capturing) throw new BrowserARError('capture_unavailable');
+    configuredStyle(resource.config, styleId);
+    resource.styleId = styleId;
+    publish({ styleId, errorCode:null });
+    return getState();
+  }
+
+  function setShowHair(show) {
+    const resource = current;
+    if (!resource || !running(resource) || resource.busy || resource.capturing) throw new BrowserARError('busy');
+    resource.showHair = show !== false;
+    try {
+      const stats = resource.engine.redraw({ showHair:resource.showHair, occlusion:true,
+        scale:resource.alignment.scale, lift:resource.alignment.lift });
+      if (resource.lastSize) compose(resource, resource.frameCanvas, resource.lastSize);
+      tracking(resource, stats);
+      publish({ showHair:resource.showHair, errorCode:null });
+    } catch (_) {
+      fail(resource, 'camera_frame');
+      throw new BrowserARError('camera_frame');
+    }
+    return getState();
+  }
+
+  function setAlignment(value) {
+    const resource = current;
+    if (!resource || !running(resource) || resource.busy || resource.capturing) throw new BrowserARError('busy');
+    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new BrowserARError('alignment_invalid');
+    const keys = Object.keys(value);
+    if (!keys.length || keys.some(key => key !== 'scale' && key !== 'lift')) throw new BrowserARError('alignment_invalid');
+    const ownsScale = Object.prototype.hasOwnProperty.call(value, 'scale');
+    const ownsLift = Object.prototype.hasOwnProperty.call(value, 'lift');
+    const scale = ownsScale ? value.scale : resource.alignment.scale;
+    const lift = ownsLift ? value.lift : resource.alignment.lift;
+    // Validate the complete proposed update before touching state or the engine.
+    if (typeof scale !== 'number' || !Number.isFinite(scale) || scale < .65 || scale > 1.45 ||
+        typeof lift !== 'number' || !Number.isFinite(lift) || lift < -3 || lift > 5) {
+      throw new BrowserARError('alignment_invalid');
+    }
+    try {
+      const stats = resource.engine.redraw({ showHair:resource.showHair, occlusion:true, scale, lift });
+      if (resource.lastSize) compose(resource, resource.frameCanvas, resource.lastSize);
+      resource.alignment = { scale, lift };
+      tracking(resource, stats);
+      publish({ alignmentScale:scale, alignmentLift:lift });
+    } catch (_) {
+      fail(resource, 'camera_frame');
+      throw new BrowserARError('camera_frame');
+    }
+    return getState();
+  }
+
+  function jpeg(canvas) {
+    return new Promise((resolve, reject) => {
+      try { canvas.toBlob(blob => blob?.size ? resolve(blob) : reject(new BrowserARError('capture_failed')), 'image/jpeg', .92); }
+      catch (_) { reject(new BrowserARError('capture_failed')); }
+    });
+  }
+
+  async function capture() {
+    const resource = current;
+    if (!resource || !running(resource) || resource.busy || resource.capturing || !resource.showHair || !state.activeLens || !state.poseValid || !state.faceDetected) {
+      throw new BrowserARError('capture_unavailable');
+    }
+    resource.capturing = true;
+    if (resource.frame !== null) { cancelFrame(resource.frame); resource.frame = null; }
+    publish({ status:'capturing', errorCode:null });
+    const sourceCanvas = createCanvas(), resultCanvas = createCanvas();
+    try {
+      guard(resource);
+      const actual = frameSize(resource.video);
+      if (!actual.width || resource.video.readyState < 2) throw new BrowserARError('camera_frame');
+      const size = photoSize(actual.width, actual.height);
+      sourceCanvas.width = size.width; sourceCanvas.height = size.height;
+      resultCanvas.width = size.width; resultCanvas.height = size.height;
+      const sourceDrawing = sourceCanvas.getContext('2d', { alpha:false });
+      const resultDrawing = resultCanvas.getContext('2d', { alpha:false });
+      if (!sourceDrawing || !resultDrawing) throw new BrowserARError('capture_failed');
+      // Freeze one whole, unmirrored frame. Run tracking and render on that exact
+      // snapshot, then copy the rendered pixels before either asynchronous JPEG.
+      sourceDrawing.drawImage(resource.video, 0, 0, size.width, size.height);
+      const check = process(resource, sourceCanvas, size);
+      if (!check.faceDetected) throw new BrowserARError('face_required');
+      if (!check.poseValid) throw new BrowserARError('fit_rejected');
+      if (!check.activeLens || resource.canvas.width !== size.width || resource.canvas.height !== size.height) throw new BrowserARError('capture_unavailable');
+      resultDrawing.drawImage(resource.canvas, 0, 0, size.width, size.height);
+      const [sourceBlob, resultBlob] = await Promise.all([jpeg(sourceCanvas), jpeg(resultCanvas)]);
+      guard(resource);
+      if (!running(resource)) throw new BrowserARError('camera_ended');
+      const createdAt = Date.now();
+      const payload = {
+        sourceFile:new File([sourceBlob], 'lookbom-source-' + createdAt + '.jpg', { type:'image/jpeg' }),
+        resultFile:new File([resultBlob], 'lookbom-webar-' + createdAt + '.jpg', { type:'image/jpeg' }),
+        styleId:'bob', provider:'lookbom-web-ar', model:'LOOKBOM WebAR',
+      };
+      const stopping = stop(), captureEpoch = epoch;
+      await stopping;
+      if (disposed || epoch !== captureEpoch) throw new BrowserARError('cancelled');
+      return payload;
+    } catch (reason) {
+      const error = safeError(reason, 'capture_failed');
+      if (owns(resource)) {
+        resource.capturing = false;
+        publish({ status:'playing', errorCode:error.code });
+        loop(resource);
+      }
+      throw error;
+    } finally {
+      sourceCanvas.width = 0; sourceCanvas.height = 0;
+      resultCanvas.width = 0; resultCanvas.height = 0;
+    }
+  }
+
+  function stop() {
+    ++epoch;
+    const resource = current; current = null;
+    publish({ status:'stopped', activeLens:false, styleId:null, width:0, height:0,
+      faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:null });
+    return cleanup(resource);
+  }
+  function dispose() { if (disposed) return cleanup(null); disposed = true; return stop(); }
+  return { start, applyStyle, capture, stop, dispose, getState, setShowHair, setAlignment };
+}

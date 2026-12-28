@@ -1,50 +1,31 @@
-# LOOKBOM · 룩봄
+# LOOKBOM · 룩봄 v5
 
-고객이 방문 전에 원하는 헤어스타일을 준비하고 미용실과 상담하는 앱·플랫폼의 공동 개발 소스입니다.
+고객이 미용실 방문 전에 원하는 헤어스타일을 준비하고 상담하는 앱·플랫폼의 공동 개발 소스입니다.
 
-**현재 실시간 헤어 AR은 개발 중입니다.** Snap Camera Kit 연결 코드와 자체 슬릭 보브 모델 초안을 포함하지만, 실제 헤어 Lens 빌드·발행·얼굴 추종·사실적 품질은 아직 검증하지 않았습니다. 기본 가발이나 염색 효과를 완성 기능으로 제공하지 않습니다.
+**v5 배포 완료:** [앱 열기](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site). 무설치 브라우저 얼굴 추적에 자체 bob 1종을 연결했습니다. 현재는 실험적인 3D 겹쳐보기이며 실사 모발·기존 긴머리 제거·나머지 스타일은 미완입니다. 스마트폰 전면 카메라 실사용 품질 검증이 필요합니다.
 
-- [현재 앱 열기](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site)
-- [외부 작업자 수정 방법](CONTRIBUTING.md)
-- [현재 기능·검증 상태](LOOKBOM_integration_status.json)
-- [자체 슬릭 보브 모델·생성 코드](LOOKBOM_lens_authoring/README.md)
-- [상세 인계 문서](LOOKBOM_개발자_인계.md)
+- [개발자 인계·기기 테스트](LOOKBOM_개발자_인계.md)
+- [Telegram 전달문](TELEGRAM_HANDOFF.md)
+- [검증 기록](LOOKBOM_interactive/VALIDATION.md)
+- [현재 상태 JSON](LOOKBOM_integration_status.json)
+- [공동 수정 방법](CONTRIBUTING.md)
+- [자체 bob 생성 코드](LOOKBOM_lens_authoring/README.md)
+- [실제 SDK를 사용하는 로컬 검증 영상](tools/browser-qa/README.md)
 
-## 시작하기
+## 실행
 
-Node.js 24와 npm으로 실행합니다.
+Node.js 24 환경에서 LOOKBOM_interactive 폴더로 이동하여 npm ci → npm run check → npm test → npm run build → npm start 순서로 실행합니다. 로컬 주소는 http://localhost:4173 입니다. 스마트폰은 운영 HTTPS 링크를 Safari/Chrome에서 여세요. 기본 실시간 체험에는 API 키가 필요하지 않습니다.
 
-```text
-cd LOOKBOM_interactive
-npm ci
-npm run check
-npm test
-npm run build
-npm start
-```
+MediaPipe Tasks Vision 1.5.0과 Three.js 0.188.0을 사용합니다. 실제 카메라 프레임·얼굴 좌표는 기기에서 처리합니다. 최초 실행 시 고정 버전 CDN 런타임·모델을 다운로드합니다. 원본/헤어 비교·크기/높이 조절·동일 프레임 촬영·브라우저 사진 기록·상담 카드 연결을 구현했습니다. 자세한 범위는 앱 README를 참고하세요.
 
-로컬 주소는 http://localhost:4173 입니다. 소스는 LOOKBOM_interactive/ 아래에 있습니다. .env.example을 참고해 본인의 .env.local을 로컬에서 준비합니다. 저장소에 실제 API 키·앱 토큰·사용자 사진·계정 자격증명을 올리지 않습니다.
+## 공동 수정
 
-## 외부 작업자와 공동 수정
+외부 작업자는 Fork → 작업 브랜치 → Pull Request로 변경을 제안합니다. 공개 소스 링크가 운영 사이트 편집·배포 권한을 부여하지 않습니다. 직접 write 권한은 초대하지 않았습니다. 소유자가 검토·병합하고 기존 Sites 절차로 배포합니다. GitHub main 푸시는 운영 자동 배포가 아닙니다.
 
-GitHub에 로그인하고 Fork → 작업 브랜치 → 수정 → Pull Request 순서로 제안할 수 있습니다. 직접 write 권한 초대는 별도이며, 공개 링크 자체가 운영 사이트 편집·배포 권한을 주지는 않습니다. 담당자가 검토·병합한 변경을 기존 Sites 배포 절차로 반영합니다.
+GitHub Actions는 구문 검사·자동 테스트·빌드·bob 기하 검사·기존 Lens 플러그인 mock을 실행하며 유료 API·카메라는 사용하지 않습니다. v5 로컬 검사 73개 통과와 실제 SDK의 합성 영상 통합 시험은 실제 스마트폰 검증과 구분합니다.
 
-## 헤드리스 검사
+## 이전 Snap 작업
 
-GitHub Actions의 표준 Ubuntu 러너에서 설치·구문 검사·자동 테스트·앱 빌드·자체 bob 모델의 기하 검사를 실행합니다. 유료 AI 호출이나 카메라 권한은 요청하지 않습니다. 이 검사는 실제 얼굴에서 헤어가 바뀌거나 추종하는지 확인하는 시험을 대신하지 않습니다.
+기본 경로는 브라우저 엔진입니다. 기존 Snap 드라이버와 제작 소스는 보존했지만 자체 Lens는 발행되지 않았습니다. 임시 GitHub Windows에서 Lens Studio 설치·도움말은 성공했고 실제 내보내기는 GPU 부재로 실패했습니다. 사용자 PC에는 설치하지 않았습니다. [진단 기록](HEADLESS.md)
 
-[헤드리스 처리 범위와 남은 조건](HEADLESS.md)을 확인하세요.
-
-## 남은 핵심 작업
-
-1. 기존 룩봄 스타일 카드에 맞는 자체 헤어 모델·재질·얼굴 맞춤을 완성합니다.
-2. 가림 처리와 기존 머리 처리 방법을 구현·검증합니다.
-3. Camera Kit Web 호환 Lens를 제작·발행하고 실제 Lens ID만 매핑합니다.
-4. 실기기에서 움직임 추종·캡처·카메라 종료를 검증합니다.
-5. Snap Production 심사와 승인된 운영 설정을 마칩니다.
-
-Lens Studio는 현재 사용자 PC에 설치하지 않았습니다. 별도 제작 환경이 필요합니다. Snap Easy Lens CLI는 공식 문서상 Camera Kit Web 미지원으로 표시돼 현재 앱의 대체 빌드 경로로 확정하지 않았습니다. 기존 사진 AI의 마지막 실제 요청은 API 크레딧 소진으로 실패했으며, 키를 넣었다는 이유만으로 생성 성공을 보장하지 않습니다.
-
-## 기준 소스
-
-배포 v4 기반 커밋: cc487fbf6d4422b883a849c7210dc6f869e0dafa. 이 GitHub 저장소는 외부 공동 작업용 소스이며 기존 Sites 저장소·운영 환경과 별개입니다. 모델·SDK 의존성의 라이선스 고지는 각 파일에 보존합니다.
+별도 OpenAI 사진 분석·합성·상담은 API 크레딧 소진 이후 성공 미검증입니다. 키·토큰·.env.local·개인 사진은 저장소·Telegram에 공유하지 마세요. 이 저장소는 배포 Site 소스 b2fe533cfd3ef88d913aaac9a4b21e4c5ffda16d를 바탕으로 하며 운영 자격증명은 포함하지 않습니다.

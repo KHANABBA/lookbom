@@ -156,6 +156,20 @@ function snapConfiguration(env) {
   return { provider: 'snap', ready: true, status: 'configured', sdkVersion: base.sdkVersion, apiToken: token, styles };
 }
 
+function arConfiguration(env) {
+  const provider = env?.LOOKBOM_AR_PROVIDER;
+  if (provider === 'snap') return snapConfiguration(env);
+  const base = { provider: 'lookbom-web-ar', ready: false, status: 'configuration_invalid', styles: [] };
+  if (provider !== undefined && provider !== null && provider !== '' && provider !== 'lookbom-web-ar') return base;
+  // This describes implemented original assets, not a successful device test.
+  // Browser tracking has no API token and never inherits server/Snap credentials.
+  return {
+    provider: 'lookbom-web-ar', ready: true, status: 'available', experimental: true,
+    trackerVersion: '1.5.0', rendererVersion: '0.188.0',
+    styles: [{ styleId: 'bob', modelUrl: '/assets/hair/lookbom_bob.obj', materialUrl: '/assets/hair/lookbom_bob.mtl' }]
+  };
+}
+
 function authenticate(request, local) {
   const userId = request.headers.get('oai-authenticated-user-id');
   if (userId && userId.length <= 256) return userId;
@@ -543,7 +557,7 @@ export async function handleAPI(request, env = {}, options = {}) {
     const path = new URL(request.url).pathname;
     if (path === '/api/ar/config') {
       if (request.method !== 'GET') return json({ error: { code: 'method_not_allowed', message: '허용되지 않은 요청이에요.' } }, 405, { Allow: 'GET' });
-      return json(snapConfiguration(env));
+      return json(arConfiguration(env));
     }
     if (path === '/api/health') {
       if (request.method !== 'GET') return json({ error: { code: 'method_not_allowed', message: '허용되지 않은 요청이에요.' } }, 405, { Allow: 'GET' });

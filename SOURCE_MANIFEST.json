@@ -1,5 +1,5 @@
 {
-  "baselineSiteCommit": "cc487fbf6d4422b883a849c7210dc6f869e0dafa",
+  "baselineSiteCommit": "b2fe533cfd3ef88d913aaac9a4b21e4c5ffda16d",
   "repository": "https://github.com/KHANABBA/lookbom",
   "secretPatternScanPassed": true,
   "files": [
@@ -30,8 +30,8 @@
     },
     {
       "path": "HEADLESS.md",
-      "bytes": 4155,
-      "sha256": "f0b977cce29fbf1cb4267f14747f7cc51bb7d1822e1a08f186db0b8fd05717bd"
+      "bytes": 4684,
+      "sha256": "fc598b7b90c51aa871c231f95d7a2206fc4b3828ff863a76be8c0b067dd53e15"
     },
     {
       "path": "LOOKBOM_AI_camera_market.md",
@@ -50,13 +50,13 @@
     },
     {
       "path": "LOOKBOM_integration_status.json",
-      "bytes": 3157,
-      "sha256": "45a230ea5b5ac1d42df17b37ed0d8246702ce503db3364950f3833dcddb2e50c"
+      "bytes": 3320,
+      "sha256": "5685ffcea0fe9a1a9353b6e90c813541899d224ccba4b404395e0d85e934c29d"
     },
     {
       "path": "LOOKBOM_interactive/.env.example",
-      "bytes": 310,
-      "sha256": "2bdd95dbb315edd7793189561b45c4e1bbf271a25e6995e2a2879223faff0312"
+      "bytes": 364,
+      "sha256": "a84065b244f6d814d82517c5d8866bf834bd0258bcd6b6c5603cb68ce8c5144a"
     },
     {
       "path": "LOOKBOM_interactive/.gitignore",
@@ -75,28 +75,28 @@
     },
     {
       "path": "LOOKBOM_interactive/README.md",
-      "bytes": 8397,
-      "sha256": "bd940b29886928090039acf08643620de3fc7cb76714aa6e2cadebf2e7c0d9ad"
+      "bytes": 4337,
+      "sha256": "f8f30ec83c842f33d5450a5a886681fc8985a1818d03c879abc9b15dda376876"
     },
     {
       "path": "LOOKBOM_interactive/VALIDATION.md",
-      "bytes": 8006,
-      "sha256": "9fd3210595947b4fb4f50cd51c9846b63bb77d886a407724abda1a985d25b50f"
+      "bytes": 3483,
+      "sha256": "14f124c8a9feaef9ec2e15bee1ba86ae0ea84c2a7d66f002da1c5e55213a6aae"
     },
     {
       "path": "LOOKBOM_interactive/build.mjs",
-      "bytes": 3753,
-      "sha256": "321f3096ba5ec3538fd948f6f7996d5e66db49476ccf6a46714d8273ea58f249"
+      "bytes": 3681,
+      "sha256": "d5563d8d3ee861bd5c953df1038908ada9b5edc6f77e9b1b669c5ae4e22c6cc5"
     },
     {
       "path": "LOOKBOM_interactive/package-lock.json",
       "bytes": 19506,
-      "sha256": "c458ea347eff927a0288e765f03b2d97b084648ae619fe706afc70ec89deaf11"
+      "sha256": "96f385875e6d3220827d488f05e290e26cfc1951560e8bbab4d619a0f4d8ca8b"
     },
     {
       "path": "LOOKBOM_interactive/package.json",
-      "bytes": 709,
-      "sha256": "275cc506d0ddaca41c11cb7fb6194bc01ea4b3f9f22181e78b0501782c615039"
+      "bytes": 957,
+      "sha256": "af1ab23d75264d7b6af3cc19fd7ba836ebf48ee458d4b287d08c4c08e03f7b86"
     },
     {
       "path": "LOOKBOM_interactive/sdk/snap-entry.js",
@@ -104,9 +104,14 @@
       "sha256": "9a9812d1e0b7ed06a38af3bb809f2be6f2220744e2aee378088046478a4385d9"
     },
     {
+      "path": "LOOKBOM_interactive/security.mjs",
+      "bytes": 1076,
+      "sha256": "1f901066c00db91153c99d46ee60c1842b78ccb58c4aa8bf680203e192b36ebf"
+    },
+    {
       "path": "LOOKBOM_interactive/server.mjs",
-      "bytes": 2459,
-      "sha256": "49fa2a0ee333cd8028b81d665a4dc50086298030fb2441f0cc88522d29847f9c"
+      "bytes": 2898,
+      "sha256": "663de3fa634b4ae3660e0e5008501f904ce1c05e769f7d90d0338b472812e12c"
     },
     {
       "path": "LOOKBOM_interactive/start.cmd",
@@ -125,8 +130,18 @@
     },
     {
       "path": "LOOKBOM_interactive/test/ar-config.test.mjs",
-      "bytes": 6786,
-      "sha256": "5970f59bbd6092165934978b18a74b0fad5210be36705e045a9b7f18cd250cc3"
+      "bytes": 8282,
+      "sha256": "938fcde3c3163a64e0d1fe41f4bbd6c05983cbab79cc4c5f7481e1d473be4fc9"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/browser-ar.test.mjs",
+      "bytes": 18434,
+      "sha256": "a2c352af7dfa2456b22cf74b274481740a03cf7dae06301f27946fabb442cdda"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/browser-fit.test.mjs",
+      "bytes": 4248,
+      "sha256": "a94ad2c32a01872792adff1c69e074a74b1cd78e10b95051138531555ddfb01d"
     },
     {
       "path": "LOOKBOM_interactive/test/camera.test.mjs",
@@ -137,6 +152,11 @@
       "path": "LOOKBOM_interactive/test/snap-ar.test.mjs",
       "bytes": 7637,
       "sha256": "0c470926e3c206b512628fc3bce700399f48ad2e2d31ed078f57e3b17620dfd7"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/web-ar-policy.test.mjs",
+      "bytes": 1330,
+      "sha256": "2c217638351943a44544aa90ded858dd0561ef2b973ccc339bb4536544f5fe01"
     },
     {
       "path": "LOOKBOM_interactive/web/ai-advisor.css",
@@ -155,8 +175,8 @@
     },
     {
       "path": "LOOKBOM_interactive/web/ai-ui.js",
-      "bytes": 37432,
-      "sha256": "f6978525ce386e40ea8f9c1e1fead1f973f9c7a8da8a58fc3ce27eb9ba45867d"
+      "bytes": 38240,
+      "sha256": "934092f4936b334a75f50b6ed90a6333683e230df75a084cbd63970096830285"
     },
     {
       "path": "LOOKBOM_interactive/web/ai.css",
@@ -170,13 +190,13 @@
     },
     {
       "path": "LOOKBOM_interactive/web/ar-camera.css",
-      "bytes": 5473,
-      "sha256": "15e92111cd514137fe2ddb8999eca1ea529c251d9d9718176e28cc5e1f145976"
+      "bytes": 9154,
+      "sha256": "0cad6e37465c7455ebd2f6d5eccb9af69945b231b763a2d224e662363f01b7b3"
     },
     {
       "path": "LOOKBOM_interactive/web/ar-camera.js",
-      "bytes": 15644,
-      "sha256": "0664555f12bb88245d2e378a77dea25dfffea15f5d578eca514db4912f018480"
+      "bytes": 29405,
+      "sha256": "86903e111dd24a513ffe676b0238abbb6439da141efd0067951d547e9bfc6016"
     },
     {
       "path": "LOOKBOM_interactive/web/assets/app-icon.png",
@@ -187,6 +207,21 @@
       "path": "LOOKBOM_interactive/web/assets/current.png",
       "bytes": 2196023,
       "sha256": "14172c3932e6bc6876db7fab1411dc0a0bd6afb0c885fe99880639710ac9fc93"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/hair/LICENSE.txt",
+      "bytes": 932,
+      "sha256": "083e31763de1d0cba219813a3fec3b5533818477a6b4952d2755f156ef8edf41"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/hair/lookbom_bob.mtl",
+      "bytes": 597,
+      "sha256": "5bfb8fb869d5efe6374140b479c081c9fe88ff4270e0ddb67b700a36692ce8d0"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/hair/lookbom_bob.obj",
+      "bytes": 671880,
+      "sha256": "b7ce1ef54dd62be8b6fd15615bd803d4df36323ec6c6b1fd7b8612d1ee0f5fa4"
     },
     {
       "path": "LOOKBOM_interactive/web/assets/logo-english.png",
@@ -234,6 +269,36 @@
       "sha256": "48320f8cca6b51584de4b1c153ff86e818c0be8080f7e256fbfc455430c50525"
     },
     {
+      "path": "LOOKBOM_interactive/web/browser-ar.js",
+      "bytes": 25364,
+      "sha256": "5354077037710030da8491c29db898eed4859a09d346cd7e8a78911413fa6329"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/LICENSES/Apache-2.0.txt",
+      "bytes": 12331,
+      "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/LICENSES/Three-MIT.txt",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/THIRD_PARTY_NOTICES.txt",
+      "bytes": 4913,
+      "sha256": "d74748bd389c5c049efd767e9f3585a9acc85e54219f981ee7e3a669d7eae087"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/engine.mjs",
+      "bytes": 9311,
+      "sha256": "10328415ef7299e88ba59a9f52e4ade4b9b8183a049524f1ee5fb00a72dd9f1a"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/fit.mjs",
+      "bytes": 5969,
+      "sha256": "9ebf0bdac143030ea8f0a338535575a730637d25cd687e09a1b6b95b3c7178aa"
+    },
+    {
       "path": "LOOKBOM_interactive/web/camera.css",
       "bytes": 3544,
       "sha256": "2300b643d07034926d618ae7c6efd973eb015793ef9f203ce590aaebd8ff6a14"
@@ -260,8 +325,8 @@
     },
     {
       "path": "LOOKBOM_interactive/web/index.html",
-      "bytes": 1842,
-      "sha256": "73efee52d7881991fcb6469b0ba968d0750ddadb7d1414253e4f0fb411ce09e7"
+      "bytes": 2042,
+      "sha256": "980dc3f1538cf4e8cb80fe4537006d0ee8b7e57c3e5121ffdf8f536da681c6f1"
     },
     {
       "path": "LOOKBOM_interactive/web/salon.css",
@@ -300,8 +365,8 @@
     },
     {
       "path": "LOOKBOM_interactive/worker/api.js",
-      "bytes": 36006,
-      "sha256": "99f210de2549265bca8e45ae3daaf9a6f39a30c057dd13d4595867431106c1f8"
+      "bytes": 36805,
+      "sha256": "9a4e9d16f323513d28964a81fbd9c96f22943fef0c41fb7be5504087766e5c53"
     },
     {
       "path": "LOOKBOM_lens_authoring/LICENSE.txt",
@@ -310,8 +375,8 @@
     },
     {
       "path": "LOOKBOM_lens_authoring/README.md",
-      "bytes": 8068,
-      "sha256": "ed6fb632ec06fead3c944bef5c8f4a15660156fbda9d69292ca412de3d3480db"
+      "bytes": 9939,
+      "sha256": "2065e09fc2f760ad99d66a05ea1ba6940e77bc056da0e745f7fb97045185dea1"
     },
     {
       "path": "LOOKBOM_lens_authoring/cloud_plugin/.gitignore",
@@ -345,38 +410,63 @@
     },
     {
       "path": "LOOKBOM_lens_authoring/generate-bob.mjs",
-      "bytes": 9613,
-      "sha256": "6d88bce8e910f191d8bd69f845537569f99dd27f9fddd7721125e81044d69202"
+      "bytes": 12562,
+      "sha256": "dd204aff8da3558faadb0de10299980676c922b88a80ae5df6ac4e098fd40682"
     },
     {
       "path": "LOOKBOM_lens_authoring/geometry-validation.json",
-      "bytes": 1109,
-      "sha256": "15d9af2742fcf3f239267a20e8ab75b7bb0b76e87fcabd7071efe78ff1addaf3"
+      "bytes": 1493,
+      "sha256": "68b8d5e5549d704bb0af8578fae628abb3d826c6f58ce75571c0beadebe93251"
     },
     {
       "path": "LOOKBOM_lens_authoring/lookbom_bob.mtl",
-      "bytes": 580,
-      "sha256": "12fc208c900e92d88cbe66c6f4ab98b6bf93d70c67dbf9ce245770434b0d1a24"
+      "bytes": 597,
+      "sha256": "5bfb8fb869d5efe6374140b479c081c9fe88ff4270e0ddb67b700a36692ce8d0"
     },
     {
       "path": "LOOKBOM_lens_authoring/lookbom_bob.obj",
-      "bytes": 98523,
-      "sha256": "7f972a926d7818b1a585ead9fad92d54f822605516247b0bedf42153d212239b"
+      "bytes": 671880,
+      "sha256": "b7ce1ef54dd62be8b6fd15615bd803d4df36323ec6c6b1fd7b8612d1ee0f5fa4"
     },
     {
       "path": "LOOKBOM_개발자_인계.md",
-      "bytes": 23529,
-      "sha256": "77fe09567db9ea931cc340ce4115dceacdd8c13cac4f15ac181a0ac51c54e30f"
+      "bytes": 4704,
+      "sha256": "c1290c6446dacf1da31e5f5d80b4cccede41543a28cff238e62203143f772678"
     },
     {
       "path": "README.md",
-      "bytes": 3269,
-      "sha256": "89cc68511a5420ffa251fa3f0171099a0043a08baba9580e14a2854dd94a9717"
+      "bytes": 3148,
+      "sha256": "ad250e06ffcf2cd5d0c6cc2e065ed72b8ede2f1b852a35a93ae9db6a76cf98db"
+    },
+    {
+      "path": "TELEGRAM_HANDOFF.md",
+      "bytes": 3365,
+      "sha256": "8e97337ea152accd63af706bd3354b503a34815b573262822b3e5861c2736d24"
     },
     {
       "path": "scripts/cloud-lens-probe.ps1",
       "bytes": 6798,
       "sha256": "a11f8bed7c03592222e5a056e7b77a53c96511c378f984c58299e76a0ffbd78f"
+    },
+    {
+      "path": "tools/browser-qa/README.md",
+      "bytes": 656,
+      "sha256": "960f53e86b859f9147fe3dec865bad45a4fafc8e9025993d5c82d29b29fb94ab"
+    },
+    {
+      "path": "tools/browser-qa/index.html",
+      "bytes": 1791,
+      "sha256": "09243dcd5daa75a14b850bf907b49ef905fd63a58f05d350dac6814e40cdbd12"
+    },
+    {
+      "path": "tools/browser-qa/qa.mjs",
+      "bytes": 3647,
+      "sha256": "08d471b1778b8dd7ce13be5b79afb2c83a686961d07014af208387d41763576c"
+    },
+    {
+      "path": "tools/browser-qa/serve.mjs",
+      "bytes": 2069,
+      "sha256": "91b094728f033b5de37416e448fb8c7a131be905f711bcbae8b8aecddd18ab61"
     }
   ]
 }

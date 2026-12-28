@@ -1,32 +1,44 @@
 {
-  "asset": "LOOKBOM original low-poly bob authoring mesh",
+  "asset": "LOOKBOM original smooth bob authoring mesh",
+  "modelVersion": 2,
+  "angularSegments": 64,
+  "baseRings": 7,
+  "sampledRings": 19,
+  "ringInterpolation": "uniform_Catmull_Rom_3_samples_per_span",
   "styleId": "bob",
   "styleName": "슬릭 보브",
   "designReference": "Existing LOOKBOM web/assets/style-bob.webp, visual silhouette review only; no pixels embedded",
   "status": "geometry_validated_editor_and_device_unverified",
   "units": "centimeter_artist_convention_obj_has_no_unit_metadata",
-  "vertices": 338,
-  "triangles": 672,
-  "uvCoordinates": 2016,
+  "vertices": 2434,
+  "triangles": 4864,
+  "uvCoordinates": 14592,
+  "normals": 2434,
+  "smoothingGroup": 1,
+  "normalMethod": "source_vertex_area_weighted",
+  "finiteUnitNormals": true,
+  "materialVariation": "subtle_longitudinal_bands_no_row_checker",
+  "triangleBudget": 5000,
+  "withinTriangleBudget": true,
   "finiteCoordinates": true,
   "validIndices": true,
   "nonDegenerateTriangles": true,
-  "minTriangleAreaCm2": 0.27261492,
+  "minTriangleAreaCm2": 0.02195429,
   "manifoldEdges": true,
   "consistentEdgeWinding": true,
   "eulerCharacteristic": 2,
   "boundsCm": {
     "x": {
-      "min": -10.59632998366924,
-      "max": 9.698373615886766
+      "min": -10.495727424297074,
+      "max": 9.621149089545959
     },
     "y": {
-      "min": -9.825714285714286,
+      "min": -9.8,
       "max": 12.2
     },
     "z": {
-      "min": -9.757751918853076,
-      "max": 9.357751864599168
+      "min": -9.712941506202935,
+      "max": 9.312941451949026
     }
   },
   "externalAssets": [],

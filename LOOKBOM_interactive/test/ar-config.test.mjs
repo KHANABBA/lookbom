@@ -9,7 +9,7 @@ const styles = [
   { styleId: 'layered', lensId: '12345678-1234-abCD-1234-1234567890ab', groupId: 'hair_group-1' },
   { styleId: 'bob', lensId: 'lens_BOB_2', groupId: 'hair_group-1' }
 ];
-const env = overrides => ({ SNAP_CAMERA_KIT_API_TOKEN: publicToken, SNAP_HAIR_LENSES_JSON: JSON.stringify(styles), OPENAI_API_KEY: serverSecret, PRIVATE_CONTACT_EMAIL: 'private@example.invalid', ...overrides });
+const env = overrides => ({ LOOKBOM_AR_PROVIDER: 'snap', SNAP_CAMERA_KIT_API_TOKEN: publicToken, SNAP_HAIR_LENSES_JSON: JSON.stringify(styles), OPENAI_API_KEY: serverSecret, PRIVATE_CONTACT_EMAIL: 'private@example.invalid', ...overrides });
 const noNetwork = { fetchImpl: () => assert.fail('AR configuration must never call an external service') };
 async function get(configuration = {}) {
   const response = await handleAPI(new Request(url), configuration, noNetwork);
@@ -18,8 +18,31 @@ async function get(configuration = {}) {
   return response.json();
 }
 
-test('anonymous AR config reports the exact unconfigured state without requiring paid API identity', async () => {
-  assert.deepEqual(await get(), { provider: 'snap', ready: false, status: 'setup_required', sdkVersion: '1.24.1', styles: [], missing: ['apiToken', 'lenses'] });
+test('explicit legacy Snap mode reports its unconfigured state without requiring paid API identity', async () => {
+  assert.deepEqual(await get({ LOOKBOM_AR_PROVIDER: 'snap' }), { provider: 'snap', ready: false, status: 'setup_required', sdkVersion: '1.24.1', styles: [], missing: ['apiToken', 'lenses'] });
+});
+
+test('default browser AR lists only implemented original models and needs no provider credential', async () => {
+  const configuration = await get();
+  assert.equal(configuration.provider, 'lookbom-web-ar');
+  assert.equal(configuration.ready, true);
+  assert.deepEqual(configuration.styles, [{ styleId: 'bob', modelUrl: '/assets/hair/lookbom_bob.obj', materialUrl: '/assets/hair/lookbom_bob.mtl' }]);
+  assert.equal(configuration.experimental, true);
+  assert.equal(Object.hasOwn(configuration, 'apiToken'), false);
+});
+
+test('browser AR never includes stale Snap credentials, server secrets, or external model URL overrides', async () => {
+  const configuration = await get(env({ LOOKBOM_AR_PROVIDER: 'lookbom-web-ar', HAIR_MODEL_URL: 'https://untrusted.example/asset' }));
+  const encoded = JSON.stringify(configuration);
+  for (const value of [publicToken, serverSecret, 'private@example.invalid', 'untrusted.example']) assert.equal(encoded.includes(value), false);
+  assert.deepEqual(configuration.styles.map(style => style.styleId), ['bob']);
+});
+
+test('unknown renderer configuration disables AR without echoing the supplied value', async () => {
+  const configuration = await get(env({ LOOKBOM_AR_PROVIDER: 'synthetic-private-invalid-provider' }));
+  assert.equal(configuration.ready, false);
+  assert.deepEqual(configuration.styles, []);
+  assert.equal(JSON.stringify(configuration).includes('synthetic-private'), false);
 });
 
 test('valid browser configuration exposes only the Snap browser token and approved style IDs', async () => {

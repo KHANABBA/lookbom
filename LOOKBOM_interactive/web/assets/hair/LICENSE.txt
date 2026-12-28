@@ -1,0 +1,17 @@
+LOOKBOM original procedural bob authoring assets
+
+These geometry, material definitions, generator code, and documentation were
+created specifically for this project without incorporating third-party meshes,
+textures, photographs, or reference assets.
+
+To the extent any copyright or related rights apply, permission is granted,
+free of charge, to use, copy, modify, distribute, sublicense, and sell these
+files and derivative works for any purpose, including commercial applications.
+No attribution or royalty is required. This permission is irrevocable.
+
+THE FILES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THEY HAVE NOT
+BEEN VALIDATED AS A PUBLISHED SNAP LENS OR FOR FIT ON A PARTICULAR PERSON.
+
+Snap, Camera Kit, and Lens Studio are third-party products and names. This
+permission does not grant rights to their SDKs, services, branding, assets,
+or other third-party materials, which remain subject to their own terms.

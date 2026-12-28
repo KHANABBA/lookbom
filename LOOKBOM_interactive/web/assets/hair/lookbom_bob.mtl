@@ -1,0 +1,34 @@
+# Original espresso materials with subtle longitudinal tone variation. No external textures.
+# Lens Studio material conversion must be checked in the editor.
+newmtl Espresso
+Ka 0.030 0.025 0.020
+Kd 0.120000 0.085000 0.065000
+Ks 0.240 0.210 0.190
+Ns 64
+d 1.0
+illum 2
+
+newmtl Cocoa
+Ka 0.030 0.025 0.020
+Kd 0.123000 0.087000 0.066000
+Ks 0.240 0.210 0.190
+Ns 64
+d 1.0
+illum 2
+
+newmtl SoftHighlight
+Ka 0.030 0.025 0.020
+Kd 0.126000 0.090000 0.069000
+Ks 0.240 0.210 0.190
+Ns 64
+d 1.0
+illum 2
+
+newmtl DeepShade
+Ka 0.030 0.025 0.020
+Kd 0.108000 0.076000 0.058000
+Ks 0.240 0.210 0.190
+Ns 64
+d 1.0
+illum 2
+

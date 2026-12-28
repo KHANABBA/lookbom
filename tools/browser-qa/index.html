@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>룩봄 실제 브라우저 엔진 통합 검사</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<style>body{font:16px system-ui;background:#e9e7ef;color:#283541;margin:24px}main{max-width:1000px;margin:auto}h1{font-size:24px}button{font:inherit;padding:12px;margin:4px;border:1px solid #6e657f;border-radius:10px;background:#fff;color:#283541}canvas{display:block;max-width:480px;width:100%;height:auto;background:#bbb}pre{white-space:pre-wrap;font-size:14px;background:white;padding:16px}.row{display:flex;gap:24px;align-items:start;flex-wrap:wrap}img{max-width:240px;height:auto}strong{display:block;margin:12px 0}</style></head>
+<body><main><h1>실제 SDK·렌더러·앱 드라이버 통합 검사</h1><strong>이 화면은 움직이는 예시 사진입니다. 실제 카메라·사용자 얼굴 검증이 아닙니다.</strong>
+<p>앱과 동일한 보안 정책·드라이버·모델·실제 얼굴 추적 SDK를 사용합니다. 카메라 권한이나 유료 API는 요청하지 않습니다.</p>
+<button id="start">검증 영상으로 실행</button><button id="original" disabled>원본 보기</button><button id="capture" disabled>동일 프레임 합성 캡처</button><button id="stop" disabled>종료</button>
+<div class="row"><canvas id="output" width="720" height="960" aria-label="검증용 영상과 자체 3D 헤어"></canvas><div><pre id="status">시작 전</pre><div id="capture-result"></div></div></div>
+<script type="module" src="/__qa/qa.mjs"></script></main></body></html>
