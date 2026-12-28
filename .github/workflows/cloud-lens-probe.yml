@@ -1,0 +1,27 @@
+name: Cloud Lens Studio capability probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      accept_lens_studio_license:
+        description: 'Owner accepted the Lens Studio license for temporary cloud use'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    if: github.actor == github.repository_owner && inputs.accept_lens_studio_license
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Inspect official Lens Studio in temporary cloud storage
+        shell: pwsh
+        run: ./scripts/cloud-lens-probe.ps1 -AcceptLicense

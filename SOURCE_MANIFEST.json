@@ -14,6 +14,11 @@
       "sha256": "037086c371dd8924ed422e426a94135493ea9e41d6030c7bd481ccc9cca7d59a"
     },
     {
+      "path": ".github/workflows/cloud-lens-probe.yml",
+      "bytes": 774,
+      "sha256": "6e3ab79862d74c14ac5f5e7b73c40696137c612534c30620de03f5f4c5870a2c"
+    },
+    {
       "path": ".gitignore",
       "bytes": 95,
       "sha256": "f95e45eedb5b2e4b3946d2cdfe2a637e2d7673ac6abbca5b326e3649dfd96f44"
@@ -337,6 +342,11 @@
       "path": "README.md",
       "bytes": 3269,
       "sha256": "89cc68511a5420ffa251fa3f0171099a0043a08baba9580e14a2854dd94a9717"
+    },
+    {
+      "path": "scripts/cloud-lens-probe.ps1",
+      "bytes": 4345,
+      "sha256": "568d4082994e4922225a1b174cc44b0ae71c013955389e6d59fb055712cb196c"
     }
   ]
 }
