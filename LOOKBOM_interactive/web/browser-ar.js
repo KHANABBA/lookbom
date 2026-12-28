@@ -8,6 +8,7 @@ const COPY = {
   cancelled:'카메라 작업이 중단됐어요.',
   busy:'진행 중인 카메라 작업이 끝난 뒤 다시 눌러 주세요.',
   camera_permission:'카메라 권한이 허용되지 않았어요. 브라우저의 사이트 설정에서 카메라를 허용해 주세요.',
+  camera_playback:'카메라는 연결됐지만 영상을 재생하지 못했어요. 브라우저에서 다시 켜 주세요.',
   camera_missing:'사용할 수 있는 카메라를 찾지 못했어요. 카메라가 연결된 기기에서 열어 주세요.',
   camera_busy:'카메라를 시작하지 못했어요. 다른 앱에서 카메라를 사용 중인지 확인해 주세요.',
   camera_unavailable:'선택한 카메라를 사용할 수 없어요. 다른 카메라로 다시 시도해 주세요.',
@@ -103,7 +104,7 @@ export function createBrowserARDriver(options = {}) {
   let current = null, epoch = 0, disposed = false;
   const pendingCleanups = new Set();
   let state = {
-    status:'idle', activeLens:false, styleId:null, facing:'user', width:0, height:0,
+    status:'idle', startupStage:null, activeLens:false, styleId:null, facing:'user', width:0, height:0,
     errorCode:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', showHair:true,
     alignmentScale:DEFAULT_ALIGNMENT.scale, alignmentLift:DEFAULT_ALIGNMENT.lift,
     removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false,
@@ -159,7 +160,7 @@ export function createBrowserARDriver(options = {}) {
   function fail(resource, code) {
     if (!owns(resource)) return;
     ++epoch; current = null;
-    publish({ status:'error', activeLens:false, styleId:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:code,
+    publish({ status:'error', startupStage:null, activeLens:false, styleId:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:code,
       removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false });
     void cleanup(resource);
   }
@@ -299,7 +300,7 @@ export function createBrowserARDriver(options = {}) {
       facing:facing === 'environment' ? 'environment' : 'user', styleId:entry.styleId,
     };
     current = resource;
-    publish({ status:'starting', activeLens:false, styleId:entry.styleId, facing:resource.facing, width:0, height:0,
+    publish({ status:'starting', startupStage:null, activeLens:false, styleId:entry.styleId, facing:resource.facing, width:0, height:0,
       faceDetected:false, poseValid:false, trackingStatus:'loading', errorCode:null, showHair:true,
       removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false,
       alignmentScale:DEFAULT_ALIGNMENT.scale, alignmentLift:DEFAULT_ALIGNMENT.lift });
@@ -310,6 +311,19 @@ export function createBrowserARDriver(options = {}) {
     await cleanup(null);
     try {
       guard(resource);
+      // Ask for permission before downloading or initializing any hair model.
+      // Cancellation still owns and stops a stream returned after this request.
+      publish({ startupStage:'permission' }); guard(resource);
+      const stream = await getUserMedia({ audio:false, video:{ facingMode:{ ideal:resource.facing }, width:{ ideal:1280 }, height:{ ideal:960 } } });
+      if (!owns(resource)) { stopTracks(stream); throw new BrowserARError('cancelled'); }
+      resource.stream = stream;
+      const track = stream.getVideoTracks()[0];
+      if (!track) throw new BrowserARError('camera_missing');
+      const actualFacing = track.getSettings?.().facingMode;
+      if (actualFacing === 'user' || actualFacing === 'environment') resource.facing = actualFacing;
+      listen(resource, track, 'ended', () => fail(resource, 'camera_ended'));
+      if (!liveStream(resource)) throw new BrowserARError('camera_ended');
+      publish({ startupStage:'models' }); guard(resource);
       const module = await importEngine(); guard(resource);
       if (typeof module.createBrowserHairEngine !== 'function') throw new BrowserARError('ar_unsupported');
       resource.overlayCanvas = createCanvas(); resource.frameCanvas = createCanvas();
@@ -320,17 +334,16 @@ export function createBrowserARDriver(options = {}) {
       if (!owns(resource)) { await disposeEngine(engine); throw new BrowserARError('cancelled'); }
       resource.engine = engine;
       await engine.setMode('VIDEO'); guard(resource);
-      const stream = await getUserMedia({ audio:false, video:{ facingMode:{ ideal:resource.facing }, width:{ ideal:1280 }, height:{ ideal:960 } } });
-      if (!owns(resource)) { stopTracks(stream); throw new BrowserARError('cancelled'); }
-      resource.stream = stream;
-      const track = stream.getVideoTracks()[0];
-      if (!track) throw new BrowserARError('camera_missing');
-      const actualFacing = track.getSettings?.().facingMode;
-      if (actualFacing === 'user' || actualFacing === 'environment') resource.facing = actualFacing;
-      listen(resource, track, 'ended', () => fail(resource, 'camera_ended'));
       const video = createVideo(); resource.video = video;
       video.muted = true; video.playsInline = true; video.srcObject = stream;
-      await video.play(); guard(resource);
+      publish({ startupStage:'video' }); guard(resource);
+      try { await video.play(); }
+      catch (reason) {
+        guard(resource);
+        if (['NotAllowedError','PermissionDeniedError','SecurityError'].includes(reason?.name)) throw new BrowserARError('camera_playback');
+        throw reason;
+      }
+      guard(resource);
       await readyVideo(resource); guard(resource);
       if (canvas.style) {
         resource.previousTransform = canvas.style.transform || '';
@@ -343,14 +356,14 @@ export function createBrowserARDriver(options = {}) {
       processVideo(resource, size);
       guard(resource);
       resource.busy = false;
-      publish({ status:'playing', styleId:resource.styleId, facing:resource.facing, width:size.width, height:size.height, errorCode:null });
+      publish({ status:'playing', startupStage:null, styleId:resource.styleId, facing:resource.facing, width:size.width, height:size.height, errorCode:null });
       loop(resource);
       return getState();
     } catch (reason) {
       const error = safeError(reason, 'ar_unsupported');
       if (owns(resource)) {
         current = null; ++epoch;
-        publish({ status:'error', activeLens:false, styleId:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:error.code,
+        publish({ status:'error', startupStage:null, activeLens:false, styleId:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:error.code,
           removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false });
       }
       await cleanup(resource);
@@ -505,7 +518,7 @@ export function createBrowserARDriver(options = {}) {
   function stop() {
     ++epoch;
     const resource = current; current = null;
-    publish({ status:'stopped', activeLens:false, styleId:null, width:0, height:0,
+    publish({ status:'stopped', startupStage:null, activeLens:false, styleId:null, width:0, height:0,
       faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:null,
       removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false });
     return cleanup(resource);

@@ -9,7 +9,10 @@ const RUNNING_STATES = new Set(['playing', 'capturing', 'tracking', 'searching',
 const BROWSER_ERRORS = {
   setup_required:'선택한 스타일의 실시간 체험을 준비 중이에요. 아래에서 체험할 수 있는 스타일을 선택해 주세요.',
   style_unavailable:'이 스타일의 실시간 체험은 준비 중이에요. 체험할 수 있는 스타일을 선택해 주세요.',
-  camera_permission:'카메라 권한이 허용되지 않았어요. 브라우저의 사이트 설정에서 카메라를 허용해 주세요.',
+  camera_permission:'카메라 사용이 허용되지 않았어요. 아래 도움말에서 휴대폰 앱 권한과 사이트 권한을 확인하거나 Chrome·Safari에서 직접 열어주세요.',
+  camera_playback:'카메라는 허용됐지만 미리보기 재생이 차단됐어요. 카메라 켜기를 다시 누르거나 Chrome·Safari에서 직접 열어주세요.',
+  camera_policy:'현재 열린 화면에서는 카메라 사용이 차단돼 있어요. 아래 모바일 주소를 복사해 Chrome·Safari에서 직접 열어주세요.',
+  camera_context:'이 환경에서는 실시간 카메라를 사용할 수 없어요. 아래 주소를 복사해 최신 Chrome·Safari의 HTTPS 화면에서 직접 열어주세요.',
   camera_missing:'사용할 수 있는 카메라를 찾지 못했어요. 스마트폰에서 다시 열어 주세요.',
   camera_busy:'카메라를 시작하지 못했어요. 다른 앱에서 카메라를 사용 중인지 확인해 주세요.',
   camera_unavailable:'선택한 카메라를 사용할 수 없어요. 다른 카메라나 기기로 다시 시도해 주세요.',
@@ -25,6 +28,12 @@ const BROWSER_ERRORS = {
   capture_unavailable:'얼굴을 찾은 뒤 헤어가 따라가는 상태에서만 사진을 담을 수 있어요.',
   capture_failed:'헤어 체험 사진을 담지 못했어요. 화면을 확인한 뒤 다시 시도해 주세요.'
 };
+const STARTUP_COPY = {
+  permission:{title:'카메라 사용 허용을 기다리고 있어요.',copy:'카메라 허용창이 나타나면 허용을 눌러주세요. 허용창이 없거나 설정을 바꿀 수 없다면 아래 도움말을 열어주세요.',button:'카메라 허용 확인 중…',status:'카메라 권한 요청 중 · 휴대폰의 허용창을 확인해 주세요.'},
+  models:{title:'헤어 체험을 준비하고 있어요.',copy:'카메라는 허용됐어요. 얼굴 추적과 헤어 파일을 준비하는 중이에요. 처음 실행할 때는 시간이 걸릴 수 있어요.',button:'헤어 파일 준비 중…',status:'카메라 허용 완료 · 처음 실행할 때는 헤어 파일 준비에 시간이 걸릴 수 있어요.'},
+  video:{title:'카메라 미리보기를 재생하고 있어요.',copy:'허용된 카메라의 영상을 연결하고 있어요. 재생이 막히면 안내를 확인한 뒤 카메라 켜기를 다시 눌러주세요.',button:'미리보기 재생 중…',status:'헤어 준비 완료 · 카메라 미리보기를 재생하고 있어요.'}
+};
+const PERMISSION_HELP_ERRORS = new Set(['camera_permission','camera_playback','camera_policy','camera_context']);
 
 export function createARCamera(ctx) {
   let current = null, disposed = false;
@@ -38,8 +47,8 @@ export function createARCamera(ctx) {
       root:null, dialog:null, ended:false, notified:false, cleanups:[], observer:null, checking:false,
       config:null, configLoading:true, configError:'', provider:BROWSER_PROVIDER, driver:null, driverEpoch:0,
       styleId:styleId || ctx.getState?.().selectedStyle || ctx.styles[0]?.id,
-      busy:false, capturing:false, notice:'', version:0, configController:new AbortController(), onCapture, onCancel,
-      state:{status:'idle', activeLens:false, facing:'user', width:0, height:0, errorCode:null, faceDetected:false, poseValid:false}
+      busy:false, capturing:false, notice:'', localErrorCode:null, lastHelpError:null, version:0, configController:new AbortController(), onCapture, onCancel,
+      state:{status:'idle', startupStage:null, activeLens:false, facing:'user', width:0, height:0, errorCode:null, faceDetected:false, poseValid:false}
     };
     current = session;
 
@@ -87,7 +96,7 @@ export function createARCamera(ctx) {
         const previousState = session.state;
         session.state = state;
         // The selected style changes only after a deliberate user selection.
-        if (['status','activeLens','facing','width','height','errorCode','faceDetected','poseValid','showHair','trackingStatus','alignmentScale','alignmentLift','removeHair','hairCleanupStatus','hairCleanupApplied'].some(key => previousState[key] !== state[key])) update();
+        if (['status','startupStage','activeLens','facing','width','height','errorCode','faceDetected','poseValid','showHair','trackingStatus','alignmentScale','alignmentLift','removeHair','hairCleanupStatus','hairCleanupApplied'].some(key => previousState[key] !== state[key])) update();
       }});
       session.state = session.driver.getState();
     }
@@ -114,7 +123,8 @@ export function createARCamera(ctx) {
         styleList:find('styles'), fallback:find('fallback'), retry:find('retry'), availability:find('availability'),
         subtitle:find('subtitle'), styleCopy:find('styles-copy'), privacy:find('privacy'), footerNote:find('footer-note'), compare:find('compare'),
         fit:find('fit'), scale:find('scale'), lift:find('lift'), scaleValue:find('scale-value'), liftValue:find('lift-value'), fitNote:find('fit-note'),
-        cleanup:find('cleanup'), cleanupStatus:find('cleanup-status')
+        cleanup:find('cleanup'), cleanupStatus:find('cleanup-status'),
+        help:find('permission-help'), helpURL:find('help-url'), helpCopy:find('help-copy'), helpCopyStatus:find('help-copy-status')
       };
     }
     function update(message) {
@@ -122,11 +132,13 @@ export function createARCamera(ctx) {
       if (typeof message === 'string') session.notice = message;
       const ui = refs(), state = session.state, configured = !!session.config?.ready, isBrowser = browserMode();
       const running = previewActive(), loading = session.busy || BUSY_STATES.has(state.status), readyPose = poseReady();
+      const startup = loading && isBrowser ? STARTUP_COPY[state.startupStage] : null;
+      const errorCode = session.localErrorCode || state.errorCode;
       ui.canvas.hidden = !running; ui.placeholder.hidden = running; ui.badge.hidden = !running;
       ui.canvas.style.aspectRatio = state.width && state.height ? `${state.width} / ${state.height}` : '3 / 4';
       ui.start.hidden = !configured || running;
       ui.start.disabled = !supported() || loading || session.capturing;
-      ui.start.textContent = loading ? '헤어 체험 준비 중…' : !supported() ? '체험할 스타일을 선택해 주세요' : '카메라 켜고 헤어 체험';
+      ui.start.textContent = startup?.button || (loading ? '헤어 체험 준비 중…' : !supported() ? '체험할 스타일을 선택해 주세요' : '카메라 켜고 헤어 체험');
       ui.capture.disabled = !canCapture();
       ui.capture.innerHTML = `${icon('camera', 22)}${session.capturing ? '사진 준비 중…' : '체험 사진 담기'}`;
       ui.flip.disabled = !running || loading || session.capturing;
@@ -174,11 +186,11 @@ export function createARCamera(ctx) {
         ui.placeholderTitle.textContent = '실시간 헤어 체험을 준비 중이에요';
         ui.placeholderCopy.textContent = '지금은 사진을 올리거나 촬영한 뒤 AI로 헤어스타일을 바꿔볼 수 있어요.';
       } else if (loading) {
-        ui.placeholderTitle.textContent = '카메라와 헤어스타일을 준비하고 있어요.';
-        ui.placeholderCopy.textContent = isBrowser ? '처음에는 준비에 잠시 걸릴 수 있어요. 카메라 권한을 허용한 뒤 잠시 기다려주세요.' : '카메라 권한과 Snap의 안내가 표시되면 확인해 주세요.';
-      } else if (state.status === 'error') {
-        ui.placeholderTitle.textContent = '헤어 체험을 잠시 멈췄어요.';
-        ui.placeholderCopy.textContent = '다시 켜거나 사진 AI 체험을 이용해 주세요.';
+        ui.placeholderTitle.textContent = startup?.title || '카메라와 헤어스타일을 준비하고 있어요.';
+        ui.placeholderCopy.textContent = startup?.copy || (isBrowser ? '카메라를 켜고 헤어스타일을 연결하고 있어요.' : '카메라 권한과 Snap의 안내가 표시되면 확인해 주세요.');
+      } else if (state.status === 'error' || errorCode) {
+        ui.placeholderTitle.textContent = errorCode === 'camera_playback' ? '카메라 영상이 아직 재생되지 않았어요.' : PERMISSION_HELP_ERRORS.has(errorCode) ? '카메라를 사용할 수 있는 화면에서 열어주세요.' : '헤어 체험을 잠시 멈췄어요.';
+        ui.placeholderCopy.textContent = PERMISSION_HELP_ERRORS.has(errorCode) ? BROWSER_ERRORS[errorCode] : '다시 켜거나 사진 AI 체험을 이용해 주세요.';
       } else {
         ui.placeholderTitle.textContent = unavailable ? '다음 스타일을 준비하고 있어요.' : '움직이는 내 모습에, 다음 헤어.';
         ui.placeholderCopy.textContent = unavailable ? '체험할 수 있는 스타일을 아래에서 선택해 주세요.' : '카메라를 켠 뒤 얼굴과 머리 전체가 화면에 보이도록 맞춰주세요.';
@@ -187,11 +199,13 @@ export function createARCamera(ctx) {
       ui.badge.classList.toggle('is-tracking', isBrowser && readyPose);
       ui.badge.classList.toggle('is-searching', isBrowser && !readyPose);
       let text = session.notice || session.configError;
-      if (!text && state.errorCode) text = isBrowser ? BROWSER_ERRORS[state.errorCode] || '실시간 체험을 실행하지 못했어요. 다시 켜 주세요.' : new SnapARError(state.errorCode).message;
-      if (!text) text = session.configLoading ? '실시간 체험 준비 상태 확인 중' : !configured ? '사진/촬영 방식으로 이동할 수 있어요.' : unavailable ? '스타일을 선택하면 카메라 켜기 버튼이 활성화돼요.' : loading ? '카메라와 헤어스타일을 연결하고 있어요.' : running ? isBrowser ? state.showHair === false ? '원래 머리와 비교하고 있어요. 헤어 보기를 선택하면 체험 사진을 담을 수 있어요.' : readyPose ? `${selectedStyle()?.name || '선택한 헤어'}가 얼굴을 따라가고 있어요. 마음에 드는 순간을 사진으로 담아보세요.` : '얼굴과 머리 전체를 화면에 맞춰주세요. 얼굴을 찾으면 선택한 헤어가 나타나고 사진을 담을 수 있어요.' : '헤어 렌즈가 실행 중이에요. 실제 적용 모습을 화면에서 확인해 주세요.' : state.status === 'stopped' ? '카메라를 껐어요. 다시 켤 수 있어요.' : '카메라 켜기를 누를 때만 카메라 권한을 요청해요.';
+      if (!text && errorCode) text = (session.localErrorCode || isBrowser) ? BROWSER_ERRORS[errorCode] || '실시간 체험을 실행하지 못했어요. 다시 켜 주세요.' : new SnapARError(errorCode).message;
+      if (!text) text = session.configLoading ? '실시간 체험 준비 상태 확인 중' : !configured ? '사진/촬영 방식으로 이동할 수 있어요.' : unavailable ? '스타일을 선택하면 카메라 켜기 버튼이 활성화돼요.' : loading ? startup?.status || '카메라와 헤어스타일을 연결하고 있어요.' : running ? isBrowser ? state.showHair === false ? '원래 머리와 비교하고 있어요. 헤어 보기를 선택하면 체험 사진을 담을 수 있어요.' : readyPose ? `${selectedStyle()?.name || '선택한 헤어'}가 얼굴을 따라가고 있어요. 마음에 드는 순간을 사진으로 담아보세요.` : '얼굴과 머리 전체를 화면에 맞춰주세요. 얼굴을 찾으면 선택한 헤어가 나타나고 사진을 담을 수 있어요.' : '헤어 렌즈가 실행 중이에요. 실제 적용 모습을 화면에서 확인해 주세요.' : state.status === 'stopped' ? '카메라를 껐어요. 다시 켤 수 있어요.' : '카메라 켜기를 누를 때만 카메라 권한을 요청해요.';
       // Text nodes change only when needed, so tracking updates do not repeatedly announce identical copy.
       if (ui.status.textContent !== text) ui.status.textContent = text;
-      ui.status.classList.toggle('lb-ar-error', !!state.errorCode || !!session.configError);
+      ui.status.classList.toggle('lb-ar-error', !!errorCode || !!session.configError);
+      if (PERMISSION_HELP_ERRORS.has(errorCode) && session.lastHelpError !== errorCode) ui.help.open = true;
+      session.lastHelpError = errorCode || null;
       ui.fallback.hidden = session.configLoading;
       session.root.setAttribute('aria-busy', String(loading || session.capturing || session.configLoading));
       ui.styleList.querySelectorAll('button').forEach(button => {
@@ -237,7 +251,12 @@ export function createARCamera(ctx) {
     }
     async function start(facing = session.state.facing || 'user') {
       if (!valid() || session.busy || session.capturing || !session.config?.ready || !supported() || !session.driver) return;
-      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) { update('이 환경에서는 실시간 카메라를 사용할 수 없어요. 최신 브라우저의 HTTPS 주소에서 열거나 사진 AI 체험을 이용해 주세요.'); return; }
+      session.localErrorCode = null;
+      const policy = document.permissionsPolicy || document.featurePolicy;
+      try {
+        if (typeof policy?.allowsFeature === 'function' && policy.allowsFeature('camera') === false) { session.localErrorCode = 'camera_policy'; update(BROWSER_ERRORS.camera_policy); return; }
+      } catch {}
+      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) { session.localErrorCode = 'camera_context'; update(BROWSER_ERRORS.camera_context); return; }
       session.busy = true; session.notice = ''; const version = session.version; update();
       try { await session.driver.start({config:session.config, canvas:refs().canvas, styleId:session.styleId, facing}); }
       catch (error) { if (valid() && version === session.version) update(errorMessage(error, '실시간 헤어 체험을 시작하지 못했어요. 다시 켜거나 사진 AI 체험을 이용해 주세요.')); }
@@ -299,11 +318,37 @@ export function createARCamera(ctx) {
       session.checking = true;
       queueMicrotask(() => { session.checking = false; if (!session.ended && !valid()) void finish({notify:true}); });
     }
-    ctx.openModal(`<section class="lb-ar-camera" data-ar-root aria-label="실시간 헤어 체험"><header class="lb-ar-heading"><span>LOOKBOM · LIVE HAIR</span><h2>내 움직임에 맞춰,<br>다음 헤어를 만나보세요.</h2><p data-ar-subtitle>스마트폰 카메라로, 선택한 헤어를 움직이며 만나보세요.</p></header><div class="lb-ar-frame"><canvas data-ar-canvas hidden aria-label="실시간 헤어 체험 화면"></canvas><div class="lb-ar-placeholder" data-ar-placeholder><span>${icon('face',38)}</span><h3 data-ar-title>실시간 체험을 확인하고 있어요.</h3><p data-ar-copy>준비 상태를 확인하는 동안 카메라는 켜지지 않아요.</p><button class="btn btn-lilac" type="button" data-ar-start hidden>카메라 켜고 헤어 체험</button><button class="lb-ar-retry" type="button" data-ar-retry hidden>다시 확인</button></div><span class="lb-ar-live" data-ar-live hidden>얼굴을 찾고 있어요</span><div class="lb-ar-compare" data-ar-compare role="group" aria-label="실시간 원본 비교" hidden><button type="button" data-ar-view="hair" aria-pressed="true" class="selected">헤어 보기</button><button type="button" data-ar-view="original" aria-pressed="false">원본 보기</button></div></div><p class="lb-ar-status" data-ar-status role="status" aria-live="polite">실시간 체험 준비 상태 확인 중</p><p class="lb-ar-availability" data-ar-availability hidden></p><section class="lb-ar-fit" data-ar-fit aria-label="헤어 맞춤" hidden><div class="lb-ar-fit-grid"><label class="lb-ar-fit-control" for="lb-ar-fit-scale"><span>헤어 크기<output data-ar-scale-value for="lb-ar-fit-scale">108%</output></span><input id="lb-ar-fit-scale" data-ar-scale type="range" min="0.65" max="1.45" step="0.01" value="1.08" aria-describedby="lb-ar-fit-note" disabled><span class="lb-ar-fit-ends"><small>작게 −</small><small>+ 크게</small></span></label><label class="lb-ar-fit-control" for="lb-ar-fit-lift"><span>높이 맞추기<output data-ar-lift-value for="lb-ar-fit-lift">기본</output></span><input id="lb-ar-fit-lift" data-ar-lift type="range" min="-3" max="5" step="0.1" value="1.4" aria-describedby="lb-ar-fit-note" disabled><span class="lb-ar-fit-ends"><small>아래로 ↓</small><small>↑ 위로</small></span></label></div><p id="lb-ar-fit-note" data-ar-fit-note>카메라를 켠 뒤 크기와 높이를 맞춰보세요.</p><p class="lb-ar-fit-tip">긴 머리는 뒤로 묶으면 미리보기를 보기 편해요.</p><div class="lb-ar-cleanup"><label><input type="checkbox" data-ar-cleanup aria-describedby="lb-ar-cleanup-help" disabled><span>기존 머리 정리 · 실험</span></label><p id="lb-ar-cleanup-help">머리 영역을 찾아 주변 배경으로 보완합니다. 복잡한 배경·얼굴/옷에 겹친 부분은 흔적이 남을 수 있어요.</p><p class="lb-ar-cleanup-status" data-ar-cleanup-status role="status">기존 머리 정리는 꺼져 있어요.</p></div></section><section class="lb-ar-style-section" hidden><div><h3>체험할 수 있는 스타일</h3><p data-ar-styles-copy>기존 스타일 카드와 연결된 여섯 가지 헤어를 체험해보세요.</p></div><div class="lb-ar-styles" data-ar-styles></div></section><div class="lb-ar-controls"><button class="lb-ar-small" type="button" data-ar-flip aria-label="후면 카메라로 전환" disabled>${icon('refresh',21)}<span>전환</span></button><button class="btn btn-primary" type="button" data-ar-capture disabled>${icon('camera',22)}체험 사진 담기</button><button class="lb-ar-small" type="button" data-ar-off disabled>${icon('close',20)}<span>끄기</span></button></div><p class="lb-ar-privacy" data-ar-privacy>별도 AI 토큰이나 로그인 없이 사용할 수 있어요. 얼굴 영상과 움직임 정보는 이 기기에서 처리하며 서버로 보내지 않아요. 담은 사진은 이 브라우저에 저장돼요. 사진 AI 체험은 별도의 전송 동의를 받아요.</p><div class="lb-ar-fallback" data-ar-fallback hidden><div><strong>사진으로 먼저 체험해도 좋아요.</strong><p>사진을 선택하거나 촬영한 뒤 AI로 스타일을 바꿔볼 수 있어요.</p></div><button class="btn btn-secondary" type="button" data-ar-ai>사진/촬영으로 AI 체험</button><button class="lb-ar-camera-link" type="button" data-ar-plain-camera>${icon('camera',17)}지금 촬영하고 AI로</button></div><footer class="lb-ar-footer"><p data-ar-footer-note>선택한 헤어를 겹쳐보는 미리보기예요. 기존 머리와 경계의 흔적이 남을 수 있으며 실제 시술 결과와는 달라요.</p><button class="lb-ar-cancel" type="button" data-ar-cancel>취소</button></footer></section>`, {wide:true, onMount(host) {
+    const mobileURL = new URL('/mobile.html#customer', window.location.origin).href;
+    const permissionHelp = `<details class="lb-ar-permission-help" data-ar-permission-help>
+      <summary>카메라 허용이 안 되나요?</summary>
+      <div class="lb-ar-help-body">
+        <p>카메라 허용은 이 화면에서 강제로 바꿀 수 없어요. 허용창이 없거나 설정을 바꿀 수 없다면, 아래 주소를 복사해 브라우저 앱에서 직접 열어주세요.</p>
+        <label class="lb-ar-help-url">룩봄 모바일 주소<input type="text" data-ar-help-url value="${e(mobileURL)}" readonly aria-label="룩봄 모바일 주소"></label>
+        <div class="lb-ar-help-actions"><button class="btn btn-secondary" type="button" data-ar-help-copy>${icon('share',17)}주소 복사</button><a href="${e(mobileURL)}" target="_blank" rel="noopener" class="lb-ar-help-link">새 탭에서 열기</a></div>
+        <p class="lb-ar-help-copy-status" data-ar-help-copy-status role="status" aria-live="polite"></p>
+        <section><h3>Android · Chrome</h3><ol><li>휴대폰의 <strong>Chrome 앱을 직접 실행</strong>하고 복사한 주소를 주소창에 붙여넣어 열어주세요.</li><li>카메라 허용이 계속 안 되면 휴대폰 <strong>설정 앱 → 앱 → Chrome → 권한 → 카메라 → 앱 사용 중에만 허용</strong>을 확인해 주세요.</li><li>Chrome의 <strong>설정 → 사이트 설정 → 카메라</strong>에서 카메라 사용을 켜고, 차단 목록에 룩봄이 있다면 해당 사이트의 카메라를 허용해 주세요.</li></ol></section>
+        <section><h3>iPhone · Safari</h3><p><strong>Safari 앱을 직접 열어</strong> 주소를 붙여넣어 주세요. 주소창의 페이지 메뉴에서 <strong>웹사이트 설정 → 카메라 → 허용</strong>을 확인해 주세요.</p></section>
+        <p class="lb-ar-help-note">텔레그램·카카오톡 등 앱 안의 브라우저나 다른 화면 안에 열린 페이지는 카메라가 제한될 수 있어요. 앱 메뉴의 ‘외부 브라우저로 열기’를 쓰거나 Chrome·Safari에 주소를 직접 붙여넣어 주세요.</p>
+      </div>
+    </details>`;
+    ctx.openModal(`<section class="lb-ar-camera" data-ar-root aria-label="실시간 헤어 체험"><header class="lb-ar-heading"><span>LOOKBOM · LIVE HAIR</span><h2>내 움직임에 맞춰,<br>다음 헤어를 만나보세요.</h2><p data-ar-subtitle>스마트폰 카메라로, 선택한 헤어를 움직이며 만나보세요.</p></header><div class="lb-ar-frame"><canvas data-ar-canvas hidden aria-label="실시간 헤어 체험 화면"></canvas><div class="lb-ar-placeholder" data-ar-placeholder><span>${icon('face',38)}</span><h3 data-ar-title>실시간 체험을 확인하고 있어요.</h3><p data-ar-copy>준비 상태를 확인하는 동안 카메라는 켜지지 않아요.</p><button class="btn btn-lilac" type="button" data-ar-start hidden>카메라 켜고 헤어 체험</button><button class="lb-ar-retry" type="button" data-ar-retry hidden>다시 확인</button></div><span class="lb-ar-live" data-ar-live hidden>얼굴을 찾고 있어요</span><div class="lb-ar-compare" data-ar-compare role="group" aria-label="실시간 원본 비교" hidden><button type="button" data-ar-view="hair" aria-pressed="true" class="selected">헤어 보기</button><button type="button" data-ar-view="original" aria-pressed="false">원본 보기</button></div></div><p class="lb-ar-status" data-ar-status role="status" aria-live="polite">실시간 체험 준비 상태 확인 중</p>${permissionHelp}<p class="lb-ar-availability" data-ar-availability hidden></p><section class="lb-ar-fit" data-ar-fit aria-label="헤어 맞춤" hidden><div class="lb-ar-fit-grid"><label class="lb-ar-fit-control" for="lb-ar-fit-scale"><span>헤어 크기<output data-ar-scale-value for="lb-ar-fit-scale">108%</output></span><input id="lb-ar-fit-scale" data-ar-scale type="range" min="0.65" max="1.45" step="0.01" value="1.08" aria-describedby="lb-ar-fit-note" disabled><span class="lb-ar-fit-ends"><small>작게 −</small><small>+ 크게</small></span></label><label class="lb-ar-fit-control" for="lb-ar-fit-lift"><span>높이 맞추기<output data-ar-lift-value for="lb-ar-fit-lift">기본</output></span><input id="lb-ar-fit-lift" data-ar-lift type="range" min="-3" max="5" step="0.1" value="1.4" aria-describedby="lb-ar-fit-note" disabled><span class="lb-ar-fit-ends"><small>아래로 ↓</small><small>↑ 위로</small></span></label></div><p id="lb-ar-fit-note" data-ar-fit-note>카메라를 켠 뒤 크기와 높이를 맞춰보세요.</p><p class="lb-ar-fit-tip">긴 머리는 뒤로 묶으면 미리보기를 보기 편해요.</p><div class="lb-ar-cleanup"><label><input type="checkbox" data-ar-cleanup aria-describedby="lb-ar-cleanup-help" disabled><span>기존 머리 정리 · 실험</span></label><p id="lb-ar-cleanup-help">머리 영역을 찾아 주변 배경으로 보완합니다. 복잡한 배경·얼굴/옷에 겹친 부분은 흔적이 남을 수 있어요.</p><p class="lb-ar-cleanup-status" data-ar-cleanup-status role="status">기존 머리 정리는 꺼져 있어요.</p></div></section><section class="lb-ar-style-section" hidden><div><h3>체험할 수 있는 스타일</h3><p data-ar-styles-copy>기존 스타일 카드와 연결된 여섯 가지 헤어를 체험해보세요.</p></div><div class="lb-ar-styles" data-ar-styles></div></section><div class="lb-ar-controls"><button class="lb-ar-small" type="button" data-ar-flip aria-label="후면 카메라로 전환" disabled>${icon('refresh',21)}<span>전환</span></button><button class="btn btn-primary" type="button" data-ar-capture disabled>${icon('camera',22)}체험 사진 담기</button><button class="lb-ar-small" type="button" data-ar-off disabled>${icon('close',20)}<span>끄기</span></button></div><p class="lb-ar-privacy" data-ar-privacy>별도 AI 토큰이나 로그인 없이 사용할 수 있어요. 얼굴 영상과 움직임 정보는 이 기기에서 처리하며 서버로 보내지 않아요. 담은 사진은 이 브라우저에 저장돼요. 사진 AI 체험은 별도의 전송 동의를 받아요.</p><div class="lb-ar-fallback" data-ar-fallback hidden><div><strong>사진으로 먼저 체험해도 좋아요.</strong><p>사진을 선택하거나 촬영한 뒤 AI로 스타일을 바꿔볼 수 있어요.</p></div><button class="btn btn-secondary" type="button" data-ar-ai>사진/촬영으로 AI 체험</button><button class="lb-ar-camera-link" type="button" data-ar-plain-camera>${icon('camera',17)}지금 촬영하고 AI로</button></div><footer class="lb-ar-footer"><p data-ar-footer-note>선택한 헤어를 겹쳐보는 미리보기예요. 기존 머리와 경계의 흔적이 남을 수 있으며 실제 시술 결과와는 달라요.</p><button class="lb-ar-cancel" type="button" data-ar-cancel>취소</button></footer></section>`, {wide:true, onMount(host) {
       if (session.ended || current !== session) return;
       session.root = host.querySelector('[data-ar-root]'); session.dialog = session.root?.closest('dialog');
       if (!session.root || !session.dialog) { void finish({notify:true}); return; }
       const ui = refs();
+      listen(ui.helpCopy, 'click', async () => {
+        ui.helpCopy.disabled = true;
+        try {
+          if (typeof navigator.clipboard?.writeText !== 'function') throw new Error('clipboard_unavailable');
+          await navigator.clipboard.writeText(mobileURL);
+          if (valid()) ui.helpCopyStatus.textContent = '주소를 복사했어요. Chrome·Safari를 열어 주소창에 붙여넣어 주세요.';
+        } catch {
+          if (valid()) {
+            ui.helpURL.focus(); ui.helpURL.select();
+            ui.helpCopyStatus.textContent = '자동으로 복사하지 못했어요. 위 주소를 길게 눌러 직접 복사해 주세요.';
+          }
+        } finally { if (valid()) ui.helpCopy.disabled = false; }
+      });
       listen(ui.start, 'click', () => { void start(); });
       listen(ui.flip, 'click', () => { void start(session.state.facing === 'user' ? 'environment' : 'user'); });
       listen(ui.capture, 'click', () => { void capture(); });

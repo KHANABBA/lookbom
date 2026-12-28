@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "browser": "Chrome/159.0.8154.113",
+  "source": "outputs/LOOKBOM_interactive",
+  "sourceBaseCommit": "4d0dc4f95a950ce1a9dc86ab170f8aa40303e70c",
+  "testedSources": [
+    {
+      "path": "web/browser-ar.js",
+      "sha256": "21c0e8783b3c1afa2b1468b7b08cd70783924dfeba4f28eb6694e2896d192e31"
+    },
+    {
+      "path": "web/browser-hair/engine.mjs",
+      "sha256": "6fe90848f4f3f161032ce59fabbcb8805e049f217c393535887991941823ce6d"
+    },
+    {
+      "path": "web/assets/current.png",
+      "sha256": "14172c3932e6bc6876db7fab1411dc0a0bd6afb0c885fe99880639710ac9fc93"
+    }
+  ],
+  "testedSourcesUnchangedDuringRun": true,
+  "startupTiming": {
+    "getUserMediaFixtureCalledMs": 97,
+    "engineInitializeCalledMs": 126,
+    "firstOnLoadStage": "renderer",
+    "firstOnLoadMs": 127,
+    "permissionBeforeEngineInitialization": true,
+    "permissionBeforeModelOnLoad": true,
+    "startupStages": [
+      {
+        "startupStage": "permission",
+        "ms": 97
+      },
+      {
+        "startupStage": "models",
+        "ms": 126
+      },
+      {
+        "startupStage": "video",
+        "ms": 11869
+      },
+      {
+        "startupStage": "video",
+        "ms": 12974
+      }
+    ]
+  },
+  "sdk": {
+    "sdk": "1.5.0",
+    "three": "0.188.0",
+    "delegate": "GPU",
+    "engine": "lookbom-web-ar-2"
+  },
+  "styleCount": 6,
+  "allStylesFaceAndHairActive": true,
+  "capture": {
+    "styleId": "color",
+    "provider": "lookbom-web-ar",
+    "model": "LOOKBOM WebAR",
+    "width": 720,
+    "height": 960,
+    "sourceBytes": 99377,
+    "resultBytes": 99053,
+    "sourceStreamEnded": true,
+    "driverStatus": "stopped"
+  },
+  "uncaughtExceptions": 0,
+  "blockedSDKTelemetryRequests": 4,
+  "consoleEventCount": 19,
+  "physicalDeviceTest": false,
+  "syntheticInputOnly": true,
+  "realCameraPermissionRequested": false,
+  "paidAPIRequested": false,
+  "securityBypassFlags": false,
+  "newSoftwareInstalled": false,
+  "cleanup": {
+    "ownedServerStopped": true,
+    "ownedChromeStopped": true,
+    "listenerStopped": true,
+    "keptLocalEvidence": true
+  },
+  "consoleNotes": "19 events: 8 graph lifecycle logs; 2 XNNPACK INFO lines on the error channel; 4 CSP telemetry blocks with 4 related fetch warnings; 1 harness favicon 404. No uncaught exception.",
+  "completedAt": "2026-12-28T10:31:07.132Z"
+}

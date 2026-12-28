@@ -27,7 +27,7 @@ function fixture(options = {}) {
   class Video extends EventTarget {
     kind = 'video'; videoWidth = options.width || 1600; videoHeight = options.height || 900; readyState = 2;
     pixels = 'camera-frame-A';
-    async play() {}
+    async play() { order.push('video-play'); if (options.playError) throw options.playError; return options.playPromise; }
     pause() { order.push('video-pause'); }
     remove() { order.push('video-remove'); }
   }
@@ -64,7 +64,7 @@ function fixture(options = {}) {
   const target = createCanvas();
   let engine;
   const module = { async createBrowserHairEngine({ canvas, signal, styleId }) {
-    calls.created++; calls.signals.push(signal);
+    calls.created++; calls.signals.push(signal); order.push('engine-create');
     assert.ok(config.styles.some(entry => entry.styleId === styleId)); calls.initialStyles.push(styleId);
     let lastTimestamp = -Infinity;
     let lastSource = null, lastParams = null, processedSource = null;
@@ -94,11 +94,12 @@ function fixture(options = {}) {
       dispose() { calls.disposed++; order.push('engine-dispose'); return options.disposePromise; },
     };
     engine = concrete;
+    if (options.engineError) throw options.engineError;
     return options.enginePromise || concrete;
   } };
   const driver = createBrowserARDriver({
-    async importEngine() { calls.imported++; return module; },
-    async getUserMedia(constraints) { calls.media++; calls.constraints.push(constraints); return options.mediaPromise || stream; },
+    async importEngine() { calls.imported++; order.push('engine-import'); if (options.importError) throw options.importError; return options.importPromise || module; },
+    async getUserMedia(constraints) { calls.media++; calls.constraints.push(constraints); order.push('media-request'); if (options.mediaError) throw options.mediaError; return options.mediaPromise || stream; },
     createVideo:() => video, createCanvas,
     requestFrame(callback) { const id = ++frameId; frames.set(id, callback); return id; },
     cancelFrame(id) { frames.delete(id); }, now:() => clock, intervalMs:0,
@@ -106,7 +107,7 @@ function fixture(options = {}) {
   });
   return {
     driver, calls, target, video, track, stream, states, order, frames, canvases, encoders,
-    setStats(value) { stats = value; }, get engine() { return engine; },
+    setStats(value) { stats = value; }, get engine() { return engine; }, module,
     frame() { clock += 60; const pending = [...frames.entries()]; frames.clear(); for (const [, callback] of pending) callback(clock); },
   };
 }
@@ -136,6 +137,10 @@ test('explicit start requests video only and displays a whole-frame composite wi
   assert.equal(f.driver.getState().alignmentLift, 1.4);
   assert.equal(f.calls.rendered[0].params.scale, 1.08);
   assert.equal(f.calls.rendered[0].params.lift, 1.4);
+  assert.ok(f.order.indexOf('media-request') < f.order.indexOf('engine-import'));
+  assert.ok(f.order.indexOf('engine-create') < f.order.indexOf('video-play'));
+  assert.deepEqual([...new Set(f.states.map(state => state.startupStage).filter(Boolean))], ['permission','models','video']);
+  assert.equal(f.driver.getState().startupStage, null);
   assert.ok(f.states.every(state => !('rawLandmarks' in state) && !('poseMatrix' in state)));
   const stopped = f.driver.stop();
   assert.equal(f.track.readyState, 'ended', 'stop releases hardware synchronously');
@@ -217,19 +222,99 @@ test('late camera permission response after stop releases every returned track',
   const pending = f.driver.start({ config, canvas:f.target, styleId:'bob' });
   const rejected = assert.rejects(pending, error => error.code === 'cancelled');
   await until(() => f.calls.media === 1);
+  assert.equal(f.driver.getState().startupStage, 'permission');
+  assert.equal(f.calls.imported, 0);
   await f.driver.stop(); permission.resolve(f.stream); await rejected;
-  assert.equal(f.track.readyState, 'ended'); assert.equal(f.calls.disposed, 1);
+  assert.equal(f.track.readyState, 'ended'); assert.equal(f.calls.disposed, 0);
+  assert.equal(f.calls.imported, 0); assert.equal(f.driver.getState().startupStage, null);
   assert.equal(f.calls.rendered.length, 0); assert.equal(f.driver.getState().status, 'stopped');
 });
 
-test('late engine creation after stop is disposed without requesting camera permission', async () => {
+test('stop during model loading releases the permitted camera immediately and disposes a late engine', async () => {
   const created = deferred(), f = fixture({ enginePromise:created.promise });
   const pending = f.driver.start({ config, canvas:f.target, styleId:'bob' });
   const rejected = assert.rejects(pending, error => error.code === 'cancelled');
   await until(() => f.calls.created === 1);
-  await f.driver.stop(); created.resolve(f.engine); await rejected;
-  assert.equal(f.calls.media, 0); assert.equal(f.calls.disposed, 1);
+  assert.equal(f.calls.media, 1); assert.equal(f.driver.getState().startupStage, 'models');
+  const stopping = f.driver.stop();
+  assert.equal(f.track.readyState, 'ended', 'model loading cannot retain the permitted camera after stop');
+  assert.equal(f.driver.getState().startupStage, null);
+  await stopping; created.resolve(f.engine); await rejected;
+  assert.equal(f.calls.disposed, 1); assert.equal(f.calls.rendered.length, 0);
   assert.equal(f.calls.signals[0].aborted, true);
+});
+
+test('denied camera permission fails before importing any model and a later explicit retry can start', async () => {
+  const options = { mediaError:new DOMException('private browser detail', 'NotAllowedError') };
+  const f = fixture(options);
+  await assert.rejects(f.driver.start({config,canvas:f.target,styleId:'bob'}), error => error.code === 'camera_permission' && !error.message.includes('private'));
+  assert.equal(f.calls.media, 1); assert.equal(f.calls.imported, 0); assert.equal(f.calls.created, 0);
+  assert.equal(f.driver.getState().status, 'error'); assert.equal(f.driver.getState().startupStage, null);
+  assert.deepEqual(f.states.filter(state => state.startupStage).map(state => state.startupStage), ['permission']);
+  options.mediaError = null;
+  await f.driver.start({config,canvas:f.target,styleId:'wave'});
+  assert.equal(f.calls.media, 2); assert.equal(f.calls.imported, 1);
+  assert.equal(f.driver.getState().styleId, 'wave'); assert.equal(f.driver.getState().startupStage, null);
+  await f.driver.stop();
+});
+
+test('model import and initialization failures release the already permitted stream', async () => {
+  for (const options of [{importError:new TypeError('download failed')}, {engineError:new Error('renderer failed')}]) {
+    const f = fixture(options);
+    await assert.rejects(f.driver.start({config,canvas:f.target,styleId:'bob'}), error => ['ar_network','ar_unsupported'].includes(error.code));
+    assert.equal(f.calls.media, 1); assert.equal(f.calls.stopped, 1);
+    assert.equal(f.track.readyState, 'ended'); assert.equal(f.calls.rendered.length, 0);
+    assert.equal(f.driver.getState().status, 'error'); assert.equal(f.driver.getState().startupStage, null);
+    await f.driver.dispose();
+  }
+});
+
+test('stop during the model import prevents a late module from creating an engine', async () => {
+  const imported = deferred(), f = fixture({importPromise:imported.promise});
+  const pending = f.driver.start({config,canvas:f.target,styleId:'bob'});
+  const rejected = assert.rejects(pending, error => error.code === 'cancelled');
+  await until(() => f.calls.imported === 1);
+  const stopping = f.driver.stop();
+  assert.equal(f.track.readyState, 'ended');
+  await stopping; imported.resolve(f.module); await rejected;
+  assert.equal(f.calls.created, 0); assert.equal(f.driver.getState().startupStage, null);
+});
+
+test('a late engine from a cancelled start cannot stop or overwrite a successful restart', async () => {
+  const created = deferred(), options = {enginePromise:created.promise}, f = fixture(options);
+  const first = f.driver.start({config,canvas:f.target,styleId:'bob'});
+  const cancelled = assert.rejects(first, error => error.code === 'cancelled');
+  await until(() => f.calls.created === 1);
+  const oldEngine = f.engine;
+  await f.driver.stop();
+  options.enginePromise = null; f.track.readyState = 'live';
+  await f.driver.start({config,canvas:f.target,styleId:'color'});
+  created.resolve(oldEngine); await cancelled;
+  assert.equal(f.driver.getState().status, 'playing'); assert.equal(f.driver.getState().styleId, 'color');
+  assert.equal(f.driver.getState().startupStage, null); assert.equal(f.track.readyState, 'live');
+  assert.equal(f.calls.disposed, 1);
+  await f.driver.stop();
+  assert.equal(f.calls.disposed, 2); assert.equal(f.calls.stopped, 2);
+});
+
+test('a track ending while models initialize fails closed and disposes a later engine', async () => {
+  const created = deferred(), f = fixture({enginePromise:created.promise});
+  const pending = f.driver.start({config,canvas:f.target,styleId:'bob'});
+  const rejected = assert.rejects(pending, error => error.code === 'cancelled');
+  await until(() => f.calls.created === 1);
+  f.track.readyState = 'ended'; f.track.dispatchEvent(new Event('ended'));
+  assert.equal(f.driver.getState().errorCode, 'camera_ended'); assert.equal(f.driver.getState().startupStage, null);
+  created.resolve(f.engine); await rejected;
+  assert.equal(f.calls.disposed, 1); assert.equal(f.calls.rendered.length, 0);
+});
+
+test('video playback denial is distinct from permission denial and releases every resource', async () => {
+  const f = fixture({playError:new DOMException('private autoplay detail', 'NotAllowedError')});
+  await assert.rejects(f.driver.start({config,canvas:f.target,styleId:'bob'}), error => error.code === 'camera_playback' && !error.message.includes('private'));
+  assert.equal(f.calls.media, 1); assert.equal(f.calls.created, 1);
+  assert.equal(f.driver.getState().errorCode, 'camera_playback'); assert.equal(f.driver.getState().startupStage, null);
+  assert.equal(f.track.readyState, 'ended'); assert.equal(f.video.srcObject, null);
+  assert.equal(f.calls.disposed, 1); assert.equal(f.calls.rendered.length, 0);
 });
 
 test('stop during asynchronous JPEG encoding suppresses the obsolete capture', async () => {
@@ -277,7 +362,8 @@ test('pagehide during a pending camera request cancels the session and the late 
     targetWindow.dispatchEvent(new Event('pagehide'));
     assert.equal(f.driver.getState().status, 'stopped');
     permission.resolve(f.stream); await rejected;
-    assert.equal(f.track.readyState, 'ended'); assert.equal(f.calls.disposed, 1);
+    assert.equal(f.track.readyState, 'ended'); assert.equal(f.calls.disposed, 0);
+    assert.equal(f.calls.imported, 0); assert.equal(f.driver.getState().startupStage, null);
   } finally {
     if (savedWindow === undefined) delete globalThis.window; else globalThis.window = savedWindow;
   }
