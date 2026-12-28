@@ -1,0 +1,15 @@
+{
+  "enabled": false,
+  "assetObjPath": "D:/a/lookbom/lookbom/LOOKBOM_lens_authoring/lookbom_bob.obj",
+  "outputProjectPath": "D:/a/_temp/lookbom-bob-project/LOOKBOM_Bob.esproj",
+  "reportPath": "D:/a/_temp/lookbom-bob-project/authoring-report.json",
+  "allowOverwrite": false,
+  "requireOccluder": true,
+  "checkTypeScript": true,
+  "timeoutMs": 30000,
+  "modelTransform": {
+    "positionCm": [0, 0, 0],
+    "rotationDegrees": [0, 0, 0],
+    "scale": [1, 1, 1]
+  }
+}

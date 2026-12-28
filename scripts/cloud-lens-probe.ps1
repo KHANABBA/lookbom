@@ -68,5 +68,9 @@ function Invoke-StudioProbe([string]$Label, [string[]]$StudioArgs) {
   return @{ stdout = $stdout; stderr = $stderr }
 }
 $help = Invoke-StudioProbe -Label 'help' -StudioArgs @('--help')
-if ($help.stdout -match 'export-lens') { [void](Invoke-StudioProbe -Label 'export-help' -StudioArgs @('export-lens', '--help')) }
+if ($help.stdout -match '--exec') { [void](Invoke-StudioProbe -Label 'commands' -StudioArgs @('--exec', 'help')) }
+Write-Output 'Installed plugin/configuration directory names:'
+Get-ChildItem -LiteralPath (Split-Path -Parent $studio) -Directory | Select-Object -ExpandProperty Name | Write-Output
+Write-Output 'Installed configuration template paths:'
+Get-ChildItem -LiteralPath (Split-Path -Parent $studio) -File -Recurse -Filter '*config*.json' | Select-Object -First 20 | ForEach-Object { Write-Output $_.FullName.Substring($probeRoot.Length) }
 Write-Output 'Capability probe finished. This does not certify a built or published Camera Kit Lens.'

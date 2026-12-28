@@ -1,0 +1,5 @@
+{
+  "name": "LOOKBOM Bob Cloud Authoring",
+  "main": "main.js",
+  "permissions": ["filesystem"]
+}

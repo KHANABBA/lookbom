@@ -314,6 +314,36 @@
       "sha256": "ed6fb632ec06fead3c944bef5c8f4a15660156fbda9d69292ca412de3d3480db"
     },
     {
+      "path": "LOOKBOM_lens_authoring/cloud_plugin/.gitignore",
+      "bytes": 22,
+      "sha256": "3a7754a82630436dbee6c2a33d0d0f81bddf8c19fe3d4055b66b0a6f343de2bf"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/cloud_plugin/README.md",
+      "bytes": 7118,
+      "sha256": "5b2a5ba8d17647ba5f63f05dfb9cb6c9e93f2084f61924db27af69c4a9cc6d2e"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/cloud_plugin/authoring.config.example.json",
+      "bytes": 468,
+      "sha256": "39d9f01bc7dd934512780a3d26a032bcec5f6b3237dd1df80969a7812309720f"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/cloud_plugin/main.js",
+      "bytes": 13829,
+      "sha256": "e0182b78340cd26fe55bf22c03139f3975131f0193e6e46d0205af83279199df"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/cloud_plugin/main.test.mjs",
+      "bytes": 9691,
+      "sha256": "663a7ed97f67ee59541e74fed0f233deb27a07073814d3fb4becf7752adff0ce"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/cloud_plugin/module.json",
+      "bytes": 98,
+      "sha256": "8128f7cb98702f25379930419b57e02c989c4ed2b62af1a203ff21942f08b8a2"
+    },
+    {
       "path": "LOOKBOM_lens_authoring/generate-bob.mjs",
       "bytes": 9613,
       "sha256": "6d88bce8e910f191d8bd69f845537569f99dd27f9fddd7721125e81044d69202"
@@ -345,8 +375,8 @@
     },
     {
       "path": "scripts/cloud-lens-probe.ps1",
-      "bytes": 5578,
-      "sha256": "425778345bd46b08f72c18f21329b1509afc715330b8c6b51ff9cf1ac99775d1"
+      "bytes": 5996,
+      "sha256": "d9ca50a15650b089b6fb762639db679527e10101d0a1959f1b2594d079d7d032"
     }
   ]
 }
