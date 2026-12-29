@@ -1,12 +1,28 @@
 // Browser-local consultation state. This module performs no network or identity work.
 const STYLE_IDS = new Set(['layered', 'bob', 'parting', 'softbob', 'wave', 'color']);
-const STATUSES = new Set(['draft', 'pending', 'proposed', 'confirmed', 'completed']);
-const EDIT_FIELDS = new Set(['customerName', 'styleId', 'wants', 'avoids', 'clientNote', 'salon', 'preferredDate', 'treatmentHistory', 'photoId', 'aiSourceId', 'aiResultId', 'aiModel', 'aiGeneratedAt']);
+const STATUSES = new Set(['draft', 'pending', 'asked', 'proposed', 'confirmed', 'completed', 'cancelled']);
+const EDIT_FIELDS = new Set(['customerName', 'styleId', 'styleOptions', 'bangs', 'tone', 'wants', 'avoids', 'clientNote', 'salon', 'preferredDate', 'preferredTime', 'treatmentHistory', 'photoId', 'aiSourceId', 'aiResultId', 'aiModel', 'aiGeneratedAt']);
 const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const text = value => typeof value === 'string' ? value.replace(/\r\n?/g, '\n') : '';
 const id = value => typeof value === 'string' && value.trim() && value.length <= 240 ? value.trim() : null;
 const error = message => { throw new Error(message); };
+const timestamp = value => typeof value === 'string' && value.includes('T') && Number.isFinite(Date.parse(value)) ? value : null;
+const hairKeys = ['texture','thickness','density','damage','time'];
+const hairSnapshot = value => isObject(value) ? Object.fromEntries(hairKeys.map(key=>[key,text(value[key])])) : null;
+const emptyResultPhoto = () => ({photoId:null,consentScope:null,consentedAt:null,promotionRevokedAt:null,deletedAt:null,takedownRequestedAt:null,takedownConfirmedAt:null});
+const limited = (value,max,label) => { const result=text(value).trim();if(result.length>max)error(`${label}이 너무 길어요.`);return result; };
+
+function resultPhoto(value) {
+  if(!isObject(value))return emptyResultPhoto();
+  const scope=['record','promotion'].includes(value.consentScope)?value.consentScope:null;
+  return {...emptyResultPhoto(),photoId:scope?id(value.photoId):null,consentScope:scope,...Object.fromEntries(['consentedAt','promotionRevokedAt','deletedAt','takedownRequestedAt','takedownConfirmedAt'].map(key=>[key,timestamp(value[key])]))};
+}
+
+function appendMessage(card,actor,content,at,type) {
+  const message={id:`message-${card.messages.length+1}-${at}`,actor,text:content,at,type};
+  return [...card.messages,message];
+}
 
 export function isCalendarDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -19,6 +35,28 @@ export function isCalendarDate(value) {
 export function localCalendarDate(date = new Date()) {
   if (!(date instanceof Date) || Number.isNaN(date.getTime())) error('기준 날짜를 확인하지 못했어요.');
   return `${String(date.getFullYear()).padStart(4, '0')}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+export function calendarDatePlusDays(value,days) {
+  if(!isCalendarDate(value)||!Number.isInteger(days)||Math.abs(days)>36600)error('사진 기한의 기준 날짜를 확인해 주세요.');
+  const [year,month,day]=value.split('-').map(Number),date=new Date(0);
+  date.setUTCHours(12,0,0,0);date.setUTCFullYear(year,month-1,day+days);
+  const result=`${String(date.getUTCFullYear()).padStart(4,'0')}-${String(date.getUTCMonth()+1).padStart(2,'0')}-${String(date.getUTCDate()).padStart(2,'0')}`;
+  if(!isCalendarDate(result))error('사진 기한의 기준 날짜를 확인해 주세요.');return result;
+}
+
+/** Local UI policy only. It is not authentication, remote deletion or a server access rule. */
+export function consultationPhotoAccess(value,{today=localCalendarDate()}={}) {
+  if(!isCalendarDate(today))error('기준 날짜를 확인하지 못했어요.');
+  const card=normalizeCard(value);
+  const dateOf=(day,at)=>isCalendarDate(day)?day:timestamp(at)?localCalendarDate(new Date(at)):null;
+  let basis='unknown',base=null;
+  if(card.status==='completed'){base=dateOf(card.completedOn,card.completedAt);if(base)basis='completed';}
+  else if(isCalendarDate(card.preferredDate)){base=card.preferredDate;basis='preferred-date';}
+  else {base=dateOf(card.sentOn,card.sentAt);if(base)basis='sent';}
+  if(!base)return {known:false,expiresOn:null,expired:false,basis:'unknown'};
+  const expiresOn=calendarDatePlusDays(base,30);
+  return {known:true,expiresOn,expired:today>expiresOn,basis};
 }
 
 function validateDate(value, label, today, future = false) {
@@ -35,23 +73,39 @@ export function normalizeCard(value = {}) {
   const legacyFinal = legacyApprovals && ['confirmed', 'completed'].includes(status);
   const designerNote = text(input.designerNote);
   let proposal = isObject(input.proposal) && STYLE_IDS.has(input.proposal.styleId)
-    ? { styleId: input.proposal.styleId, note: text(input.proposal.note) } : null;
+    ? { styleId: input.proposal.styleId, note: text(input.proposal.note),durationMinutes:Number.isInteger(input.proposal.durationMinutes)&&input.proposal.durationMinutes>0?input.proposal.durationMinutes:null,price:text(input.proposal.price) } : null;
   if (!own(input, 'proposal') && status === 'proposed' && designerNote && STYLE_IDS.has(input.styleId)) {
-    proposal = { styleId: input.styleId, note: designerNote };
+    proposal = { styleId: input.styleId, note: designerNote,durationMinutes:null,price:'' };
   }
   const service = isObject(input.serviceRecord) ? input.serviceRecord : {};
   const nonFinal = ['draft', 'pending'].includes(status);
   return {
     ...input,
     styleId: STYLE_IDS.has(input.styleId) ? input.styleId : 'layered',
+    styleSelected:input.styleSelected!==false,
     sent: input.sent === true,
+    everSent: input.everSent===true||input.sent===true||['pending','asked','proposed','confirmed','completed','cancelled'].includes(status),
+    revision:Number.isSafeInteger(input.revision)&&input.revision>=0?input.revision:0,
+    originalStyleId:own(input,'originalStyleId')?(STYLE_IDS.has(input.originalStyleId)?input.originalStyleId:null):(STYLE_IDS.has(input.styleId)?input.styleId:null),
+    requestedStyleId:own(input,'requestedStyleId')?(STYLE_IDS.has(input.requestedStyleId)?input.requestedStyleId:null):(STYLE_IDS.has(input.styleId)?input.styleId:null),
+    bangs:own(input,'bangs')?text(input.bangs):text(input.styleOptions?.bangs),tone:own(input,'tone')?text(input.tone):text(input.styleOptions?.tone),
+    styleOptions:{bangs:own(input,'bangs')?text(input.bangs):text(input.styleOptions?.bangs),tone:own(input,'tone')?text(input.tone):text(input.styleOptions?.tone)},
+    preferredTime:/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(input.preferredTime)?input.preferredTime:'',
+    sentAt:timestamp(input.sentAt),sentOn:isCalendarDate(input.sentOn)?input.sentOn:null,
+    completedAt:timestamp(input.completedAt),completedOn:isCalendarDate(input.completedOn)?input.completedOn:null,
+    confirmedAt:timestamp(input.confirmedAt),confirmedVia:text(input.confirmedVia),
+    hairSnapshot:hairSnapshot(input.hairSnapshot),
+    messages:Array.isArray(input.messages)?input.messages.filter(message=>isObject(message)&&['customer','salon'].includes(message.actor)&&typeof message.text==='string').map(message=>({id:id(message.id)||`legacy-message-${input.messages.indexOf(message)}`,actor:message.actor,text:message.text,at:timestamp(message.at),type:text(message.type)})):(designerNote?[{id:'legacy-designer-note',actor:'salon',text:designerNote,at:null,type:'legacy-reply'}]:[]),
+    photoRequest:{requestedAt:timestamp(input.photoRequest?.requestedAt),receivedAt:timestamp(input.photoRequest?.receivedAt)},
+    cancellation:isObject(input.cancellation)&&['customer','salon'].includes(input.cancellation.by)?{by:input.cancellation.by,reason:text(input.cancellation.reason),reasonCode:text(input.cancellation.reasonCode),at:timestamp(input.cancellation.at)}:null,
+    resultPhoto:resultPhoto(input.resultPhoto),
     status,
     designerNote,
     clientNote: text(input.clientNote),
     preferredDate: text(input.preferredDate).trim(),
     treatmentHistory: text(input.treatmentHistory),
     photoId: id(input.photoId),
-    proposal: status === 'draft' ? null : proposal,
+    proposal,
     customerApproved: !nonFinal && (input.customerApproved === true || legacyFinal),
     salonApproved: !nonFinal && (input.salonApproved === true || legacyFinal || legacyApprovals && status === 'proposed' && !!proposal),
     salonMemo: text(input.salonMemo),
@@ -74,7 +128,10 @@ function editPatch(payload) {
   const patch = {};
   for (const [key, value] of Object.entries(payload)) {
     if (key === 'hairChanged') continue;
-    if (key === 'styleId') {
+    if(key==='styleOptions'){
+      if(!isObject(value)||Object.keys(value).some(name=>!['bangs','tone'].includes(name)))error('앞머리와 컬러 선택을 확인해 주세요.');
+      for(const name of Object.keys(value)){if(typeof value[name]!=='string'||value[name].length>100)error('앞머리와 컬러 선택을 확인해 주세요.');patch[name]=value[name];}
+    } else if (key === 'styleId') {
       if (!STYLE_IDS.has(value)) error('선택한 스타일을 확인해 주세요.');
       patch[key] = value;
     } else if (['photoId', 'aiSourceId', 'aiResultId'].includes(key)) {
@@ -87,6 +144,7 @@ function editPatch(payload) {
         patch[key] = patch[key].trim();
         validateDate(patch[key], '방문 희망일');
       }
+      if(key==='preferredTime'&&patch[key]!==''&&!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(patch[key]))error('방문 희망 시간을 확인해 주세요.');
       if (key === 'customerName') patch[key] = patch[key].trim();
       if (typeof patch[key] === 'string' && patch[key].length > 4000) error('상담 내용이 너무 길어요. 조금 줄여 주세요.');
     }
@@ -100,38 +158,55 @@ export function transitionCard(value, action, payload = {}, options = {}) {
   if (!isObject(payload)) error('상담 요청 내용을 확인해 주세요.');
   const today = options.today === undefined ? localCalendarDate() : options.today;
   if (!isCalendarDate(today)) error('기준 날짜를 확인하지 못했어요.');
+  const now=options.now===undefined?new Date().toISOString():timestamp(options.now);
+  if(!now)error('처리 시각을 확인하지 못했어요.');
+  const terminal=['completed','cancelled'].includes(card.status);
+  const rightsActions=['save-salon-memo','remove-media','withdraw-promotion','delete-result-photo','confirm-takedown','result-photo'];
+  if(terminal&&!rightsActions.includes(action))error(card.status==='cancelled'?'취소한 상담은 바꿀 수 없어요. 새 상담으로 이어가 주세요.':'시술을 마친 상담은 바꿀 수 없어요. 새 상담을 시작해 주세요.');
   switch (action) {
     case 'send':
       validateDate(card.preferredDate, '방문 희망일', today, true);
-      return { ...card, sent: true, status: 'pending', proposal: null, customerApproved: false, salonApproved: false, designerNote: '' };
+      if(card.preferredDate&&card.preferredDate>calendarDatePlusDays(today,13))error('방문 희망일은 오늘부터 14일 안에서 선택해 주세요.');
+      if(!card.styleSelected)error('하고 싶은 스타일을 먼저 골라 주세요.');
+      return { ...card, sent: true,everSent:true,sentAt:card.sentAt||now,sentOn:card.sentOn||today,originalStyleId:card.originalStyleId||card.styleId,requestedStyleId:card.styleId, status: 'pending', proposal: null, customerApproved: false, salonApproved: false, designerNote: '' };
+    case 'reply':
     case 'propose': {
-      if (card.status === 'completed') error('완료된 상담은 다시 연 뒤 새 제안을 보내 주세요.');
       if (!STYLE_IDS.has(payload.styleId)) error('제안할 스타일을 선택해 주세요.');
       const note = text(payload.note).trim();
       if (!note) error('고객에게 전달할 제안 내용을 입력해 주세요.');
       if (note.length > 4000) error('제안 내용이 너무 길어요. 조금 줄여 주세요.');
-      return { ...card, status: 'proposed', proposal: { styleId: payload.styleId, note }, designerNote: note, salonApproved: true, customerApproved: false };
+      const duration=payload.durationMinutes??payload.estimatedMinutes;
+      if(action==='reply'&&(!Number.isInteger(duration)||duration<5||duration>720))error('예상 시술 시간을 선택해 주세요.');
+      if(duration!==undefined&&(!Number.isInteger(duration)||duration<5||duration>720))error('예상 시술 시간을 선택해 주세요.');
+      if(action==='reply'&&(!card.everSent||card.status==='draft'))error('고객이 전달한 상담에 답장해 주세요.');
+      const price=limited(payload.price,100,'가격 안내');
+      return { ...card, status: 'proposed', proposal: { styleId: payload.styleId, note,durationMinutes:duration??null,price }, designerNote: note,messages:appendMessage(card,'salon',note,now,'reply'), salonApproved: true, customerApproved: false };
     }
     case 'accept': {
       if (card.status !== 'proposed' || !card.proposal || !card.salonApproved) error('디자이너가 보낸 제안을 먼저 확인해 주세요.');
       const proposal = card.proposal;
-      return { ...card, ...invalidateGeneratedResult(card, proposal.styleId), styleId: proposal.styleId, status: 'confirmed', proposal: null, designerNote: proposal.note, customerApproved: true, salonApproved: true };
+      return { ...card, ...invalidateGeneratedResult(card, proposal.styleId),originalStyleId:card.originalStyleId||card.styleId,requestedStyleId:card.requestedStyleId||card.styleId, styleId: proposal.styleId, status: 'confirmed', proposal: null, designerNote: proposal.note,confirmedAt:now,confirmedVia:'customer-app',agreedDurationMinutes:proposal.durationMinutes,agreedPrice:proposal.price, customerApproved: true, salonApproved: true };
     }
     case 'keep-original':
-      return { ...card, status: 'pending', proposal: null, designerNote: '', customerApproved: false, salonApproved: false };
+      return { ...card, status: 'asked', proposal: null, designerNote: '',messages:appendMessage(card,'customer','처음 고른 머리로 다시 상담하고 싶어요.',now,'keep-original'), customerApproved: false, salonApproved: false };
     case 'ask': {
       const note = text(payload.note).trim();
       if (!note) error('디자이너에게 물어볼 내용을 입력해 주세요.');
       if (note.length > 1000) error('질문이 너무 길어요. 조금 줄여 주세요.');
       const clientNote = [card.clientNote.trim(), `[질문] ${note}`].filter(Boolean).join('\n');
       if (clientNote.length > 4000) error('추가 요청이 너무 길어요. 기존 내용을 정리한 뒤 다시 질문해 주세요.');
-      return { ...card, status: 'pending', clientNote, customerApproved: false, salonApproved: false };
+      return { ...card, status: 'asked', clientNote,messages:appendMessage(card,'customer',note,now,'question'), customerApproved: false, salonApproved: false };
     }
     case 'confirm': {
-      if (card.status === 'completed') error('완료된 상담은 다시 연 뒤 확인해 주세요.');
       if (card.customerApproved) return { ...card, status: 'confirmed', salonApproved: true };
       const note = text(payload.note).trim() || card.designerNote.trim() || '고객님이 선택한 스타일과 상담 내용을 확인해 주세요.';
-      return { ...card, status: 'proposed', proposal: { styleId: card.styleId, note }, designerNote: note, salonApproved: true, customerApproved: false };
+      return { ...card, status: 'proposed', proposal: { styleId: card.styleId, note,durationMinutes:null,price:'' }, designerNote: note,messages:appendMessage(card,'salon',note,now,'reply'), salonApproved: true, customerApproved: false };
+    }
+    case 'confirm-together': {
+      if(!card.everSent||!['pending','asked','proposed'].includes(card.status))error('전달된 상담을 고객과 함께 확인해 주세요.');
+      const chosen=payload.styleId||card.proposal?.styleId||card.styleId;
+      if(!STYLE_IDS.has(chosen)||![card.styleId,card.proposal?.styleId].includes(chosen))error('상담에서 확인한 스타일을 선택해 주세요.');
+      return {...card,...invalidateGeneratedResult(card,chosen),originalStyleId:card.originalStyleId||card.styleId,requestedStyleId:card.requestedStyleId||card.styleId,styleId:chosen,status:'confirmed',proposal:null,designerNote:card.proposal?.note||card.designerNote,agreedDurationMinutes:card.proposal?.durationMinutes??null,agreedPrice:card.proposal?.price||'',customerApproved:true,salonApproved:true,confirmedAt:now,confirmedVia:'salon-together'};
     }
     case 'complete': {
       if (card.status !== 'confirmed' || !card.customerApproved || !card.salonApproved) error('고객과 디자이너가 상담 내용을 함께 확정한 뒤 완료해 주세요.');
@@ -141,20 +216,74 @@ export function transitionCard(value, action, payload = {}, options = {}) {
         resultNote: own(incoming, 'resultNote') ? text(incoming.resultNote).trim() : card.serviceRecord.resultNote,
         nextVisit: own(incoming, 'nextVisit') ? text(incoming.nextVisit).trim() : card.serviceRecord.nextVisit,
       };
-      if (!serviceRecord.services.trim()) error('실제로 진행한 시술을 입력해 주세요.');
       if (serviceRecord.services.length > 2000 || serviceRecord.resultNote.length > 4000) error('시술 기록이 너무 길어요. 조금 줄여 주세요.');
       validateDate(serviceRecord.nextVisit, '다음 방문 희망일', today, true);
-      return { ...card, status: 'completed', serviceRecord };
+      return { ...card, status: 'completed', serviceRecord,completedAt:now,completedOn:today,...(own(payload,'salonMemo')?{salonMemo:limited(payload.salonMemo,4000,'매장 메모')}:{}) };
     }
     case 'reopen':
-      return { ...card, sent: true, status: 'pending', proposal: null, customerApproved: false, salonApproved: false };
+      error('기존 상담은 남겨 두고 새 상담을 시작해 주세요.');
+    case 'cancel': {
+      if(!card.everSent)error('전달한 상담만 취소할 수 있어요.');
+      if(!['customer','salon'].includes(payload.by))error('취소한 쪽을 확인해 주세요.');
+      const reason=limited(payload.reason,2000,'취소 사유');
+      if(payload.by==='salon'&&!reason)error('고객에게 보낼 취소 사유를 적어 주세요.');
+      const reasonCode=limited(payload.reasonCode,60,'취소 사유');
+      return {...card,status:'cancelled',sent:true,cancellation:{by:payload.by,reason,reasonCode,at:now},customerApproved:false,salonApproved:false};
+    }
+    case 'request-photo': {
+      if(!card.everSent)error('전달받은 상담에서 사진을 요청해 주세요.');
+      if(card.photoId||card.aiSourceId||card.aiResultId)error('이미 사진이 있는 상담이에요.');
+      if(card.photoRequest.requestedAt)error('이 상담에는 이미 사진을 요청했어요.');
+      return {...card,photoRequest:{requestedAt:now,receivedAt:null}};
+    }
+    case 'attach-photo': {
+      if(!card.photoRequest.requestedAt)error('사진 요청을 먼저 확인해 주세요.');
+      if(card.photoRequest.receivedAt)error('요청한 사진을 이미 보냈어요.');
+      if(!id(payload.photoId)||Object.keys(payload).some(key=>key!=='photoId'))error('요청한 사진만 보낼 수 있어요.');
+      if(card.photoId||card.aiSourceId||card.aiResultId)error('이미 사진이 있는 상담이에요.');
+      return {...card,photoId:id(payload.photoId),photoRequest:{...card.photoRequest,receivedAt:now}};
+    }
+    case 'save-salon-memo':
+      return {...card,salonMemo:limited(payload.salonMemo,4000,'매장 메모')};
+    case 'result-photo': {
+      if(!['confirmed','completed'].includes(card.status))error('함께 확정한 상담에서 결과 사진을 남겨 주세요.');
+      if(!id(payload.photoId)||!['record','promotion'].includes(payload.consentScope)||!timestamp(payload.consentedAt))error('고객이 직접 사진 사용 범위를 고른 뒤 촬영해 주세요.');
+      if(card.resultPhoto.photoId){if(card.resultPhoto.photoId===payload.photoId&&card.resultPhoto.consentScope===payload.consentScope&&card.resultPhoto.consentedAt===payload.consentedAt)return card;error('기존 결과 사진을 확인해 주세요.');}
+      return {...card,resultPhoto:{...emptyResultPhoto(),photoId:id(payload.photoId),consentScope:payload.consentScope,consentedAt:payload.consentedAt}};
+    }
+    case 'withdraw-promotion': {
+      if(!card.resultPhoto.photoId||card.resultPhoto.consentScope!=='promotion'||card.resultPhoto.deletedAt)error('홍보에 동의한 결과 사진이 없어요.');
+      if(card.resultPhoto.promotionRevokedAt)return card;
+      return {...card,resultPhoto:{...card.resultPhoto,promotionRevokedAt:now,takedownRequestedAt:now}};
+    }
+    case 'delete-result-photo': {
+      if(!card.resultPhoto.photoId){if(card.resultPhoto.deletedAt)return card;error('지울 결과 사진이 없어요.');}
+      const promotion=card.resultPhoto.consentScope==='promotion';
+      return {...card,resultPhoto:{...card.resultPhoto,photoId:null,deletedAt:now,promotionRevokedAt:promotion?(card.resultPhoto.promotionRevokedAt||now):null,takedownRequestedAt:promotion?(card.resultPhoto.takedownRequestedAt||now):null}};
+    }
+    case 'confirm-takedown': {
+      if(!card.resultPhoto.takedownRequestedAt)error('홍보 사진 게시 중단 요청이 없어요.');
+      if(card.resultPhoto.takedownConfirmedAt)return card;
+      return {...card,resultPhoto:{...card.resultPhoto,takedownConfirmedAt:now}};
+    }
+    case 'remove-media': {
+      if(payload.all!==true&&(!Array.isArray(payload.ids)||payload.ids.some(value=>!id(value))))error('지울 사진 연결을 확인해 주세요.');
+      const removing=new Set(payload.ids||[]),matches=value=>payload.all===true||removing.has(value);
+      const patch={};for(const key of ['photoId','aiSourceId','aiResultId'])if(card[key]&&matches(card[key]))patch[key]=null;
+      if(patch.aiResultId===null){patch.aiModel=null;patch.aiGeneratedAt=null;}
+      if(card.resultPhoto.photoId&&matches(card.resultPhoto.photoId)){
+        const promotion=card.resultPhoto.consentScope==='promotion';
+        patch.resultPhoto={...card.resultPhoto,photoId:null,deletedAt:now,promotionRevokedAt:promotion?(card.resultPhoto.promotionRevokedAt||now):null,takedownRequestedAt:promotion?(card.resultPhoto.takedownRequestedAt||now):null};
+      }
+      return {...card,...patch};
+    }
     case 'edit': {
       const patch = editPatch(payload);
-      const changed = payload.hairChanged === true || Object.entries(patch).some(([key, field]) => card[key] !== field);
+      const changed = payload.hairChanged === true || own(patch,'styleId')&&!card.styleSelected || Object.entries(patch).some(([key, field]) => card[key] !== field);
       if (!changed) return card;
       const newMatchedResult = !!patch.aiResultId && patch.aiSourceId === patch.aiResultId;
       const invalidated = newMatchedResult ? {} : invalidateGeneratedResult(card, patch.styleId || card.styleId);
-      return { ...card, ...patch, ...invalidated, status: 'draft', sent: false, proposal: null, designerNote: '', customerApproved: false, salonApproved: false };
+      return { ...card, ...patch, ...invalidated,styleOptions:{bangs:patch.bangs??card.bangs,tone:patch.tone??card.tone},...(own(patch,'styleId')?{styleSelected:true}:{}), status: 'draft', sent: false,customerApproved: false, salonApproved: false };
     }
     default:
       error('지원하지 않는 상담 작업이에요.');

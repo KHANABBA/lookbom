@@ -1,21 +1,35 @@
-# 룩봄 v13 · 개발·테스트 인계
+# 룩봄 v14 · 최신 소스와 테스트 인계
 
-[모바일 앱](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer) · [고객/미용실 앱](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site) · [헤어 시뮬레이터](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/hair-lab.html) · [공동 소스](https://github.com/KHANABBA/lookbom)
+[모바일 앱](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer) · [고객 앱](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/#customer) · [미용실](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/#salon) · [함께 써보기](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/#both) · [헤어 시뮬레이터](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/hair-lab.html) · [공동 소스](https://github.com/KHANABBA/lookbom)
 
-배포 소스: 79fc7d9a50370dac0a279153be8f103f9457bde4. 저장 버전: appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_e8ae4360eba0819196e28be7af3b1f41. 배포 ID: appgdep_6b3349f630d88191b3694d531251d0f7. 기존 공개 범위를 유지합니다.
+최신 기준은 이 문서와 [LOOKBOM_integration_status.json](LOOKBOM_integration_status.json)입니다. 같은 폴더의 과거 버전 안내는 이 v14 기록을 우선합니다.
 
-카메라 없이 회색 합성 두상에서 여섯 참조 헤어와 각도를 확인하는 시뮬레이터를 공개합니다. 자체 옆·뒤 모발 후보는 커튼 같은 표현과 strict 겹침 기준 미달로 공개 기능에서 차단했습니다. SIDE_BACK_PREVIEW_ENABLED=false를 유지하고 기존 실시간 기본 렌더를 보존합니다.
+## 바로 실행하기
 
-자동 197개 검사·구문·빌드와 실제 SDK/합성 입력 검증 결과는 LOOKBOM_interactive/VALIDATION.md 및 tools/browser-qa/evidence/headless-v13.json에 있습니다. 알려진 자세 시뮬레이터는 통제된 입력과 렌더를 비교하는 도구이며 실제 스마트폰이나 숨겨진 머리 정답이 아닙니다. 증거 이미지 6개를 함께 보존합니다.
+공동 소스의 `LOOKBOM_interactive/`에서 Node24로 `npm ci` → `npm run check` → `npm test` → `npm run build` → `npm start`를 실행합니다. 개발 주소는 http://localhost:4173 입니다. 실제 값은 로컬 환경에만 설정하며 `.env.example`의 변수 이름을 참고합니다. 공개 저장소에 API 키·토큰·개인 사진·브라우저 프로필을 넣지 않습니다.
 
-**완전한 자연스러운 머리 교체는 미완입니다.** 기존 긴머리와 겹침, 작은 메시 경계, 숨겨진 두상·귀·목·옷 복원, 모든 각도와 실제 시술 결과는 해결되지 않았습니다. 실제 스마트폰 전면 카메라·사용자 얼굴·속도·발열도 미검증입니다. 저장 결과 확대는 추가 모발 디테일 생성이 아닙니다.
+## 이번에 반영한 흐름
 
-실시간 체험에는 API 키가 필요하지 않습니다. 별도 사진 AI에는 서버 전용 키와 유효한 크레딧이 필요하고 이번 유료 API 호출은0회입니다. 키·토큰·개인 얼굴 사진·브라우저 프로필을 공개 소스나 제출 폴더에 넣지 마세요.
+팀원 최신 v5 시안(개발16/안내15)을 실제 기존 앱에 반영했습니다. 사진 중심 시작 화면, 스타일 발견, 상담 작성·전달·답장·확정, 고객/미용실 함께 보기를 제공합니다. 상담 취소는 이력으로 보존하고 다시 상담하면 새 번호를 만듭니다. 사진 요청에는 사진만 붙여 확정 상태를 유지합니다. 미용실은 원선택/대안, 예상 시간·가격, 함께 확인, 완료 기록을 사용합니다. 결과 사진은 고객이 직접 사용 범위를 고른 뒤 이 기기에 보관하며 삭제·홍보 철회·매장 처리 확인을 구분합니다. 고객 공개 내보내기에 매장 메모를 넣지 않습니다.
 
-Node24에서 LOOKBOM_interactive 폴더의 npm ci → npm run check → npm test → npm run build → npm start로 실행합니다. 개발 주소는 http://localhost:4173 입니다. 실제 카메라는 HTTPS 앱을 휴대폰 Chrome/Safari에서 직접 열고 허용하세요. 권한이나 앱 내 브라우저 제한을 우회하지 않습니다.
+## 실제 연결 범위
 
-팀 v4 시안(개발 문서12/안내11)의 매장 등록·승인·상담 취소는 정적 검토와 보존만 마쳤으며 앱 미반영입니다. 실제 계정/OAuth/SMS/알림톡/교차기기 서버·하루3회 제한·자동 사진 삭제는 구현하거나 준수 중이라고 표시하지 않습니다. 현재 상담·사진은 같은 브라우저의 localStorage/IndexedDB 프로토타입이며 실매장 동기화·예약·결제가 아닙니다.
+상담·알림·매장 신청·사진/기록은 같은 브라우저/기기의 실제 로컬 기능입니다. 실제 계정/매장 인증·지도 확인·문자/알림톡·다른 기기 전송·서버 권한/보관삭제·하루3회 제한이 완성된 서비스가 아닙니다. 사진 기한 표시는 이 기기의 화면 계산이며 원격 삭제의 증거가 아닙니다. 외부 홍보 게시 중단은 매장의 확인 기록입니다.
 
-이전 배포/CI는 LOOKBOM_integration_status.json의 previousDeployment/previousVerification에 보존합니다. 새 공유 저장소 CI 상태는 아래 JSON을 따릅니다. 문제가 생기면 권한 있는 소유자가 보존된 이전 저장 버전으로 복구합니다.
+사진 AI는 기존 로그인과 전송 동의, 서버 전용 키·유효 크레딧이 필요한 별도 기능입니다. 기본 실시간 헤어 카메라에는 API 키가 필요하지 않습니다. 실시간 카메라 프레임은 기기 안에서 처리합니다.
 
-검증 소스6da2e8905f7cb06217e1c3eb31ff69b1e3232ebd의 Node24 Linux CI가197개 검사·구문·빌드를 통과했습니다. [CI 결과](https://github.com/KHANABBA/lookbom/actions/runs/52459981103). 자체 측면 모델은 계속 미출시이며 [검증 한계](tools/browser-qa/evidence/v13-fixture-limitations.json)를 참고하세요.
+## 검증과 남은 일
+
+자동218검사·구문·빌드(68 assets, 10,276,959 bytes), 실제 앱 UI 7+4단계와 별도 큐4검사를 통과했습니다. 최종 좁은 화면 보정 후 320/360px의 한줄 CTA(각242×48/282×48), 가로 overflow0과 깨진 이미지0을 확인했습니다. 새 유료 API 호출0회이며 실제 휴대폰/사용자 얼굴/OS 권한·속도·발열은 검증하지 않았습니다. 상세 범위는 [앱 검증 기록](LOOKBOM_interactive/VALIDATION.md)을 참고하세요.
+
+내부 헤어 V14 실험은 이번 UI 릴리스에 포함하지 않았고 운영 헤어 코드 변경은0입니다. `SIDE_BACK_PREVIEW_ENABLED=false`를 유지합니다. 완전한 기존 머리 제거·숨겨진 머리/피부/옷 복원·자연스러움은 미완입니다. 과거 헤어 실패 증거와 기존 도구는 보존합니다.
+
+## 배포와 협업 기준
+
+- Site 소스: `591b00d174216e6925667f38caa5e5ee836de7d6`
+- 저장 버전: `appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_fb56ed2507948191a6d8ae9013d39a8c`
+- 배포 ID: `appgdep_6b33666ad1748191a2432cffb6057e88` (succeeded, 기존 public URL/환경 revision1)
+- 공동 저장소의 `main`에 있는 앱 소스는 위 Site 소스와 전수 대조합니다. 실행별 CI 결과는 GitHub Actions와 현재 상태 JSON의 검증 커밋을 확인하세요.
+- 파일별 해시는 [SOURCE_MANIFEST.json](SOURCE_MANIFEST.json), 현재 상태는 [LOOKBOM_integration_status.json](LOOKBOM_integration_status.json)에 있습니다.
+
+[Fork/PR 안내](CONTRIBUTING.md) 또는 [팀원 제출 폴더](https://drive.google.com/drive/folders/1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD)로 변경 소스·기준 커밋·전후 화면·검증 로그를 전달합니다. 소스 공유 권한과 Sites 운영 배포 권한은 별개입니다.

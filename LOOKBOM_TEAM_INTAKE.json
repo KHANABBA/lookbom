@@ -1,10 +1,10 @@
 {
   "project": "LOOKBOM",
-  "siteVersion": 12,
-  "sourceSiteCommit": "565a8c0cebd99f2c21ec782f5c8433e43957aa4e",
+  "siteVersion": 14,
+  "sourceSiteCommit": "591b00d174216e6925667f38caa5e5ee836de7d6",
   "inboxFolderId": "1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD",
   "reviewFolderId": "1jaFJA389iRvrASdie-o_d56QlXP-vhK_",
-  "lastCheck": "2026-12-28T09:57:47.302Z",
+  "lastCheck": "2026-12-29T07:55:41.750Z",
   "newSubmissionsFound": 1,
   "items": [
     {
@@ -16,6 +16,15 @@
       "tests": 129,
       "deployment": "appgdep_6b323251763081919648836ec53a36a1",
       "remaining": "폰OTP·다른기기전송·예약·동의정책·스마트폰실기기 품질검증"
+    },
+    {
+      "title": "2026-12-29 v5 최신 시안",
+      "status": "deployed-local-ui",
+      "sourceSiteCommit": "591b00d174216e6925667f38caa5e5ee836de7d6",
+      "deployment": "appgdep_6b33666ad1748191a2432cffb6057e88",
+      "tests": 218,
+      "actualUIStagesPassed": 11,
+      "remaining": "실제 인증·SMS/알림톡·기기 간 서버 동기화·서버 보관삭제·실폰/자연스러움 미검증"
     }
   ],
   "automaticScheduleCreated": true,
@@ -33,5 +42,22 @@
     "verified": true
   },
   "localCanonicalLedger": "work/LOOKBOM_automation/STATE.json",
-  "mobile": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer"
+  "mobile": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer",
+  "latestIntegratedSubmission": {
+    "version": "v5",
+    "developmentRevision": "16",
+    "guideRevision": "15",
+    "status": "deployed-local-ui",
+    "sourceSiteCommit": "591b00d174216e6925667f38caa5e5ee836de7d6",
+    "deploymentId": "appgdep_6b33666ad1748191a2432cffb6057e88",
+    "localScope": true,
+    "tests": 218,
+    "actualUIStagesPassed": 11,
+    "queueTestsPassed": 4,
+    "remaining": [
+      "Real account/shop verification, SMS/Alimtalk and cross-device/server synchronization remain unimplemented.",
+      "Server authorization, quota, retention/deletion and external-post removal need separate implementation.",
+      "Hair V14 experimental candidates are excluded; real-phone permissions, tracking, naturalness, speed and heat remain unverified."
+    ]
+  }
 }

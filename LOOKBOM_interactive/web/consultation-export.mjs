@@ -1,5 +1,6 @@
 /** Explicit public fields only: salonMemo never belongs in a customer handoff. */
 export function publicConsultationDetails(card={},hair={},styles=[]) {
+  hair=card.hairSnapshot||hair;
   const rows=[
     ['원하는 점',card.wants||'상담하며 정할게요'],
     ['피하고 싶은 점',card.avoids||'없음'],
@@ -13,16 +14,26 @@ export function publicConsultationDetails(card={},hair={},styles=[]) {
     ['상담 미용실',card.salon||'미선택']
   ];
   if(card.clientNote)rows.push(['추가 요청',card.clientNote]);
+  if(card.bangs)rows.push(['앞머리',card.bangs]);
+  if(card.tone)rows.push(['컬러',card.tone]);
+  if(card.originalStyleId&&card.originalStyleId!==card.styleId)rows.push(['처음 고른 스타일',styles.find(style=>style.id===card.originalStyleId)?.name||'스타일 확인 필요']);
   if(card.proposal){
     const name=styles.find(style=>style.id===card.proposal.styleId)?.name||'스타일 확인 필요';
     rows.push(['디자이너 제안 스타일',name]);
     if(card.proposal.note)rows.push(['디자이너 제안',card.proposal.note]);
+    if(card.proposal.durationMinutes)rows.push(['예상 시술 시간',`${card.proposal.durationMinutes}분`]);
+    rows.push(['예상 가격',card.proposal.price||'매장에서 안내']);
   }else if(card.designerNote)rows.push(['디자이너 안내',card.designerNote]);
+  if(!card.proposal&&['confirmed','completed'].includes(card.status)){
+    if(card.agreedDurationMinutes)rows.push(['예상 시술 시간',`${card.agreedDurationMinutes}분`]);
+    if(typeof card.agreedPrice==='string')rows.push(['예상 가격',card.agreedPrice||'매장에서 안내']);
+  }
   const service=card.serviceRecord||{};
   if(card.status==='completed'){
     if(service.services)rows.push(['진행한 시술',service.services]);
     if(service.resultNote)rows.push(['시술 결과 안내',service.resultNote]);
     if(service.nextVisit)rows.push(['다음 방문 추천',service.nextVisit]);
   }
+  if(card.status==='cancelled'&&card.cancellation){rows.push(['상담 취소',card.cancellation.by==='salon'?'미용실이 취소했어요':'고객이 취소했어요']);if(card.cancellation.reason)rows.push(['취소 안내',card.cancellation.reason]);}
   return rows;
 }

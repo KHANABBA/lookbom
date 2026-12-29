@@ -1,203 +1,145 @@
-import {transitionCard} from './consultation.mjs';
+import {consultationPhotoAccess} from './consultation.mjs';
 import {isRealtimeHair} from './media-kind.mjs';
 
-const seedCards = [
-  {id:'demo-seojun',customerName:'이서준',styleId:'parting',wants:'과하지 않은 볼륨 · 자연스러운 가르마',avoids:'옆머리가 뜨는 느낌',salon:'봄결 헤어 성수',sent:true,status:'pending',designerNote:'',clientNote:'평소 드라이만 가볍게 해요.',time:'15:30',service:'커트 · 다운펌',texture:'직모',thickness:'굵음'},
-  {id:'demo-jiwoo',customerName:'박지우',styleId:'softbob',wants:'턱선 아래의 부드러운 단발',avoids:'무거운 일자 라인',salon:'봄결 헤어 성수',sent:true,status:'confirmed',customerApproved:true,salonApproved:true,designerNote:'끝선에 가벼운 질감을 더하고 볼륨을 살릴게요.',clientNote:'손질이 쉬웠으면 좋겠어요.',time:'17:00',service:'커트',texture:'반곱슬',thickness:'가늘음'}
-];
+const STATUS={draft:'고객이 고치는 중',pending:'새 상담',asked:'새 질문',proposed:'고객 확인 중',confirmed:'확정',completed:'시술 완료',cancelled:'취소됨'};
+const PRIORITY={asked:0,pending:1,draft:2,proposed:3,confirmed:4,completed:5,cancelled:6};
+const terminal=c=>['cancelled','completed'].includes(c?.status);
+const everSent=c=>Boolean(c?.everSent||c?.sent||c?.sentAt||['pending','asked','proposed','confirmed','completed'].includes(c?.status));
+export const salonCanReply=c=>Boolean(everSent(c)&&['pending','asked','proposed'].includes(c?.status));
+export function salonQueueCards(cards){return(Array.isArray(cards)?cards:[]).filter(everSent).slice().sort((a,b)=>(PRIORITY[a.status]??9)-(PRIORITY[b.status]??9)||String(b.updatedAt||b.sentAt||'').localeCompare(String(a.updatedAt||a.sentAt||'')));}
+const list=value=>Array.isArray(value)?value.filter(x=>typeof x==='string'&&x.trim()).join(' · '):String(value??'');
+const dateLabel=value=>{const d=new Date(value);return !value||Number.isNaN(d.getTime())?'':new Intl.DateTimeFormat('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(d);};
 
-const labels = {draft:'작성 중',pending:'검토 대기',proposed:'고객 확인 대기',confirmed:'상담 내용 합의',completed:'시술 완료'};
-
-export function mountSalon(root, ctx) {
-  let view = 'today', filter = 'all', search = '', selectedId = 'main', tablet = false;
-  const draftNotes = {}, draftMemos = {}, draftServices = {};
-  const e = ctx.escape;
-  const ico = (name,size=22) => ctx.icon(name,size);
-  const styleFor = id => ctx.styles.find(s => s.id === id) || ctx.styles[0];
-  const aiResultFor = card => {
-    if (!card.main || !card.aiResultId) return null;
-    const result = ctx.ai?.getResult?.(card.aiResultId);
-    return result?.styleId === card.styleId && card.aiSourceId === result.id && result.sourceURL && result.resultURL ? result : null;
-  };
-  const cardPortrait = card => aiResultFor(card) ? 'card-result' : card.styleId;
-  const generatedDate = value => {
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? '저장한 사진' : new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(date);
-  };
-  const allCards = () => {
-    const state = ctx.getState();
-    return [{...state.card,id:state.card.id,main:true,service:styleFor(state.card.styleId).category,texture:state.hair.texture,thickness:state.hair.thickness,density:state.hair.density,damage:state.hair.damage,careTime:state.hair.time},...(state.salonDemoCards || seedCards).map(c=>({...c,main:false}))];
-  };
-  const active = () => allCards().find(c => c.main ? selectedId === 'main' : c.id === selectedId) || allCards()[0];
-  const mainKey = c => c.main ? 'main' : c.id;
-  const update = (card, patch) => {
-    if (card.main) ctx.updateCard(patch);
-    else ctx.setState({salonDemoCards:(ctx.getState().salonDemoCards || seedCards).map(c=>c.id===card.id?{...c,...patch}:c)});
-  };
-  const act = (card, action, payload={}) => {
-    try {
-      if(card.main) ctx.consultationAction(action,payload);
-      else update(card,transitionCard(card,action,payload));
-      return true;
-    } catch(error) {ctx.toast(error?.message || '상담 상태를 확인한 뒤 다시 시도해 주세요.');return false;}
-  };
-  const preferredDate = card => card.preferredDate || '희망일 미정';
-  const badge = c => `<span class="s-status s-status-${c.status}">${e(labels[c.status] || c.status)}</span>`;
-  const empty = (title,text) => `<div class="s-empty">${ico('search',30)}<h3>${title}</h3><p>${text}</p></div>`;
-
-  function renderSidebar() {
-    const name = ctx.getState().salonSettings?.name || '봄결 헤어 성수';
-    return `<aside class="s-sidebar"><a class="s-brand" href="#salon" aria-label="룩봄 살롱 홈"><img src="assets/logo-english.png" alt="lookbom"><span>SALON</span></a><nav class="s-side-nav" aria-label="미용실 메뉴">${[
-      ['today','calendar','상담함'],['records','user','고객 기록'],['library','bookmark','스타일 보관함'],['settings','settings','설정']
-    ].map(([id,icon,title])=>`<button type="button" data-view="${id}" aria-label="${e(title)}" class="s-nav-item ${view===id?'active':''}" ${view===id?'aria-current="page"':''}>${ico(icon)}<span>${title}</span>${id==='today'?`<em>${allCards().filter(c=>c.sent&&c.status==='pending').length}</em>`:''}</button>`).join('')}</nav><div class="s-partner"><span class="s-partner-icon">봄</span><div><strong>${e(name)}</strong><span>파트너 매장 · 체험</span></div></div></aside>`;
+export function mountSalon(root,ctx){
+  let view='today',filter='all',search='',selectedId=ctx.getState().card?.id||'',together=false,disposed=false,pendingRefresh=false,fileBusy=false;
+  const drafts=new Map(),memoDrafts=new Map(),serviceDrafts=new Map();
+  let settingsDraft=null,registrationDraft={};
+  const e=ctx.escape,ico=(name,size=20)=>ctx.icon(name,size),styleFor=id=>ctx.styles.find(s=>s.id===id)||ctx.styles[0];
+  const account=()=>ctx.getState().salonAccount||{status:'unregistered',mode:'preview'};
+  const unlocked=()=>account().mode!=='signed-out'&&account().status!=='pending'&&account().mode!=='application';
+  const cards=()=>salonQueueCards(ctx.getAllConsultations?.()||[ctx.getState().card,...(ctx.getState().consultationHistory||[])]);
+  const matchingCards=()=>cards().filter(c=>(`${c.customerName||''} ${styleFor(c.styleId).name}`).includes(search)&&(filter==='all'||filter==='waiting'&&salonCanReply(c)||c.status===filter));
+  const active=()=>{const rows=view==='today'?matchingCards():cards();return rows.find(c=>c.id===selectedId)||rows[0]||null;};
+  const requestedId=c=>c.requestedStyleId||c.originalStyleId||c.styleId;
+  const rev=c=>Number.isInteger(c.revision)?c.revision:0;
+  const snapshot=c=>({cardId:c.id,expectedRevision:rev(c)});
+  function action(card,name,payload={}){try{ctx.consultationAction(name,payload,snapshot(card));return true;}catch(error){ctx.toast(error?.message||'상담이 바뀌었어요. 최신 내용을 확인해 주세요.');return false;}}
+  function choose(id){selectedId=id;ctx.selectConsultation?.(id);render();}
+  const image=(c,kind,klass='',attrs='')=>ctx.photoForCard?ctx.photoForCard(c,kind,klass,attrs):ctx.styles.some(s=>s.id===kind)?ctx.photo(kind,klass,attrs):`<div class="s-photo-empty ${e(klass)}">${ico('image',28)}<span>사진이 없어요</span></div>`;
+  const badge=c=>`<span class="s-status s-status-${e(c.status)}">${e(STATUS[c.status]||'상담 확인')}</span>`;
+  const empty=(title,text)=>`<div class="s-empty">${ico('cards',30)}<h3>${e(title)}</h3><p>${e(text)}</p></div>`;
+  const notes=c=>c.hairSnapshot||{};
+  function access(c){try{return consultationPhotoAccess(c);}catch{return{known:false,expired:false,expiresOn:null};}}
+  function aiResult(c){const r=ctx.ai?.getResult?.(c.aiResultId);return r&&r.styleId===c.styleId&&c.aiSourceId===r.id?r:null;}
+  function servicePhoto(c){const r=c.resultPhoto;if(!r?.photoId||r.deletedAt)return null;const p=ctx.ai?.getServicePhoto?.(r.photoId);return p?.cardId===c.id&&typeof(p.photoURL||p.sourceURL)==='string'&&(p.photoURL||p.sourceURL).startsWith('blob:')?p:null;}
+  function expiry(c){const a=access(c);return a.expired?'사진 열람 기한이 지났어요.':a.known&&a.expiresOn?`고객 사진과 합성 결과 · ${a.expiresOn}까지 열람`:'사진 열람 기한 확인이 필요해요.';}
+  function replyDraft(c){if(!drafts.has(c.id)){const p=c.proposal||{};drafts.set(c.id,{choice:p.styleId&&p.styleId!==requestedId(c)?'other':'original',styleId:p.styleId||requestedId(c),note:p.note||c.designerNote||'',durationMinutes:p.durationMinutes?String(p.durationMinutes):'',price:p.price||''});}return drafts.get(c.id);}
+  function sidebar(){const settings=ctx.getState().salonSettings||{};return`<aside class="s-sidebar"><a class="s-brand" href="#salon" aria-label="룩봄 살롱 홈"><img src="assets/logo-english.png" alt="lookbom"><span>SALON</span></a><nav class="s-side-nav" aria-label="미용실 메뉴">${[['today','cards','상담함'],['records','user','고객 기록'],['library','bookmark','스타일'],['settings','settings','설정']].map(([id,icon,title])=>`<button type="button" aria-label="${title}" class="s-nav-item ${view===id?'active':''}" data-view="${id}" ${view===id?'aria-current="page"':''}>${ico(icon)}<span>${title}</span>${id==='today'?`<em>${cards().filter(salonCanReply).length}</em>`:''}</button>`).join('')}</nav><div class="s-partner"><span class="s-partner-icon">봄</span><div><strong>${e(settings.name||'룩봄 체험 매장')}</strong><span>이 기기에서 체험 중</span></div></div></aside>`;}
+  function header(){return`<header class="s-header"><div><p class="s-header-kicker">LOOKBOM FOR SALON</p><h1>${({today:'상담함',records:'고객 기록',library:'스타일',settings:'매장 설정'})[view]}</h1></div><div class="s-header-right">${view!=='settings'?`<label class="s-search">${ico('search')}<input id="salon-search" type="search" value="${e(search)}" placeholder="${view==='library'?'스타일':'고객 이름'} 검색" aria-label="${view==='library'?'스타일':'고객 이름'} 검색"></label>`:''}<button type="button" class="s-avatar" data-view="settings" aria-label="매장 설정">봄</button></div></header>`;}
+  function localNotice(){return`<p class="s-local-notice">${ico('info',16)}이 브라우저의 고객 앱과 연결되는 체험이에요. 다른 기기 전송·문자·매장 인증은 아직 연결되지 않았어요. 방문 예정일은 예약 확정이 아니에요.</p>`;}
+  function queue(){
+    const rows=cards().filter(c=>(`${c.customerName||''} ${styleFor(c.styleId).name}`).includes(search)&&(filter==='all'||filter==='waiting'&&salonCanReply(c)||c.status===filter));
+    return`<div class="s-workspace"><aside class="s-queue"><div class="s-queue-top"><div><strong>방문 전 상담</strong><p>답할 상담부터 확인하세요.</p></div><span class="s-today-pill">${cards().filter(salonCanReply).length}</span></div><div class="s-filter-tabs" role="group" aria-label="상담 상태">${[['all','전체'],['waiting','답할 상담'],['confirmed','확정'],['completed','시술 완료'],['cancelled','취소']].map(([id,label])=>`<button type="button" data-filter="${id}" class="${filter===id?'active':''}" aria-pressed="${filter===id}">${label}</button>`).join('')}</div><div class="s-queue-label"><span>상담 목록</span><span>${rows.length}건</span></div><div class="s-customer-list">${rows.length?rows.map(c=>`<button type="button" class="s-customer ${active()?.id===c.id?'active':''}" data-customer="${e(c.id)}" aria-pressed="${active()?.id===c.id}">${image(c,c.styleId,'s-avatar-photo')}<span class="s-customer-copy"><strong>${e(c.customerName||'고객')}</strong><span>${e(styleFor(c.styleId).name)}</span><em>${e(STATUS[c.status]||'상담')} · ${e(c.preferredDate||'날짜 미정')}</em></span>${ico('chevron-right',16)}</button>`).join(''):empty('전달받은 상담이 없어요','고객 앱에서 상담 카드를 전달하면 이곳에 보여요.')}</div><div class="s-queue-help">${ico('info',16)}<p>이 브라우저의 고객 앱과 연결돼요.</p></div></aside><section class="s-detail" aria-label="선택한 상담">${active()?detail(active()):empty('상담 카드를 먼저 전달해 주세요','고객의 사진과 요청을 이곳에서 확인할 수 있어요.')} ${!active()?'<button type="button" class="btn btn-secondary" data-action="customer">고객 앱 열기</button>':''}</section></div>`;
   }
-
-  function renderHeader() {
-    const title = {today:'상담함',records:'고객 기록',library:'스타일 보관함',settings:'매장 설정'}[view];
-    return `<header class="s-header"><div><p class="s-header-kicker">LOOKBOM WORKSPACE</p><h1>${title}</h1></div><div class="s-header-right">${view!=='settings'?`<label class="s-search">${ico('search',20)}<input id="salon-search" type="search" placeholder="${view==='library'?'스타일 이름 검색':'고객 이름 검색'}" value="${e(search)}" aria-label="${view==='library'?'스타일 이름 검색':'고객 이름 검색'}"></label>`:''}<button class="s-avatar" type="button" data-view="settings" aria-label="매장 설정 열기">봄</button></div></header>`;
+  function photos(c){
+    const a=access(c),source=ctx.ai?.getCardSourceURL?.(c)||'',result=aiResult(c),hasLink=Boolean(c.photoId||c.aiSourceId),request=c.photoRequest||{};
+    const displayId=['confirmed','completed'].includes(c.status)?c.styleId:requestedId(c);
+    const sourceView=a.expired?empty('열람 기한이 지난 사진','상담 내용과 시술 기록은 남아 있어요.'):source?image(c,'card-source','s-detail-photo s-ai-photo'):empty(hasLink?'사진을 불러오고 있어요':'아직 사진이 없어요',hasLink?'이 사진을 저장한 브라우저에서 확인해 주세요.':'고객에게 현재 머리 사진을 부탁할 수 있어요.');
+    return`<div class="s-comparison"><figure><figcaption>지금 머리 사진</figcaption>${sourceView}</figure><figure><figcaption>${result&&!a.expired?isRealtimeHair(result)?'고객의 헤어 체험':'고객의 AI 미리보기':'고객이 고른 머리'}</figcaption>${image(c,result&&!a.expired?'card-result':displayId,'s-detail-photo '+(result&&!a.expired?'s-ai-photo':''))}<span class="s-photo-label">${e(styleFor(displayId).name)}</span></figure></div><p class="s-expiry-note">${ico('clock',15)}${e(expiry(c))}</p>${!hasLink&&!terminal(c)?`<div class="s-photo-request-banner"><p>${request.receivedAt?'고객이 사진을 보냈어요.':request.requestedAt?'사진을 부탁했어요. 고객이 보내면 이 카드에 바로 연결돼요.':'사진이 있으면 길이와 모질을 더 잘 상담할 수 있어요.'}</p>${!request.requestedAt?'<button type="button" class="btn btn-secondary" data-action="request-photo">사진 요청하기</button>':'<span>사진을 요청했어요</span>'}</div>`:''}${result&&!a.expired?'<p class="s-ai-disclaimer">헤어 미리보기는 실제 시술 결과와 다를 수 있어요. 모질과 손상도는 방문할 때 함께 확인해 주세요.</p>':''}`;
   }
-
-  function renderToday() {
-    const cards = allCards().filter(c => (c.customerName.includes(search) || styleFor(c.styleId).name.includes(search)) && (filter==='all'||filter==='pending'&&c.sent&&['pending','proposed'].includes(c.status)||filter==='upcoming'&&c.status==='confirmed'||filter==='completed'&&c.status==='completed'));
-    const selected = active();
-    return `<div class="s-workspace"><aside class="s-queue"><div class="s-queue-top"><div><strong>방문 전, 먼저 만나는 취향</strong><p>고객이 고른 스타일을 확인해 보세요.</p></div><span class="s-today-pill">상담</span></div><div class="s-filter-tabs" role="group" aria-label="상담 상태">${[['all','전체'],['pending','검토 대기'],['upcoming','합의 완료'],['completed','완료']].map(([id,name])=>`<button type="button" data-filter="${id}" class="${filter===id?'active':''}" aria-pressed="${filter===id}">${name}</button>`).join('')}</div><div class="s-queue-label"><span>상담 고객</span><span>${cards.length}명</span></div><div class="s-customer-list">${cards.length?cards.map(c=>`<button type="button" class="s-customer ${mainKey(c)===selectedId?'active':''}" data-customer="${mainKey(c)}" aria-pressed="${mainKey(c)===selectedId}">${ctx.photo(cardPortrait(c),'s-avatar-photo')}<span class="s-customer-copy"><strong>${e(c.customerName)} <small>${c.main?'':'예시'}</small></strong><span>${e(styleFor(c.styleId).name)}</span><em>${e(labels[c.status])} · ${e(preferredDate(c))}</em></span>${ico('chevron-right',16)}</button>`).join(''):empty('해당 상담이 없어요','다른 상태를 선택하거나 검색어를 바꿔보세요.')}</div><div class="s-queue-help">${ico('share',18)}<p>같은 브라우저의 고객 앱에서<br>보낸 카드가 연결됩니다.</p></div></aside><section class="s-detail" aria-label="고객 상담 카드">${renderDetail(selected)}</section></div>`;
+  function cardInfo(c){const h=notes(c);return`<div class="s-consult-data">${[['방문 예정',`${c.preferredDate||'날짜 미정'}${c.preferredTime?' · '+c.preferredTime:''} · 예약은 별도`],['원하는 점',list(c.wants)||'아직 적지 않았어요'],['피하고 싶은 점',list(c.avoids)||'아직 적지 않았어요'],['최근 1년 시술',list(c.treatmentHistory)||'미입력'],['곱슬 · 굵기',`${h.texture||'미입력'} · ${h.thickness||'미입력'}`],['모량 · 손상',`${h.density||'미입력'} · ${h.damage||'미입력'}`],['아침 손질',h.time||'미입력'],['앞머리 · 컬러',`${c.styleOptions?.bangs||c.bangs||'기본'} · ${c.styleOptions?.tone||c.tone||'내추럴'}`],['디자이너에게 전할 말',c.clientNote||'']].filter(([,v])=>v).map(([label,value])=>`<div><span>${e(label)}</span><p>${e(value)}</p></div>`).join('')}</div>`;}
+  function messages(c){const rows=(c.messages||[]).filter(m=>typeof m.text==='string'&&m.text.trim());const history=rows.length?rows:c.designerNote?[{id:'legacy',actor:'salon',text:c.designerNote,at:c.updatedAt}]:[];return`<section aria-label="상담 대화"><div class="s-section-title"><h3>주고받은 이야기</h3></div><div class="s-message-list">${history.length?history.map(m=>`<article data-who="${m.actor==='salon'?'salon':'customer'}" class="s-message s-message-${m.actor==='salon'?'salon':'customer'}"><header><strong>${m.actor==='salon'?'디자이너':'고객'}</strong><time>${e(dateLabel(m.at))}</time></header><p>${e(m.text)}</p></article>`).join(''):'<p class="s-section-help">아직 주고받은 말이 없어요.</p>'}</div></section>`;}
+  function reply(c){
+    if(!salonCanReply(c))return'';const d=replyDraft(c),durations=[...new Set([30,45,60,90,120,180,240,360,Number(d.durationMinutes)].filter(n=>Number.isInteger(n)&&n>=5&&n<=720))].sort((a,b)=>a-b);
+    return`<form id="designer-form" class="s-designer-form" data-card-id="${e(c.id)}" data-revision="${rev(c)}"><div class="s-section-title"><h3>디자이너 답장</h3><span>고객에게 보내는 내용이에요.</span></div><div class="s-reply-options" role="group" aria-label="제안할 머리"><button type="button" class="s-choice ${d.choice==='original'?'active':''}" data-reply-choice="original" aria-pressed="${d.choice==='original'}">고른 머리로 진행</button><button type="button" class="s-choice ${d.choice==='other'?'active':''}" data-reply-choice="other" aria-pressed="${d.choice==='other'}">다른 스타일 제안</button></div>${d.choice==='other'?`<label class="field">제안할 스타일<select name="styleId">${ctx.styles.map(s=>`<option value="${e(s.id)}" ${d.styleId===s.id?'selected':''}>${e(s.name)}</option>`).join('')}</select></label>`:`<p class="s-section-help">${e(styleFor(requestedId(c)).name)} 방향으로 답장을 보내요.</p>`}<div class="s-reply-time"><label class="field">예상 시간 <span>필수</span><select name="durationMinutes" required><option value="">시간 선택</option>${durations.map(n=>`<option value="${n}" ${String(n)===d.durationMinutes?'selected':''}>${n}분</option>`).join('')}</select></label><label class="field">예상 가격 <span>선택</span><input name="price" value="${e(d.price)}" maxlength="100" placeholder="비우면 매장에서 안내"></label></div><label class="field">고객에게 전할 말 <span>필수</span><textarea name="note" rows="3" maxlength="4000" required placeholder="길이, 볼륨, 시술 방향을 적어주세요.">${e(d.note)}</textarea></label><p class="s-section-help">같은 머리로 진행해도 고객이 답장을 확인하고 확정해야 해요.</p><div class="s-actions"><button type="submit" class="btn btn-primary">${c.status==='proposed'?'답장 고쳐 보내기':'답장 보내기'}</button></div></form>`;
   }
-
-  function renderDetail(c, focus=false) {
-    const style = styleFor(c.styleId), key = mainKey(c), note = draftNotes[key] ?? c.proposal?.note ?? c.designerNote ?? '';
-    const aiResult = aiResultFor(c);
-    const realtime = isRealtimeHair(aiResult);
-    const sourceURL = c.main ? ctx.ai?.getCardSourceURL?.(c) : '';
-    const hasSource = Boolean(aiResult || sourceURL);
-    const sourcePhoto = hasSource ? 'card-source' : c.main ? 'current' : c.styleId;
-    const resultPhoto = aiResult ? 'card-result' : c.styleId;
-    const photoClass = `s-detail-photo${hasSource?' s-ai-photo':''}`;
-    const proposal = c.proposal && styleFor(c.proposal.styleId);
-    const memo = draftMemos[key] ?? c.salonMemo ?? '';
-    const record = {...{services:'',resultNote:'',nextVisit:''},...c.serviceRecord,...draftServices[key]};
-    const agreed = c.status==='confirmed' && c.customerApproved && c.salonApproved;
-    return `<div class="s-detail-heading"><div><p class="eyebrow">${e(c.id)} · ${c.main?'고객 앱 연결':'예시 고객'}</p><h2>${e(c.customerName)}님의 스타일 카드 ${badge(c)}</h2></div><div class="s-detail-tools">${!focus?`<button class="btn btn-secondary s-tablet-btn" type="button" data-action="tablet" aria-label="태블릿에서 열기">${ico('tablet',18)}<span>함께 보기</span></button>`:''}<button type="button" class="icon-btn" data-action="export" aria-label="상담 카드 저장">${ico('download',20)}</button></div></div>
-      ${!c.sent?`<div class="s-draft-banner">${ico('info',20)}<div><strong>고객 앱과 연결된 미리보기 카드예요.</strong><p>고객 앱에서 전달하면 검토 대기로 바뀝니다.</p></div><button class="btn btn-secondary" type="button" data-action="customer">고객 앱 열기</button></div>`:''}
-      <p class="s-local-notice">${ico('info',16)}같은 브라우저의 고객 앱과 연결되는 체험입니다. 방문 희망일은 예약 확정이 아니에요.</p>
-      ${aiResult?`<div class="s-ai-context"><span class="s-ai-badge">${realtime?'체험 촬영':'AI 생성'}</span><time datetime="${e(aiResult.createdAt || '')}">${e(generatedDate(aiResult.createdAt))}</time><p>${realtime?'기기에서 촬영한 원본과 헤어 체험 사진을 함께 확인해 주세요.':'고객이 올린 원본과 AI가 생성한 스타일을 함께 확인해 주세요.'}</p></div>`:''}
-      <div class="s-comparison"><figure><figcaption><span>${hasSource?'고객 원본 사진':'지금 머리 · 예시'}</span><small>${hasSource?realtime?'체험 촬영 원본':'고객 업로드':'사진 미첨부'}</small></figcaption>${ctx.photo(sourcePhoto,photoClass)}</figure><figure><figcaption><span>${aiResult?realtime?'헤어 체험 사진':'AI 스타일 미리보기':'고객이 고른 스타일'}</span><small>${e(style.name)}</small></figcaption>${ctx.photo(resultPhoto,photoClass)}<span class="s-photo-label">${aiResult?realtime?'체험 · ':'AI · ':''}${e(style.name)}</span></figure></div>
-      ${aiResult?`<p class="s-ai-disclaimer">${realtime?'헤어 체험용 미리보기이며 실제 시술 결과와 다를 수 있어요. 모질·손상도와 시술 가능 여부는 최종 상담에서 확인해 주세요.':'AI 이미지는 얼굴의 세부가 달라질 수 있어요. 실제 모질·손상도와 시술 가능 여부는 최종 상담에서 확인해 주세요.'}</p>`:''}
-      <div class="s-consult-data"><div><span>방문 희망일</span><p>${e(preferredDate(c))} · 예약 전 요청</p></div><div><span>최근 1년 시술 이력</span><p>${e(c.treatmentHistory || '미입력 · 상담 시 확인')}</p></div><div><span>원하는 점</span><p>${e(c.wants || '아직 작성하지 않았어요.')}</p></div><div><span>피하고 싶은 점</span><p>${e(c.avoids || '아직 작성하지 않았어요.')}</p></div><div><span>모질 · 굵기</span><p>${e(c.texture || '미입력')} · ${e(c.thickness || '미입력')}</p></div><div><span>숱 · 손상도</span><p>${e(c.density || '미입력')} · ${e(c.damage || '미입력')}</p></div><div><span>아침 손질 시간</span><p>${e(c.careTime || '미입력')}</p></div>${c.clientNote?`<div><span>고객의 요청 · 질문</span><p>${e(c.clientNote)}</p></div>`:''}</div>
-      ${proposal?`<section class="s-proposal-panel" aria-label="디자이너 제안 비교"><div class="s-section-title"><h3>고객의 선택과 제안</h3><span>${c.customerApproved?'고객 확인 완료':'고객 확인 대기'}</span></div><div class="s-comparison"><figure><figcaption>고객이 고른 스타일</figcaption>${ctx.photo(c.styleId,'s-proposal-photo')}<p>${e(style.name)}</p></figure><figure><figcaption>디자이너의 제안</figcaption>${ctx.photo(proposal.id,'s-proposal-photo')}<p>${e(proposal.name)}</p></figure></div><p class="s-proposal-note">${e(c.proposal.note)}</p><p class="s-section-help">고객이 수락하기 전에는 고객의 선택과 사진이 바뀌지 않아요.</p></section>`:''}
-      <div class="s-agreement" aria-label="상담 합의 상태"><span class="${c.customerApproved?'approved':''}">${ico(c.customerApproved?'check-circle':'user',17)}고객 ${c.customerApproved?'동의 완료':'확인 전'}</span><span class="${c.salonApproved?'approved':''}">${ico(c.salonApproved?'check-circle':'scissors',17)}디자이너 ${c.salonApproved?'제안 확인':'검토 전'}</span><p>고객의 동의 후에 상담 내용이 확정됩니다.</p></div>
-      ${c.status!=='completed'?`<form class="s-designer-form" id="designer-form"><div class="s-form-title"><label for="designer-note">고객에게 전달할 제안</label><span>고객 앱에 공개되는 내용이에요.</span></div><textarea id="designer-note" name="designerNote" rows="3" maxlength="2000" placeholder="길이, 볼륨, 시술 방향을 적어주세요.">${e(note)}</textarea><div class="s-detail-footer"><p>${ico('info',16)}다른 스타일은 스타일 보관함에서 골라 제안하세요. 제안 후에는 고객의 수락이 필요해요.</p><div class="s-actions"><button type="button" class="btn btn-secondary" data-view="library">다른 스타일 찾기</button><button type="button" class="btn btn-secondary" data-action="confirm" ${!c.sent?'disabled':''}>고른 스타일로 제안</button><button type="submit" class="btn btn-primary" ${!c.sent?'disabled':''}>제안 보내기</button></div></div></form>`:''}
-      ${!focus?`<form class="s-private-form" id="salon-memo-form"><div class="s-section-title"><label for="salon-memo">매장 전용 메모</label><span>함께 보기 · 고객 카드에 표시하지 않아요.</span></div><textarea id="salon-memo" name="salonMemo" rows="3" maxlength="2000" placeholder="매장에서만 참고할 내용을 적어주세요.">${e(memo)}</textarea><div class="s-private-actions"><span>이 브라우저 안에만 저장됩니다.</span><button type="submit" class="btn btn-secondary">매장 메모 저장</button></div></form>`:''}
-      ${agreed||c.status==='completed'?`<form class="s-service-form" id="service-form"><div class="s-section-title"><h3>${c.status==='completed'?'시술 완료 기록':'시술을 마친 뒤 남기기'}</h3><span>고객의 카드에도 표시됩니다.</span></div><label class="field">진행한 시술<input name="services" id="service-services" required maxlength="300" placeholder="예: 레이어드 커트, 톤 다운" value="${e(record.services)}" ${c.status==='completed'?'readonly':''}></label><label class="field">시술 결과 · 관리 안내<textarea name="resultNote" id="service-result-note" rows="3" maxlength="2000" placeholder="오늘의 시술과 관리 방법을 기록하세요." ${c.status==='completed'?'readonly':''}>${e(record.resultNote)}</textarea></label><label class="field">다음 방문 추천일<input type="date" name="nextVisit" id="service-next-visit" value="${e(record.nextVisit)}" ${c.status==='completed'?'readonly':''}></label><p class="s-section-help">추천일은 예약이 아닙니다. 시술 사진은 고객 동의 방식이 정해진 뒤 연결합니다.</p><div class="s-actions">${c.status==='completed'?`<button type="button" class="btn btn-secondary" data-action="reopen">상담 다시 열기</button>`:`<button type="submit" class="btn btn-primary">시술 완료 기록 저장</button>`}</div></form>`:''}`;
+  function resultPhoto(c){const r=c.resultPhoto||{},p=servicePhoto(c),url=p?.photoURL||p?.sourceURL;return`<section class="s-record-photo"><div class="s-section-title"><h3>시술 결과 사진</h3></div>${r.deletedAt?'<p>결과 사진은 고객이 지웠어요. 시술 기록은 남아 있어요.</p>':p?`<img src="${e(url)}" alt="이 상담의 시술 결과 사진"><p>${r.consentScope==='promotion'&&!r.promotionRevokedAt?'내 기록과 매장 홍보에 사용':'내 기록에만 저장'} · 고객 동의 ${e(dateLabel(r.consentedAt))}</p>`:r.photoId?'<p>사진을 저장한 브라우저에서 확인해 주세요.</p>':'<p>고객이 사용 범위를 고른 뒤 사진을 남길 수 있어요.</p>'}${r.takedownRequestedAt&&!r.takedownConfirmedAt?`<div class="s-photo-request-banner"><p>${r.deletedAt?'고객이 결과 사진을 지웠어요.':'고객이 홍보 사용을 취소했어요.'} 매장 SNS나 스타일 사진에 게시했다면 내려 주세요.</p><button type="button" class="btn btn-secondary" data-action="confirm-takedown">사진 내렸어요</button></div>`:''}${r.takedownConfirmedAt?'<p class="s-section-help">사진을 내렸다고 고객에게 알렸어요.</p>':''}${['confirmed','completed'].includes(c.status)&&(!r.photoId||r.deletedAt)?`<button type="button" class="btn btn-secondary" data-action="service-photo" ${fileBusy?'disabled':''}>${ico('camera',18)}고객 동의 후 결과 사진 남기기</button>`:''}</section>`;}
+  function service(c){const done=c.status==='completed',d={...c.serviceRecord,...serviceDrafts.get(c.id)};if(!['confirmed','completed'].includes(c.status))return c.resultPhoto?.photoId||c.resultPhoto?.deletedAt?resultPhoto(c):'';return`<section>${resultPhoto(c)}${done?`<div class="s-consult-data">${[['진행한 시술',d.services||'기록하지 않았어요'],['다음 방문 추천',d.nextVisit||'별도 안내'],['마친 날',dateLabel(c.completedAt)||'기록 확인']].map(([k,v])=>`<div><span>${k}</span><p>${e(v)}</p></div>`).join('')}</div><p class="s-section-help">시술을 마친 상담은 고칠 수 없어요. 다음 상담은 고객 앱에서 새 카드로 시작해 주세요.</p>`:`<form id="service-form" class="s-service-form" data-card-id="${e(c.id)}" data-revision="${rev(c)}"><div class="s-section-title"><h3>시술 마치기</h3><span>비워 두어도 저장할 수 있어요.</span></div><label class="field">진행한 시술<input name="services" value="${e(d.services||'')}" maxlength="2000" placeholder="예: 커트, 톤 다운"></label><label class="field">매장 메모<textarea name="salonMemo" rows="3" maxlength="4000" placeholder="매장에서만 보는 기록이에요.">${e(memoDrafts.get(c.id)??c.salonMemo??'')}</textarea></label><label class="field">다음 방문 추천일<input type="date" name="nextVisit" value="${e(d.nextVisit||'')}"></label><p class="s-section-help">매장 메모는 고객에게 보이지 않아요. 추천일은 예약이 아니에요.</p><div class="s-actions"><button type="submit" class="btn btn-primary">시술 기록 저장하고 마치기</button></div></form>`}</section>`;}
+  function detail(c,focus=false){
+    const isCancelled=c.status==='cancelled',isDone=c.status==='completed',p=c.proposal;return`<div class="s-card-detail" data-consultation-id="${e(c.id)}" data-revision="${rev(c)}"><div class="s-detail-heading"><div><p class="eyebrow">${e(c.id)}</p><h2>${e(c.customerName||'고객')}님의 상담 ${badge(c)}</h2></div><div class="s-detail-tools">${!focus&&!terminal(c)?'<button type="button" class="btn btn-secondary" data-action="together">'+ico('tablet',18)+'함께 보기</button>':''}${!isDone&&!isCancelled?'<button type="button" class="icon-btn" data-action="cancel" aria-label="상담 취소하기">'+ico('close',18)+'</button>':''}</div></div>${localNotice()}${isCancelled?`<div class="s-cancel-banner"><strong>${c.cancellation?.by==='salon'?'미용실에서 취소한 상담이에요.':'고객이 취소한 상담이에요.'}</strong><p>${e(c.cancellation?.reason||'취소한 상담은 그대로 보관돼요.')}</p><span>${e(dateLabel(c.cancellation?.at||c.cancelledAt))}</span></div>`:''}${c.status==='draft'?'<div class="s-draft-banner"><p>고객이 카드를 고치는 중이에요. 다시 전달하면 답장할 수 있어요.</p></div>':''}<div class="s-detail-grid"><div class="s-detail-media">${photos(c)}${messages(c)}</div><div class="s-detail-content">${cardInfo(c)}${p?`<section class="s-proposal-panel"><h3>최근 제안 · ${e(styleFor(p.styleId).name)}</h3><p>${e(p.note||'')}</p><p>${p.durationMinutes?`${e(p.durationMinutes)}분`:'시간은 매장에서 안내'} · ${e(String(p.price||'').trim()||'가격은 매장에서 안내')}</p></section>`:''}${['confirmed','completed'].includes(c.status)?`<section class="s-proposal-panel"><h3>함께 정한 머리 · ${e(styleFor(c.styleId).name)}</h3><p>${c.agreedDurationMinutes?`${e(c.agreedDurationMinutes)}분`:'시간은 매장에서 안내'} · ${e(String(c.agreedPrice||'').trim()||'가격은 매장에서 안내')}</p></section>`:''}${c.status==='confirmed'?'<div class="s-agreement"><span class="approved">'+ico('check-circle',17)+'고객과 디자이너가 함께 확정했어요</span></div>':''}${focus?(!terminal(c)&&c.status!=='confirmed'?`<form id="together-form" class="s-designer-form" data-card-id="${e(c.id)}" data-revision="${rev(c)}"><label class="field">함께 정한 머리<select name="styleId">${[...new Set([requestedId(c),p?.styleId].filter(Boolean))].map(id=>`<option value="${e(id)}" ${id===(p?.styleId||requestedId(c))?'selected':''}>${e(styleFor(id).name)}</option>`).join('')}</select></label><label class="s-consent-option"><input name="togetherApproved" type="checkbox" required>고객과 같은 화면을 보며 이 머리로 진행하기로 확인했어요.</label><button type="submit" class="btn btn-primary" ${!['pending','asked','proposed'].includes(c.status)?'disabled':''}>함께 확인하고 확정하기</button></form>`:'<p class="s-section-help">시술 기록과 매장 메모는 매장 화면에서 관리해 주세요.</p>'):`${reply(c)}<form id="salon-memo-form" class="s-private-form" data-card-id="${e(c.id)}" data-revision="${rev(c)}"><div class="s-section-title"><h3>매장 메모</h3><span>고객에게 보이지 않아요.</span></div><textarea name="salonMemo" rows="3" maxlength="4000">${e(memoDrafts.get(c.id)??c.salonMemo??'')}</textarea><div class="s-actions"><button type="submit" class="btn btn-secondary">매장 메모 저장</button></div></form>${service(c)}`}</div></div></div>`;
   }
-
-  function renderRecords() {
-    const cards = allCards().filter(c=>c.customerName.includes(search));
-    return `<section class="s-page-body"><div class="s-page-intro"><div><h2>고객의 취향이 쌓이는 곳</h2><p>상담 카드와 디자이너 메모를 한 번에 확인하세요.</p></div><span class="s-count-chip">${cards.length}명의 고객</span></div><div class="s-record-table"><div class="s-record-header"><span>고객</span><span>선택한 스타일</span><span>상담 상태</span><span>방문 희망일</span><span></span></div>${cards.length?cards.map(c=>`<button class="s-record-row" type="button" data-record="${mainKey(c)}"><span class="s-record-person">${ctx.photo(cardPortrait(c),'s-avatar-photo')}<strong>${e(c.customerName)}</strong></span><span>${e(styleFor(c.styleId).name)}</span><span>${badge(c)}</span><span>${e(preferredDate(c))}</span><span>${ico('chevron-right',18)}</span></button>`).join(''):empty('검색 결과가 없어요','다른 고객 이름으로 검색해 보세요.')}</div><div class="s-record-note">상담 카드와 예시 고객 기록은 현재 브라우저에 저장됩니다. 업로드한 사진과 AI 결과는 저장한 브라우저에서 확인할 수 있어요.</div></section>`;
+  function records(){const rows=cards().filter(c=>String(c.customerName||'').includes(search));return`<section class="s-page-body"><div class="s-page-intro"><div><h2>고객 기록</h2><p>취소한 상담도 새 상담과 구분해 남겨 두어요.</p></div><span class="s-count-chip">${rows.length}건</span></div><div class="s-record-table"><div class="s-record-header"><span>고객</span><span>선택한 머리</span><span>상담 상태</span><span>방문 예정</span><span></span></div>${rows.length?rows.map(c=>`<button type="button" class="s-record-row" data-record="${e(c.id)}"><span class="s-record-person">${image(c,c.styleId,'s-avatar-photo')}<strong>${e(c.customerName||'고객')}</strong></span><span>${e(styleFor(c.styleId).name)}</span><span>${badge(c)}</span><span>${e(c.preferredDate||'날짜 미정')}</span><span>${ico('chevron-right',16)}</span></button>`).join(''):empty('아직 기록이 없어요','상담이 전달되면 이곳에서도 볼 수 있어요.')}</div></section>`;}
+  function libraryView(){const saved=ctx.getState().salonSaved||[],rows=ctx.styles.filter(s=>(`${s.name} ${s.category}`).includes(search));return`<section class="s-page-body"><div class="s-page-intro"><div><h2>상담에 담을 스타일</h2><p>고객 보관함과 따로 저장돼요.</p></div><span class="s-count-chip">저장 ${saved.length}</span></div><div class="s-style-grid">${rows.map(s=>`<article class="s-style-card"><button type="button" class="s-style-open" data-style="${e(s.id)}" aria-label="${e(s.name)} 자세히 보기">${ctx.photo(s.id,'s-library-photo')}</button><button type="button" class="s-style-save ${saved.includes(s.id)?'active':''}" data-save-style="${e(s.id)}" aria-label="${e(s.name)} ${saved.includes(s.id)?'저장 취소':'저장'}" aria-pressed="${saved.includes(s.id)}">${ico('bookmark')}</button><div><h3>${e(s.name)}</h3><p>${e(s.length)} · ${e(s.mood)}</p><span>${e(s.category)} · 손질 ${e(s.care)}</span></div></article>`).join('')}</div></section>`;}
+  function settings(){const s={...(ctx.getState().salonSettings||{}),...settingsDraft},templates=Array.isArray(s.templates)?s.templates:['사진을 보고 더 자세히 안내할게요.','현재 모질을 보고 시술 방향을 함께 정해요.','방문 예약은 매장으로 따로 문의해 주세요.'];return`<section class="s-page-body s-settings"><div class="s-page-intro"><div><h2>우리 매장 정보</h2><p>고객 앱과 같은 브라우저에서 이어져요.</p></div></div><form id="salon-settings" class="s-settings-card"><label class="field">매장 이름<input name="salonName" value="${e(s.name||'룩봄 체험 매장')}" required maxlength="60"></label><label class="field">담당 디자이너<input name="designer" value="${e(s.designer||'봄 디자이너')}" maxlength="60"></label><label class="field">답변 시간 안내<select name="responseTime">${['1시간 안','3시간 안','하루 안','안내 안 함'].map(v=>`<option ${v===(s.responseTime||'3시간 안')?'selected':''}>${v}</option>`).join('')}</select></label><div class="s-choice-group"><label><input type="checkbox" name="notifyNew" ${s.notifyNew!==false?'checked':''}>새 상담 소식 표시</label><label><input type="checkbox" name="notifyConfirmed" ${s.notifyConfirmed!==false?'checked':''}>확정 소식 표시</label></div>${[0,1,2].map(i=>`<label class="field">자주 쓰는 답장 ${i+1}<textarea name="template${i}" rows="2" maxlength="1000">${e(templates[i]||'')}</textarea></label>`).join('')}<p class="s-section-help">설정은 이 기기에 저장돼요. 실제 알림톡·문자 발송은 연결되지 않았어요.</p><button type="submit" class="btn btn-primary">설정 저장</button></form><section class="s-account-notice"><h3>매장 계정</h3><p>현재는 로그인 없이 이 기기에서 체험 중이에요. 실제 계정은 룩봄의 매장 확인과 인증 연결이 필요해요.</p><div class="s-actions"><button type="button" class="btn btn-secondary" data-action="registration">매장 등록 신청 내용 적기</button><button type="button" class="btn btn-secondary" data-action="logout">매장 화면 나가기</button></div></section></section>`;}
+  function accountView(){const a={...account(),...registrationDraft},application=a.mode==='application';if(application)return`<section class="s-page-body s-account-notice"><p class="eyebrow">LOOKBOM FOR SALON</p><h1>매장 등록 신청</h1><p>이름과 연락처를 이 기기에만 저장해요. 신청 전송·문자 인증·매장 승인은 아직 연결되지 않았어요.</p><form id="salon-registration" class="s-registration-form"><label class="field">매장 이름<input name="name" required maxlength="60" value="${e(a.name||'')}" autocomplete="organization"></label><label class="field">연락받을 휴대폰 번호<input name="phone" type="tel" required maxlength="20" inputmode="tel" value="${e(a.phone||'')}" autocomplete="tel"></label><p>실제 이용 전 룩봄이 지도에 나온 매장 번호로 확인해야 해요. 지도에 번호가 없다면 먼저 등록해 주세요.</p><button type="submit" class="btn btn-primary">신청 내용 이 기기에 저장</button><button type="button" class="btn btn-secondary" data-action="account-back">돌아가기</button></form></section>`;return`<section class="s-page-body s-account-notice"><img src="assets/logo-english.png" width="150" alt="lookbom"><h1>${a.status==='pending'?'실제 매장 확인이 필요해요':'매장 화면에서 나왔어요'}</h1><p>${a.status==='pending'?`${e(a.name||'매장')} · ${e(a.phone||'')}의 신청 내용을 이 기기에 저장했어요. 실제 신청 전송이나 승인이 완료된 것은 아니에요.`:'상담 카드와 사진은 다시 이용할 때까지 이 화면에 표시하지 않아요.'}</p><p>실제 매장 로그인과 승인 연결은 준비 중이에요. 매장 확인 전에는 이 화면에서 상담 사진을 표시하지 않아요.</p><div class="s-actions"><button type="button" class="btn btn-primary" data-action="registration">${a.status==='pending'?'신청 내용 고치기':'매장 등록 신청 내용 적기'}</button><button type="button" class="btn btn-secondary" data-action="customer">고객 앱으로</button></div></section>`;}
+  const body=()=>({today:queue,records,library:libraryView,settings}[view]||queue)();
+  let pointerBusy=false,composing=false,searchTimer=null;
+  function editing(){const a=document.activeElement;return a&&root.contains(a)&&a.matches('input,textarea,select');}
+  function render(force=false){if(disposed)return;if(!force&&(editing()||pointerBusy)){pendingRefresh=true;return;}pendingRefresh=false;const c=active();if(!unlocked()){root.innerHTML=`<div class="s-app">${accountView()}</div>`;return;}root.innerHTML=together&&c?`<div class="s-tablet"><header class="s-tablet-header"><div><img src="assets/logo-english.png" alt="lookbom"><span>함께 정하는 오늘의 머리</span></div><button type="button" class="btn btn-secondary" data-action="exit-together">매장 화면으로</button></header><div class="s-tablet-content">${detail(c,true)}</div></div>`:`<div class="s-app">${sidebar()}<main class="s-main">${header()}<div class="s-main-body" data-salon-body>${body()}</div></main></div>`;}
+  function refreshBody(){if(disposed||together||!unlocked())return;const container=root.querySelector('[data-salon-body]');if(container)container.innerHTML=body();}
+  function scheduleSearch(){clearTimeout(searchTimer);searchTimer=setTimeout(()=>{searchTimer=null;refreshBody();},180);}
+  function targetCard(element){const holder=element.closest('[data-card-id],[data-consultation-id]'),id=holder?.dataset.cardId||holder?.dataset.consultationId||active()?.id,c=cards().find(item=>item.id===id);if(!c)return null;return{...c,revision:holder?.dataset.revision!==undefined?Number(holder.dataset.revision):rev(c)};}
+  function cancelDialog(c){
+    const reasons={date:'방문 일정이 맞지 않아 이번 상담을 진행하기 어려워요.',condition:'현재 시술 조건을 다시 확인해야 해서 이번 상담을 취소해요.',salon:'매장 사정으로 이번 상담을 진행하기 어려워요.',other:''};
+    ctx.openModal(`<section class="s-reset-dialog"><h2>상담을 취소할까요?</h2><p>고객에게 보낼 이유를 적어 주세요. 방문 예약이 있다면 별도로 취소해 주세요.</p><form id="salon-cancel-form"><label class="field">취소 이유<select name="reasonCode" required><option value="">이유 선택</option><option value="date">방문 일정</option><option value="condition">시술 조건</option><option value="salon">매장 사정</option><option value="other">직접 적기</option></select></label><label class="field">고객에게 전할 말<textarea name="reason" rows="4" maxlength="4000" required></textarea></label><button type="submit" class="btn btn-primary">이유 보내고 상담 취소</button></form></section>`,{onMount:host=>{const form=host.querySelector('form');form.elements.reasonCode.addEventListener('change',()=>{form.elements.reason.value=reasons[form.elements.reasonCode.value]||'';form.elements.reason.focus();});form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form);if(action(c,'cancel',{by:'salon',reason:String(data.get('reason')||'').trim(),reasonCode:String(data.get('reasonCode')||'')})){drafts.delete(c.id);ctx.closeModal();render(true);ctx.toast('상담을 취소했어요. 이 브라우저의 고객 앱에서 확인할 수 있어요.');}});}});
   }
-
-  function renderLibrary() {
-    const styles = ctx.styles.filter(s=>s.name.includes(search)||s.category.includes(search)), saved = ctx.getState().saved;
-    return `<section class="s-page-body"><div class="s-page-intro"><div><h2>상담에 영감을 더하는 스타일</h2><p>스타일을 저장하고 선택한 고객에게 제안해 보세요.</p></div><span class="s-count-chip">저장 ${saved.length}</span></div><div class="s-style-grid">${styles.length?styles.map(s=>`<article class="s-style-card"><button class="s-style-open" type="button" data-style="${e(s.id)}" aria-label="${e(s.name)} 자세히 보기">${ctx.photo(s.id,'s-library-photo')}</button><button class="s-style-save ${saved.includes(s.id)?'active':''}" type="button" data-save-style="${e(s.id)}" aria-label="${e(s.name)} ${saved.includes(s.id)?'저장 취소':'저장'}" aria-pressed="${saved.includes(s.id)}">${ico('bookmark',21)}</button><div><h3>${e(s.name)}</h3><p>${e(s.length)} · ${e(s.mood)}</p><span>${e(s.category)} · 손질 ${e(s.care)}</span></div></article>`).join(''):empty('스타일을 찾지 못했어요','다른 스타일 이름으로 검색해 보세요.')}</div></section>`;
-  }
-
-  function renderSettings() {
-    const settings = ctx.getState().salonSettings || {};
-    return `<section class="s-page-body s-settings"><div class="s-page-intro"><div><h2>우리 매장에 맞게</h2><p>상담 화면에 표시할 매장 정보를 설정하세요.</p></div></div><form id="salon-settings" class="s-settings-card"><div class="s-settings-icon">${ico('settings',28)}</div><h3>매장 프로필</h3><label class="field">매장 이름<input name="salonName" value="${e(settings.name || '봄결 헤어 성수')}" required maxlength="30" placeholder="매장 이름"></label><label class="field">담당 디자이너<input name="designer" value="${e(settings.designer || '봄 디자이너')}" required maxlength="30"></label><label class="field">상담 기본 메모<textarea name="welcome" rows="3" maxlength="300" placeholder="방문 전 확인할 안내를 적어주세요.">${e(settings.welcome || '고객님의 모질과 현재 길이를 보고 가장 잘 어울리는 방향을 함께 찾아드릴게요.')}</textarea></label><div class="s-settings-save"><span>현재 브라우저에 저장됩니다.</span><button type="submit" class="btn btn-primary">설정 저장</button></div></form><div class="s-settings-about"><img src="assets/symbol.png" alt=""><div><h3>lookbom for salon</h3><p>고객의 상상과 디자이너의 감각이 만나는 곳.</p><span>A3 · SAME-BROWSER PREVIEW</span></div></div><button type="button" class="s-reset" data-action="reset">체험 데이터 초기화</button></section>`;
-  }
-
-  function renderTablet() {
-    const c = active();
-    return `<div class="s-tablet"><header class="s-tablet-header"><div><img src="assets/logo-english.png" alt="lookbom"><span>함께 정하는 오늘의 머리</span></div><div><span class="s-status s-status-proposed">함께 상담 중</span><button class="btn btn-secondary" type="button" data-action="exit-tablet">매장 화면으로</button></div></header><div class="s-tablet-content">${renderDetail(c,true)}</div></div>`;
-  }
-
-  function render() {
-    const focused = root.contains(document.activeElement) ? document.activeElement : null;
-    const focusId = focused?.id;
-    const selection = focused && 'selectionStart' in focused ? [focused.selectionStart,focused.selectionEnd] : null;
-    root.innerHTML = tablet ? renderTablet() : `<div class="s-app">${renderSidebar()}<main class="s-main">${renderHeader()}${view==='today'?renderToday():view==='records'?renderRecords():view==='library'?renderLibrary():renderSettings()}</main></div>`;
-    if (focusId) {
-      const next=root.querySelector(`#${focusId}`);
-      if(next){next.focus({preventScroll:true});if(selection&&next.setSelectionRange&&next.type!=='search')try{next.setSelectionRange(...selection);}catch{}}
-    }
-  }
-
-  function showStyle(id) {
-    const style=styleFor(id), c=active();
-    ctx.openModal(`<div class="s-style-modal">${ctx.photo(style.id,'s-modal-photo')}<div><p class="eyebrow">STYLE REFERENCE</p><h2>${e(style.name)}</h2><p>${e(style.description||`${style.length} 길이에 ${style.mood} 무드를 더한 스타일이에요.`)}</p><div class="s-modal-tags">${(style.tags||[style.length,style.mood]).map(t=>`<span>${e(t)}</span>`).join('')}</div><label class="s-modal-field" for="salon-style-note">고객에게 전달할 이유<textarea id="salon-style-note" rows="3" maxlength="2000">${e(draftNotes[mainKey(c)] ?? `${style.name} 스타일을 함께 확인해 보세요.`)}</textarea></label><button class="btn btn-primary" id="salon-propose-style" type="button" ${!c.sent||c.status==='completed'?'disabled':''}>${e(c.customerName)}님께 제안 보내기</button><p class="s-modal-note">${!c.sent?'고객 앱에서 카드를 전달한 뒤 제안할 수 있어요.':c.status==='completed'?'완료한 상담을 다시 연 뒤 제안할 수 있어요.':'고객의 원래 선택은 유지되며, 고객이 수락하면 최종 스타일이 바뀝니다.'}</p></div></div>`,{onMount:(el)=>{
-      const host=el && el.querySelector?el:document;
-      host.querySelector('#salon-propose-style')?.addEventListener('click',()=>{
-        const note=host.querySelector('#salon-style-note').value.trim();
-        if(!act(c,'propose',{styleId:style.id,note}))return;
-        draftNotes[mainKey(c)]=note;
-        ctx.closeModal();view='today';search='';filter='all';render();ctx.toast('제안을 보냈어요. 고객 앱에서 수락하거나 다시 요청할 수 있어요.');
+  function showStyle(id){const s=styleFor(id),c=active();ctx.openModal(`<section class="s-style-modal">${ctx.photo(s.id,'s-modal-photo')}<div><p class="eyebrow">STYLE REFERENCE</p><h2>${e(s.name)}</h2><p>${e(s.description||'')}</p><p>${e(s.length)} · ${e(s.mood)}</p><button type="button" class="btn btn-primary" data-prepare-proposal ${!salonCanReply(c)?'disabled':''}>${c?`${e(c.customerName||'고객')}님 답장에 담기`:'답할 상담을 먼저 선택해 주세요'}</button><p class="s-modal-note">답장 화면에서 시간과 내용을 적고 보내 주세요.</p></div></section>`,{onMount:host=>host.querySelector('[data-prepare-proposal]')?.addEventListener('click',()=>{const latest=cards().find(item=>item.id===c?.id);if(!salonCanReply(latest))return ctx.toast('이 상담은 지금 답장을 보낼 수 없어요.');const draft=replyDraft(latest);draft.choice='other';draft.styleId=s.id;if(!draft.note)draft.note=`${s.name} 스타일을 함께 확인해 보세요.`;view='today';filter='all';search='';selectedId=latest.id;ctx.closeModal();render(true);root.querySelector('#designer-form')?.scrollIntoView({block:'center',behavior:'smooth'});})});}
+  function servicePhotoDialog(c){
+    if(fileBusy)return ctx.toast('사진을 저장하고 있어요.');if(c.resultPhoto?.photoId&&!c.resultPhoto.deletedAt)return ctx.toast('고객이 보관 중인 결과 사진이 있어요.');
+    const session={cancelled:false,completed:false,capture:null};
+    ctx.openModal(`<section class="s-account-notice"><h2>고객이 사용 범위를 골라 주세요</h2><p>사진을 찍거나 고르기 직전에 고객이 직접 선택해 주세요. 사진은 나중에 고객 앱에서 지우거나 홍보 사용을 취소할 수 있어요.</p><div class="s-consent-options"><label><input type="radio" name="service-consent" value="record">내 기록에만 저장</label><label><input type="radio" name="service-consent" value="promotion">내 기록과 매장 홍보에 사용</label></div><input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden data-service-file><div class="s-actions"><button type="button" class="btn btn-secondary" data-skip-photo>찍지 않기</button><button type="button" class="btn btn-primary" data-choose-photo disabled>사진 찍거나 선택하기</button></div><p class="s-section-help">선택한 사진과 사용 범위는 이 브라우저의 해당 상담에 저장돼요.</p></section>`,{onMount:host=>{
+      const input=host.querySelector('[data-service-file]'),button=host.querySelector('[data-choose-photo]'),dialog=host.closest('dialog');dialog?.addEventListener('close',()=>{if(!session.completed)session.cancelled=true;},{once:true});
+      host.querySelectorAll('[name=service-consent]').forEach(r=>r.addEventListener('change',()=>{button.disabled=false;}));host.querySelector('[data-skip-photo]').addEventListener('click',()=>{session.cancelled=true;ctx.closeModal();});
+      button.addEventListener('click',()=>{const scope=host.querySelector('[name=service-consent]:checked')?.value;if(!scope)return;session.capture={scope,consentedAt:new Date().toISOString()};input.click();});
+      input.addEventListener('change',async()=>{const file=input.files?.[0],capture=session.capture;if(!file||!capture||session.cancelled||disposed)return;fileBusy=true;button.disabled=true;button.textContent='사진 저장 중…';let saved=null;
+        try{saved=await ctx.ai.saveServicePhoto(file,{consentScope:capture.scope,cardId:c.id});if(disposed||session.cancelled)throw new Error('사진 연결을 취소했어요.');if(!action(c,'result-photo',{photoId:saved.id,consentScope:capture.scope,consentedAt:saved.consentedAt||capture.consentedAt}))throw new Error('상담이 바뀌어 새 사진을 연결하지 않았어요.');session.completed=true;ctx.closeModal();ctx.toast('고객이 고른 범위로 결과 사진을 저장했어요.');}
+        catch(error){if(saved)try{await ctx.ai.deleteServicePhoto(saved.id);}catch{}if(!disposed&&!session.cancelled)ctx.toast(error?.message||'사진을 저장하지 못했어요.');}
+        finally{fileBusy=false;if(!disposed){render(true);if(button.isConnected){button.disabled=false;button.textContent='사진 찍거나 선택하기';}}}
       });
     }});
   }
-
-  function clickHandler(event) {
-    const button=event.target.closest('button, a.s-brand');if(!button||!root.contains(button))return;
-    if(button.matches('.s-brand')){event.preventDefault();view='today';search='';render();return;}
-    if(button.dataset.view){view=button.dataset.view;search='';tablet=false;render();return;}
-    if(button.dataset.filter){filter=button.dataset.filter;render();return;}
-    if(button.dataset.customer){selectedId=button.dataset.customer;render();return;}
-    if(button.dataset.record){selectedId=button.dataset.record;view='today';search='';filter='all';render();return;}
-    if(button.dataset.style){showStyle(button.dataset.style);return;}
-    if(button.dataset.saveStyle){const id=button.dataset.saveStyle,saved=ctx.getState().saved;ctx.setState({saved:saved.includes(id)?saved.filter(x=>x!==id):[...saved,id]});return;}
-    const action=button.dataset.action,c=active();
-    if(action==='tablet'){tablet=true;render();root.scrollIntoView({behavior:'smooth',block:'start'});}
-    if(action==='exit-tablet'){tablet=false;render();}
-    if(action==='customer')ctx.navigateMode('customer');
-    if(action==='export'){
-      if(c.main)ctx.exportCard();
-      else{const {salonMemo,...publicCard}=c;const blob=new Blob([JSON.stringify(publicCard,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`lookbom-${c.customerName}-상담기록.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);ctx.toast('매장 전용 메모를 제외한 예시 고객 기록을 저장했어요.');}
-    }
-    if(action==='confirm'){
-      const note=(draftNotes[mainKey(c)] ?? '').trim() || `고르신 ${styleFor(c.styleId).name} 스타일로 진행하는 방향을 제안합니다. 세부 시술은 방문 시 함께 확인해 주세요.`;
-      if(act(c,'confirm',{note}))ctx.toast('고른 스타일로 제안을 보냈어요. 고객의 확인을 기다립니다.');
-    }
-    if(action==='reopen'&&act(c,'reopen')){delete draftServices[mainKey(c)];ctx.toast('상담을 다시 열었어요. 변경한 내용은 고객과 다시 합의해 주세요.');}
-    if(action==='reset')ctx.clearDemo();
+  function clickHandler(event){
+    const button=event.target.closest('button,a.s-brand');if(!button||!root.contains(button))return;pointerBusy=false;if(button.type==='submit')return;
+    try{
+      if(button.matches('a.s-brand')){event.preventDefault();view='today';search='';render(true);return;}
+      if(button.dataset.view){view=button.dataset.view;search='';together=false;render(true);return;}
+      if(button.dataset.filter){filter=button.dataset.filter;selectedId='';render(true);return;}
+      if(button.dataset.customer){choose(button.dataset.customer);return;}
+      if(button.dataset.record){view='today';filter='all';search='';choose(button.dataset.record);return;}
+      if(button.dataset.style){showStyle(button.dataset.style);return;}
+      if(button.dataset.saveStyle){const saved=ctx.getState().salonSaved||[],id=button.dataset.saveStyle;ctx.setState({salonSaved:saved.includes(id)?saved.filter(x=>x!==id):[...saved,id]});render(true);return;}
+      const c=targetCard(button),a=button.dataset.action;
+      if(button.dataset.replyChoice&&c){const d=replyDraft(c);d.choice=button.dataset.replyChoice;if(d.choice==='original'){d.styleId=requestedId(c);if(!d.note)d.note=`고객님이 고른 ${styleFor(d.styleId).name} 방향으로 함께 상담할게요.`;}else if(d.styleId===requestedId(c))d.styleId=ctx.styles.find(s=>s.id!==requestedId(c))?.id||d.styleId;render(true);return;}
+      if(a==='customer'){ctx.navigateMode('customer');return;}
+      if(a==='together'&&c&&!terminal(c)){together=true;render(true);return;}
+      if(a==='exit-together'){together=false;render(true);return;}
+      if(a==='cancel'&&c&&!terminal(c)){cancelDialog(c);return;}
+      if(a==='request-photo'&&c&&action(c,'request-photo')){ctx.toast('사진을 부탁했어요. 고객 앱의 이 카드에서 사진만 보낼 수 있어요.');render(true);return;}
+      if(a==='service-photo'&&c){servicePhotoDialog(c);return;}
+      if(a==='confirm-takedown'&&c&&action(c,'confirm-takedown')){ctx.toast('사진을 내렸다고 이 브라우저의 고객 앱에 알렸어요.');render(true);return;}
+      if(a==='logout'){ctx.setState({salonAccount:{...account(),mode:'signed-out'}});together=false;render(true);return;}
+      if(a==='registration'){const current=account();ctx.setState({salonAccount:{...current,mode:'application',fromPreview:unlocked()||current.fromPreview}});render(true);return;}
+      if(a==='account-back'){const current=account();ctx.setState({salonAccount:{...current,mode:current.status==='pending'?'pending':current.fromPreview?'preview':'signed-out'}});render(true);}
+    }finally{queueMicrotask(()=>{if(pendingRefresh&&!editing()&&!disposed)render(true);});}
   }
-
-  function inputHandler(event) {
-    if(event.target.id==='salon-search'){search=event.target.value;render();}
-    if(event.target.id==='designer-note')draftNotes[mainKey(active())]=event.target.value;
-    if(event.target.id==='salon-memo')draftMemos[mainKey(active())]=event.target.value;
-    const serviceFields={'service-services':'services','service-result-note':'resultNote','service-next-visit':'nextVisit'};
-    if(serviceFields[event.target.id]){const key=mainKey(active());draftServices[key]={...draftServices[key],[serviceFields[event.target.id]]:event.target.value};}
+  function inputHandler(event){
+    const el=event.target;if(el.id==='salon-search'){search=el.value;if(!composing&&!event.isComposing)scheduleSearch();return;}
+    const form=el.closest('form');if(form?.id==='salon-settings'){settingsDraft={...(settingsDraft||ctx.getState().salonSettings||{})};const name=el.name;if(name==='salonName')settingsDraft.name=el.value;else if(name.startsWith('template')){const templates=[...(settingsDraft.templates||[])];templates[Number(name.slice(8))]=el.value;settingsDraft.templates=templates;}else settingsDraft[name]=el.type==='checkbox'?el.checked:el.value;return;}if(form?.id==='salon-registration'){registrationDraft[el.name]=el.value;return;}const c=form?targetCard(form):null;if(!c)return;
+    if(form.id==='designer-form'){const d=replyDraft(c);if(['note','durationMinutes','price','styleId'].includes(el.name))d[el.name]=el.value;}
+    if(el.name==='salonMemo')memoDrafts.set(c.id,el.value);
+    if(form.id==='service-form'&&['services','nextVisit'].includes(el.name))serviceDrafts.set(c.id,{...serviceDrafts.get(c.id),[el.name]:el.value});
   }
-
-  function submitHandler(event) {
-    if(event.target.id==='designer-form'){
-      event.preventDefault();const c=active(),note=(draftNotes[mainKey(c)]??c.proposal?.note??c.designerNote??'').trim();
-      if(!note){ctx.toast('고객에게 전달할 수정 제안을 적어주세요.');root.querySelector('#designer-note')?.focus();return;}
-      if(act(c,'propose',{styleId:c.proposal?.styleId||c.styleId,note}))ctx.toast('제안을 보냈어요. 고객 앱에서 확인하고 답할 수 있어요.');
+  function changeHandler(event){inputHandler(event);if(event.target.name==='styleId'&&event.target.closest('#designer-form'))render(true);}
+  function submitHandler(event){
+    const form=event.target;if(!['designer-form','salon-memo-form','service-form','together-form','salon-settings','salon-registration'].includes(form.id))return;event.preventDefault();const data=new FormData(form),c=targetCard(form);
+    if(form.id==='designer-form'&&c){const d=replyDraft(c),styleId=d.choice==='original'?requestedId(c):String(data.get('styleId')||d.styleId);if(action(c,'reply',{styleId,note:String(data.get('note')||'').trim(),durationMinutes:Number(data.get('durationMinutes')),price:String(data.get('price')||'').trim()})){drafts.delete(c.id);ctx.toast('답장을 보냈어요. 고객의 확인을 기다려요.');render(true);}}
+    if(form.id==='salon-memo-form'&&c&&action(c,'save-salon-memo',{salonMemo:String(data.get('salonMemo')||'')})){memoDrafts.delete(c.id);ctx.toast('매장 메모를 저장했어요.');render(true);}
+    if(form.id==='service-form'&&c&&action(c,'complete',{serviceRecord:{services:String(data.get('services')||'').trim(),nextVisit:String(data.get('nextVisit')||'')},salonMemo:String(data.get('salonMemo')||'')})){serviceDrafts.delete(c.id);memoDrafts.delete(c.id);ctx.toast('시술 기록을 저장했어요. 이 상담은 그대로 남아 있어요.');render(true);}
+    if(form.id==='together-form'&&c){if(data.get('togetherApproved')!=='on')return ctx.toast('고객과 함께 확인한 뒤 체크해 주세요.');if(action(c,'confirm-together',{styleId:String(data.get('styleId')||'')})){ctx.toast('고객과 함께 상담 내용을 확정했어요.');render(true);}}
+    if(form.id==='salon-settings'){
+      const old=ctx.getState().salonSettings||{},name=String(data.get('salonName')||'').trim();if(!name)return ctx.toast('매장 이름을 적어 주세요.');ctx.setState({salonSettings:{...old,name,designer:String(data.get('designer')||'').trim(),responseTime:String(data.get('responseTime')||'안내 안 함'),notifyNew:data.get('notifyNew')==='on',notifyConfirmed:data.get('notifyConfirmed')==='on',templates:[0,1,2].map(i=>String(data.get('template'+i)||'').trim())}});settingsDraft=null;ctx.toast('이 기기의 매장 설정을 저장했어요.');render(true);
     }
-    if(event.target.id==='salon-memo-form'){
-      event.preventDefault();const c=active();update(c,{salonMemo:(draftMemos[mainKey(c)]??c.salonMemo??'').trim()});ctx.toast('매장 전용 메모를 저장했어요. 함께 보기에는 표시하지 않아요.');
+    if(form.id==='salon-registration'){
+      const name=String(data.get('name')||'').trim(),phone=String(data.get('phone')||'').replace(/\D/g,'');if(!name||!/^01\d{8,9}$/.test(phone))return ctx.toast('매장 이름과 연락받을 휴대폰 번호를 확인해 주세요.');ctx.setState({salonAccount:{...account(),name,phone,status:'pending',mode:'pending',requestedAt:new Date().toISOString()}});registrationDraft={};ctx.toast('신청 내용을 이 기기에만 저장했어요. 실제 매장 확인은 아직 진행되지 않았어요.');render(true);
     }
-    if(event.target.id==='service-form'){
-      event.preventDefault();const c=active(),data=new FormData(event.target);
-      const serviceRecord={services:String(data.get('services')||'').trim(),resultNote:String(data.get('resultNote')||'').trim(),nextVisit:String(data.get('nextVisit')||'')};
-      if(!serviceRecord.services){ctx.toast('실제로 진행한 시술을 입력해 주세요.');root.querySelector('#service-services')?.focus();return;}
-      if(act(c,'complete',{serviceRecord})){delete draftServices[mainKey(c)];ctx.toast('시술 완료 기록을 저장했어요. 고객 카드에서도 확인할 수 있어요.');}
-    }
-    if(event.target.id==='salon-settings'){
-      event.preventDefault();const data=new FormData(event.target),name=String(data.get('salonName')).trim();
-      if(!name){ctx.toast('매장 이름을 입력해 주세요.');return;}
-      const changed=name!==ctx.getState().card.salon;
-      if(changed&&!act({...ctx.getState().card,main:true},'edit',{salon:name}))return;
-      ctx.setState({salonSettings:{name,designer:String(data.get('designer')).trim(),welcome:String(data.get('welcome')).trim()}});
-      ctx.toast(changed?'매장 설정을 저장했어요. 변경된 상담 카드는 고객 앱에서 다시 전달해 주세요.':'매장 설정을 저장했어요.');
-    }
+    if(pendingRefresh&&!disposed)render(true);
   }
-
-  root.addEventListener('click',clickHandler);root.addEventListener('input',inputHandler);root.addEventListener('submit',submitHandler);
-  const unsubscribe=ctx.subscribe(()=>render());
-  const unsubscribeAI=ctx.ai?.subscribe?.(()=>{if(view!=='settings')render();}) || (()=>{});
-  render();
-  return()=>{unsubscribe();unsubscribeAI();root.removeEventListener('click',clickHandler);root.removeEventListener('input',inputHandler);root.removeEventListener('submit',submitHandler);};
+  const pointerdown=event=>{if(event.target.closest('button,a.s-brand'))pointerBusy=true;};
+  const settle=()=>{pointerBusy=false;if(pendingRefresh&&!editing())render(true);};
+  const focusout=()=>queueMicrotask(()=>{if(pendingRefresh&&!pointerBusy&&!editing())render(true);});
+  const compositionstart=event=>{if(event.target.id==='salon-search'){composing=true;clearTimeout(searchTimer);}};
+  const compositionend=event=>{if(event.target.id==='salon-search'){composing=false;search=event.target.value;scheduleSearch();}};
+  root.addEventListener('click',clickHandler);root.addEventListener('input',inputHandler);root.addEventListener('change',changeHandler);root.addEventListener('submit',submitHandler);root.addEventListener('pointerdown',pointerdown);root.addEventListener('pointercancel',settle);root.addEventListener('focusout',focusout);root.addEventListener('compositionstart',compositionstart);root.addEventListener('compositionend',compositionend);
+  const unsubscribe=ctx.subscribe(()=>render()),unsubscribeAI=ctx.ai?.subscribe?.(()=>render())||(()=>{});render(true);
+  return()=>{disposed=true;clearTimeout(searchTimer);unsubscribe?.();unsubscribeAI();root.removeEventListener('click',clickHandler);root.removeEventListener('input',inputHandler);root.removeEventListener('change',changeHandler);root.removeEventListener('submit',submitHandler);root.removeEventListener('pointerdown',pointerdown);root.removeEventListener('pointercancel',settle);root.removeEventListener('focusout',focusout);root.removeEventListener('compositionstart',compositionstart);root.removeEventListener('compositionend',compositionend);};
 }
-
-
-

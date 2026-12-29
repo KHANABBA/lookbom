@@ -1,4 +1,4 @@
-import {styles,getState,setState,updateCard,consultationAction,subscribe,reset} from './store.js';
+import {styles,getState,setState,updateCard,consultationAction,subscribe,reset,getAllConsultations,selectConsultation,startNewConsultation,updateHair} from './store.js';
 import {publicConsultationDetails} from './consultation-export.mjs';
 import {isRealtimeHair} from './media-kind.mjs';
 import {icon} from './icons.js';
@@ -11,8 +11,8 @@ import {createARCamera} from './ar-camera.js';
 let ai;
 
 export const escape=text=>String(text??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function photo(styleId,className='',attrs=''){
- const card=getState().card;
+function photo(styleId,className='',attrs='',cardOverride=null){
+ const card=cardOverride||getState().card;
  const record=ai?.getResult(card.aiResultId);
  const validRecord=record&&record.styleId===card.styleId&&card.aiSourceId===record.id;
  const image=(src,label,contain=false,current=false)=>`<div role="img" aria-label="${escape(label)}" class="portrait ${contain?'portrait--contain ':''}${current?'portrait--current ':''}${escape(className)}" ${attrs}><img class="portrait-image" src="${escape(src)}" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>`;
@@ -37,7 +37,7 @@ document.querySelector('.modal-close').addEventListener('click',()=>modal.close(
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
 function openModal(html,{wide=false,onMount}={}){if(modal.open)modal.close();modal.classList.toggle('wide',wide);modalContent.innerHTML=html;modal.showModal();modal.scrollTop=0;onMount?.(modalContent);}
 function closeModal(){modal.close();}
-const statusText={draft:'작성 중',pending:'디자이너 확인 전',proposed:'디자이너 수정 제안',confirmed:'상담 확정',completed:'상담 완료'};
+const statusText={draft:'작성 중',pending:'디자이너 확인 전',asked:'다시 상담 중',proposed:'디자이너 수정 제안',confirmed:'상담 확정',completed:'시술 완료',cancelled:'상담 취소'};
 function showAbout(){
  openModal(`<div class="about-modal"><p class="eyebrow">LOOKBOM · AI HAIR STUDIO</p><h2>사진 속 나에게,<br>다음 스타일을 입혀보세요.</h2><p>스타일을 고르고 내 사진을 올리면 OpenAI 이미지 편집으로 헤어스타일을 합성합니다. 결과를 상담 카드에 담아 디자이너와 함께 확인해 보세요.</p><div class="about-grid"><div><strong>실제 AI 사진 합성</strong>사진 선택 → 처리 동의 → AI 합성 → 원본 비교 → 결과 저장·상담 카드 적용</div><div><strong>상담을 위한 미리보기</strong>얼굴의 세부나 사진의 일부가 달라질 수 있어요. 모질은 자기 기입 정보이며, 실제 시술 가능 범위는 디자이너와 확인해 주세요.</div></div><p>합성 버튼을 누를 때 원본과 스타일 참조 사진이 서버를 거쳐 OpenAI로 전송됩니다. 이 앱 서버는 사진을 별도로 보관하지 않습니다. 결과와 원본은 이 브라우저에 보관되며, 사진 관리에서 삭제할 수 있어요.</p><p>고객·매장 화면의 연결은 같은 브라우저 안에서 제공됩니다. 다른 기기와의 기록 동기화·예약·결제는 포함하지 않습니다.</p><button class="btn btn-primary" id="about-close">룩봄 시작하기</button></div>`,{onMount:el=>el.querySelector('#about-close').addEventListener('click',closeModal)});
 }
@@ -49,7 +49,7 @@ function clearDemo(){
  openModal(`<div class="about-modal"><p class="eyebrow">RESET LOOKBOM</p><h2>처음부터 다시 시작하기</h2><p>이 브라우저의 상담 내용, 보관한 스타일과 AI 합성 원본·결과 사진을 지우고 예시 데이터로 되돌립니다.</p><button class="btn btn-primary" id="reset-confirm">사진과 상담 내용 초기화</button></div>`,{onMount:el=>el.querySelector('#reset-confirm').addEventListener('click',async e=>{
   if(ai?.getState().busy||ctx.advisor?.getState().busy){toast('AI 처리가 끝난 뒤 초기화해 주세요.');return;}
   e.currentTarget.disabled=true;
-  ctx.advisor?.clear();const cleared=await ai.clear();reset();closeModal();renderMode('customer');
+  ctx.advisor?.clear();const cleared=await ai.clear({includeServicePhotos:true});reset();closeModal();renderMode('customer');
   toast(cleared?'사진과 상담 내용을 초기화했어요.':'화면은 초기화했지만 브라우저 사진 저장소의 삭제는 확인하지 못했어요.');
  })});
 }
@@ -72,7 +72,8 @@ function exportCard(){
   }catch{toast('파일을 저장하지 못했어요. 다시 시도해 주세요.');}finally{button.disabled=false;button.innerHTML=icon('download',18)+'상담 카드 파일 저장';}
  })});
 }
-const ctx={styles,getState,setState,updateCard,consultationAction,subscribe,icon,photo,escape,toast,openModal,closeModal,navigateMode:renderMode,exportCard,clearDemo};
+function photoForCard(card,kind='source',className='',attrs='') {return photo(kind==='source'?'card-source':kind==='result'?'card-result':kind,className,attrs,card);}
+const ctx={styles,getState,setState,updateCard,consultationAction,subscribe,icon,photo,photoForCard,escape,toast,openModal,closeModal,navigateMode:renderMode,exportCard,clearDemo,getAllConsultations,selectConsultation,startNewConsultation,updateHair};
 ai=createAI(ctx);ctx.ai=ai;
 ctx.advisor=createAdvisor(ctx);
 ctx.camera=createCamera(ctx);
@@ -83,11 +84,15 @@ let mode='',cleanup;
 function journey(){return `<aside class="journey"><p class="eyebrow">YOUR NEXT LOOK, IN BLOOM</p><h1>어떤 머리 하고 싶어?<br>이젠, <em>보여주면 되니까.</em></h1><p>막연했던 스타일을 나의 언어로.<br>룩봄에서 고르고 디자이너와 함께 완성해요.</p><div class="journey-steps"><div class="journey-step"><span class="step-icon">${icon('compass',17)}</span><div><h3>마음에 드는 스타일 발견하기</h3><p>길이와 분위기로 찾고, 나의 보관함에 담아요.</p></div></div><div class="journey-step"><span class="step-icon">${icon('face',18)}</span><div><h3>비교하고 내 조건 더하기</h3><p>내 모질과 손질 습관까지 상담에 담아요.</p></div></div><div class="journey-step"><span class="step-icon">${icon('cards',18)}</span><div><h3>한 장으로 디자이너와 이야기하기</h3><p>원하는 점과 피하고 싶은 점을 명확하게 전해요.</p></div></div></div><button class="journey-link" id="go-salon">${icon('tablet',19)}미용실 화면도 둘러보기</button><button class="journey-link journey-mobile" id="open-mobile">${icon('share',19)}휴대폰에서 열어보기</button><div class="journey-sync"><span>${icon('cards',21)}</span><div><strong id="journey-status"></strong><span id="journey-detail"></span></div></div><div class="journey-note">내 사진으로 AI 헤어 합성을 체험할 수 있어요.<br>사진과 상담 기록은 이 브라우저에서 저장·연결됩니다.<br><button id="reset-demo">사진·상담 내용을 지우고 처음부터</button></div></aside>`;}
 function updateJourney(){const title=document.querySelector('#journey-status');if(!title)return;const s=getState();const selected=styles.find(x=>x.id===s.card.styleId)||styles[0];title.textContent=statusText[s.card.status]||'작성 중';document.querySelector('#journey-detail').textContent=`${selected.name} · ${s.card.sent?s.card.salon:'상담 카드를 작성해 매장에 전달해 보세요.'}`;}
 function renderMode(next){
- mode=next==='salon'?'salon':'customer';cleanup?.();cleanup=null;closeModal();
+ mode=['salon','both'].includes(next)?next:'customer';cleanup?.();cleanup=null;closeModal();
  document.querySelectorAll('[data-mode]').forEach(b=>{const active=b.dataset.mode===mode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
  history.replaceState(null,'',`#${mode}`);
  const workspace=document.querySelector('#workspace');
- if(mode==='customer'){
+ if(mode==='both'){
+ workspace.innerHTML=`<div class="both-view-hint">고객과 미용실이 같은 브라우저에서 연결됩니다. 위 탭에서 한 화면씩 크게 볼 수 있어요.</div><div class="both-stage"><section class="both-customer"><p class="both-label">고객 앱</p><div class="phone-app" id="customer-root" aria-label="룩봄 고객 앱"></div></section><section class="both-salon"><p class="both-label">미용실 플랫폼</p><div class="salon-stage" id="salon-root" aria-label="룩봄 미용실 플랫폼"></div></section></div>`;
+ const cleanCustomer=mountCustomer(document.querySelector('#customer-root'),ctx),cleanSalon=mountSalon(document.querySelector('#salon-root'),ctx);
+ cleanup=()=>{cleanCustomer?.();cleanSalon?.();};
+ }else if(mode==='customer'){
  workspace.innerHTML=`<div class="customer-stage"><section class="phone-app" id="customer-root" aria-label="룩봄 고객 앱"></section>${journey()}</div>`;
  cleanup=mountCustomer(document.querySelector('#customer-root'),ctx);
  document.querySelector('#go-salon').addEventListener('click',()=>renderMode('salon'));
@@ -100,5 +105,5 @@ subscribe(updateJourney);
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>renderMode(b.dataset.mode)));
 document.querySelector('#about-demo').innerHTML=icon('info',21);
 document.querySelector('#about-demo').addEventListener('click',showAbout);
-window.addEventListener('hashchange',()=>{const requested=location.hash==='#salon'?'salon':'customer';if(mode!==requested)renderMode(requested);});
-renderMode(location.hash==='#salon'?'salon':'customer');
+window.addEventListener('hashchange',()=>{const requested=location.hash==='#salon'?'salon':location.hash==='#both'?'both':'customer';if(mode!==requested)renderMode(requested);});
+renderMode(location.hash==='#salon'?'salon':location.hash==='#both'?'both':'customer');

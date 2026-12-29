@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./ai-advisor.css">
   <link rel="stylesheet" href="./camera.css">
   <link rel="stylesheet" href="./ar-camera.css">
+  <link rel="stylesheet" href="./team-v5.css">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -23,8 +24,9 @@
   <header class="experience-header">
     <a class="experience-brand" href="#customer" aria-label="룩봄 고객 앱"><img src="./assets/logo-english.png" alt="lookbom"><span>AI HAIR STUDIO</span></a>
     <nav class="mode-switch" aria-label="체험 화면">
+      <button type="button" data-mode="both" aria-pressed="false">함께 써보기</button>
       <button type="button" data-mode="customer" class="active" aria-pressed="true">고객 앱</button>
-      <button type="button" data-mode="salon" aria-pressed="false">미용실 플랫폼</button>
+      <button type="button" data-mode="salon" aria-pressed="false">미용실 태블릿</button>
     </nav>
     <button class="experience-info icon-btn" id="about-demo" aria-label="룩봄 이용 안내"></button>
   </header>

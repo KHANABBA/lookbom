@@ -79,6 +79,7 @@ export function createAI(ctx) {
   let disposed = false;
   let sourceFile = null, sourceURL = '', sourceName = '', sourceResultId = null;
   let sourceVersion = 0, storageEpoch = 0, recordRevision = 0;
+  let mediaSelectionVersion=0;
   const unsavedIds = new Set();
   let ready = null, authenticated = null, checking = false, busy = false, preparing = false, error = '';
   let referenceFile=null,referenceURL='',referenceName='',referenceId=null,referenceVersion=0;
@@ -86,15 +87,36 @@ export function createAI(ctx) {
   let startedAt = 0, ticker = null, hydrationPromise = null, healthPromise = null;
   let panel = {styleId:ctx.styles[0]?.id, bangs:'기본', tone:'내추럴', consent:false, compare:50, referenceMode:'catalog'};
   const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('lookbom-ai-media') : null;
-  channel?.addEventListener('message', () => { if (!busy && !disposed) hydrate(); });
+  channel?.addEventListener('message', event => {
+    if(disposed)return;
+    const data=event?.data;
+    if(['deleted','cleared'].includes(data?.type)&&Array.isArray(data.ids)){
+      // An earlier unrelated persistence warning must not keep a photograph
+      // visible in another tab after its owner explicitly removed it.
+      data.ids.filter(id=>typeof id==='string').forEach(release);
+      if(data.type==='cleared'){
+        storageEpoch++;sourceVersion++;referenceVersion++;controller?.abort();
+        if(sourceURL)URL.revokeObjectURL(sourceURL);
+        if(referenceURL)URL.revokeObjectURL(referenceURL);
+        sourceFile=null;sourceURL='';sourceName='';sourceResultId=null;currentResultId=null;
+        referenceFile=null;referenceURL='';referenceName='';referenceId=null;panel.consent=false;panel.referenceMode='catalog';
+        if(data.persistentDeleted===false)storageWarning='다른 탭의 브라우저 사진 삭제를 확인하지 못했어요. 사이트 데이터 설정도 확인해 주세요.';
+      }
+      notify();rerender();
+      if(data.persistentDeleted===false)return;
+    }
+    if(!busy)hydrate();
+  });
 
   const styleFor = id => ctx.styles.find(style => style.id === id) || ctx.styles[0];
   const isARRecord = record => ['lookbom-web-ar','snap'].includes(record?.provider);
-  const isResult = record => record?.resultBlob instanceof Blob;
+  const isServicePhoto = record => record?.kind==='service-photo';
+  const isResult = record => !isServicePhoto(record)&&record?.resultBlob instanceof Blob;
   const publicRecord = record => record ? {id:record.id, kind:record.kind||'result', styleId:record.styleId, provider:record.provider||'', model:record.model, requestId:record.requestId, createdAt:record.createdAt, bangs:record.bangs, tone:record.tone, referenceMode:record.referenceMode||'catalog', sourceURL:record.sourceURL, resultURL:record.resultURL} : null;
   const sortedRecords = () => Array.from(records.values()).sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
   const sortedResults = () => sortedRecords().filter(isResult);
-  const getCardSourceURL = (card=ctx.getState().card) => [card?.photoId,card?.aiSourceId,card?.aiResultId].map(id=>records.get(id)?.sourceURL).find(Boolean)||'';
+  const getCardSourceURL = (card=ctx.getState().card) => [card?.photoId,card?.aiSourceId,card?.aiResultId].map(id=>records.get(id)).filter(record=>!isServicePhoto(record)).map(record=>record?.sourceURL).find(Boolean)||'';
+  const publicServicePhoto=record=>isServicePhoto(record)?{id:record.id,kind:record.kind,sourceURL:record.sourceURL,photoURL:record.sourceURL,consentScope:record.consentScope,consentedAt:record.consentedAt,cardId:record.cardId,createdAt:record.createdAt}:null;
   function getState() { return {ready, authenticated, checking, busy, preparing, error, sourceURL, sourceName, currentResultId, storageWarning, results:sortedResults().map(publicRecord)}; }
   function notify() { if (!disposed) listeners.forEach(fn => fn(getState())); }
   function isPanelOpen() { const host=document.querySelector('[data-ai-root]'); return !!host&&host.closest('dialog')?.open===true; }
@@ -162,11 +184,14 @@ export function createAI(ctx) {
     if (record) { URL.revokeObjectURL(record.sourceURL); URL.revokeObjectURL(record.resultURL); records.delete(id); unsavedIds.delete(id); recordRevision++; }
   }
 
-  async function prune() {
+  async function prune(extraIds=[]) {
     const epoch=storageEpoch;
-    const card = ctx.getState().card;
+    const cards = ctx.getAllConsultations?.()||[ctx.getState().card];
     const ordered = sortedRecords();
-    const keep = new Set([card?.photoId,card?.aiSourceId,card?.aiResultId,currentResultId,sourceResultId,...ordered.map(record => record.id)].filter(id=>records.has(id)).filter((id,index,array) => array.indexOf(id) === index).slice(0,6));
+    // Referenced history and service photographs are never evicted to fit the
+    // six-item convenience cache. Service-photo deletion requires its own API.
+    const keep = new Set([...cards.flatMap(card=>[card?.photoId,card?.aiSourceId,card?.aiResultId,card?.resultPhoto?.photoId]),...ordered.filter(isServicePhoto).map(record=>record.id),currentResultId,sourceResultId,...extraIds].filter(id=>records.has(id)));
+    for(const record of ordered){if(keep.size>=6)break;keep.add(record.id);}
     const remove = ordered.filter(record => !keep.has(record.id)).map(record => record.id);
     if (remove.length) {
       try {
@@ -186,7 +211,7 @@ export function createAI(ctx) {
       try {
         const saved = await readSaved();
         if (disposed || epoch!==storageEpoch) return getState();
-        const valid = saved.filter(record => record?.id && record.sourceBlob instanceof Blob && (isResult(record)||record.kind==='consultation-photo') && styleFor(record.styleId)?.id === record.styleId);
+        const valid = saved.filter(record => record?.id && record.sourceBlob instanceof Blob && (isResult(record)||record.kind==='consultation-photo'||isServicePhoto(record)) && styleFor(record.styleId)?.id === record.styleId);
         const incoming = new Set(valid.map(record => record.id));
         // Do not discard a successful memory-only result after a storage failure.
         if (!storageWarning && revision===recordRevision) Array.from(records.keys()).filter(id => !incoming.has(id) && !unsavedIds.has(id)).forEach(release);
@@ -194,11 +219,11 @@ export function createAI(ctx) {
         if (currentResultId && !records.has(currentResultId)) currentResultId=null;
         // A fresh upload must stay a fresh upload instead of showing an older person's result.
         if (!sourceFile) {
-          const match=sortedResults().find(record=>record.styleId===panel.styleId&&record.bangs===panel.bangs&&record.tone===panel.tone&&(record.referenceMode||'catalog')===panel.referenceMode&&(panel.referenceMode!=='custom'||record.referenceId===referenceId));
+          const match=sortedResults().find(record=>record.styleId===panel.styleId&&(record.bangs||'기본')===panel.bangs&&(record.tone||'내추럴')===panel.tone&&(record.referenceMode||'catalog')===panel.referenceMode&&(panel.referenceMode!=='custom'||record.referenceId===referenceId));
           const card=ctx.getState().card;
-          const attached=[card?.photoId,card?.aiSourceId,card?.aiResultId].map(id=>records.get(id)).find(Boolean);
+          const attached=[card?.photoId,card?.aiSourceId,card?.aiResultId].map(id=>records.get(id)).find(record=>record&&!isServicePhoto(record));
           currentResultId=attached?(attached.id===match?.id?match.id:null):match?.id||null;
-          const latest = attached||match||sortedRecords()[0];
+          const latest = attached||match||sortedRecords().find(record=>!isServicePhoto(record));
           if(latest){
           sourceFile = new File([latest.sourceBlob], 'lookbom-photo.jpg', {type:latest.sourceBlob.type});
           sourceURL = URL.createObjectURL(sourceFile); sourceName = '저장한 원본 사진';
@@ -233,7 +258,8 @@ export function createAI(ctx) {
   }
 
   function selectResult(id) {
-    const record = records.get(id); if (!isResult(record) || busy) return;
+    const record = records.get(id); if (!isResult(record) || busy||disposed) return false;
+    mediaSelectionVersion++;referenceVersion++;
     currentResultId = id;
     restoreReference(record);
     panel = {...panel,styleId:record.styleId,bangs:record.bangs || '기본',tone:record.tone || '내추럴',compare:50,consent:false};
@@ -241,12 +267,38 @@ export function createAI(ctx) {
     sourceFile = new File([record.sourceBlob], 'lookbom-photo.jpg', {type:record.sourceBlob.type});
     sourceURL = URL.createObjectURL(sourceFile); sourceName = '저장한 원본 사진';
     sourceResultId = record.id;
-    sourceVersion++; error = ''; notify(); render();
+    sourceVersion++; error = ''; notify(); render();return true;
+  }
+
+  async function openResult(resultId){
+    if(disposed||busy||preparing)return false;
+    const selection=++mediaSelectionVersion;await hydrate();
+    if(disposed||busy||preparing||selection!==mediaSelectionVersion)return false;
+    return selectResult(resultId);
+  }
+
+  async function selectCardMedia(card){
+    if(disposed||!card?.id)return false;
+    const cardId=card.id,selection=++mediaSelectionVersion,version=sourceVersion;
+    const snapshot={revision:card.revision,photoId:card.photoId??null,aiSourceId:card.aiSourceId??null,aiResultId:card.aiResultId??null};
+    await hydrate();
+    const active=ctx.getState().card;
+    if(disposed||active?.id!==cardId||selection!==mediaSelectionVersion||version!==sourceVersion)return false;
+    if(snapshot.revision!==undefined&&active.revision!==snapshot.revision||['photoId','aiSourceId','aiResultId'].some(key=>(active[key]??null)!==snapshot[key]))return false;
+    const source=[active.photoId,active.aiSourceId,active.aiResultId].map(id=>records.get(id)).find(record=>record?.sourceBlob instanceof Blob&&!isServicePhoto(record));
+    const candidate=records.get(active.aiResultId),result=isResult(candidate)&&candidate.styleId===active.styleId&&active.aiSourceId===candidate.id&&source?.id===candidate.id?candidate:null;
+    if(sourceURL)URL.revokeObjectURL(sourceURL);
+    sourceVersion++;referenceVersion++;preparing=false;
+    sourceFile=source?new File([source.sourceBlob],'lookbom-photo.jpg',{type:source.sourceBlob.type}):null;
+    sourceURL=sourceFile?URL.createObjectURL(sourceFile):'';sourceName=source?'상담 카드의 원본 사진':'';sourceResultId=source?.id||null;currentResultId=result?.id||null;
+    restoreReference(result||{});
+    panel={...panel,styleId:styleFor(active.styleId).id,bangs:result?.bangs||active.styleOptions?.bangs||active.bangs||'기본',tone:result?.tone||active.styleOptions?.tone||active.tone||'내추럴',compare:50,consent:false};
+    error='';notify();return true;
   }
 
   function currentMatchingResult() {
     const record = records.get(currentResultId);
-    return isResult(record) && record.styleId === panel.styleId && record.bangs === panel.bangs && record.tone === panel.tone && (record.referenceMode||'catalog')===panel.referenceMode && (panel.referenceMode!=='custom'||record.referenceId===referenceId) ? record : null;
+    return isResult(record) && record.styleId === panel.styleId && (record.bangs||'기본') === panel.bangs && (record.tone||'내추럴') === panel.tone && (record.referenceMode||'catalog')===panel.referenceMode && (panel.referenceMode!=='custom'||record.referenceId===referenceId) ? record : null;
   }
 
   function imageUploadHTML() {
@@ -361,6 +413,7 @@ export function createAI(ctx) {
     if (busy || preparing || !sourceFile || !ready || authenticated!==true || !referenceReady() || !panel.consent) return;
     busy=true;error='';startedAt=performance.now();controller=new AbortController();
     const requestSource=sourceFile;
+    const requestSourceVersion=sourceVersion;
     const options={styleId:panel.styleId,bangs:panel.bangs,tone:panel.tone,referenceMode:panel.referenceMode,referenceId:panel.referenceMode==='custom'?referenceId:null};
     const requestReference=panel.referenceMode==='custom'?referenceFile:null;
     const requestController=controller;
@@ -378,8 +431,9 @@ export function createAI(ctx) {
       if(!response.ok){if(response.status===401)authenticated=false;throw new Error(data?.error?.message||'헤어 합성을 완료하지 못했어요. 잠시 후 다시 시도해 주세요.');}
       const resultBlob=imageDataBlob(data.image);
       const record={id:crypto.randomUUID(),...options,sourceBlob:requestSource,resultBlob,referenceBlob:requestReference,referenceName:options.referenceMode==='custom'?referenceName:'',model:String(data.model||'OpenAI'),requestId:typeof data.requestId==='string'?data.requestId:'',createdAt:typeof data.createdAt==='string'?data.createdAt:new Date().toISOString()};
-      unsavedIds.add(record.id);remember(record);currentResultId=record.id;sourceResultId=record.id;panel.compare=50;panel.consent=false;
-      try{await saveRecord(record);unsavedIds.delete(record.id);await prune();channel?.postMessage({type:'saved'});}catch{storageWarning='사진을 이 브라우저에 저장하지 못했어요. 이 화면을 닫기 전에 결과를 내려받아 주세요.';}
+      unsavedIds.add(record.id);remember(record);
+      if(sourceVersion===requestSourceVersion){currentResultId=record.id;sourceResultId=record.id;panel.compare=50;panel.consent=false;}
+      try{await saveRecord(record);unsavedIds.delete(record.id);await prune([record.id]);channel?.postMessage({type:'saved'});}catch{storageWarning='사진을 이 브라우저에 저장하지 못했어요. 이 화면을 닫기 전에 결과를 내려받아 주세요.';}
       ctx.toast('내 사진에 헤어스타일을 합성했어요.');
     }catch(reason){
       error=requestController.signal.aborted?'응답 대기를 종료했어요. 요청이 서버에서 계속 처리될 수 있으며 API 사용료가 발생했을 수 있어요. 바로 재시도하면 중복 요청이 될 수 있습니다.':requestMessage(reason,'헤어 합성을 완료하지 못했어요.');
@@ -390,7 +444,12 @@ export function createAI(ctx) {
 
   function useResult() {
     const record=currentMatchingResult();if(!record||busy)return;
-    const patch={styleId:record.styleId,photoId:record.id,aiResultId:record.id,aiSourceId:record.id,aiModel:record.model,aiGeneratedAt:record.createdAt};
+    const card=ctx.getState().card;
+    if(['completed','cancelled'].includes(card?.status)){
+      if(!ctx.startNewConsultation)throw new Error('기존 상담을 남겨 두고 새 상담을 먼저 시작해 주세요.');
+      ctx.startNewConsultation({retry:card.status==='cancelled',clearDate:true});
+    }
+    const patch={styleId:record.styleId,styleOptions:{bangs:record.bangs||'기본',tone:record.tone||'내추럴'},photoId:record.id,aiResultId:record.id,aiSourceId:record.id,aiModel:record.model||null,aiGeneratedAt:record.createdAt||null};
     if(ctx.consultationAction)ctx.consultationAction('edit',patch);else ctx.updateCard({...patch,status:'draft',sent:false,designerNote:''});
     ctx.setState({selectedStyle:record.styleId});
     ctx.closeModal();ctx.toast(isARRecord(record)?'헤어 체험 사진을 상담 카드에 담았어요.':'합성 결과를 상담 카드에 담았어요.');
@@ -418,19 +477,24 @@ export function createAI(ctx) {
     useResult();notify();return publicRecord(records.get(record.id));
   }
 
-  async function clear() {
+  async function clear({includeServicePhotos=false}={}) {
     if(busy) return false;
+    await hydrate();
     sourceVersion++;referenceVersion++;storageEpoch++;
     if(referenceURL)URL.revokeObjectURL(referenceURL);referenceFile=null;referenceURL='';referenceName='';referenceId=null;panel.referenceMode='catalog';
     let failed=false;
-    try{const database=await openDatabase();await new Promise((resolve,reject)=>{const transaction=database.transaction(DB_STORE,'readwrite');transaction.objectStore(DB_STORE).clear();transaction.oncomplete=resolve;transaction.onerror=transaction.onabort=reject;});}catch{failed=true;}
-    Array.from(records.keys()).forEach(release);
+    const removing=Array.from(records.values()).filter(record=>includeServicePhotos||!isServicePhoto(record)).map(record=>record.id);
+    try{if(includeServicePhotos){const database=await openDatabase();await new Promise((resolve,reject)=>{const transaction=database.transaction(DB_STORE,'readwrite');transaction.objectStore(DB_STORE).clear();transaction.oncomplete=resolve;transaction.onerror=transaction.onabort=reject;});}else await removeRecords(removing);}catch{failed=true;}
+    removing.forEach(release);
     if(sourceURL)URL.revokeObjectURL(sourceURL);
     sourceFile=null;sourceURL='';sourceName='';sourceResultId=null;currentResultId=null;error='';preparing=false;panel.consent=false;
     storageWarning=failed?'브라우저 저장소를 지우지 못했을 수 있어요. 브라우저의 사이트 데이터 설정에서도 확인해 주세요.':'';
     const patch={photoId:null,aiResultId:null,aiSourceId:null,aiModel:null,aiGeneratedAt:null};
-    if(ctx.consultationAction)ctx.consultationAction('edit',patch);else ctx.updateCard(patch);
-    channel?.postMessage({type:'cleared'});notify();return !failed;
+    if(ctx.consultationAction){
+      const cards=ctx.getAllConsultations?.()||[ctx.getState().card];
+      for(const card of cards)ctx.consultationAction('remove-media',includeServicePhotos?{all:true}:{ids:removing},{cardId:card.id});
+    }else ctx.updateCard(patch);
+    channel?.postMessage({type:'cleared',ids:removing,persistentDeleted:!failed});notify();return !failed;
   }
 
   function open(options={}) {
@@ -438,14 +502,14 @@ export function createAI(ctx) {
     if(!busy){
       if(['catalog','custom'].includes(options.referenceMode))panel.referenceMode=options.referenceMode;
       panel={...panel,styleId:styleFor(options.styleId||ctx.getState().selectedStyle).id,bangs:BANGS.includes(options.bangs)?options.bangs:'기본',tone:TONES.includes(options.tone)?options.tone:'내추럴',consent:false,compare:50};
-      const match=sortedResults().find(record=>record.styleId===panel.styleId&&record.bangs===panel.bangs&&record.tone===panel.tone&&(record.referenceMode||'catalog')===panel.referenceMode&&(panel.referenceMode!=='custom'||record.referenceId===referenceId));
+      const match=sortedResults().find(record=>record.styleId===panel.styleId&&(record.bangs||'기본')===panel.bangs&&(record.tone||'내추럴')===panel.tone&&(record.referenceMode||'catalog')===panel.referenceMode&&(panel.referenceMode!=='custom'||record.referenceId===referenceId));
       currentResultId=match&&(!sourceFile||sourceResultId===match.id)?match.id:null;
       error='';
     }
     render();hydrate();checkHealth();
   }
 
-  function dispose(){disposed=true;controller?.abort();clearInterval(ticker);sourceVersion++;referenceVersion++;if(referenceURL)URL.revokeObjectURL(referenceURL);Array.from(records.keys()).forEach(release);if(sourceURL)URL.revokeObjectURL(sourceURL);listeners.clear();channel?.close();databasePromise?.then(database=>database.close()).catch(()=>{});}
+  function dispose(){disposed=true;controller?.abort();clearInterval(ticker);sourceVersion++;referenceVersion++;mediaSelectionVersion++;if(referenceURL)URL.revokeObjectURL(referenceURL);Array.from(records.keys()).forEach(release);if(sourceURL)URL.revokeObjectURL(sourceURL);listeners.clear();channel?.close();databasePromise?.then(database=>database.close()).catch(()=>{});}
 
   async function saveSourceForCard() {
     if(busy||preparing)throw new Error('사진 처리가 끝난 뒤 상담 카드를 만들어 주세요.');
@@ -465,5 +529,30 @@ export function createAI(ctx) {
     return publicRecord(entry);
   }
 
-  return {open,getState,importARResult,saveSourceForCard,getCardSourceURL,getSourceFile(){return sourceFile;},async setSourceFile(file){const prepared=await selectFile(file);if(!prepared)throw new Error(error||'사진 준비를 마친 뒤 다시 시도해 주세요.');return prepared;},subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);},getResultURL(id){return records.get(id)?.resultURL||'';},getSourceURL(id){return id?records.get(id)?.sourceURL||'':sourceURL;},getResult(id){const record=records.get(id);return isResult(record)?publicRecord(record):null;},hydrate,clear,downloadResult,dispose};
+  async function saveServicePhoto(file,{consentScope,cardId}={}) {
+    if(disposed||busy||preparing)throw new Error('사진 처리가 끝난 뒤 다시 촬영해 주세요.');
+    if(!['record','promotion'].includes(consentScope))throw new Error('고객이 사진 사용 범위를 직접 고른 뒤 촬영해 주세요.');
+    if(!(file instanceof Blob))throw new Error('촬영한 결과 사진을 확인해 주세요.');
+    if(typeof cardId!=='string'||!cardId.trim())throw new Error('결과 사진을 남길 상담을 확인해 주세요.');
+    const available=ctx.getAllConsultations?.()||[ctx.getState().card];
+    const card=available.find(value=>value?.id===cardId);
+    if(!card||!['confirmed','completed'].includes(card.status))throw new Error('함께 확정한 상담에서 결과 사진을 남겨 주세요.');
+    const consentedAt=new Date().toISOString(),epoch=storageEpoch;
+    const source=await normalizePhoto(file);await hydrate();
+    if(disposed||epoch!==storageEpoch)throw new Error('사진 저장이 취소됐어요. 다시 촬영해 주세요.');
+    const record={id:crypto.randomUUID(),kind:'service-photo',provider:'salon-local-photo',styleId:card.styleId,sourceBlob:source,cardId,consentScope,consentedAt,createdAt:new Date().toISOString()};
+    try{await saveRecord(record);}catch{throw new Error('결과 사진을 브라우저에 저장하지 못했어요. 다시 시도해 주세요.');}
+    if(disposed||epoch!==storageEpoch){await removeRecords([record.id]).catch(()=>{});throw new Error('사진 저장이 취소됐어요. 다시 촬영해 주세요.');}
+    const entry=remember(record);channel?.postMessage({type:'saved'});notify();return publicServicePhoto(entry);
+  }
+
+  async function deleteServicePhoto(id) {
+    await hydrate();const record=records.get(id);
+    if(!record)return false;
+    if(!isServicePhoto(record))throw new Error('시술 결과 사진을 확인해 주세요.');
+    storageEpoch++;
+    await removeRecords([id]);release(id);channel?.postMessage({type:'deleted',ids:[id],persistentDeleted:true});notify();return true;
+  }
+
+  return {open,openResult,selectCardMedia,getState,importARResult,saveSourceForCard,saveServicePhoto,getServicePhoto(id){return publicServicePhoto(records.get(id));},deleteServicePhoto,getCardSourceURL,getSourceFile(){return sourceFile;},async setSourceFile(file){const prepared=await selectFile(file);if(!prepared)throw new Error(error||'사진 준비를 마친 뒤 다시 시도해 주세요.');return prepared;},subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);},getResultURL(id){return records.get(id)?.resultURL||'';},getSourceURL(id){return id?records.get(id)?.sourceURL||'':sourceURL;},getResult(id){const record=records.get(id);return isResult(record)?publicRecord(record):null;},hydrate,clear,downloadResult,dispose};
 }

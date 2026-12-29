@@ -20,7 +20,7 @@ test('v6 final and proposed cards migrate without losing source IDs or public/pr
   const legacy={...base(),status:'proposed',sent:true,designerNote:'가벼운 단발을 제안해요.'};
   delete legacy.proposal;
   const result=normalizeCard(legacy);
-  assert.deepEqual(result.proposal,{styleId:'layered',note:legacy.designerNote});
+  assert.deepEqual(result.proposal,{styleId:'layered',note:legacy.designerNote,durationMinutes:null,price:''});
   assert.equal(result.salonApproved,true);assert.equal(result.customerApproved,false);
   assert.equal(step(result,'accept').status,'confirmed');
 });
@@ -37,7 +37,7 @@ test('a salon proposal preserves the requested style and all photo links until c
   assert.deepEqual(original,snapshot);
   assert.equal(result.styleId,'layered');assert.equal(result.photoId,'source-photo');
   assert.equal(result.aiSourceId,'legacy-original');assert.equal(result.aiResultId,'generated-layered');
-  assert.deepEqual(result.proposal,{styleId:'wave',note:'턱선 아래로 길이를 맞춰요.'});
+  assert.deepEqual(result.proposal,{styleId:'wave',note:'턱선 아래로 길이를 맞춰요.',durationMinutes:null,price:''});
   assert.equal(result.status,'proposed');assert.equal(result.customerApproved,false);assert.equal(result.salonApproved,true);
   assert.equal(result.salonMemo,original.salonMemo);
 });
@@ -69,11 +69,11 @@ test('a salon cannot confirm unilaterally; it sends the original style back for 
 
 test('keeping the original or asking a question cancels approval without discarding photos',()=>{
   const card=proposed(),kept=step(card,'keep-original');
-  assert.equal(kept.status,'pending');assert.equal(kept.proposal,null);assert.equal(kept.styleId,'layered');
+  assert.equal(kept.status,'asked');assert.equal(kept.proposal,null);assert.equal(kept.styleId,'layered');
   assert.equal(kept.customerApproved,false);assert.equal(kept.salonApproved,false);
   assert.equal(kept.aiSourceId,card.aiSourceId);assert.equal(kept.photoId,card.photoId);
   const asked=step(card,'ask',{note:'묶을 수 있는 길이인가요?'});
-  assert.equal(asked.status,'pending');assert.equal(asked.customerApproved,false);assert.equal(asked.salonApproved,false);
+  assert.equal(asked.status,'asked');assert.equal(asked.customerApproved,false);assert.equal(asked.salonApproved,false);
   assert.equal(asked.clientNote,'손질이 쉬우면 좋아요.\n[질문] 묶을 수 있는 길이인가요?');
   assert.deepEqual(asked.proposal,card.proposal);assert.equal(asked.photoId,card.photoId);
   assert.throws(()=>step(card,'ask',{note:'   '}),/물어볼 내용/);
@@ -129,13 +129,12 @@ test('completion stores performed service, result and next-visit request only af
   const result=step(confirmed(),'complete',{serviceRecord:{services:'커트 · 클리닉',resultNote:'끝선을 부드럽게 정리함',nextVisit:'2027-02-01'}});
   assert.equal(result.status,'completed');assert.deepEqual(result.serviceRecord,{services:'커트 · 클리닉',resultNote:'끝선을 부드럽게 정리함',nextVisit:'2027-02-01'});
   assert.equal(result.salonMemo,'고객에게 보여주지 않는 매장 메모');
-  assert.throws(()=>step(confirmed(),'complete',{services:''}),/실제로 진행한 시술/);
+  // Development revision 16 permits an empty service summary after mutual confirmation.
+  assert.equal(step(confirmed(),'complete',{services:''}).status,'completed');
   assert.throws(()=>step(confirmed(),'complete',{services:'커트',nextVisit:'2026-12-01'}),/오늘 또는 이후/);
-  assert.throws(()=>step(result,'propose',{styleId:'color',note:'다른 컬러'}),/다시 연 뒤/);
-  assert.throws(()=>step(result,'confirm'),/다시 연 뒤/);
-  const reopened=step(result,'reopen');
-  assert.equal(reopened.status,'pending');assert.equal(reopened.customerApproved,false);assert.equal(reopened.salonApproved,false);
-  assert.deepEqual(reopened.serviceRecord,result.serviceRecord);
+  assert.throws(()=>step(result,'propose',{styleId:'color',note:'다른 컬러'}),/새 상담/);
+  assert.throws(()=>step(result,'confirm'),/새 상담/);
+  assert.throws(()=>step(result,'reopen'),/새 상담/,'completed history is terminal; retry creates another card');
 });
 
 test('unknown operations, invalid proposal styles and accidental empty accept fail without mutating the input',()=>{

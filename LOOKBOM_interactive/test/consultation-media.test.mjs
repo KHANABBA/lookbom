@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createAI} from '../web/ai-ui.js';
 import {publicConsultationDetails} from '../web/consultation-export.mjs';
+import {transitionCard} from '../web/consultation.mjs';
 
 function browserStorage() {
   const saved=new Map();
@@ -30,7 +31,7 @@ test('a consultation upload survives reload without becoming an AI result or mak
   const instances=[];
   t.after(()=>{instances.forEach(ai=>ai.dispose());Object.assign(globalThis,globals);});
   let state={selectedStyle:'layered',hair:{},card:{styleId:'layered'}};
-  const ctx={styles:[{id:'layered',name:'레이어드'},{id:'wave',name:'웨이브'}],getState:()=>state,escape:String,icon:()=>'',updateCard:patch=>Object.assign(state.card,patch),consultationAction:(_action,patch)=>Object.assign(state.card,patch),setState:patch=>Object.assign(state,patch),closeModal(){},toast(){}};
+  const ctx={styles:[{id:'layered',name:'레이어드'},{id:'wave',name:'웨이브'}],getState:()=>state,escape:String,icon:()=>'',updateCard:patch=>Object.assign(state.card,patch),consultationAction:(action,patch)=>{state.card=transitionCard(state.card,action,patch);},setState:patch=>Object.assign(state,patch),closeModal(){},toast(){}};
   const first=createAI(ctx);instances.push(first);
   await first.setSourceFile(new File(['input'],'my-face.png',{type:'image/png'}));
   const photo=await first.saveSourceForCard();

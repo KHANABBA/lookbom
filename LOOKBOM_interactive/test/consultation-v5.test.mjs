@@ -1,0 +1,146 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeCard,transitionCard,consultationPhotoAccess,calendarDatePlusDays} from '../web/consultation.mjs';
+import {publicConsultationDetails} from '../web/consultation-export.mjs';
+
+const clock={today:'2026-12-29',now:'2026-12-29T03:00:00.000Z'};
+const next={...clock,now:'2026-12-29T04:00:00.000Z'};
+const base=()=>normalizeCard({id:'original-card',customerName:'고객',styleId:'layered',salon:'로컬매장',status:'pending',sent:true,wants:'가벼운 층',avoids:'짧은 앞머리',clientNote:'기존 요청',salonMemo:'PRIVATE SALON MEMO',preferredDate:'2027-01-02'});
+const act=(card,action,payload={},options=clock)=>transitionCard(card,action,payload,options);
+const agreed=()=>act(act(base(),'reply',{styleId:'bob',note:'턱선 아래로 맞춰요',durationMinutes:60,price:''}),'accept');
+
+test('photo request is once per card; attaching only a photo preserves confirmed content and approvals',()=>{
+  const original=agreed(),before=structuredClone(original),requested=act(original,'request-photo');
+  assert.deepEqual(original,before);assert.equal(requested.photoRequest.requestedAt,clock.now);
+  assert.throws(()=>act(requested,'request-photo'),/이미 사진을 요청/);
+  const attached=act(requested,'attach-photo',{photoId:'photo-only'},next);
+  for(const key of Object.keys(requested))if(!['photoId','photoRequest'].includes(key))assert.deepEqual(attached[key],requested[key],key);
+  assert.equal(attached.status,'confirmed');assert.equal(attached.customerApproved,true);assert.equal(attached.salonApproved,true);
+  assert.deepEqual(attached.photoRequest,{requestedAt:clock.now,receivedAt:next.now});
+  assert.throws(()=>act(attached,'attach-photo',{photoId:'second'}),/이미 보냈/);
+  assert.throws(()=>act(requested,'attach-photo',{photoId:'second',styleId:'wave'}),/사진만/);
+  const removed=act(attached,'edit',{photoId:null});assert.equal(removed.photoRequest.requestedAt,clock.now);
+  assert.throws(()=>act(removed,'request-photo'),/이미 사진을 요청/);
+  assert.throws(()=>act({...base(),photoId:'already'},'request-photo'),/이미 사진/);
+  assert.throws(()=>act(base(),'attach-photo',{photoId:'unsolicited'}),/요청을 먼저/);
+});
+
+test('cancelled and completed cards remain terminal while media rights and private memo keep service history',()=>{
+  const completed=act(agreed(),'complete',{serviceRecord:{services:'',resultNote:'공개 기록',nextVisit:''},salonMemo:'새 PRIVATE 메모'});
+  const cancelled=act(base(),'cancel',{by:'salon',reason:'방문 날짜에 시술이 어려워요.',reasonCode:'date'});
+  assert.equal(completed.serviceRecord.services,'');assert.equal(completed.salonMemo,'새 PRIVATE 메모');
+  assert.throws(()=>act(base(),'cancel',{by:'salon',reason:''}),/취소 사유/);
+  for(const card of [completed,cancelled]){
+    const before=structuredClone(card);
+    for(const action of ['edit','send','ask','propose','confirm','accept','reopen','cancel','request-photo','attach-photo'])assert.throws(()=>act(card,action,{styleId:'wave',note:'변경',photoId:'new',by:'customer'}),/새 상담/);
+    const memo=act(card,'save-salon-memo',{salonMemo:'분리된 내부 메모'});assert.equal(memo.status,card.status);assert.deepEqual(memo.serviceRecord,card.serviceRecord);
+    assert.deepEqual(card,before);
+  }
+});
+
+test('reply requires message and duration; original choice and prior replies survive acceptance and edits',()=>{
+  for(const payload of [{styleId:'bob',note:'',durationMinutes:60},{styleId:'bob',note:'설명'},{styleId:'bob',note:'설명',durationMinutes:0}])assert.throws(()=>act(base(),'reply',payload));
+  const first=act(base(),'reply',{styleId:'bob',note:'첫 답장',durationMinutes:60,price:'50,000원'});
+  const second=act(first,'reply',{styleId:'wave',note:'수정한 답장',durationMinutes:90,price:''},next);
+  assert.deepEqual(second.messages.map(message=>message.text),['첫 답장','수정한 답장']);
+  const accepted=act(second,'accept');assert.equal(accepted.styleId,'wave');assert.equal(accepted.originalStyleId,'layered');assert.equal(accepted.requestedStyleId,'layered');assert.equal(accepted.agreedDurationMinutes,90);
+  const editing=act(second,'edit',{wants:'조금 더 길게'});assert.equal(editing.status,'draft');assert.equal(editing.everSent,true);assert.deepEqual(editing.proposal,second.proposal);assert.deepEqual(editing.messages,second.messages);
+  const together=act(first,'confirm-together',{styleId:'bob'});assert.equal(together.confirmedVia,'salon-together');assert.equal(together.customerApproved,true);assert.equal(together.salonApproved,true);assert.equal(together.originalStyleId,'layered');
+});
+
+test('result-photo consent is explicit; withdraw retains pixels, delete retains service and promotion takedown audit',()=>{
+  const completed=act(agreed(),'complete',{services:'커트',resultNote:'남겨야 하는 기록'});
+  assert.throws(()=>act(completed,'result-photo',{photoId:'service'}),/사용 범위/);
+  for(const scope of ['record','promotion']){
+    const attached=act(completed,'result-photo',{photoId:`service-${scope}`,consentScope:scope,consentedAt:clock.now});
+    if(scope==='promotion'){
+      const withdrawn=act(attached,'withdraw-promotion',{},next);assert.equal(withdrawn.resultPhoto.photoId,attached.resultPhoto.photoId);assert.equal(withdrawn.resultPhoto.promotionRevokedAt,next.now);
+      assert.deepEqual(act(withdrawn,'withdraw-promotion'),withdrawn);
+      assert.throws(()=>act(withdrawn,'result-photo',{photoId:attached.resultPhoto.photoId,consentScope:'record',consentedAt:next.now}),/기존 결과 사진/);
+    }else assert.throws(()=>act(attached,'withdraw-promotion'),/홍보에 동의/);
+    const deleted=act(attached,'delete-result-photo',{},next);assert.equal(deleted.resultPhoto.photoId,null);assert.equal(deleted.resultPhoto.deletedAt,next.now);assert.equal(deleted.status,'completed');assert.deepEqual(deleted.serviceRecord,completed.serviceRecord);assert.equal(deleted.salonMemo,completed.salonMemo);
+    if(scope==='promotion'){assert.equal(deleted.resultPhoto.takedownRequestedAt,next.now);const done=act(deleted,'confirm-takedown');assert.equal(done.resultPhoto.takedownConfirmedAt,clock.now);}
+    else{assert.equal(deleted.resultPhoto.takedownRequestedAt,null);assert.throws(()=>act(deleted,'confirm-takedown'),/요청이 없어요/);}
+  }
+});
+
+test('local photo access uses actual known basis, calendar day boundaries and leaves unknown legacy dates unknown',()=>{
+  assert.equal(calendarDatePlusDays('2024-02-01',30),'2024-03-02');assert.equal(calendarDatePlusDays('2026-12-29',30),'2027-01-28');
+  const completed={...base(),status:'completed',completedOn:'2026-12-29',completedAt:'2026-12-28T15:10:00.000Z'};
+  assert.deepEqual(consultationPhotoAccess(completed,{today:'2027-01-28'}),{known:true,expiresOn:'2027-01-28',expired:false,basis:'completed'});
+  assert.equal(consultationPhotoAccess(completed,{today:'2027-01-29'}).expired,true);
+  assert.equal(consultationPhotoAccess({...base(),status:'cancelled'},{today:'2026-12-29'}).expiresOn,'2027-02-01');
+  const noDate={...base(),preferredDate:'',sentOn:'2026-12-29',sentAt:'2026-12-28T15:10:00.000Z'};assert.equal(consultationPhotoAccess(noDate,clock).expiresOn,'2027-01-28');
+  assert.equal(consultationPhotoAccess({...noDate,preferredDate:'2027-01-05'},clock).expiresOn,'2027-02-04');
+  assert.deepEqual(consultationPhotoAccess({...base(),status:'completed',updatedAt:clock.now},clock),{known:false,expiresOn:null,expired:false,basis:'unknown'});
+  assert.equal(normalizeCard({...base(),preferredDate:'2099-03-01'}).preferredDate,'2099-03-01');
+  assert.equal(act({...base(),preferredDate:'2027-01-11'},'send').status,'pending');
+  assert.throws(()=>act({...base(),preferredDate:'2027-01-12'},'send'),/14일/);
+});
+
+test('structured style options replace values without appending notes and exports use card-specific hair',()=>{
+  const card=act(base(),'edit',{styleOptions:{bangs:'커튼 뱅',tone:'초코 브라운'}});
+  const changed=act(card,'edit',{styleOptions:{bangs:'앞머리 없음',tone:'애쉬 브라운'}});
+  assert.equal(changed.clientNote,'기존 요청');assert.equal(changed.bangs,'앞머리 없음');assert.deepEqual(changed.styleOptions,{bangs:'앞머리 없음',tone:'애쉬 브라운'});
+  const rows=publicConsultationDetails({...changed,hairSnapshot:{texture:'과거모질',thickness:'과거굵기'},salonMemo:'PRIVATE'}, {texture:'현재모질'}, []),json=JSON.stringify(rows);
+  assert.ok(json.includes('과거모질'));assert.ok(!json.includes('현재모질'));assert.ok(!json.includes('PRIVATE'));
+});
+
+let storeId=0;
+async function browserStore(saved,run){
+  const old={window:globalThis.window,localStorage:globalThis.localStorage};const key='lookbom-interactive-a3-v1',storage=new Map([[key,JSON.stringify(saved)]]);
+  globalThis.window={addEventListener(){}};globalThis.localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
+  try{await run(await import(`../web/store.js?v5-review-${++storeId}`),storage,key);}finally{Object.assign(globalThis,old);}
+}
+
+test('one-card migration preserves IDs and source links; cancelled retry archives the original and creates unique IDs',async()=>{
+  const cancelled=act({...base(),photoId:'kept-source',treatmentHistory:'염색'},'cancel',{by:'salon',reason:'날짜 변경 필요',reasonCode:'date'});
+  await browserStore({saved:['bob'],hair:{texture:'직모',thickness:'가는',density:'많음',damage:'적음',time:'5분'},card:cancelled,salonAccount:{status:'pending'},salonSaved:['wave']},async(store,storage,key)=>{
+    assert.equal(store.getState().card.id,'original-card');assert.deepEqual(store.getState().salonSaved,['wave']);assert.equal(store.getState().salonAccount.status,'pending');
+    const before=store.getAllConsultations()[0],fresh=store.startNewConsultation({retry:true,clearDate:true}).card;
+    assert.notEqual(fresh.id,before.id);assert.equal(fresh.status,'draft');assert.equal(fresh.photoId,'kept-source');assert.equal(fresh.preferredDate,'');assert.equal(fresh.wants,before.wants);assert.equal(fresh.treatmentHistory,'염색');assert.equal(fresh.photoRequest.requestedAt,null);
+    assert.deepEqual(store.getAllConsultations().find(card=>card.id===before.id),before);
+    store.selectConsultation(before.id);assert.equal(store.getState().card.status,'cancelled');assert.ok(store.getAllConsultations().some(card=>card.id===fresh.id));
+    const second=store.startNewConsultation({retry:true}).card;assert.notEqual(second.id,fresh.id);assert.equal(store.getAllConsultations().length,3);
+    const persisted=JSON.parse(storage.get(key));assert.equal(persisted.schemaVersion,2);assert.equal(persisted.consultationHistory.length,2);
+  });
+});
+
+test('completed new consultation selectively carries profile/media only; stale photo commits cannot mutate another card',async()=>{
+  const completed=act({...agreed(),photoId:'source',treatmentHistory:'펌'},'complete',{services:'커트'});
+  await browserStore({saved:[],hair:{texture:'직모'},card:completed},async store=>{
+    const old=store.getState().card,fresh=store.startNewConsultation().card;
+    for(const key of ['wants','avoids','clientNote','preferredDate','bangs','tone'])assert.equal(fresh[key],'');
+    assert.equal(fresh.styleSelected,false);assert.equal(fresh.photoId,'source');assert.equal(fresh.treatmentHistory,'펌');assert.deepEqual(store.getAllConsultations().find(card=>card.id===old.id).serviceRecord,old.serviceRecord);
+    assert.throws(()=>store.consultationAction('send',{},clock),/스타일/);
+    store.consultationAction('edit',{styleId:'bob'});store.consultationAction('send',{},clock);
+    const current=store.getState().card;store.consultationAction('edit',{photoId:null});store.consultationAction('request-photo');
+    const snapshot=store.getState().card;store.consultationAction('cancel',{by:'customer'});
+    assert.throws(()=>store.consultationAction('attach-photo',{photoId:'late'},{cardId:snapshot.id,expectedRevision:snapshot.revision}),/内容|내용이 바뀌/);
+    assert.equal(store.getState().card.status,'cancelled');assert.equal(store.getState().card.photoId,null);
+    assert.equal(store.getAllConsultations().find(card=>card.id===old.id).status,'completed');
+  });
+});
+
+test('atomic hair update stores the new snapshot and invalidates agreement in one notification',async()=>{
+  const oldHair={texture:'직모',thickness:'보통',density:'보통',damage:'적음',time:'5분 이내'},newHair={...oldHair,texture:'곱슬',damage:'많음'};
+  await browserStore({saved:[],hair:oldHair,card:{...agreed(),hairSnapshot:oldHair}},async store=>{
+    const before=store.getState().card,events=[];store.subscribe(value=>events.push(structuredClone(value)));
+    store.updateHair(newHair);assert.equal(events.length,1);assert.deepEqual(events[0].hair,newHair);assert.deepEqual(events[0].card.hairSnapshot,newHair);assert.equal(events[0].card.status,'draft');assert.equal(events[0].card.customerApproved,false);assert.equal(events[0].card.revision,before.revision+1);
+    assert.deepEqual(events[0].card.messages,before.messages);store.updateHair(newHair);assert.equal(events.length,1);
+    const snapshot=structuredClone(store.getState());for(const value of [null,{},[],{texture:'unknown'},{privateFlag:true}])assert.throws(()=>store.updateHair(value),/모질/);assert.deepEqual(store.getState(),snapshot);
+  });
+});
+
+test('terminal hair-profile updates preserve historical snapshots and only the next consultation carries the new profile',async()=>{
+  const oldHair={texture:'직모',thickness:'보통',density:'보통',damage:'적음',time:'5분 이내'},newHair={...oldHair,texture:'반곱슬'};
+  for(const status of ['completed','cancelled'])await browserStore({saved:[],hair:oldHair,card:{...agreed(),status,hairSnapshot:oldHair}},async store=>{
+    const before=structuredClone(store.getState().card);store.updateHair(newHair);assert.deepEqual(store.getState().card,before);assert.deepEqual(store.getState().hair,newHair);
+    store.startNewConsultation({retry:status==='cancelled'});assert.deepEqual(store.getState().card.hairSnapshot,newHair);assert.deepEqual(store.getAllConsultations().find(card=>card.id===before.id),before);
+  });
+});
+
+test('accepted estimates remain in public exports after the active proposal is cleared',()=>{
+  const card=act(act(base(),'reply',{styleId:'bob',note:'맞춰드려요',durationMinutes:90,price:'70,000원'}),'accept');
+  assert.equal(card.proposal,null);const json=JSON.stringify(publicConsultationDetails(card,{},[]));assert.ok(json.includes('90분'));assert.ok(json.includes('70,000원'));assert.ok(!json.includes('PRIVATE SALON MEMO'));
+});
