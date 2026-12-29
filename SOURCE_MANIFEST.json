@@ -1,29 +1,36 @@
 {
-  "baselineSiteCommit": "fbfeaed3760ceba191ab0cf3379010461e64df1b",
-  "sourceVersion": "15.0.0",
+  "baselineSiteCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
+  "sourceVersion": "16.0.0",
   "repository": "https://github.com/KHANABBA/lookbom",
-  "sourceSharedBase": "59f3ccd9eccd83f056bbfde02a8441ec37c36206",
-  "priorManifestSHA256": "1ed0b8ddf3e416ad97a7f42159d9000d389d9669d5c1225e69a9f957a7383cc6",
+  "sourceSharedBase": "268a6c04bb8b3f36d175ad248c25513bfd914153",
+  "priorManifestSHA256": "b5db9cd22af026be8f079a053d2909a070c5ff88f3946a82326c4b5aa64230f8",
+  "canonicalPrivateGitBlobs": true,
   "canonicalGitIndexBytes": true,
-  "selfExcluded": true,
-  "rootMetadataOnly": true,
-  "protectedAppTree": {
-    "files": 110,
-    "treeOID": "39d5895d79e5ec83d7374a8ebcad0e315ef556f7",
-    "exactNativeCommit": "fbfeaed3760ceba191ab0cf3379010461e64df1b"
-  },
   "secretPatternScanPassed": true,
   "secretScanScope": "known signatures/path restrictions; not a complete secret guarantee",
-  "currentStatus": "LOOKBOM_integration_status.json",
-  "currentHandoff": "LOOKBOM_v15_개발인계.md",
-  "priorRelease": {
-    "version": 14,
-    "sourceCommit": "591b00d174216e6925667f38caa5e5ee836de7d6",
-    "statusAtFunctionalCommit": "59f3ccd9eccd83f056bbfde02a8441ec37c36206",
-    "path": "LOOKBOM_integration_status.json",
-    "historyURL": "https://github.com/KHANABBA/lookbom/blob/59f3ccd9eccd83f056bbfde02a8441ec37c36206/LOOKBOM_integration_status.json",
-    "sha256": "351076fda6bca3a8a677bac146fcde6253545aac0cc824239459acd69c6266de"
-  },
+  "preservedExisting": [
+    {
+      "path": "LOOKBOM_interactive/.openai/hosting.json",
+      "reason": "explicit existing hosting/vendor preserved",
+      "nativePresent": true,
+      "sha256": "1982ef5bc8ea25b3c2b5edc2107b12e728a85deea3b42f9574d049aa1d2026b3"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/vendor/snap-camera-kit-LICENSE.txt",
+      "reason": "explicit existing hosting/vendor preserved",
+      "nativePresent": true,
+      "sha256": "1009c95d283dc8203ea4874720df929a56b2c4363972f2081fba69802747de7b"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/vendor/snap-camera-kit.js",
+      "reason": "explicit existing hosting/vendor preserved",
+      "nativePresent": true,
+      "sha256": "af62e025f82478a4d13377e21454778b7c0e8b48403ac23363baaadfd8d682e6"
+    }
+  ],
+  "rootV15DocumentsPreserved": true,
+  "candidateStatus": "LOOKBOM_v16_temporal_candidate_status.json",
+  "selfExcluded": true,
   "files": [
     {
       "path": ".github/PULL_REQUEST_TEMPLATE.md",
@@ -176,15 +183,15 @@
       "path": "LOOKBOM_interactive/package-lock.json",
       "mode": "100644",
       "bytes": 19508,
-      "sha256": "91cfb6b4755aaba8cdee10d34ea2f7619721f2f3e2bf9b609f4572b8545cfda6",
-      "gitBlob": "1d5df740387e422974b10f2cbb5930d958d4175e"
+      "sha256": "7d8b0c03d03be14ff43b4ad58516299893ef75909c3522b781c2a21846a48313",
+      "gitBlob": "76f1ee070ce5c84630cf944554a14dd91a08061e"
     },
     {
       "path": "LOOKBOM_interactive/package.json",
       "mode": "100644",
-      "bytes": 1828,
-      "sha256": "0cb546dee9586484088e937bb72d4a32c103c5efa9bb442e5818a483b6462004",
-      "gitBlob": "75a399e3bdc9e0e0a3de71cc1bfa3d5ae916b33a"
+      "bytes": 1886,
+      "sha256": "c0093145d86dab3069b0a37abfb51e773804fe4f6e405c211e5ca856b5324d7c",
+      "gitBlob": "f979044d5aeb4b81ba58c46f61e36f5536ce0b8b"
     },
     {
       "path": "LOOKBOM_interactive/README.md",
@@ -269,6 +276,13 @@
       "bytes": 5071,
       "sha256": "e2dc8934883ec62ba4e79f7ae5a3fcb72503c05510fbb6fb1e8aef98f9e754dc",
       "gitBlob": "a59665d257ea8c3c4080a2949039d5145d125dd4"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/cleanup-temporal-qualified.test.mjs",
+      "mode": "100644",
+      "bytes": 5178,
+      "sha256": "1af41a561ea7e33ce5f2fe5e724038375f4de4f387fb1a7840989adb7aaf0bd1",
+      "gitBlob": "aef2649e0aed1981ddc2094cb0ddef6a752db459"
     },
     {
       "path": "LOOKBOM_interactive/test/cleanup-temporal.test.mjs",
@@ -406,9 +420,9 @@
     {
       "path": "LOOKBOM_interactive/VALIDATION.md",
       "mode": "100644",
-      "bytes": 30853,
-      "sha256": "c5c81e87dfbe259256c30208c6ea4146bcc61439cbdc8a385dfe321c3971ceae",
-      "gitBlob": "b5df51f0dfbf4fc38f311c50c239ee6a1ed5af2b"
+      "bytes": 32920,
+      "sha256": "29e00380ddf0d0cdf50ce634b7b1ebdfd8eb654935251a299fe3c79ddf192eeb",
+      "gitBlob": "f77707aafaeefa2f2a64377e1c3e2a2050f58ac1"
     },
     {
       "path": "LOOKBOM_interactive/web/ai-advisor.css",
@@ -581,9 +595,9 @@
     {
       "path": "LOOKBOM_interactive/web/browser-hair/cleanup-temporal.mjs",
       "mode": "100644",
-      "bytes": 9515,
-      "sha256": "ed928f13210ec49949d675e0795e92a026d99c50ef1bc4670aeb338e287ca573",
-      "gitBlob": "e56ef127cb255e42153b75936e1f1e9dc1495c19"
+      "bytes": 9837,
+      "sha256": "1bc9423f598f3cbaebe333a6df7e5c09b6216c236c4ba75a684f350e32f8f259",
+      "gitBlob": "73dcafb6bd816d0200d3f595aaa1a165d6d61f7a"
     },
     {
       "path": "LOOKBOM_interactive/web/browser-hair/cleanup.mjs",
@@ -696,6 +710,13 @@
       "bytes": 2450,
       "sha256": "ed1893900e893a73f44e3a1706febded7998d19d77a8669a564948f2cc570583",
       "gitBlob": "92e0238c3fba071797741306e92c8168110b9978"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/supplemental-discard.mjs",
+      "mode": "100644",
+      "bytes": 3616,
+      "sha256": "85e7acd6e8975df0bc9f53d79d1571b550f0b0f280f64ac1cd4566fbc153f7b5",
+      "gitBlob": "55792cf821aae511545c5edb0824fcabe9c7d43b"
     },
     {
       "path": "LOOKBOM_interactive/web/browser-hair/THIRD_PARTY_NOTICES.txt",
@@ -1025,6 +1046,20 @@
       "bytes": 3933,
       "sha256": "c3d55157fc06ad01ce98fc2ed88fe74e9f6b6a4f4dc9b4a92c395d635067b462",
       "gitBlob": "9c39832c76a5c00707f37e44bd8a7fb30fd2981c"
+    },
+    {
+      "path": "LOOKBOM_v16_temporal_candidate_status.json",
+      "mode": "100644",
+      "bytes": 3906,
+      "sha256": "fbba16a985816b734a159c96d922b3d86ca9a2a1da5dbcc758e1f493d84ce190",
+      "gitBlob": "d9951b6bff30402f3ae5b3e093d9ede7e2b78d6f"
+    },
+    {
+      "path": "LOOKBOM_v16_temporal_candidate_status.md",
+      "mode": "100644",
+      "bytes": 2323,
+      "sha256": "295e9bf75b7593540be63e421fa3a870a8be28f9e54b3c75771ac5eb6562cfdd",
+      "gitBlob": "f5d31a7894ff20db66edec54945eb5cd07865247"
     },
     {
       "path": "README.md",

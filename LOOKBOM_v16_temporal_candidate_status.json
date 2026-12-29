@@ -1,0 +1,89 @@
+{
+  "schema": "lookbom-v16-temporal-candidate-status",
+  "at": "2026-12-29T22:58:37.839Z",
+  "sourceVersion": "16.0.0",
+  "sourceNativeCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
+  "sharedBaseCommit": "268a6c04bb8b3f36d175ad248c25513bfd914153",
+  "phase": "staged-owner-review-only",
+  "committedByHelper": false,
+  "pushedByHelper": false,
+  "deployedByHelper": false,
+  "currentRootV15DocumentsPreserved": true,
+  "previousPublishedRecord": {
+    "sourceVersion": "15.0.0",
+    "sourceCommit": "fbfeaed3760ceba191ab0cf3379010461e64df1b",
+    "deployment": {
+      "status": "succeeded",
+      "version": 15,
+      "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_a1a004e1943481919c79d38a705f3f1a",
+      "deploymentId": "appgdep_6b34076f93d4819197d24860b486d884",
+      "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
+      "audience": "public",
+      "environmentRevision": 1,
+      "sourceCommit": "fbfeaed3760ceba191ab0cf3379010461e64df1b",
+      "proofSHA256": "dd3dbf0f55f5c433ff6e856fe237786ab9a9cd018dd930785146ce1f0a09e6e9",
+      "verification": "owner-provided actual deployment proof; helper makes no service call"
+    }
+  },
+  "candidate": {
+    "scope": "Public direct invalidation plus size3 changed-common-background cue components and bounded Chebyshev4 current-eligible known-flag discard",
+    "moduleSHA256": "1bc9423f598f3cbaebe333a6df7e5c09b6216c236c4ba75a684f350e32f8f259",
+    "helperSHA256": "85e7acd6e8975df0bc9f53d79d1571b550f0b0f280f64ac1cd4566fbc153f7b5",
+    "portableTestSHA256": "1af41a561ea7e33ce5f2fe5e724038375f4de4f387fb1a7840989adb7aaf0bd1",
+    "newDonors": false,
+    "writeProtectionUnchanged": true,
+    "oracleRuntimeGate": false,
+    "wholeComponentReach4Included": false,
+    "ungatedAblationIncluded": false,
+    "opticsOrGroomIncluded": false,
+    "restorationOrNaturalnessApproved": false,
+    "realPhoneVerified": false,
+    "limits": [
+      "Same-portrait trained and held input evidence only",
+      "31 held wrong-donor sample-pixels remain",
+      "Canvas source-over causal calibration is unverified/null",
+      "Abstention may preserve the original hair"
+    ]
+  },
+  "canonicalAppFilesSHA256": "6d25912544edd97d69eced7c4e5d2634d0d88ed2de04ee41aeea5bfa72c872a6",
+  "checks": {
+    "status": "operator-provided-not-executed-by-stager",
+    "proofSHA256": "29fb7020ce213ad4518b2b91f4e6324da331d8b98a10db8f786de99aed6b5c17",
+    "sourceCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
+    "testsPassed": 228,
+    "syntaxPassed": true,
+    "buildPassed": true,
+    "browserReplay": {
+      "status": "passed",
+      "moduleSHA256": "1bc9423f598f3cbaebe333a6df7e5c09b6216c236c4ba75a684f350e32f8f259",
+      "helperSHA256": "85e7acd6e8975df0bc9f53d79d1571b550f0b0f280f64ac1cd4566fbc153f7b5",
+      "records": 18,
+      "noFaceResult": null,
+      "recoveryResult": null
+    }
+  },
+  "ci": {
+    "status": "not-provided",
+    "conclusion": null
+  },
+  "deployment": {
+    "version": 16,
+    "status": "pending",
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_cac01bca8d508191b9b2090d08a2bd8e",
+    "deploymentId": null,
+    "savedVersionReported": true,
+    "deploymentSubmittedReported": false,
+    "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
+    "audience": "public",
+    "environmentRevision": 1,
+    "proofSHA256": null,
+    "sourceBinding": null,
+    "verification": "operator-provided proof only; stager does not call deployment service",
+    "succeededReported": false
+  },
+  "rootMetadataFollowup": [
+    "Existing root/lens/collaboration files and v15 current records remain byte-preserved.",
+    "Saved16 candidate, existing recorded live15, and submitted/succeeded deployment are separate facts.",
+    "After actual source-bound deployment/shared commit/CI verification, root may separately finalize current metadata while preserving history."
+  ]
+}

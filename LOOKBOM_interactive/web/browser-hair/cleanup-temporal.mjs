@@ -1,3 +1,4 @@
+import {discardBoundedEvidence,emptySupplementalStats} from './supplemental-discard.mjs';
 // A short, in-memory record of directly observed BACKGROUND pixels only.
 // This is a screen-space stationary-camera heuristic, not optical-flow tracking
 // or generative restoration of skin, clothing, ears, or never-seen background.
@@ -82,6 +83,7 @@ export function createObservedBackgroundCache({ttlMs=750,maxFrameGapMs=250,minCo
     const local=canReuse&&changedBackgroundPixels>0
       ?invalidateChangedHairComponents({masks:confidenceMasks,writable:patch.writable,known,changed:changedBackground,width,height})
       :{scannedCells:0,eligiblePixels:0,visitedPixels:0,neighborChecks:0,components:0,touchedComponents:0,invalidatedKnownPixels:0,queueCapacity:0};
+    const supplemental=canReuse&&changedBackgroundPixels>0?discardBoundedEvidence({masks:confidenceMasks,writable:patch.writable,known,changed:changedBackground,width,height,minCueSize:3}):emptySupplementalStats(3);
     let temporalFilledPixels=0,temporalNewlyFilledPixels=0,temporalExpiredPixels=0,observedBackgroundPixels=0;
     // Existing explicit face/torso/accessory eligibility is the final authority.
     // A known background colour does NOT make a currently protected cell writable.
@@ -108,7 +110,7 @@ export function createObservedBackgroundCache({ttlMs=750,maxFrameGapMs=250,minCo
     }
     previousPixels=new Uint8ClampedArray(rgba);previousBackground=currentBackground;previousTimestamp=timestamp;lastReason=reason;
     const mean=common?channelDifference/(common*3):null;
-    return {temporalChangedCommonBackgroundPixels:changedBackgroundPixels,temporalLocalInvalidationScannedCells:local.scannedCells,temporalLocalInvalidationEligiblePixels:local.eligiblePixels,temporalLocalInvalidationVisitedPixels:local.visitedPixels,temporalLocalInvalidationNeighborChecks:local.neighborChecks,temporalLocalInvalidationComponents:local.components,temporalLocallyInvalidatedComponents:local.touchedComponents,temporalLocallyInvalidatedKnownPixels:local.invalidatedKnownPixels,temporalLocalInvalidationQueueCapacity:local.queueCapacity,temporalCacheStatus:status,temporalCacheReason:reason,temporalFilledPixels,temporalNewlyFilledPixels,temporalExpiredPixels,temporalObservedBackgroundPixels:observedBackgroundPixels,temporalCommonBackgroundPixels:common,temporalSceneDifference:mean===null?null:Math.round(mean*100)/100,temporalCacheTTL:ttlMs,temporalAssumption:'stationary-screen-background',temporalGenerativeRestoration:false};
+    return {...supplemental,temporalChangedCommonBackgroundPixels:changedBackgroundPixels,temporalLocalInvalidationScannedCells:local.scannedCells,temporalLocalInvalidationEligiblePixels:local.eligiblePixels,temporalLocalInvalidationVisitedPixels:local.visitedPixels,temporalLocalInvalidationNeighborChecks:local.neighborChecks,temporalLocalInvalidationComponents:local.components,temporalLocallyInvalidatedComponents:local.touchedComponents,temporalLocallyInvalidatedKnownPixels:local.invalidatedKnownPixels,temporalLocalInvalidationQueueCapacity:local.queueCapacity,temporalCacheStatus:status,temporalCacheReason:reason,temporalFilledPixels,temporalNewlyFilledPixels,temporalExpiredPixels,temporalObservedBackgroundPixels:observedBackgroundPixels,temporalCommonBackgroundPixels:common,temporalSceneDifference:mean===null?null:Math.round(mean*100)/100,temporalCacheTTL:ttlMs,temporalAssumption:'stationary-screen-background',temporalGenerativeRestoration:false};
   }
   return Object.freeze({process,reset,dispose});
 }
