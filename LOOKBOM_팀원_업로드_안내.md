@@ -1,3 +1,5 @@
+최신 기준: Site v11, 소스 243a89173aa1d600364acda401e9bd3614e161b5, 자동167검사 및 Linux CI 통과. 곡면2.5D·관찰 배경 부분 정리 단계이며 완전한 기존 머리 교체/실제폰 품질은 미완입니다. 최신 개발자 인계 v11을 우선 참고하세요.
+
 # 룩봄 팀원 업로드 안내
 
 [룩봄 공유 폴더](https://drive.google.com/drive/folders/1m9GH_b1hqmJXafMeV1fqwzUmsPZkh3Ht)에 Google 계정으로 로그인한 뒤 자료를 올려주세요. 현재 링크 편집 권한을 확인했습니다.

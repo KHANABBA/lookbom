@@ -1,5 +1,12 @@
-# 룩봄 v6 전달
+# 룩봄 v11 개발·테스트 전달
 
-[공동 프로젝트](https://drive.google.com/drive/folders/1m9GH_b1hqmJXafMeV1fqwzUmsPZkh3Ht) · [팀원 업로드](https://drive.google.com/drive/folders/1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD) · [앱](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site) · [소스](https://github.com/KHANABBA/lookbom)
+모바일 테스트: https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer
+공동 소스: https://github.com/KHANABBA/lookbom
+Drive 현재 버전: https://drive.google.com/drive/folders/15Uno9p866TSjjMLqVd84oiPxxgpmkSmU
+팀원 제출: https://drive.google.com/drive/folders/1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD
 
-공동 프로젝트 링크가 있는 사람은 Google 로그인 후 파일 추가·편집이 가능합니다. 수정 원본은01_팀원업로드에 별도로 제출하세요. 6종·사진 머릿결·부분 머리 정리·촬영·카드 저장을 구현했고 자동111개 검사와 합성 영상 통합 검증을 통과했습니다. 정면2.5D이며 기존 긴머리 완전제거·실사 생성 완성·실제 스마트폰 시험은 미완입니다. API키/토큰/개인 사진은 올리지 마세요. 상세 개발 인계문을 먼저 읽어주세요. 실제 Telegram 메시지는 발송하지 않았습니다.
+6스타일 곡면2.5D·자세 안정화·관찰 배경 기반 부분 정리·같은 프레임 촬영을 개선했습니다. 자동167검사, Linux CI, 실제 SDK의 정적12/VIDEO36프레임과 촬영/종료 검증 통과. 단발 아래 기존 긴머리·작은 메시 경계는 남고 실제폰 속도/발열/얼굴 품질은 미검증입니다. 완전한 헤어 교체 완성판은 아닙니다.
+
+Chrome/Safari에서 직접 카메라를 허용해 확인하세요. 기본실시간기능에는키/유료API가필요없습니다. 별도사진AI크레딧문제는남아있습니다. Node24에서 LOOKBOM_interactive의 npm ci/check/test/build/start로 개발합니다. 상세 LOOKBOM_개발자_인계.md 참고. 키·토큰·개인 얼굴을 공개 공유에 포함하지 마세요.
+
+이 파일은 전달용 안내이며 Telegram 메시지를 실제 발송한 것은 아닙니다.
