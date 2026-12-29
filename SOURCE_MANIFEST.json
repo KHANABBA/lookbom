@@ -42,8 +42,8 @@
     },
     {
       "path": "LOOKBOM_START_HERE.md",
-      "bytes": 3154,
-      "sha256": "566b98740a8dfbb16c34726543b088f6a567d5a7fe501add5b52820f7fbad743"
+      "bytes": 3497,
+      "sha256": "8751001d5a6fb0e1ad4429a3143f044c658b39f44e87f93e6d7cb88eefecd1ab"
     },
     {
       "path": "LOOKBOM_Snap_setup.md",
@@ -57,8 +57,8 @@
     },
     {
       "path": "LOOKBOM_integration_status.json",
-      "bytes": 74045,
-      "sha256": "8902f937f167b058ed88b8047484386766b09b18245f8ae73a64706c5d234a2a"
+      "bytes": 74357,
+      "sha256": "a8fc6be203553fcbc8866c31a0bf0d03901b530611bccd926c9818c21ce87c9c"
     },
     {
       "path": "LOOKBOM_interactive/.env.example",
@@ -647,8 +647,8 @@
     },
     {
       "path": "LOOKBOM_개발자_인계.md",
-      "bytes": 3154,
-      "sha256": "566b98740a8dfbb16c34726543b088f6a567d5a7fe501add5b52820f7fbad743"
+      "bytes": 3497,
+      "sha256": "8751001d5a6fb0e1ad4429a3143f044c658b39f44e87f93e6d7cb88eefecd1ab"
     },
     {
       "path": "LOOKBOM_작업_제출_양식.md",
@@ -662,8 +662,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 1873,
-      "sha256": "9df1b8b3b21ff6dda1080b9572e00078c4475119bccf5e8c89dd8ace4f3d3e61"
+      "bytes": 2216,
+      "sha256": "5fee2d23dbfe3e58373769053b5334967d1aaa7babc3c3aae849137b18482bc4"
     },
     {
       "path": "TELEGRAM_HANDOFF.md",
@@ -744,6 +744,11 @@
       "path": "tools/browser-qa/evidence/v12-replay-contact.png",
       "bytes": 694256,
       "sha256": "50adef3c4c1c5255e78857661d46f25851e62129edab8eb723028218daf5ac8a"
+    },
+    {
+      "path": "tools/browser-qa/evidence/v13-fixture-limitations.json",
+      "bytes": 7667,
+      "sha256": "01214a399b59b2eaf927eb2cda2fb1d155ca5c3bd3e770a28c38f7e1a2c66037"
     },
     {
       "path": "tools/browser-qa/evidence/v13-review.md",
