@@ -11,3 +11,5 @@ Drive 현재 버전: https://drive.google.com/drive/folders/15Uno9p866TSjjMLqVd8
 
 Site 소스: 591b00d174216e6925667f38caa5e5ee836de7d6
 공동 소스는 GitHub main, 검증 커밋과 CI 결과는 상태 JSON과 GitHub Actions에서 확인합니다. 이 문서는 전달용이며 Telegram 메시지를 실제 발송하지 않았습니다.
+
+Node24 Linux의 검증 커밋 `7f4abb0c51015ec728c3446bfa76dfa50f911dcb`에서 자동218검사·빌드와 기존 작성 도구 검사가 통과했습니다. [CI 결과](https://github.com/KHANABBA/lookbom/actions/runs/52477296472). 이후 인계 메타데이터 변경은 앱 파일을 바꾸지 않습니다.

@@ -58,6 +58,12 @@
       "Real account/shop verification, SMS/Alimtalk and cross-device/server synchronization remain unimplemented.",
       "Server authorization, quota, retention/deletion and external-post removal need separate implementation.",
       "Hair V14 experimental candidates are excluded; real-phone permissions, tracking, naturalness, speed and heat remain unverified."
-    ]
+    ],
+    "publicFunctionalCommit": "7f4abb0c51015ec728c3446bfa76dfa50f911dcb",
+    "ci": {
+      "status": "success",
+      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52477296472",
+      "sourceCommit": "7f4abb0c51015ec728c3446bfa76dfa50f911dcb"
+    }
   }
 }

@@ -33,3 +33,5 @@
 - 파일별 해시는 [SOURCE_MANIFEST.json](SOURCE_MANIFEST.json), 현재 상태는 [LOOKBOM_integration_status.json](LOOKBOM_integration_status.json)에 있습니다.
 
 [Fork/PR 안내](CONTRIBUTING.md) 또는 [팀원 제출 폴더](https://drive.google.com/drive/folders/1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD)로 변경 소스·기준 커밋·전후 화면·검증 로그를 전달합니다. 소스 공유 권한과 Sites 운영 배포 권한은 별개입니다.
+
+Node24 Linux의 검증 커밋 `7f4abb0c51015ec728c3446bfa76dfa50f911dcb`에서 자동218검사·빌드와 기존 작성 도구 검사가 통과했습니다. [CI 결과](https://github.com/KHANABBA/lookbom/actions/runs/52477296472). 이후 인계 메타데이터 변경은 앱 파일을 바꾸지 않습니다.

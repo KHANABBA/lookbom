@@ -1425,9 +1425,13 @@
     "fullNaturalnessApproved": false,
     "hairCodeChanged": false,
     "ci": {
-      "status": "pending",
+      "status": "success",
+      "conclusion": "success",
       "sourceVersion": 14,
-      "note": "The workflow is tracked against the exact app integration commit; prior v13 CI is historical."
+      "sourceCommit": "7f4abb0c51015ec728c3446bfa76dfa50f911dcb",
+      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52477296472",
+      "runId": 52477296472,
+      "scope": "Node24 Linux source checks, 218 automated tests, application build and existing authoring checks; subsequent metadata-only commit does not change app files"
     }
   },
   "newSubmission": {

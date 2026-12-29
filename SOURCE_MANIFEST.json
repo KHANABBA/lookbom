@@ -42,8 +42,8 @@
     },
     {
       "path": "LOOKBOM_START_HERE.md",
-      "bytes": 4456,
-      "sha256": "dca0c4597a5f877be250212d170a408746ec05cd4b35a5b7f7754dcaffce2453"
+      "bytes": 4767,
+      "sha256": "1f96b00f42c17ba621cf0fd6bb6b6ef4b5f81dbed80979188d47d60dd0cfa525"
     },
     {
       "path": "LOOKBOM_Snap_setup.md",
@@ -52,13 +52,13 @@
     },
     {
       "path": "LOOKBOM_TEAM_INTAKE.json",
-      "bytes": 2702,
-      "sha256": "8bc8b89d3f301e83545b1cf72ca3d603369c70c57a42e32df39dfef29210a8c1"
+      "bytes": 2964,
+      "sha256": "9d0532c4ae5f3012f539277aa91dfca61f45bead4128515f46d7ce6f9159ceee"
     },
     {
       "path": "LOOKBOM_integration_status.json",
-      "bytes": 56221,
-      "sha256": "fc4af5cce95318db0feaaed73f678422bd990e59210aeccac6685cb423c31ad2"
+      "bytes": 56486,
+      "sha256": "351076fda6bca3a8a677bac146fcde6253545aac0cc824239459acd69c6266de"
     },
     {
       "path": "LOOKBOM_interactive/.env.example",
@@ -667,8 +667,8 @@
     },
     {
       "path": "LOOKBOM_개발자_인계.md",
-      "bytes": 4456,
-      "sha256": "dca0c4597a5f877be250212d170a408746ec05cd4b35a5b7f7754dcaffce2453"
+      "bytes": 4767,
+      "sha256": "1f96b00f42c17ba621cf0fd6bb6b6ef4b5f81dbed80979188d47d60dd0cfa525"
     },
     {
       "path": "LOOKBOM_작업_제출_양식.md",
@@ -682,13 +682,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 2342,
-      "sha256": "ea41c94a495dcfbf944fb733b018ab547dabed1edab2e7ac44a7ad66033f11e6"
+      "bytes": 2653,
+      "sha256": "839bf4ea85c9ce9ebfd76aba099242dd3f8f60d739dfdad5a15332baf59cd0a3"
     },
     {
       "path": "TELEGRAM_HANDOFF.md",
-      "bytes": 1594,
-      "sha256": "dbcaca3eb09112d4006491355d6e537358435a84bfcfe3624b157e7deced515b"
+      "bytes": 1905,
+      "sha256": "0cf4e54e1bc5b3672155f7d2931796c6d372424fe398417a7491259ffbf42339"
     },
     {
       "path": "docs/hair-core-v1/README.md",

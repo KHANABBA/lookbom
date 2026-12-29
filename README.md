@@ -13,3 +13,5 @@ Node24에서 `LOOKBOM_interactive/`의 `npm ci` → `npm run check` → `npm tes
 운영 헤어 코드는 변경하지 않았고 실험 측면 모델은 비활성입니다. 완전한 자연스러운 헤어 교체와 실제 스마트폰 품질/권한/속도/발열 검증은 미완입니다.
 
 Site 배포 소스: `591b00d174216e6925667f38caa5e5ee836de7d6`. 공동 저장소 main의 앱 소스는 배포 소스와 전수 대조하며, CI 결과와 검증 커밋은 상태 JSON과 GitHub Actions에서 확인합니다. [협업 방법](CONTRIBUTING.md) · [Drive 제출](https://drive.google.com/drive/folders/1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD). 비밀·개인 얼굴·설치 의존성은 공유하지 마세요.
+
+Node24 Linux의 검증 커밋 `7f4abb0c51015ec728c3446bfa76dfa50f911dcb`에서 자동218검사·빌드와 기존 작성 도구 검사가 통과했습니다. [CI 결과](https://github.com/KHANABBA/lookbom/actions/runs/52477296472). 이후 인계 메타데이터 변경은 앱 파일을 바꾸지 않습니다.
