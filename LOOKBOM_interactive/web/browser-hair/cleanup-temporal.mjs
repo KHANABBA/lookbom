@@ -18,6 +18,34 @@ function confidentBackground(masks,rgba,index) {
   return validProbabilities(masks,index)&&rgba[index*4+3]>=250&&masks[0][index]>=Math.fround(.90)&&masks[1][index]<=.025&&Math.max(masks[2][index],masks[3][index],masks[4][index],masks[5][index])<=.025;
 }
 
+function invalidateChangedHairComponents({masks,writable,known,changed,width,height}) {
+  const count=width*height,eligible=new Uint8Array(count),visited=new Uint8Array(count),queue=new Int32Array(count);
+  let eligiblePixels=0,visitedPixels=0,neighborChecks=0,components=0,touchedComponents=0,invalidatedKnownPixels=0;
+  // This graph describes CURRENT eligibility, never known/age/opacity history.
+  for(let i=0;i<count;i++) {
+    if(writable[i]!==1||!validProbabilities(masks,i)||masks[1][i]<.72||masks[0][i]>.15)continue;
+    if(Math.max(masks[2][i],masks[3][i],masks[4][i],masks[5][i])>=.12)continue;
+    eligible[i]=1;eligiblePixels++;
+  }
+  for(let seed=0;seed<count;seed++) {
+    if(!eligible[seed]||visited[seed])continue;
+    components++;let head=0,tail=1,touched=false;queue[0]=seed;visited[seed]=1;
+    while(head<tail) {
+      const i=queue[head++],x=i%width,y=Math.floor(i/width);visitedPixels++;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++) {
+        if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(nx<0||nx>=width||ny<0||ny>=height)continue;
+        neighborChecks++;const n=ny*width+nx;if(changed[n])touched=true;
+        if(eligible[n]&&!visited[n]){visited[n]=1;queue[tail++]=n;}
+      }
+    }
+    if(touched) {
+      touchedComponents++;
+      for(let j=0;j<tail;j++){const i=queue[j];if(known[i]){known[i]=0;invalidatedKnownPixels++;}}
+    }
+  }
+  return {scannedCells:count,eligiblePixels,visitedPixels,neighborChecks,components,touchedComponents,invalidatedKnownPixels,queueCapacity:count};
+}
+
 export function createObservedBackgroundCache({ttlMs=750,maxFrameGapMs=250,minCommonBackground=64,meanDifferenceLimit=8,pixelDifferenceLimit=24,outlierFractionLimit=.18}={}) {
   if(!Number.isFinite(ttlMs)||ttlMs<1||ttlMs>2000||!Number.isFinite(maxFrameGapMs)||maxFrameGapMs<1||maxFrameGapMs>ttlMs||!Number.isInteger(minCommonBackground)||minCommonBackground<1||!Number.isFinite(meanDifferenceLimit)||meanDifferenceLimit<0||!Number.isFinite(pixelDifferenceLimit)||pixelDifferenceLimit<0||!Number.isFinite(outlierFractionLimit)||outlierFractionLimit<0||outlierFractionLimit>1)throw fail('invalid_temporal_options');
   let width=0,height=0,pixels=null,seenAt=null,known=null,previousPixels=null,previousBackground=null,previousTimestamp=null,disposed=false,lastReason='initial';
@@ -35,13 +63,14 @@ export function createObservedBackgroundCache({ttlMs=750,maxFrameGapMs=250,minCo
     const currentBackground=new Uint8Array(count);
     for(let i=0;i<count;i++)if(confidentBackground(confidenceMasks,rgba,i))currentBackground[i]=1;
     let common=0,channelDifference=0,outliers=0,canReuse=false,status='warming',reason=lastReason;
+    let changedBackground=null,changedBackgroundPixels=0;
     if(previousTimestamp!==null) {
       const gap=timestamp-previousTimestamp;
       if(gap<=0||gap>maxFrameGapMs){clear(gap<=0?'timestamp':'frame_gap');status='invalidated';reason=lastReason;}
       else {
         for(let i=0;i<count;i++)if(currentBackground[i]&&previousBackground[i]){
           const p=i*4,dr=Math.abs(rgba[p]-previousPixels[p]),dg=Math.abs(rgba[p+1]-previousPixels[p+1]),db=Math.abs(rgba[p+2]-previousPixels[p+2]);
-          common++;channelDifference+=dr+dg+db;if(Math.max(dr,dg,db)>pixelDifferenceLimit)outliers++;
+          common++;channelDifference+=dr+dg+db;if(Math.max(dr,dg,db)>pixelDifferenceLimit){outliers++;if(!changedBackground)changedBackground=new Uint8Array(count);changedBackground[i]=1;changedBackgroundPixels++;}
         }
         const mean=common?channelDifference/(common*3):Infinity,fraction=common?outliers/common:1;
         if(common<minCommonBackground){clear('insufficient_background');status='invalidated';reason=lastReason;}
@@ -49,6 +78,10 @@ export function createObservedBackgroundCache({ttlMs=750,maxFrameGapMs=250,minCo
         else {canReuse=true;status='stable';reason=null;}
       }
     }
+    // Invalidate only temporal evidence before reuse; existing spatial patches are untouched.
+    const local=canReuse&&changedBackgroundPixels>0
+      ?invalidateChangedHairComponents({masks:confidenceMasks,writable:patch.writable,known,changed:changedBackground,width,height})
+      :{scannedCells:0,eligiblePixels:0,visitedPixels:0,neighborChecks:0,components:0,touchedComponents:0,invalidatedKnownPixels:0,queueCapacity:0};
     let temporalFilledPixels=0,temporalNewlyFilledPixels=0,temporalExpiredPixels=0,observedBackgroundPixels=0;
     // Existing explicit face/torso/accessory eligibility is the final authority.
     // A known background colour does NOT make a currently protected cell writable.
@@ -75,7 +108,7 @@ export function createObservedBackgroundCache({ttlMs=750,maxFrameGapMs=250,minCo
     }
     previousPixels=new Uint8ClampedArray(rgba);previousBackground=currentBackground;previousTimestamp=timestamp;lastReason=reason;
     const mean=common?channelDifference/(common*3):null;
-    return {temporalCacheStatus:status,temporalCacheReason:reason,temporalFilledPixels,temporalNewlyFilledPixels,temporalExpiredPixels,temporalObservedBackgroundPixels:observedBackgroundPixels,temporalCommonBackgroundPixels:common,temporalSceneDifference:mean===null?null:Math.round(mean*100)/100,temporalCacheTTL:ttlMs,temporalAssumption:'stationary-screen-background',temporalGenerativeRestoration:false};
+    return {temporalChangedCommonBackgroundPixels:changedBackgroundPixels,temporalLocalInvalidationScannedCells:local.scannedCells,temporalLocalInvalidationEligiblePixels:local.eligiblePixels,temporalLocalInvalidationVisitedPixels:local.visitedPixels,temporalLocalInvalidationNeighborChecks:local.neighborChecks,temporalLocalInvalidationComponents:local.components,temporalLocallyInvalidatedComponents:local.touchedComponents,temporalLocallyInvalidatedKnownPixels:local.invalidatedKnownPixels,temporalLocalInvalidationQueueCapacity:local.queueCapacity,temporalCacheStatus:status,temporalCacheReason:reason,temporalFilledPixels,temporalNewlyFilledPixels,temporalExpiredPixels,temporalObservedBackgroundPixels:observedBackgroundPixels,temporalCommonBackgroundPixels:common,temporalSceneDifference:mean===null?null:Math.round(mean*100)/100,temporalCacheTTL:ttlMs,temporalAssumption:'stationary-screen-background',temporalGenerativeRestoration:false};
   }
   return Object.freeze({process,reset,dispose});
 }

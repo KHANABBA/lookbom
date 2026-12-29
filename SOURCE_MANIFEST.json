@@ -1,884 +1,1282 @@
 {
-  "baselineSiteCommit": "591b00d174216e6925667f38caa5e5ee836de7d6",
+  "baselineSiteCommit": "fbfeaed3760ceba191ab0cf3379010461e64df1b",
+  "sourceVersion": "15.0.0",
   "repository": "https://github.com/KHANABBA/lookbom",
-  "secretPatternScanPassed": true,
+  "sourceSharedBase": "38cb2b62e1f586829727e25468f2f22f49f48952",
+  "priorManifestSHA256": "80b03dc84c2e137327cd9dc148ebb6e3fc182fc98e1f8285926b883f77fa8415",
+  "canonicalPrivateGitBlobs": true,
   "canonicalGitIndexBytes": true,
-  "selfExcluded": true,
-  "files": [
-    {
-      "path": ".github/PULL_REQUEST_TEMPLATE.md",
-      "bytes": 250,
-      "sha256": "4b6532bb2cb4fdcb386901a2d2e65b076c1e3e1e435fba0805edfc7aec7151a4"
-    },
-    {
-      "path": ".github/workflows/check.yml",
-      "bytes": 1686,
-      "sha256": "d30098d83dedd31ed24e284a54fee5919d1a57be19ab89437b17872fbcd20269"
-    },
-    {
-      "path": ".github/workflows/cloud-lens-probe.yml",
-      "bytes": 774,
-      "sha256": "6e3ab79862d74c14ac5f5e7b73c40696137c612534c30620de03f5f4c5870a2c"
-    },
-    {
-      "path": ".gitignore",
-      "bytes": 95,
-      "sha256": "f95e45eedb5b2e4b3946d2cdfe2a637e2d7673ac6abbca5b326e3649dfd96f44"
-    },
-    {
-      "path": "CONTRIBUTING.md",
-      "bytes": 2214,
-      "sha256": "9c8989250a1ab20dabfb7d7cc21b4d44a69ec7ae7acc0cbd4499605b182ca7fe"
-    },
-    {
-      "path": "HEADLESS.md",
-      "bytes": 4722,
-      "sha256": "03815390e8ce9f59e5bb19fa65c94b73f210dd8a9c461ffd9bd1d2f1398d477f"
-    },
-    {
-      "path": "LOOKBOM_AI_camera_market.md",
-      "bytes": 15216,
-      "sha256": "787f17195bf2e0220925385c5e88c4c78da132ba78a25d8360b8a2733312f227"
-    },
-    {
-      "path": "LOOKBOM_START_HERE.md",
-      "bytes": 4767,
-      "sha256": "1f96b00f42c17ba621cf0fd6bb6b6ef4b5f81dbed80979188d47d60dd0cfa525"
-    },
-    {
-      "path": "LOOKBOM_Snap_setup.md",
-      "bytes": 9928,
-      "sha256": "72ff1400e9f8f401abd91bb5049580c1fd8cdb96a9105b26900c6737a1b55af1"
-    },
-    {
-      "path": "LOOKBOM_TEAM_INTAKE.json",
-      "bytes": 2964,
-      "sha256": "9d0532c4ae5f3012f539277aa91dfca61f45bead4128515f46d7ce6f9159ceee"
-    },
-    {
-      "path": "LOOKBOM_integration_status.json",
-      "bytes": 56486,
-      "sha256": "351076fda6bca3a8a677bac146fcde6253545aac0cc824239459acd69c6266de"
-    },
-    {
-      "path": "LOOKBOM_interactive/.env.example",
-      "bytes": 364,
-      "sha256": "a84065b244f6d814d82517c5d8866bf834bd0258bcd6b6c5603cb68ce8c5144a"
-    },
-    {
-      "path": "LOOKBOM_interactive/.gitignore",
-      "bytes": 119,
-      "sha256": "4a170e2ca2531515256a69f9f1681967045353722b6048b21b2c25f4ddd09fba"
-    },
+  "secretPatternScanPassed": true,
+  "secretScanScope": "known signatures/path restrictions; not a complete secret guarantee",
+  "preservedExisting": [
     {
       "path": "LOOKBOM_interactive/.openai/hosting.json",
-      "bytes": 63,
+      "reason": "explicit existing hosting/vendor preserved",
+      "nativePresent": true,
       "sha256": "1982ef5bc8ea25b3c2b5edc2107b12e728a85deea3b42f9574d049aa1d2026b3"
     },
     {
-      "path": "LOOKBOM_interactive/ASSET_PROMPTS.json",
-      "bytes": 3233,
-      "sha256": "a5ded6557f91015f62c8f3b8ecb61c75c9b517e13240ef46b297016fda13485f"
-    },
-    {
-      "path": "LOOKBOM_interactive/HYBRID_HAIR.md",
-      "bytes": 3946,
-      "sha256": "bda752e76030fd010c3364ff35c67106bb8776b8d5af49570c96df8011cd161d"
-    },
-    {
-      "path": "LOOKBOM_interactive/README.md",
-      "bytes": 14556,
-      "sha256": "d2919b4478698d0f3b85c69363513eb4a420c27deea2e4c5d1a11de1cb6f516d"
-    },
-    {
-      "path": "LOOKBOM_interactive/VALIDATION.md",
-      "bytes": 28190,
-      "sha256": "d3b89fc7124e086105755b05c198061402d637f73a259fda0aea8725662bc26b"
-    },
-    {
-      "path": "LOOKBOM_interactive/build.mjs",
-      "bytes": 4051,
-      "sha256": "00deeb7c4c7be966bf825978a2dd4dced33c093c289ed1287c97bea547c3b332"
-    },
-    {
-      "path": "LOOKBOM_interactive/package-lock.json",
-      "bytes": 19508,
-      "sha256": "a5790765a418d75182dbbe1f4279652cfcd65e27d369ba65ffb5cd1c57e980c0"
-    },
-    {
-      "path": "LOOKBOM_interactive/package.json",
-      "bytes": 1828,
-      "sha256": "a41c0e993eb972d9d51c32f127ec8cf69f22bb7b1411467e7c5ebac3b694a37d"
-    },
-    {
-      "path": "LOOKBOM_interactive/sdk/snap-entry.js",
-      "bytes": 173,
-      "sha256": "9a9812d1e0b7ed06a38af3bb809f2be6f2220744e2aee378088046478a4385d9"
-    },
-    {
-      "path": "LOOKBOM_interactive/security.mjs",
-      "bytes": 1219,
-      "sha256": "d6d2674efaa3945e240c0ab8f4672ba7dabab58e5d82a265b46a6b2919c56d5c"
-    },
-    {
-      "path": "LOOKBOM_interactive/server.mjs",
-      "bytes": 2956,
-      "sha256": "6824fc49bdfad409c2c0b23df1f7e6885fb49a8794155cb68936c210700a7ea8"
-    },
-    {
-      "path": "LOOKBOM_interactive/start.cmd",
-      "bytes": 79,
-      "sha256": "003a03c9dd267e9c26b081e03c1c7e399036291fdf3ec946c4e47221c9244a63"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/api-v3.test.mjs",
-      "bytes": 15927,
-      "sha256": "8039a59aaecf961b2d2491183d51fa4ffc61e3b9b0ff75165ca52513e795f64e"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/api.test.mjs",
-      "bytes": 12243,
-      "sha256": "ac69fc4def7d4aacf926b75aaca0d4871a5147519cba1c7814e12d7d8d5b0a4b"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/ar-config.test.mjs",
-      "bytes": 8399,
-      "sha256": "d20862eb2b1bfa11b4eeb43697a50212f186366b800c4d5a6ab20e6c056f2867"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/browser-ar.test.mjs",
-      "bytes": 37251,
-      "sha256": "e4b9471a2a655da499fef284eb5f8c5d38a456ecdbb809311ae76df86228f087"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/browser-fit.test.mjs",
-      "bytes": 4248,
-      "sha256": "a94ad2c32a01872792adff1c69e074a74b1cd78e10b95051138531555ddfb01d"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/camera.test.mjs",
-      "bytes": 9420,
-      "sha256": "b2b5e0239d7dd7544a46ad3f707623f7e2a0e1fec805cda6b4f68fd37b1e5113"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/cleanup-temporal.test.mjs",
-      "bytes": 9063,
-      "sha256": "b270595da616f3cc9522e98207af108179b7c7155fb534909af8524e9d2e3f22"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/consultation-media.test.mjs",
-      "bytes": 5912,
-      "sha256": "4ae8ad0895d2192e4c3bee7ac9f751c972a39c98f45474905d108602af1e19b4"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/consultation-v5.test.mjs",
-      "bytes": 14742,
-      "sha256": "b0e797c8f14ca2cf3ec7157813e09338b74f60d761789a2e43b7b7167c1d180e"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/consultation.test.mjs",
-      "bytes": 14038,
-      "sha256": "58bdb05e54497d68db70861febc0d5b2b1646c4ff93dc132e25678cfc5e5c637"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/edge-rgb.test.mjs",
-      "bytes": 7000,
-      "sha256": "c58341d03d480ff08c8395d56ea631c63be61d4bb19f3b741f9ef22138f7e29c"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/hair-cleanup.test.mjs",
-      "bytes": 25792,
-      "sha256": "5c8be64c434ccbf7f2942e5e5a125c7ea1b14bbb961d4dde094e5dd635dcc366"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/hair-exposure.test.mjs",
-      "bytes": 1374,
-      "sha256": "5c5649170a6505f4865b01aba25b23feb3f7bb59917cdf42ac6b86de8b19c360"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/hair-geometry.test.mjs",
-      "bytes": 3144,
-      "sha256": "8660bcfd86ff93756ffeb096ed4233a119585266362539008909e396c60b0b14"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/hybrid-hair.test.mjs",
-      "bytes": 10932,
-      "sha256": "78011656c57fd42844821cd9ea8f8b91f463f39b34639d69794bf16288f52a02"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/media-kind.test.mjs",
-      "bytes": 574,
-      "sha256": "4a5e5b8a2a280357bba1399371a4d2ba007ff91e03428480a2d3a803580c93b4"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/navigation.test.mjs",
-      "bytes": 561,
-      "sha256": "fe7112e3c71597f3cbf16359d669165ba70eebbca4e2e795ae086e2e8663d34c"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/photo-depth.test.mjs",
-      "bytes": 3947,
-      "sha256": "a1067197e71f10ae4546b4ae46b1cc21ca29fd5967097d695601958441a6be18"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/photo-edge-integration.test.mjs",
-      "bytes": 2619,
-      "sha256": "5046082839fd94d365c51f1fad6db8c24f5f4e393b881c6caa9b68d4ae022544"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/photo-hair.test.mjs",
-      "bytes": 4910,
-      "sha256": "216fa87f7c3835a7c878570e98b9215381e03b94d72982fa2f1e99a10ef055a8"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/pose-filter.test.mjs",
-      "bytes": 3480,
-      "sha256": "faf65daef49aa6129a22241321f4f5d33d3e3e79c833f4a697dff3fe44e5e81d"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/search-input.test.mjs",
-      "bytes": 4988,
-      "sha256": "4e24ae638c346f2b9cd839c8a8baf30d33cde2c31a843610ddc636a56f1516aa"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/service-photo-media.test.mjs",
-      "bytes": 15988,
-      "sha256": "c77968b21cdcc793d7491cbe1a35d61e5900d63fac8834ae09d921059134b131"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/snap-ar.test.mjs",
-      "bytes": 7637,
-      "sha256": "0c470926e3c206b512628fc3bce700399f48ad2e2d31ed078f57e3b17620dfd7"
-    },
-    {
-      "path": "LOOKBOM_interactive/test/web-ar-policy.test.mjs",
-      "bytes": 1461,
-      "sha256": "c3a0da99d2420ac5dca2444e53eba80ef102132c8cd63fa3b50691aef86b69bf"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/ai-advisor.css",
-      "bytes": 18724,
-      "sha256": "9cfee5ffc5fb17948f32f301fb540691e0daaa2eddd0dec63f2a584ee89419c0"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/ai-advisor.js",
-      "bytes": 28023,
-      "sha256": "0a026df8a277be82c43945700e3f134cbdb1f8c5d4b7cad08c4abc2558b100e3"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/ai-features.css",
-      "bytes": 3724,
-      "sha256": "c8746b2e6f953411c0cd673a895dd6894478196c9c5e13b3e969b734674c130f"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/ai-ui.js",
-      "bytes": 47537,
-      "sha256": "f91424625bf918a04a92b49cb19f51c80926ca5b81f1ddf3c835311f59f96f98"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/ai.css",
-      "bytes": 9865,
-      "sha256": "afef5b6474a658cec98f8bd471d51876a08400d6fbd2d8fc0c6d0ab9e7437c3f"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/app.js",
-      "bytes": 16769,
-      "sha256": "2a4fd7c4e93468e2dd3c6b3f60471a1fd2725b92c266dc336039af8c3126e010"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/ar-camera.css",
-      "bytes": 12157,
-      "sha256": "fdc0efe0274b45d8128fd09ebb4172382fe049f8eaeb51e490cedcb7348afc7f"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/ar-camera.js",
-      "bytes": 39798,
-      "sha256": "0a3fe52de47c6ee57f2e3e598cf6eade3e79556d539607956ae819883d659196"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/app-icon.png",
-      "bytes": 902698,
-      "sha256": "cbde7c45c463271e14a4c7b155d70b29bbbe330c096fb001ae87650e47dcd8ec"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/current.png",
-      "bytes": 2196023,
-      "sha256": "14172c3932e6bc6876db7fab1411dc0a0bd6afb0c885fe99880639710ac9fc93"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/hair/LICENSE.txt",
-      "bytes": 932,
-      "sha256": "083e31763de1d0cba219813a3fec3b5533818477a6b4952d2755f156ef8edf41"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/hair/lookbom_bob.mtl",
-      "bytes": 597,
-      "sha256": "5bfb8fb869d5efe6374140b479c081c9fe88ff4270e0ddb67b700a36692ce8d0"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/hair/lookbom_bob.obj",
-      "bytes": 671880,
-      "sha256": "b7ce1ef54dd62be8b6fd15615bd803d4df36323ec6c6b1fd7b8612d1ee0f5fa4"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/logo-english.png",
-      "bytes": 388017,
-      "sha256": "04e57a651fff1c377da68e6a8e4161849226b3850a2bf5b7208248a6d880dc65"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/mobile-qr.png",
-      "bytes": 2074,
-      "sha256": "f9ce68c1ad8c8f077d332a51d8cf1b45e57af4ecc83cbe289a5c27bf5372a2a3"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/portraits.png",
-      "bytes": 2449800,
-      "sha256": "27b04846e0134ce1fa6189c513b9208d3f9d4475eec837862a550c26e13894a4"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/style-bob.webp",
-      "bytes": 231594,
-      "sha256": "69a3dffb87a37f356d59942434f910693bab28a3123df9febc57b2e776ff652f"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/style-color.webp",
-      "bytes": 242152,
-      "sha256": "6cfefa45f118a5983dbe611a621b60209e34d2f6230f10a1c409318c78fe3f88"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/style-layered.webp",
-      "bytes": 250964,
-      "sha256": "cc85889c9fdef807a4c4c06f6d58c5ddde203962b3477b49b3ebdabfd5ca9ca5"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/style-parting.webp",
-      "bytes": 249762,
-      "sha256": "9f745b2d86e6ec57d7676dadb9630449266dbe3940868ace07faf8067b1f5d66"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/style-softbob.webp",
-      "bytes": 236736,
-      "sha256": "f449a6733841fcc627012c23c64d5840c97b0aa0682587038bb786cbd0228ae0"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/style-wave.webp",
-      "bytes": 264844,
-      "sha256": "669781c7df82c1e50a7f6cf6be389176dd2a4cedc9fbdfd28427caa44d82e062"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/assets/symbol.png",
-      "bytes": 367573,
-      "sha256": "48320f8cca6b51584de4b1c153ff86e818c0be8080f7e256fbfc455430c50525"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-ar.js",
-      "bytes": 31448,
-      "sha256": "a70b1c9be3b495c3ec0b71665ea8dfb7f2bec76d02616ec7928b1e31bc3e8d14"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/LICENSES/Apache-2.0.txt",
-      "bytes": 12331,
-      "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/LICENSES/Three-MIT.txt",
-      "bytes": 1081,
-      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/THIRD_PARTY_NOTICES.txt",
-      "bytes": 6454,
-      "sha256": "d2d540d8d44005b07dd8f25d600697ad99779be5306c8dc8f10fd785670fb18b"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/cleanup-temporal.mjs",
-      "bytes": 6847,
-      "sha256": "c424344abda0f93d37af1ddbf29545376c97e9147f93919989864d27526a509c"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/cleanup.mjs",
-      "bytes": 31395,
-      "sha256": "778001499beddc86077c8153028cbff72e5c70e46f0c06587d5764384bde6abc"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/edge-rgb.mjs",
-      "bytes": 4519,
-      "sha256": "c4710e0b3b6c670ead2c92039e13b650041c616c96831f03c6a8bf7ebf47a708"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/engine.mjs",
-      "bytes": 19244,
-      "sha256": "093393f0c8d16c283226734c5cc1f47c12dfcaba565de76efc5dedcdc3f6fef6"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/exposure.mjs",
-      "bytes": 2138,
-      "sha256": "247ed233cd8840bf13cbdb07c535cc691adf3479de99ecf6b19fdbd5ebdb1a83"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/features.mjs",
-      "bytes": 214,
-      "sha256": "25be39ff8b4e3b1deba9e1341a68422406843e8b5e9f435f4a89b812ca6f0d34"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/fit.mjs",
-      "bytes": 5969,
-      "sha256": "9ebf0bdac143030ea8f0a338535575a730637d25cd687e09a1b6b95b3c7178aa"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/geometry.mjs",
-      "bytes": 7995,
-      "sha256": "182518ec51b72e9391315de1d92e025929a77e9319fbd32d774def037a9ff539"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/hybrid-hair.mjs",
-      "bytes": 11363,
-      "sha256": "66f7ee1efe31e646c15e076cf125a22a533aed804fd68363987ff2c1ba5a9ee3"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/material.mjs",
-      "bytes": 3042,
-      "sha256": "4b48a5eeca42d788d842525aed9a9b3c418c6517824f12ca7a337160d154783e"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/photo-depth.mjs",
-      "bytes": 5234,
-      "sha256": "6a1000bde3125ad5fce1357a1d323a101998dbbec5703d187e58963f0bc238ce"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/photo-hair.mjs",
-      "bytes": 17024,
-      "sha256": "a2b2d637f929de30a595262f4a0c63c21ac5e74a15c92d8c9c2c9ba04dfe3840"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/pose-filter.mjs",
-      "bytes": 5493,
-      "sha256": "c4ef58d14546d0865fe980ab826e0eefb1178851f049fc6273b9fc82a7835e12"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/renderer.mjs",
-      "bytes": 1604,
-      "sha256": "f9424b63b67b94a0c77919376f0e1b8b85ba47580ce6e85f2af9284cd6590275"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/browser-hair/styles.mjs",
-      "bytes": 2450,
-      "sha256": "ed1893900e893a73f44e3a1706febded7998d19d77a8669a564948f2cc570583"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/camera.css",
-      "bytes": 3544,
-      "sha256": "2300b643d07034926d618ae7c6efd973eb015793ef9f203ce590aaebd8ff6a14"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/camera.js",
-      "bytes": 13867,
-      "sha256": "b02c96486cd37e3576e461cdb126b605b9ad4f4b2135ac603308c3af77edd435"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/client.css",
-      "bytes": 24220,
-      "sha256": "f8810a678d92ad44e2ffa49aa4d250b0de66d2c8780317569ec3319d6085d4f3"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/client.js",
-      "bytes": 48278,
-      "sha256": "35d26f272639fe6c4899c5f35bbbc45899344dac478eda15083f84e1183299a2"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/consultation-export.mjs",
-      "bytes": 2559,
-      "sha256": "49724b2a5c7028b951db1ba5d7c8d27dae1b1a1461a207446c2b3e92e1150b71"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/consultation-salon.css",
-      "bytes": 5044,
-      "sha256": "a678a5bbab115f381e5ac15f67859aae2762f39e5908c226214b1dad3c7f275e"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/consultation.mjs",
-      "bytes": 23457,
-      "sha256": "50ab1bf0e49d0211048ad3b57f73ad4202682072cab6880fba2ba5ee516af124"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/customer-v5.mjs",
-      "bytes": 9260,
-      "sha256": "9c75cba2625be3344233748cdca8786d51c76425b0fababb42f275a6a5123ffe"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/hair-lab.css",
-      "bytes": 10223,
-      "sha256": "152558d08e9f175a994e8478b26def52769378b185d887edfee81506a182b359"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/hair-lab.html",
-      "bytes": 6124,
-      "sha256": "28952b5e63e39f4cc9d7ec87106112943897cab57536c1b5307ba6c5aca0d4a9"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/hair-lab.js",
-      "bytes": 14658,
-      "sha256": "033b3338e0f4205bcb560214cb61ce08a071d54a66ba1bf52c57a808e0e11ea5"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/icons.js",
-      "bytes": 3400,
-      "sha256": "fc9ce8fe19a9e9b595c7563cc4d988e8880244ecc2015421c2142c36de0d1821"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/index.html",
-      "bytes": 2239,
-      "sha256": "9259c784a14a5080c22fd44985f7b06e4197b3f25e8220f875ae7211a51a20cf"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/manifest.webmanifest",
-      "bytes": 368,
-      "sha256": "c4f28177391dc77355fbb394ff8dd9ea3c97d21edcbad8a16420a23c1704d4e6"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/media-kind.mjs",
-      "bytes": 404,
-      "sha256": "dc1454f1663a5d2326a843a7360e600666224b947ed21bd4e2e90386e3367e04"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/mobile.css",
-      "bytes": 13410,
-      "sha256": "b7176b2c505a97b6a2151e1407aa4cf7a30e8670d566ab8209242954463fba9e"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/mobile.html",
-      "bytes": 2590,
-      "sha256": "0f7c558257ac11b9b409a71b872e7a457a072b5b83b6636e88070b36edb67d64"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/navigation.mjs",
-      "bytes": 288,
-      "sha256": "04e88713b26ea1392045c92bd8be8219ebb8d218a86c8115ab93e2abaf1af065"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/salon.css",
-      "bytes": 22226,
-      "sha256": "fd90f04c64ec2b6b733a50ad91bb82b7017d4477199a44ad00f9e4525908327f"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/salon.js",
-      "bytes": 42513,
-      "sha256": "9cf1b3a1718545a3c44113d8a24ad36380d6ea8f6fa9ebb166507bada80352e5"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/search-input.mjs",
-      "bytes": 2457,
-      "sha256": "0cf80c623055b715e2711854071a0a5badb21899ed18207d4f36e0c5234343f9"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/snap-ar.js",
-      "bytes": 16849,
-      "sha256": "660b59f15f3df1eb73fdebd53bae4b690618f109c866593f47f7acc9ae767f82"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/store.js",
-      "bytes": 8907,
-      "sha256": "880323d52d3133640b51161b5cbeef3af966d0582548b49093ff4914c48db418"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/styles.css",
-      "bytes": 9752,
-      "sha256": "643bd08cb07d5b6b515ed0c8d67bdc7343eb28263cd8e96f62bd7656e46a6cf8"
-    },
-    {
-      "path": "LOOKBOM_interactive/web/team-v5.css",
-      "bytes": 41497,
-      "sha256": "b8dc417a90d94884a369faa2ea946b586f47380ae1f9719b358abac74d4f0e69"
-    },
-    {
       "path": "LOOKBOM_interactive/web/vendor/snap-camera-kit-LICENSE.txt",
-      "bytes": 402398,
+      "reason": "explicit existing hosting/vendor preserved",
+      "nativePresent": true,
       "sha256": "1009c95d283dc8203ea4874720df929a56b2c4363972f2081fba69802747de7b"
     },
     {
       "path": "LOOKBOM_interactive/web/vendor/snap-camera-kit.js",
-      "bytes": 585428,
+      "reason": "explicit existing hosting/vendor preserved",
+      "nativePresent": true,
       "sha256": "af62e025f82478a4d13377e21454778b7c0e8b48403ac23363baaadfd8d682e6"
+    }
+  ],
+  "rootV14DocumentsPreserved": true,
+  "candidateStatus": "LOOKBOM_v15_temporal_candidate_status.json",
+  "selfExcluded": true,
+  "files": [
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "mode": "100644",
+      "bytes": 250,
+      "sha256": "4b6532bb2cb4fdcb386901a2d2e65b076c1e3e1e435fba0805edfc7aec7151a4",
+      "gitBlob": "d3afcb1184ee7c1e2a9803b417d0878bcba8fbd8"
     },
     {
-      "path": "LOOKBOM_interactive/worker/api.js",
-      "bytes": 36812,
-      "sha256": "c30241e985ebf72c1864efec5f890b7d730603907de42f86408a89ac8bc28f18"
+      "path": ".github/workflows/check.yml",
+      "mode": "100644",
+      "bytes": 1686,
+      "sha256": "d30098d83dedd31ed24e284a54fee5919d1a57be19ab89437b17872fbcd20269",
+      "gitBlob": "f42e22b502d4390cc7340dac350797e92c88673e"
     },
     {
-      "path": "LOOKBOM_lens_authoring/LICENSE.txt",
-      "bytes": 932,
-      "sha256": "083e31763de1d0cba219813a3fec3b5533818477a6b4952d2755f156ef8edf41"
+      "path": ".github/workflows/cloud-lens-probe.yml",
+      "mode": "100644",
+      "bytes": 774,
+      "sha256": "6e3ab79862d74c14ac5f5e7b73c40696137c612534c30620de03f5f4c5870a2c",
+      "gitBlob": "fc17c10eb4a3c4c900d6ed04a19d926d9a3eafcc"
     },
     {
-      "path": "LOOKBOM_lens_authoring/README.md",
-      "bytes": 9939,
-      "sha256": "2065e09fc2f760ad99d66a05ea1ba6940e77bc056da0e745f7fb97045185dea1"
+      "path": ".gitignore",
+      "mode": "100644",
+      "bytes": 95,
+      "sha256": "f95e45eedb5b2e4b3946d2cdfe2a637e2d7673ac6abbca5b326e3649dfd96f44",
+      "gitBlob": "1709ce0b346cd061970226e2579ad69522e81079"
     },
     {
-      "path": "LOOKBOM_lens_authoring/cloud_plugin/.gitignore",
-      "bytes": 22,
-      "sha256": "3a7754a82630436dbee6c2a33d0d0f81bddf8c19fe3d4055b66b0a6f343de2bf"
-    },
-    {
-      "path": "LOOKBOM_lens_authoring/cloud_plugin/README.md",
-      "bytes": 7118,
-      "sha256": "5b2a5ba8d17647ba5f63f05dfb9cb6c9e93f2084f61924db27af69c4a9cc6d2e"
-    },
-    {
-      "path": "LOOKBOM_lens_authoring/cloud_plugin/authoring.config.example.json",
-      "bytes": 468,
-      "sha256": "39d9f01bc7dd934512780a3d26a032bcec5f6b3237dd1df80969a7812309720f"
-    },
-    {
-      "path": "LOOKBOM_lens_authoring/cloud_plugin/main.js",
-      "bytes": 13829,
-      "sha256": "e0182b78340cd26fe55bf22c03139f3975131f0193e6e46d0205af83279199df"
-    },
-    {
-      "path": "LOOKBOM_lens_authoring/cloud_plugin/main.test.mjs",
-      "bytes": 9691,
-      "sha256": "663a7ed97f67ee59541e74fed0f233deb27a07073814d3fb4becf7752adff0ce"
-    },
-    {
-      "path": "LOOKBOM_lens_authoring/cloud_plugin/module.json",
-      "bytes": 98,
-      "sha256": "8128f7cb98702f25379930419b57e02c989c4ed2b62af1a203ff21942f08b8a2"
-    },
-    {
-      "path": "LOOKBOM_lens_authoring/generate-bob.mjs",
-      "bytes": 12562,
-      "sha256": "dd204aff8da3558faadb0de10299980676c922b88a80ae5df6ac4e098fd40682"
-    },
-    {
-      "path": "LOOKBOM_lens_authoring/geometry-validation.json",
-      "bytes": 1493,
-      "sha256": "68b8d5e5549d704bb0af8578fae628abb3d826c6f58ce75571c0beadebe93251"
-    },
-    {
-      "path": "LOOKBOM_lens_authoring/lookbom_bob.mtl",
-      "bytes": 597,
-      "sha256": "5bfb8fb869d5efe6374140b479c081c9fe88ff4270e0ddb67b700a36692ce8d0"
-    },
-    {
-      "path": "LOOKBOM_lens_authoring/lookbom_bob.obj",
-      "bytes": 671880,
-      "sha256": "b7ce1ef54dd62be8b6fd15615bd803d4df36323ec6c6b1fd7b8612d1ee0f5fa4"
-    },
-    {
-      "path": "LOOKBOM_개발자_인계.md",
-      "bytes": 4767,
-      "sha256": "1f96b00f42c17ba621cf0fd6bb6b6ef4b5f81dbed80979188d47d60dd0cfa525"
-    },
-    {
-      "path": "LOOKBOM_작업_제출_양식.md",
-      "bytes": 2473,
-      "sha256": "47e373ff22dec3271c2971ca9f6db1723298dec5e1112146681fa31e6c123772"
-    },
-    {
-      "path": "LOOKBOM_팀원_업로드_안내.md",
-      "bytes": 4446,
-      "sha256": "fbdcda87e7109f07267e6a1c88fdec69bab5685e6e1be68f7bc9fe449e3a0553"
-    },
-    {
-      "path": "README.md",
-      "bytes": 2653,
-      "sha256": "839bf4ea85c9ce9ebfd76aba099242dd3f8f60d739dfdad5a15332baf59cd0a3"
-    },
-    {
-      "path": "TELEGRAM_HANDOFF.md",
-      "bytes": 1905,
-      "sha256": "0cf4e54e1bc5b3672155f7d2931796c6d372424fe398417a7491259ffbf42339"
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "bytes": 2214,
+      "sha256": "9c8989250a1ab20dabfb7d7cc21b4d44a69ec7ae7acc0cbd4499605b182ca7fe",
+      "gitBlob": "0a09960158dc3a2646eefce06f01147d3cf0676a"
     },
     {
       "path": "docs/hair-core-v1/README.md",
+      "mode": "100644",
       "bytes": 2577,
-      "sha256": "fdf34b18710901a606dcec337e898c150f2e7b87c7d666cbea11689bfab9a95e"
-    },
-    {
-      "path": "docs/hair-core-v1/TECHNICAL_PLAN_KO.md",
-      "bytes": 26290,
-      "sha256": "4275998285b98d09ab7121aea08f02d195081f0384a589436d8495cc00e1edbb"
+      "sha256": "fdf34b18710901a606dcec337e898c150f2e7b87c7d666cbea11689bfab9a95e",
+      "gitBlob": "34dbc1616d85c01c78e95b9388e935ed55d51a93"
     },
     {
       "path": "docs/hair-core-v1/renderer-audit.md",
+      "mode": "100644",
       "bytes": 11777,
-      "sha256": "2c3679978fcfb203c319f3e43e22240313f277edf2ba5c5a67aaa2c01cfc2625"
+      "sha256": "2c3679978fcfb203c319f3e43e22240313f277edf2ba5c5a67aaa2c01cfc2625",
+      "gitBlob": "1e5e0e2b34ccfb4a958069e8f6bc39c9e042df6f"
+    },
+    {
+      "path": "docs/hair-core-v1/TECHNICAL_PLAN_KO.md",
+      "mode": "100644",
+      "bytes": 26290,
+      "sha256": "4275998285b98d09ab7121aea08f02d195081f0384a589436d8495cc00e1edbb",
+      "gitBlob": "221b63f0bc6c52a8d71fa68e6b06720b1c53bdd2"
     },
     {
       "path": "docs/hair-core-v1/technology-research.md",
+      "mode": "100644",
       "bytes": 17984,
-      "sha256": "83fc66452625875a146b488887a7ae148da1e9f9218f7d173a86b98539938925"
+      "sha256": "83fc66452625875a146b488887a7ae148da1e9f9218f7d173a86b98539938925",
+      "gitBlob": "77d6541e11790713b7627d8c49061462c173dba0"
+    },
+    {
+      "path": "HEADLESS.md",
+      "mode": "100644",
+      "bytes": 4722,
+      "sha256": "03815390e8ce9f59e5bb19fa65c94b73f210dd8a9c461ffd9bd1d2f1398d477f",
+      "gitBlob": "3e4f98f0a6ba9315e1b966f4b5cf36ad3e4dd031"
+    },
+    {
+      "path": "LOOKBOM_개발자_인계.md",
+      "mode": "100644",
+      "bytes": 4767,
+      "sha256": "1f96b00f42c17ba621cf0fd6bb6b6ef4b5f81dbed80979188d47d60dd0cfa525",
+      "gitBlob": "7834ce2bad45ec3a415755e37551e393a3fae0f5"
+    },
+    {
+      "path": "LOOKBOM_작업_제출_양식.md",
+      "mode": "100644",
+      "bytes": 2473,
+      "sha256": "47e373ff22dec3271c2971ca9f6db1723298dec5e1112146681fa31e6c123772",
+      "gitBlob": "09bc1efa68de8d9ff34796a398efe11686c78c9b"
+    },
+    {
+      "path": "LOOKBOM_팀원_업로드_안내.md",
+      "mode": "100644",
+      "bytes": 4446,
+      "sha256": "fbdcda87e7109f07267e6a1c88fdec69bab5685e6e1be68f7bc9fe449e3a0553",
+      "gitBlob": "138528fcd3319055e338b4c790ab81c31f853d00"
+    },
+    {
+      "path": "LOOKBOM_AI_camera_market.md",
+      "mode": "100644",
+      "bytes": 15216,
+      "sha256": "787f17195bf2e0220925385c5e88c4c78da132ba78a25d8360b8a2733312f227",
+      "gitBlob": "d662013640dab313a741b15854c73cf7533c6e70"
+    },
+    {
+      "path": "LOOKBOM_integration_status.json",
+      "mode": "100644",
+      "bytes": 56486,
+      "sha256": "351076fda6bca3a8a677bac146fcde6253545aac0cc824239459acd69c6266de",
+      "gitBlob": "1bcfa974d0e26969ad470d2489e390a636b614f5"
+    },
+    {
+      "path": "LOOKBOM_interactive/.env.example",
+      "mode": "100644",
+      "bytes": 364,
+      "sha256": "a84065b244f6d814d82517c5d8866bf834bd0258bcd6b6c5603cb68ce8c5144a",
+      "gitBlob": "627e9569dd660e6450e2131d95df79574f23c2f1"
+    },
+    {
+      "path": "LOOKBOM_interactive/.gitignore",
+      "mode": "100644",
+      "bytes": 119,
+      "sha256": "4a170e2ca2531515256a69f9f1681967045353722b6048b21b2c25f4ddd09fba",
+      "gitBlob": "787d3909247f1c82e4ab736878d6d284051e9552"
+    },
+    {
+      "path": "LOOKBOM_interactive/.openai/hosting.json",
+      "mode": "100644",
+      "bytes": 63,
+      "sha256": "1982ef5bc8ea25b3c2b5edc2107b12e728a85deea3b42f9574d049aa1d2026b3",
+      "gitBlob": "baa31d46c42497da43a831856f2347d6af09789d"
+    },
+    {
+      "path": "LOOKBOM_interactive/ASSET_PROMPTS.json",
+      "mode": "100644",
+      "bytes": 3233,
+      "sha256": "a5ded6557f91015f62c8f3b8ecb61c75c9b517e13240ef46b297016fda13485f",
+      "gitBlob": "77d430925f37d3d467043e43e7e01c37e2e4d60b"
+    },
+    {
+      "path": "LOOKBOM_interactive/build.mjs",
+      "mode": "100644",
+      "bytes": 4051,
+      "sha256": "00deeb7c4c7be966bf825978a2dd4dced33c093c289ed1287c97bea547c3b332",
+      "gitBlob": "da75129f3af56c0fd82f98e4a6a88e295912fc06"
+    },
+    {
+      "path": "LOOKBOM_interactive/HYBRID_HAIR.md",
+      "mode": "100644",
+      "bytes": 3946,
+      "sha256": "bda752e76030fd010c3364ff35c67106bb8776b8d5af49570c96df8011cd161d",
+      "gitBlob": "d9ca0fbcbecfb788bb67fda254bedd8132afde3b"
+    },
+    {
+      "path": "LOOKBOM_interactive/package-lock.json",
+      "mode": "100644",
+      "bytes": 19508,
+      "sha256": "91cfb6b4755aaba8cdee10d34ea2f7619721f2f3e2bf9b609f4572b8545cfda6",
+      "gitBlob": "1d5df740387e422974b10f2cbb5930d958d4175e"
+    },
+    {
+      "path": "LOOKBOM_interactive/package.json",
+      "mode": "100644",
+      "bytes": 1828,
+      "sha256": "0cb546dee9586484088e937bb72d4a32c103c5efa9bb442e5818a483b6462004",
+      "gitBlob": "75a399e3bdc9e0e0a3de71cc1bfa3d5ae916b33a"
+    },
+    {
+      "path": "LOOKBOM_interactive/README.md",
+      "mode": "100644",
+      "bytes": 14556,
+      "sha256": "d2919b4478698d0f3b85c69363513eb4a420c27deea2e4c5d1a11de1cb6f516d",
+      "gitBlob": "ebc61cc93dfc306ed9a01d9285d91cc932a38f9b"
+    },
+    {
+      "path": "LOOKBOM_interactive/sdk/snap-entry.js",
+      "mode": "100644",
+      "bytes": 173,
+      "sha256": "9a9812d1e0b7ed06a38af3bb809f2be6f2220744e2aee378088046478a4385d9",
+      "gitBlob": "fed3cf3cacddaf59adce86973eb0a21dc714320b"
+    },
+    {
+      "path": "LOOKBOM_interactive/security.mjs",
+      "mode": "100644",
+      "bytes": 1219,
+      "sha256": "d6d2674efaa3945e240c0ab8f4672ba7dabab58e5d82a265b46a6b2919c56d5c",
+      "gitBlob": "7dd2ae58411df6792565d8bdb5fc72e66ba80fd8"
+    },
+    {
+      "path": "LOOKBOM_interactive/server.mjs",
+      "mode": "100644",
+      "bytes": 2956,
+      "sha256": "6824fc49bdfad409c2c0b23df1f7e6885fb49a8794155cb68936c210700a7ea8",
+      "gitBlob": "8e5b2c85cde8f4697bf7dc5779f9a6df6edf2bd6"
+    },
+    {
+      "path": "LOOKBOM_interactive/start.cmd",
+      "mode": "100644",
+      "bytes": 79,
+      "sha256": "003a03c9dd267e9c26b081e03c1c7e399036291fdf3ec946c4e47221c9244a63",
+      "gitBlob": "c703edf6f30ce27f8adf76b1da0f751878efc37b"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/api-v3.test.mjs",
+      "mode": "100644",
+      "bytes": 15927,
+      "sha256": "8039a59aaecf961b2d2491183d51fa4ffc61e3b9b0ff75165ca52513e795f64e",
+      "gitBlob": "bbfbb2195294df5f5fdb01bf98674b3434af32d7"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/api.test.mjs",
+      "mode": "100644",
+      "bytes": 12243,
+      "sha256": "ac69fc4def7d4aacf926b75aaca0d4871a5147519cba1c7814e12d7d8d5b0a4b",
+      "gitBlob": "404b3ae6a6ed55a884e5c546c680227c33c0c9e7"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/ar-config.test.mjs",
+      "mode": "100644",
+      "bytes": 8399,
+      "sha256": "d20862eb2b1bfa11b4eeb43697a50212f186366b800c4d5a6ab20e6c056f2867",
+      "gitBlob": "6b472333be543822409c621364917367675b4e18"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/browser-ar.test.mjs",
+      "mode": "100644",
+      "bytes": 37251,
+      "sha256": "e4b9471a2a655da499fef284eb5f8c5d38a456ecdbb809311ae76df86228f087",
+      "gitBlob": "19264605b44718ee0b3023eccd87e9ea925d4fdb"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/browser-fit.test.mjs",
+      "mode": "100644",
+      "bytes": 4248,
+      "sha256": "a94ad2c32a01872792adff1c69e074a74b1cd78e10b95051138531555ddfb01d",
+      "gitBlob": "79bc5f42dc967d1bf3bb6226b4d89a6d65679790"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/camera.test.mjs",
+      "mode": "100644",
+      "bytes": 9420,
+      "sha256": "b2b5e0239d7dd7544a46ad3f707623f7e2a0e1fec805cda6b4f68fd37b1e5113",
+      "gitBlob": "db2eb915dd36321c4ccac2bce14431fb691fdef7"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/cleanup-temporal-local-regression.test.mjs",
+      "mode": "100644",
+      "bytes": 5071,
+      "sha256": "e2dc8934883ec62ba4e79f7ae5a3fcb72503c05510fbb6fb1e8aef98f9e754dc",
+      "gitBlob": "a59665d257ea8c3c4080a2949039d5145d125dd4"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/cleanup-temporal.test.mjs",
+      "mode": "100644",
+      "bytes": 9063,
+      "sha256": "b270595da616f3cc9522e98207af108179b7c7155fb534909af8524e9d2e3f22",
+      "gitBlob": "6e3b4eefee40638e3ca23ecfc081968612085647"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/consultation-media.test.mjs",
+      "mode": "100644",
+      "bytes": 5912,
+      "sha256": "4ae8ad0895d2192e4c3bee7ac9f751c972a39c98f45474905d108602af1e19b4",
+      "gitBlob": "2648de8112c4de0c38ac87e24f04f55b493cf3ff"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/consultation-v5.test.mjs",
+      "mode": "100644",
+      "bytes": 14742,
+      "sha256": "b0e797c8f14ca2cf3ec7157813e09338b74f60d761789a2e43b7b7167c1d180e",
+      "gitBlob": "39218a4170e6621d4d69cc2fbac4eb379ac43da4"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/consultation.test.mjs",
+      "mode": "100644",
+      "bytes": 14038,
+      "sha256": "58bdb05e54497d68db70861febc0d5b2b1646c4ff93dc132e25678cfc5e5c637",
+      "gitBlob": "1a4590426348ee0c800b236cd955f296732a6bb5"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/edge-rgb.test.mjs",
+      "mode": "100644",
+      "bytes": 7000,
+      "sha256": "c58341d03d480ff08c8395d56ea631c63be61d4bb19f3b741f9ef22138f7e29c",
+      "gitBlob": "09d73e8e10641e7d30ad5b969b3fad2a5a8bb1e1"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/hair-cleanup.test.mjs",
+      "mode": "100644",
+      "bytes": 25792,
+      "sha256": "5c8be64c434ccbf7f2942e5e5a125c7ea1b14bbb961d4dde094e5dd635dcc366",
+      "gitBlob": "407b1175ba1b737bf32a966f39ed7a4dc9411459"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/hair-exposure.test.mjs",
+      "mode": "100644",
+      "bytes": 1374,
+      "sha256": "5c5649170a6505f4865b01aba25b23feb3f7bb59917cdf42ac6b86de8b19c360",
+      "gitBlob": "1ff489df933e4f073e0ef50e63e9220af5554dfe"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/hair-geometry.test.mjs",
+      "mode": "100644",
+      "bytes": 3144,
+      "sha256": "8660bcfd86ff93756ffeb096ed4233a119585266362539008909e396c60b0b14",
+      "gitBlob": "bef519ef4adc88f12db7100f06daf84aff6da72b"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/hybrid-hair.test.mjs",
+      "mode": "100644",
+      "bytes": 10932,
+      "sha256": "78011656c57fd42844821cd9ea8f8b91f463f39b34639d69794bf16288f52a02",
+      "gitBlob": "c0cff5bcbc87e8e3e31d0e60bbb23522860116d4"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/media-kind.test.mjs",
+      "mode": "100644",
+      "bytes": 574,
+      "sha256": "4a5e5b8a2a280357bba1399371a4d2ba007ff91e03428480a2d3a803580c93b4",
+      "gitBlob": "eb75b33f9a21d62db506164d662541c5262bed10"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/navigation.test.mjs",
+      "mode": "100644",
+      "bytes": 561,
+      "sha256": "fe7112e3c71597f3cbf16359d669165ba70eebbca4e2e795ae086e2e8663d34c",
+      "gitBlob": "2e8d3d2c3e846a16d7a17d8e3b9e7e5e879bf323"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/photo-depth.test.mjs",
+      "mode": "100644",
+      "bytes": 3947,
+      "sha256": "a1067197e71f10ae4546b4ae46b1cc21ca29fd5967097d695601958441a6be18",
+      "gitBlob": "41c3c598abbaa0ba3ddda92a10183c5dfabf5794"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/photo-edge-integration.test.mjs",
+      "mode": "100644",
+      "bytes": 2619,
+      "sha256": "5046082839fd94d365c51f1fad6db8c24f5f4e393b881c6caa9b68d4ae022544",
+      "gitBlob": "f0547a0f91d8ca376a5a720411c27d8f4daefe68"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/photo-hair.test.mjs",
+      "mode": "100644",
+      "bytes": 4910,
+      "sha256": "216fa87f7c3835a7c878570e98b9215381e03b94d72982fa2f1e99a10ef055a8",
+      "gitBlob": "8157d0a0b7bfe231a32dac26f31d6b7a1e530c2c"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/pose-filter.test.mjs",
+      "mode": "100644",
+      "bytes": 3480,
+      "sha256": "faf65daef49aa6129a22241321f4f5d33d3e3e79c833f4a697dff3fe44e5e81d",
+      "gitBlob": "a9ab47d1ea51c33692ab56425361a6f6531b63c7"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/search-input.test.mjs",
+      "mode": "100644",
+      "bytes": 4988,
+      "sha256": "4e24ae638c346f2b9cd839c8a8baf30d33cde2c31a843610ddc636a56f1516aa",
+      "gitBlob": "49b87975b628a1b7d67bb6a6ad6e2c5a2131960c"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/service-photo-media.test.mjs",
+      "mode": "100644",
+      "bytes": 15988,
+      "sha256": "c77968b21cdcc793d7491cbe1a35d61e5900d63fac8834ae09d921059134b131",
+      "gitBlob": "dd2b14f7a414dfe697e49113a7c3bf9f48872a6d"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/snap-ar.test.mjs",
+      "mode": "100644",
+      "bytes": 7637,
+      "sha256": "0c470926e3c206b512628fc3bce700399f48ad2e2d31ed078f57e3b17620dfd7",
+      "gitBlob": "52658baff37f95280f099cd1ef965d17ad9b3fe6"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/web-ar-policy.test.mjs",
+      "mode": "100644",
+      "bytes": 1461,
+      "sha256": "c3a0da99d2420ac5dca2444e53eba80ef102132c8cd63fa3b50691aef86b69bf",
+      "gitBlob": "72bc7c2638e18b8ce300af1d2b16f4f2954f8ab2"
+    },
+    {
+      "path": "LOOKBOM_interactive/VALIDATION.md",
+      "mode": "100644",
+      "bytes": 30853,
+      "sha256": "c5c81e87dfbe259256c30208c6ea4146bcc61439cbdc8a385dfe321c3971ceae",
+      "gitBlob": "b5df51f0dfbf4fc38f311c50c239ee6a1ed5af2b"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/ai-advisor.css",
+      "mode": "100644",
+      "bytes": 18724,
+      "sha256": "9cfee5ffc5fb17948f32f301fb540691e0daaa2eddd0dec63f2a584ee89419c0",
+      "gitBlob": "85ff1f596e08058790a46581fc9220fdf1387f43"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/ai-advisor.js",
+      "mode": "100644",
+      "bytes": 28023,
+      "sha256": "0a026df8a277be82c43945700e3f134cbdb1f8c5d4b7cad08c4abc2558b100e3",
+      "gitBlob": "bece51f5f936e452044f3ad73ca93f0bb8b7ccf8"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/ai-features.css",
+      "mode": "100644",
+      "bytes": 3724,
+      "sha256": "c8746b2e6f953411c0cd673a895dd6894478196c9c5e13b3e969b734674c130f",
+      "gitBlob": "37e58ef78724e333e24fb166023b74e6bb095726"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/ai-ui.js",
+      "mode": "100644",
+      "bytes": 47537,
+      "sha256": "f91424625bf918a04a92b49cb19f51c80926ca5b81f1ddf3c835311f59f96f98",
+      "gitBlob": "cb2fd2d2a6c821724fafa52c1fe924768e70af77"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/ai.css",
+      "mode": "100644",
+      "bytes": 9865,
+      "sha256": "afef5b6474a658cec98f8bd471d51876a08400d6fbd2d8fc0c6d0ab9e7437c3f",
+      "gitBlob": "c41a21b626f046f04f58a52dd46c4ba937397410"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/app.js",
+      "mode": "100644",
+      "bytes": 16769,
+      "sha256": "2a4fd7c4e93468e2dd3c6b3f60471a1fd2725b92c266dc336039af8c3126e010",
+      "gitBlob": "ee890047562f846ecd2584d96a292d2904ac8962"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/ar-camera.css",
+      "mode": "100644",
+      "bytes": 12157,
+      "sha256": "fdc0efe0274b45d8128fd09ebb4172382fe049f8eaeb51e490cedcb7348afc7f",
+      "gitBlob": "910d033a64770fb12a4f6ffb333b4dc9053e2f31"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/ar-camera.js",
+      "mode": "100644",
+      "bytes": 39798,
+      "sha256": "0a3fe52de47c6ee57f2e3e598cf6eade3e79556d539607956ae819883d659196",
+      "gitBlob": "f618fd232826b0f91b4f764ca76c2af2d750990b"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/app-icon.png",
+      "mode": "100644",
+      "bytes": 902698,
+      "sha256": "cbde7c45c463271e14a4c7b155d70b29bbbe330c096fb001ae87650e47dcd8ec",
+      "gitBlob": "2d0701b4625607b4e57f6ed7aa020f65cff8c17d"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/current.png",
+      "mode": "100644",
+      "bytes": 2196023,
+      "sha256": "14172c3932e6bc6876db7fab1411dc0a0bd6afb0c885fe99880639710ac9fc93",
+      "gitBlob": "2c750d305895e4d4d74fa1c007424aef2a212b81"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/hair/LICENSE.txt",
+      "mode": "100644",
+      "bytes": 932,
+      "sha256": "083e31763de1d0cba219813a3fec3b5533818477a6b4952d2755f156ef8edf41",
+      "gitBlob": "687b88dd05b9fc24a556736c01318c96c784a5ab"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/hair/lookbom_bob.mtl",
+      "mode": "100644",
+      "bytes": 597,
+      "sha256": "5bfb8fb869d5efe6374140b479c081c9fe88ff4270e0ddb67b700a36692ce8d0",
+      "gitBlob": "2ec7e9301dd5b93f292a8e7beb616ae60520b0ce"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/hair/lookbom_bob.obj",
+      "mode": "100644",
+      "bytes": 671880,
+      "sha256": "b7ce1ef54dd62be8b6fd15615bd803d4df36323ec6c6b1fd7b8612d1ee0f5fa4",
+      "gitBlob": "420fbd0971453ba8c76167d1c5504d6af828edb4"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/logo-english.png",
+      "mode": "100644",
+      "bytes": 388017,
+      "sha256": "04e57a651fff1c377da68e6a8e4161849226b3850a2bf5b7208248a6d880dc65",
+      "gitBlob": "96e53969e163b59b46e662336f5732ffde74adc6"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/mobile-qr.png",
+      "mode": "100644",
+      "bytes": 2074,
+      "sha256": "f9ce68c1ad8c8f077d332a51d8cf1b45e57af4ecc83cbe289a5c27bf5372a2a3",
+      "gitBlob": "b33075c4d3377938f3dffa3d43004176ff37a345"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/portraits.png",
+      "mode": "100644",
+      "bytes": 2449800,
+      "sha256": "27b04846e0134ce1fa6189c513b9208d3f9d4475eec837862a550c26e13894a4",
+      "gitBlob": "358ac782e3690cbb3f62dd929479874e0597300e"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/style-bob.webp",
+      "mode": "100644",
+      "bytes": 231594,
+      "sha256": "69a3dffb87a37f356d59942434f910693bab28a3123df9febc57b2e776ff652f",
+      "gitBlob": "55d69c183569ec7bba2b934af8143798fe5228f0"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/style-color.webp",
+      "mode": "100644",
+      "bytes": 242152,
+      "sha256": "6cfefa45f118a5983dbe611a621b60209e34d2f6230f10a1c409318c78fe3f88",
+      "gitBlob": "816d097dc91e316387f78e8ae041df81f6bdfb65"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/style-layered.webp",
+      "mode": "100644",
+      "bytes": 250964,
+      "sha256": "cc85889c9fdef807a4c4c06f6d58c5ddde203962b3477b49b3ebdabfd5ca9ca5",
+      "gitBlob": "56d1ff83925874f11938db5c02ba3def1c487643"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/style-parting.webp",
+      "mode": "100644",
+      "bytes": 249762,
+      "sha256": "9f745b2d86e6ec57d7676dadb9630449266dbe3940868ace07faf8067b1f5d66",
+      "gitBlob": "9ac81273d11fb49214fe36acce6e3270c238d018"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/style-softbob.webp",
+      "mode": "100644",
+      "bytes": 236736,
+      "sha256": "f449a6733841fcc627012c23c64d5840c97b0aa0682587038bb786cbd0228ae0",
+      "gitBlob": "875277f899c3935a5c1ea586c59e4bb6e06f3834"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/style-wave.webp",
+      "mode": "100644",
+      "bytes": 264844,
+      "sha256": "669781c7df82c1e50a7f6cf6be389176dd2a4cedc9fbdfd28427caa44d82e062",
+      "gitBlob": "78e5562e42bcf53853a5bd88d7ba7ba881db49b7"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/assets/symbol.png",
+      "mode": "100644",
+      "bytes": 367573,
+      "sha256": "48320f8cca6b51584de4b1c153ff86e818c0be8080f7e256fbfc455430c50525",
+      "gitBlob": "c6c5304850d2d8c72724121d0ce4a8099241b662"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-ar.js",
+      "mode": "100644",
+      "bytes": 31448,
+      "sha256": "a70b1c9be3b495c3ec0b71665ea8dfb7f2bec76d02616ec7928b1e31bc3e8d14",
+      "gitBlob": "b1f9ffdfa15b3eefe9d253a2d93170432b87bd5b"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/cleanup-temporal.mjs",
+      "mode": "100644",
+      "bytes": 9515,
+      "sha256": "ed928f13210ec49949d675e0795e92a026d99c50ef1bc4670aeb338e287ca573",
+      "gitBlob": "e56ef127cb255e42153b75936e1f1e9dc1495c19"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/cleanup.mjs",
+      "mode": "100644",
+      "bytes": 31395,
+      "sha256": "778001499beddc86077c8153028cbff72e5c70e46f0c06587d5764384bde6abc",
+      "gitBlob": "9f3a55d2c8d39e214a52c3d30cde9e4db2b4d57e"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/edge-rgb.mjs",
+      "mode": "100644",
+      "bytes": 4519,
+      "sha256": "c4710e0b3b6c670ead2c92039e13b650041c616c96831f03c6a8bf7ebf47a708",
+      "gitBlob": "7fa5cec0249e456056ba9890a2302b2560c163f7"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/engine.mjs",
+      "mode": "100644",
+      "bytes": 19244,
+      "sha256": "093393f0c8d16c283226734c5cc1f47c12dfcaba565de76efc5dedcdc3f6fef6",
+      "gitBlob": "ffd13466ba51327a816f69ce16d5393b5af482b1"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/exposure.mjs",
+      "mode": "100644",
+      "bytes": 2138,
+      "sha256": "247ed233cd8840bf13cbdb07c535cc691adf3479de99ecf6b19fdbd5ebdb1a83",
+      "gitBlob": "b7d2faf29eb71e89279cb6a3e42e23fa71c6febe"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/features.mjs",
+      "mode": "100644",
+      "bytes": 214,
+      "sha256": "25be39ff8b4e3b1deba9e1341a68422406843e8b5e9f435f4a89b812ca6f0d34",
+      "gitBlob": "9a358dde046349dd15bbfddbe489f2901cf255d3"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/fit.mjs",
+      "mode": "100644",
+      "bytes": 5969,
+      "sha256": "9ebf0bdac143030ea8f0a338535575a730637d25cd687e09a1b6b95b3c7178aa",
+      "gitBlob": "2761285490d357faeee4727c072d25fb70bd9509"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/geometry.mjs",
+      "mode": "100644",
+      "bytes": 7995,
+      "sha256": "182518ec51b72e9391315de1d92e025929a77e9319fbd32d774def037a9ff539",
+      "gitBlob": "c1237c7d29677b73827950de34b0a6d653eda3cb"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/hybrid-hair.mjs",
+      "mode": "100644",
+      "bytes": 11363,
+      "sha256": "66f7ee1efe31e646c15e076cf125a22a533aed804fd68363987ff2c1ba5a9ee3",
+      "gitBlob": "c9deea3ed65593259cd4780d5bb3b4c7692f58c7"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/LICENSES/Apache-2.0.txt",
+      "mode": "100644",
+      "bytes": 12331,
+      "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+      "gitBlob": "0e03e3911e0ac02c72ed527b34efe250f0fb9bef"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/LICENSES/Three-MIT.txt",
+      "mode": "100644",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "gitBlob": "8ada2a5f982916b0ba4b7a0aa7de347587e745d7"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/material.mjs",
+      "mode": "100644",
+      "bytes": 3042,
+      "sha256": "4b48a5eeca42d788d842525aed9a9b3c418c6517824f12ca7a337160d154783e",
+      "gitBlob": "cf1fc257abb85cc2c14c52d5a44780141ed45f3f"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/photo-depth.mjs",
+      "mode": "100644",
+      "bytes": 5234,
+      "sha256": "6a1000bde3125ad5fce1357a1d323a101998dbbec5703d187e58963f0bc238ce",
+      "gitBlob": "58b04ea4f9fe74c759883ecda1dd7dc8e558eae6"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/photo-hair.mjs",
+      "mode": "100644",
+      "bytes": 17024,
+      "sha256": "a2b2d637f929de30a595262f4a0c63c21ac5e74a15c92d8c9c2c9ba04dfe3840",
+      "gitBlob": "ee4342c90ab6f50c73814067fca24bd820408c62"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/pose-filter.mjs",
+      "mode": "100644",
+      "bytes": 5493,
+      "sha256": "c4ef58d14546d0865fe980ab826e0eefb1178851f049fc6273b9fc82a7835e12",
+      "gitBlob": "099cc9e6c66c179d9f38df56b7105e3145cc26d3"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/renderer.mjs",
+      "mode": "100644",
+      "bytes": 1604,
+      "sha256": "f9424b63b67b94a0c77919376f0e1b8b85ba47580ce6e85f2af9284cd6590275",
+      "gitBlob": "a88e12b060faef2dd2f3e3a297e629939f0dd9dd"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/styles.mjs",
+      "mode": "100644",
+      "bytes": 2450,
+      "sha256": "ed1893900e893a73f44e3a1706febded7998d19d77a8669a564948f2cc570583",
+      "gitBlob": "92e0238c3fba071797741306e92c8168110b9978"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/THIRD_PARTY_NOTICES.txt",
+      "mode": "100644",
+      "bytes": 6454,
+      "sha256": "d2d540d8d44005b07dd8f25d600697ad99779be5306c8dc8f10fd785670fb18b",
+      "gitBlob": "1527addbc827969d95021dd022a72819f295cfda"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/camera.css",
+      "mode": "100644",
+      "bytes": 3544,
+      "sha256": "2300b643d07034926d618ae7c6efd973eb015793ef9f203ce590aaebd8ff6a14",
+      "gitBlob": "14c1ca4fd3afd0cf99dde26e81a1b13a401c2e88"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/camera.js",
+      "mode": "100644",
+      "bytes": 13867,
+      "sha256": "b02c96486cd37e3576e461cdb126b605b9ad4f4b2135ac603308c3af77edd435",
+      "gitBlob": "614e20f97bb0d64873aad7d04034ca43949e9bb2"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/client.css",
+      "mode": "100644",
+      "bytes": 24220,
+      "sha256": "f8810a678d92ad44e2ffa49aa4d250b0de66d2c8780317569ec3319d6085d4f3",
+      "gitBlob": "5cb419e517d8026ca46e845824ce122325b10f6b"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/client.js",
+      "mode": "100644",
+      "bytes": 48278,
+      "sha256": "35d26f272639fe6c4899c5f35bbbc45899344dac478eda15083f84e1183299a2",
+      "gitBlob": "5f3aed0c43c1d72f56509cdc3d43ae4df72613ca"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/consultation-export.mjs",
+      "mode": "100644",
+      "bytes": 2559,
+      "sha256": "49724b2a5c7028b951db1ba5d7c8d27dae1b1a1461a207446c2b3e92e1150b71",
+      "gitBlob": "5e3cedda2fd52bb69a209cd4ad757a9daabee953"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/consultation-salon.css",
+      "mode": "100644",
+      "bytes": 5044,
+      "sha256": "a678a5bbab115f381e5ac15f67859aae2762f39e5908c226214b1dad3c7f275e",
+      "gitBlob": "7ee067378c57fcbf647f05215721b80d30d7af58"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/consultation.mjs",
+      "mode": "100644",
+      "bytes": 23457,
+      "sha256": "50ab1bf0e49d0211048ad3b57f73ad4202682072cab6880fba2ba5ee516af124",
+      "gitBlob": "69ec35e36412f6d853a3e08c0ad046f2acb940e8"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/customer-v5.mjs",
+      "mode": "100644",
+      "bytes": 9260,
+      "sha256": "9c75cba2625be3344233748cdca8786d51c76425b0fababb42f275a6a5123ffe",
+      "gitBlob": "8a61cdb7fbbfea955d1b79d65d951d143ebf4d12"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/hair-lab.css",
+      "mode": "100644",
+      "bytes": 10223,
+      "sha256": "152558d08e9f175a994e8478b26def52769378b185d887edfee81506a182b359",
+      "gitBlob": "39d98cd5d604960469620191c092abe2e486e826"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/hair-lab.html",
+      "mode": "100644",
+      "bytes": 6124,
+      "sha256": "28952b5e63e39f4cc9d7ec87106112943897cab57536c1b5307ba6c5aca0d4a9",
+      "gitBlob": "b13553ef8d6c433104dbf71c7f04b6e8f1b67fdd"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/hair-lab.js",
+      "mode": "100644",
+      "bytes": 14658,
+      "sha256": "033b3338e0f4205bcb560214cb61ce08a071d54a66ba1bf52c57a808e0e11ea5",
+      "gitBlob": "e08cb8a4c3fd89b5820757a9ba5adfa2bf6f3738"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/icons.js",
+      "mode": "100644",
+      "bytes": 3400,
+      "sha256": "fc9ce8fe19a9e9b595c7563cc4d988e8880244ecc2015421c2142c36de0d1821",
+      "gitBlob": "211877f7b03e852b55c86c8413f98a2addd9ff6c"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/index.html",
+      "mode": "100644",
+      "bytes": 2239,
+      "sha256": "9259c784a14a5080c22fd44985f7b06e4197b3f25e8220f875ae7211a51a20cf",
+      "gitBlob": "3373f0d47d5151fe721f5c83e058214a527f71f4"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/manifest.webmanifest",
+      "mode": "100644",
+      "bytes": 368,
+      "sha256": "c4f28177391dc77355fbb394ff8dd9ea3c97d21edcbad8a16420a23c1704d4e6",
+      "gitBlob": "6f2e44dd1124e1f38e91efe3c742ae09a8b5fc72"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/media-kind.mjs",
+      "mode": "100644",
+      "bytes": 404,
+      "sha256": "dc1454f1663a5d2326a843a7360e600666224b947ed21bd4e2e90386e3367e04",
+      "gitBlob": "50e9b3b94510334c2feb3eb49bda835799d6dcf7"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/mobile.css",
+      "mode": "100644",
+      "bytes": 13410,
+      "sha256": "b7176b2c505a97b6a2151e1407aa4cf7a30e8670d566ab8209242954463fba9e",
+      "gitBlob": "bb307045c8ddb8648464f0b67984255f3ec111d3"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/mobile.html",
+      "mode": "100644",
+      "bytes": 2590,
+      "sha256": "0f7c558257ac11b9b409a71b872e7a457a072b5b83b6636e88070b36edb67d64",
+      "gitBlob": "b959e3bb2bb6d793c2c70b292c5cf0ddcfea7616"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/navigation.mjs",
+      "mode": "100644",
+      "bytes": 288,
+      "sha256": "04e88713b26ea1392045c92bd8be8219ebb8d218a86c8115ab93e2abaf1af065",
+      "gitBlob": "cdd04abbf9d85a6a76e7775d5aa1357cc77cebbb"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/salon.css",
+      "mode": "100644",
+      "bytes": 22226,
+      "sha256": "fd90f04c64ec2b6b733a50ad91bb82b7017d4477199a44ad00f9e4525908327f",
+      "gitBlob": "0bb5fbdaa52a8171cab2a76f7aee4c2bfd242a61"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/salon.js",
+      "mode": "100644",
+      "bytes": 42513,
+      "sha256": "9cf1b3a1718545a3c44113d8a24ad36380d6ea8f6fa9ebb166507bada80352e5",
+      "gitBlob": "395c86ee3d7031da168343d96a1ac0ec8bc6fda9"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/search-input.mjs",
+      "mode": "100644",
+      "bytes": 2457,
+      "sha256": "0cf80c623055b715e2711854071a0a5badb21899ed18207d4f36e0c5234343f9",
+      "gitBlob": "d5d5cffe76850babb9462cb5860dd0e4a19b5337"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/snap-ar.js",
+      "mode": "100644",
+      "bytes": 16849,
+      "sha256": "660b59f15f3df1eb73fdebd53bae4b690618f109c866593f47f7acc9ae767f82",
+      "gitBlob": "afe9d40effae241c095373cf78b555ac7051016b"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/store.js",
+      "mode": "100644",
+      "bytes": 8907,
+      "sha256": "880323d52d3133640b51161b5cbeef3af966d0582548b49093ff4914c48db418",
+      "gitBlob": "2d89db422e1b7cdd0fc92c2db9958d6358305690"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/styles.css",
+      "mode": "100644",
+      "bytes": 9752,
+      "sha256": "643bd08cb07d5b6b515ed0c8d67bdc7343eb28263cd8e96f62bd7656e46a6cf8",
+      "gitBlob": "ddc6f90afeecb3351eabb71fc2b17fd5165b9e99"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/team-v5.css",
+      "mode": "100644",
+      "bytes": 41497,
+      "sha256": "b8dc417a90d94884a369faa2ea946b586f47380ae1f9719b358abac74d4f0e69",
+      "gitBlob": "28dad4dd0373d288b90189c15ac0d9ea4fc2f8ed"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/vendor/snap-camera-kit-LICENSE.txt",
+      "mode": "100644",
+      "bytes": 402398,
+      "sha256": "1009c95d283dc8203ea4874720df929a56b2c4363972f2081fba69802747de7b",
+      "gitBlob": "b5aa00a77d983c40f9753d38fe9fffd665378f03"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/vendor/snap-camera-kit.js",
+      "mode": "100644",
+      "bytes": 585428,
+      "sha256": "af62e025f82478a4d13377e21454778b7c0e8b48403ac23363baaadfd8d682e6",
+      "gitBlob": "8d4b083d5d6daa01bce9193a59b70224c30058fe"
+    },
+    {
+      "path": "LOOKBOM_interactive/worker/api.js",
+      "mode": "100644",
+      "bytes": 36812,
+      "sha256": "c30241e985ebf72c1864efec5f890b7d730603907de42f86408a89ac8bc28f18",
+      "gitBlob": "1394814cadc113188b10dfbb108b2319694db5b7"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/cloud_plugin/.gitignore",
+      "mode": "100644",
+      "bytes": 22,
+      "sha256": "3a7754a82630436dbee6c2a33d0d0f81bddf8c19fe3d4055b66b0a6f343de2bf",
+      "gitBlob": "09f75f5072d0dcb30db9c453ead346d9e97dbd5a"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/cloud_plugin/authoring.config.example.json",
+      "mode": "100644",
+      "bytes": 468,
+      "sha256": "39d9f01bc7dd934512780a3d26a032bcec5f6b3237dd1df80969a7812309720f",
+      "gitBlob": "20cc9399c612e863d74278066ca727a9d72de71f"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/cloud_plugin/main.js",
+      "mode": "100644",
+      "bytes": 13829,
+      "sha256": "e0182b78340cd26fe55bf22c03139f3975131f0193e6e46d0205af83279199df",
+      "gitBlob": "61a9b9ea3ec8193800a8b4ea9ec18d5dcc25915b"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/cloud_plugin/main.test.mjs",
+      "mode": "100644",
+      "bytes": 9691,
+      "sha256": "663a7ed97f67ee59541e74fed0f233deb27a07073814d3fb4becf7752adff0ce",
+      "gitBlob": "0df2c1fc34e56c35c0f529ddacae129d3e82a382"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/cloud_plugin/module.json",
+      "mode": "100644",
+      "bytes": 98,
+      "sha256": "8128f7cb98702f25379930419b57e02c989c4ed2b62af1a203ff21942f08b8a2",
+      "gitBlob": "620e80ea04028568c52a25b831ce898c26a8fc4d"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/cloud_plugin/README.md",
+      "mode": "100644",
+      "bytes": 7118,
+      "sha256": "5b2a5ba8d17647ba5f63f05dfb9cb6c9e93f2084f61924db27af69c4a9cc6d2e",
+      "gitBlob": "2d62a8cac43ecccf37f7dd24490212b06b2dc12d"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/generate-bob.mjs",
+      "mode": "100644",
+      "bytes": 12562,
+      "sha256": "dd204aff8da3558faadb0de10299980676c922b88a80ae5df6ac4e098fd40682",
+      "gitBlob": "fa6a199c268af605c9b883ba1ee2e3f84e6fd87d"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/geometry-validation.json",
+      "mode": "100644",
+      "bytes": 1493,
+      "sha256": "68b8d5e5549d704bb0af8578fae628abb3d826c6f58ce75571c0beadebe93251",
+      "gitBlob": "ee6a08e340b84253a0a1c52b515f5889b254d4b6"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/LICENSE.txt",
+      "mode": "100644",
+      "bytes": 932,
+      "sha256": "083e31763de1d0cba219813a3fec3b5533818477a6b4952d2755f156ef8edf41",
+      "gitBlob": "687b88dd05b9fc24a556736c01318c96c784a5ab"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/lookbom_bob.mtl",
+      "mode": "100644",
+      "bytes": 597,
+      "sha256": "5bfb8fb869d5efe6374140b479c081c9fe88ff4270e0ddb67b700a36692ce8d0",
+      "gitBlob": "2ec7e9301dd5b93f292a8e7beb616ae60520b0ce"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/lookbom_bob.obj",
+      "mode": "100644",
+      "bytes": 671880,
+      "sha256": "b7ce1ef54dd62be8b6fd15615bd803d4df36323ec6c6b1fd7b8612d1ee0f5fa4",
+      "gitBlob": "420fbd0971453ba8c76167d1c5504d6af828edb4"
+    },
+    {
+      "path": "LOOKBOM_lens_authoring/README.md",
+      "mode": "100644",
+      "bytes": 9939,
+      "sha256": "2065e09fc2f760ad99d66a05ea1ba6940e77bc056da0e745f7fb97045185dea1",
+      "gitBlob": "cfe92c036ffeb06f10d16831a724a9c3cadac7fd"
+    },
+    {
+      "path": "LOOKBOM_Snap_setup.md",
+      "mode": "100644",
+      "bytes": 9928,
+      "sha256": "72ff1400e9f8f401abd91bb5049580c1fd8cdb96a9105b26900c6737a1b55af1",
+      "gitBlob": "1d0926e5b0ac9264f2a60ac6d613b19e87cd2a49"
+    },
+    {
+      "path": "LOOKBOM_START_HERE.md",
+      "mode": "100644",
+      "bytes": 4767,
+      "sha256": "1f96b00f42c17ba621cf0fd6bb6b6ef4b5f81dbed80979188d47d60dd0cfa525",
+      "gitBlob": "7834ce2bad45ec3a415755e37551e393a3fae0f5"
+    },
+    {
+      "path": "LOOKBOM_TEAM_INTAKE.json",
+      "mode": "100644",
+      "bytes": 2964,
+      "sha256": "9d0532c4ae5f3012f539277aa91dfca61f45bead4128515f46d7ce6f9159ceee",
+      "gitBlob": "0c7121c15e7574659d5359dafbae7a637c0cc172"
+    },
+    {
+      "path": "LOOKBOM_v15_temporal_candidate_status.json",
+      "mode": "100644",
+      "bytes": 2809,
+      "sha256": "1757a091cdaa1df6baa65e38054d4bc8eda6953eeacbad241155ed205d3fa398",
+      "gitBlob": "696aee62c717ad6d9da5f506387f1836049d2423"
+    },
+    {
+      "path": "LOOKBOM_v15_temporal_candidate_status.md",
+      "mode": "100644",
+      "bytes": 1711,
+      "sha256": "9a023d93bf145f652b1286a0d3d03b7804fbedbf2f27614071f00e197221d42d",
+      "gitBlob": "c4a0bd33c151dd8c6a697d935811f3f8cb896818"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "bytes": 2653,
+      "sha256": "839bf4ea85c9ce9ebfd76aba099242dd3f8f60d739dfdad5a15332baf59cd0a3",
+      "gitBlob": "456f4af7a530439bdc0a8fcbad3751d67f7370e7"
     },
     {
       "path": "scripts/cloud-lens-probe.ps1",
+      "mode": "100644",
       "bytes": 6798,
-      "sha256": "a11f8bed7c03592222e5a056e7b77a53c96511c378f984c58299e76a0ffbd78f"
+      "sha256": "a11f8bed7c03592222e5a056e7b77a53c96511c378f984c58299e76a0ffbd78f",
+      "gitBlob": "7706e19c71157ef88f6e9a3ae083b4149a57bc3e"
     },
     {
-      "path": "tools/browser-qa/README.md",
-      "bytes": 656,
-      "sha256": "960f53e86b859f9147fe3dec865bad45a4fafc8e9025993d5c82d29b29fb94ab"
+      "path": "TELEGRAM_HANDOFF.md",
+      "mode": "100644",
+      "bytes": 1905,
+      "sha256": "0cf4e54e1bc5b3672155f7d2931796c6d372424fe398417a7491259ffbf42339",
+      "gitBlob": "38f6d11644db74292d9abc5e1230db350236dcea"
     },
     {
       "path": "tools/browser-qa/evidence/headless-v10.json",
+      "mode": "100644",
       "bytes": 2316,
-      "sha256": "9b20e8d2fc5b72fdfd120975d01096eaaf2ba5dfea6d71d4882e0ffe06e6ce4a"
+      "sha256": "9b20e8d2fc5b72fdfd120975d01096eaaf2ba5dfea6d71d4882e0ffe06e6ce4a",
+      "gitBlob": "66b690b15234cc0ab457034b7699c53455e41aff"
     },
     {
       "path": "tools/browser-qa/evidence/headless-v11.json",
+      "mode": "100644",
       "bytes": 8859,
-      "sha256": "1253f5693ca3862f0a21048d0bdb5bb97b27604c57b86792de026bcd5c5ee63a"
+      "sha256": "1253f5693ca3862f0a21048d0bdb5bb97b27604c57b86792de026bcd5c5ee63a",
+      "gitBlob": "4d925c706903850666f32f7620184bc1a318c9bb"
     },
     {
       "path": "tools/browser-qa/evidence/headless-v12.json",
+      "mode": "100644",
       "bytes": 15248,
-      "sha256": "5b7b7d760af2daece01fd3925fd9c3db30a495303df49112b2222e99017d9540"
+      "sha256": "5b7b7d760af2daece01fd3925fd9c3db30a495303df49112b2222e99017d9540",
+      "gitBlob": "acaea4d1d047723516e1352867b6368ab1719b4b"
     },
     {
       "path": "tools/browser-qa/evidence/headless-v13.json",
+      "mode": "100644",
       "bytes": 44913,
-      "sha256": "20fc37b28aca2cc56e1becbe706655105e53a4526edb8d55a781892962e66131"
+      "sha256": "20fc37b28aca2cc56e1becbe706655105e53a4526edb8d55a781892962e66131",
+      "gitBlob": "527fc401123a5a35dab3e664bd1d8b3710f3d8a2"
     },
     {
       "path": "tools/browser-qa/evidence/headless-v8.json",
+      "mode": "100644",
       "bytes": 3399,
-      "sha256": "a5678a8e427b2bba4d74d6beda11c53732ff68b78281af93913fd7294b2cbba1"
+      "sha256": "a5678a8e427b2bba4d74d6beda11c53732ff68b78281af93913fd7294b2cbba1",
+      "gitBlob": "5b46c42eb19d287bd4a7f753a96a29100dce515e"
     },
     {
       "path": "tools/browser-qa/evidence/v11-ab-static-contact.png",
+      "mode": "100644",
       "bytes": 1428364,
-      "sha256": "76727a557a193d6be8ddd823622fba55d54b10d0df70761965a969a41f786ffd"
+      "sha256": "76727a557a193d6be8ddd823622fba55d54b10d0df70761965a969a41f786ffd",
+      "gitBlob": "9449f0b5d38ac600c44579831edeba2b9f5d5d88"
     },
     {
       "path": "tools/browser-qa/evidence/v11-replay-contact.png",
+      "mode": "100644",
       "bytes": 694160,
-      "sha256": "89619fa99e2dc79bb29d7bbd804f0771ee5c3af5b7f5cbee95e1a309af60bb4a"
+      "sha256": "89619fa99e2dc79bb29d7bbd804f0771ee5c3af5b7f5cbee95e1a309af60bb4a",
+      "gitBlob": "ddccf1e98a958727ca055d59d961e9771da22224"
     },
     {
       "path": "tools/browser-qa/evidence/v12-ab-static-contact.png",
+      "mode": "100644",
       "bytes": 1196713,
-      "sha256": "2c1a029a918e12d55bed3b4abb161bf7a0a8b149add16a3345ab33f4f2183116"
+      "sha256": "2c1a029a918e12d55bed3b4abb161bf7a0a8b149add16a3345ab33f4f2183116",
+      "gitBlob": "9ce547f04abb7f1005a6d4902d3498d8742cf8c7"
     },
     {
       "path": "tools/browser-qa/evidence/v12-replay-contact.png",
+      "mode": "100644",
       "bytes": 694256,
-      "sha256": "50adef3c4c1c5255e78857661d46f25851e62129edab8eb723028218daf5ac8a"
+      "sha256": "50adef3c4c1c5255e78857661d46f25851e62129edab8eb723028218daf5ac8a",
+      "gitBlob": "fafa95aa1f2221cbd1cb61078aec3557e23d6176"
     },
     {
       "path": "tools/browser-qa/evidence/v13-fixture-limitations.json",
+      "mode": "100644",
       "bytes": 7667,
-      "sha256": "01214a399b59b2eaf927eb2cda2fb1d155ca5c3bd3e770a28c38f7e1a2c66037"
+      "sha256": "01214a399b59b2eaf927eb2cda2fb1d155ca5c3bd3e770a28c38f7e1a2c66037",
+      "gitBlob": "2f4ff3c3c6810aeb67d0e290ae4bfca62b54b666"
     },
     {
       "path": "tools/browser-qa/evidence/v13-review.md",
+      "mode": "100644",
       "bytes": 4574,
-      "sha256": "1e2125ac6b298b38fec909983257f2acdc0a8e8767a2900a4c7e404d23f60209"
+      "sha256": "1e2125ac6b298b38fec909983257f2acdc0a8e8767a2900a4c7e404d23f60209",
+      "gitBlob": "1f28fd39997e486a2b33ead7bf635d03cc2857e9"
     },
     {
       "path": "tools/browser-qa/evidence/v13/ab-static-contact.png",
+      "mode": "100644",
       "bytes": 1185978,
-      "sha256": "1f144f793dda50da7b1f0f396efee69d93434e2e5c2ea7c920bcd301638ef24b"
+      "sha256": "1f144f793dda50da7b1f0f396efee69d93434e2e5c2ea7c920bcd301638ef24b",
+      "gitBlob": "a29850cf19ba3de864005b96c0d522b1ba09474f"
     },
     {
       "path": "tools/browser-qa/evidence/v13/known-head-contact.png",
+      "mode": "100644",
       "bytes": 70289,
-      "sha256": "feb6f7dd609ee3ed56cca4a3e52af13197a94533f997b7abdd32665b97a80442"
+      "sha256": "feb6f7dd609ee3ed56cca4a3e52af13197a94533f997b7abdd32665b97a80442",
+      "gitBlob": "ef32e1da23b3739aca194801c8d5a2af95b019aa"
     },
     {
       "path": "tools/browser-qa/evidence/v13/known-head-failed-p45.png",
+      "mode": "100644",
       "bytes": 70289,
-      "sha256": "feb6f7dd609ee3ed56cca4a3e52af13197a94533f997b7abdd32665b97a80442"
+      "sha256": "feb6f7dd609ee3ed56cca4a3e52af13197a94533f997b7abdd32665b97a80442",
+      "gitBlob": "ef32e1da23b3739aca194801c8d5a2af95b019aa"
     },
     {
       "path": "tools/browser-qa/evidence/v13/lab-desktop.png",
+      "mode": "100644",
       "bytes": 527762,
-      "sha256": "84bfb9a728a0b8b94afb92be8d6d2270af67d5bf8677f26b848bc9b93857e341"
+      "sha256": "84bfb9a728a0b8b94afb92be8d6d2270af67d5bf8677f26b848bc9b93857e341",
+      "gitBlob": "07e9d9811d4564e6c9d8a7f4b6b747c8d426c55e"
     },
     {
       "path": "tools/browser-qa/evidence/v13/lab-mobile.png",
+      "mode": "100644",
       "bytes": 150038,
-      "sha256": "149031f1e2644d893385a58398d322ebb44a2a0f8bc1b872ddeacad08d8cc84c"
+      "sha256": "149031f1e2644d893385a58398d322ebb44a2a0f8bc1b872ddeacad08d8cc84c",
+      "gitBlob": "fb9d589f77e8d0370489f0ca753e8bffdd4a3175"
     },
     {
       "path": "tools/browser-qa/evidence/v13/replay-contact.png",
+      "mode": "100644",
       "bytes": 694256,
-      "sha256": "50adef3c4c1c5255e78857661d46f25851e62129edab8eb723028218daf5ac8a"
+      "sha256": "50adef3c4c1c5255e78857661d46f25851e62129edab8eb723028218daf5ac8a",
+      "gitBlob": "fafa95aa1f2221cbd1cb61078aec3557e23d6176"
     },
     {
       "path": "tools/browser-qa/index.html",
+      "mode": "100644",
       "bytes": 2330,
-      "sha256": "da305a4b6fed5eddbe98b35811cd787490442989fccbc5925dd407682594b1eb"
+      "sha256": "da305a4b6fed5eddbe98b35811cd787490442989fccbc5925dd407682594b1eb",
+      "gitBlob": "665de46aebe9b7933211a2fa6b18789a06ccc496"
     },
     {
       "path": "tools/browser-qa/qa.mjs",
+      "mode": "100644",
       "bytes": 7230,
-      "sha256": "0cb92174bdd3e714686675e50cc99dfd89c2df4cc38bee15421c4442cefaf0f2"
+      "sha256": "0cb92174bdd3e714686675e50cc99dfd89c2df4cc38bee15421c4442cefaf0f2",
+      "gitBlob": "c8b68a09dca0334047dafc6d66a6418e2c64cf23"
+    },
+    {
+      "path": "tools/browser-qa/README.md",
+      "mode": "100644",
+      "bytes": 656,
+      "sha256": "960f53e86b859f9147fe3dec865bad45a4fafc8e9025993d5c82d29b29fb94ab",
+      "gitBlob": "305680132fd18f7047b2b55a5b4b21dc3298ef4f"
     },
     {
       "path": "tools/browser-qa/serve.mjs",
+      "mode": "100644",
       "bytes": 2069,
-      "sha256": "91b094728f033b5de37416e448fb8c7a131be905f711bcbae8b8aecddd18ab61"
+      "sha256": "91b094728f033b5de37416e448fb8c7a131be905f711bcbae8b8aecddd18ab61",
+      "gitBlob": "ba82e75b52a7f921569e6fc1ec5757b7d4edb443"
     },
     {
       "path": "tools/hair-quality-lab/.gitattributes",
+      "mode": "100644",
       "bytes": 91,
-      "sha256": "7cd0665d055c3a32546f5a44b0c4d63c94d9477eb40a7d5811d19800e59bcdce"
-    },
-    {
-      "path": "tools/hair-quality-lab/QUALITY_TEST_PLAN.md",
-      "bytes": 10252,
-      "sha256": "bbf7956c2e49c2972758af048e58a00fa0b37c8557b2dd4c6e331e94837802cc"
-    },
-    {
-      "path": "tools/hair-quality-lab/README.md",
-      "bytes": 6097,
-      "sha256": "cff19c98d92ac9f8366feada937329d0d5d68657f6d3629e0014ff36fdb69cb3"
+      "sha256": "7cd0665d055c3a32546f5a44b0c4d63c94d9477eb40a7d5811d19800e59bcdce",
+      "gitBlob": "95bf57c68e6cf7e4ee19a49064be68f6dc8377be"
     },
     {
       "path": "tools/hair-quality-lab/build-standalone.mjs",
+      "mode": "100644",
       "bytes": 3792,
-      "sha256": "4a40358c6eb7f42f145766f30f934aab90f17d5b0801c2adf0951cf6fb396c1e"
+      "sha256": "4a40358c6eb7f42f145766f30f934aab90f17d5b0801c2adf0951cf6fb396c1e",
+      "gitBlob": "8965cd2897459c2dcdcb175789e809f372b56f5c"
     },
     {
       "path": "tools/hair-quality-lab/evidence/headless-result.json",
+      "mode": "100644",
       "bytes": 240208,
-      "sha256": "87e7dfe6fd95ed790328cdddad5bde29c3876fe37c0cbde88325dd7a4ccbd6ff"
+      "sha256": "87e7dfe6fd95ed790328cdddad5bde29c3876fe37c0cbde88325dd7a4ccbd6ff",
+      "gitBlob": "8ec0efe2bab1af8d2d65f2091977c7ab499cc611"
     },
     {
       "path": "tools/hair-quality-lab/index.html",
+      "mode": "100644",
       "bytes": 6077,
-      "sha256": "5a8f6b0676f2577a16def4133b3e041dc1f61b66b8e1f141c9a2f0a6fea8ae7d"
+      "sha256": "5a8f6b0676f2577a16def4133b3e041dc1f61b66b8e1f141c9a2f0a6fea8ae7d",
+      "gitBlob": "001a70dc99bb6612c7b9aa3e46224650c01b3b5e"
     },
     {
       "path": "tools/hair-quality-lab/lab.css",
+      "mode": "100644",
       "bytes": 5924,
-      "sha256": "ef57a7c85adea6303a7c2609182d23b3d350bdd3659ef73b732de477e2d0d7da"
+      "sha256": "ef57a7c85adea6303a7c2609182d23b3d350bdd3659ef73b732de477e2d0d7da",
+      "gitBlob": "433c045a2dffa8a01f211c8b075a04f586cb668a"
     },
     {
       "path": "tools/hair-quality-lab/lab.mjs",
+      "mode": "100644",
       "bytes": 17785,
-      "sha256": "feca43cee9c83d9976b1d463737f303dc953448b084dde3ca69dc1f2407799e7"
+      "sha256": "feca43cee9c83d9976b1d463737f303dc953448b084dde3ca69dc1f2407799e7",
+      "gitBlob": "8d6ffe012505d74e05d8f3a28cb47a9d85b85ad1"
     },
     {
       "path": "tools/hair-quality-lab/metrics.mjs",
+      "mode": "100644",
       "bytes": 5678,
-      "sha256": "78b09fa0642251065eb72543c831a18764ebb9597c775bf9b0be20f9f55f8f60"
+      "sha256": "78b09fa0642251065eb72543c831a18764ebb9597c775bf9b0be20f9f55f8f60",
+      "gitBlob": "a6bd2dd145fd087a55174ff35b3b0a19bc89c70b"
+    },
+    {
+      "path": "tools/hair-quality-lab/QUALITY_TEST_PLAN.md",
+      "mode": "100644",
+      "bytes": 10252,
+      "sha256": "bbf7956c2e49c2972758af048e58a00fa0b37c8557b2dd4c6e331e94837802cc",
+      "gitBlob": "9b38a5e5d34fedf1aa6f216b69471fb70234776a"
+    },
+    {
+      "path": "tools/hair-quality-lab/README.md",
+      "mode": "100644",
+      "bytes": 6097,
+      "sha256": "cff19c98d92ac9f8366feada937329d0d5d68657f6d3629e0014ff36fdb69cb3",
+      "gitBlob": "6e7d7d95e5c7b58405604761320b30ba0d07ec72"
     },
     {
       "path": "tools/hair-quality-lab/serve.mjs",
+      "mode": "100644",
       "bytes": 1619,
-      "sha256": "5fb2870474830f35538630d14637504a1717d138e696aa5ca7f2941f09301742"
+      "sha256": "5fb2870474830f35538630d14637504a1717d138e696aa5ca7f2941f09301742",
+      "gitBlob": "ade5f9c91805ced0ef7bec6c021bd4403100ebe3"
     },
     {
       "path": "tools/hair-quality-lab/standalone.html",
+      "mode": "100644",
       "bytes": 37048,
-      "sha256": "4512eef9c272d973042a0a1cd02d1da63f0baea2aaa0b2817198d06fb13b6059"
+      "sha256": "4512eef9c272d973042a0a1cd02d1da63f0baea2aaa0b2817198d06fb13b6059",
+      "gitBlob": "bce646a05ee510add73f4c6054c827f3ec9a1489"
     },
     {
       "path": "tools/hair-quality-lab/test.mjs",
+      "mode": "100644",
       "bytes": 5959,
-      "sha256": "8477971e717823df4542011ef45b799c4bb8f68b28cdf72fd7503e92e040a2b2"
+      "sha256": "8477971e717823df4542011ef45b799c4bb8f68b28cdf72fd7503e92e040a2b2",
+      "gitBlob": "98b17bb6e35f859fc450db3bd001608542b9d6fb"
     }
   ]
 }
