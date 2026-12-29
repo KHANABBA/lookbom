@@ -1,69 +1,123 @@
 {
   "schema": "lookbom-v15-temporal-candidate-status",
-  "at": "2026-12-29T19:15:59.164Z",
+  "at": "2026-12-29T19:26:11.775Z",
   "sourceVersion": "15.0.0",
   "sourceNativeCommit": "fbfeaed3760ceba191ab0cf3379010461e64df1b",
-  "sharedBaseCommit": "38cb2b62e1f586829727e25468f2f22f49f48952",
-  "phase": "staged-owner-review-only",
-  "committedByHelper": false,
-  "pushedByHelper": false,
-  "deployedByHelper": false,
-  "currentRootV14DocumentsPreserved": true,
-  "previousPublishedRecord": {
-    "sourceVersion": "14.0.0",
-    "sourceCommit": "591b00d174216e6925667f38caa5e5ee836de7d6",
-    "deployment": {
-      "status": "succeeded",
-      "version": 14,
-      "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_fb56ed2507948191a6d8ae9013d39a8c",
-      "deploymentId": "appgdep_6b33666ad1748191a2432cffb6057e88",
-      "audience": "public",
-      "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-      "environmentRevision": 1,
-      "recordedFromOperatorParameters": true
-    }
+  "phase": "deployed-owner-proofs-verified-root-metadata-staged",
+  "sharedFunctionalCommit": "59f3ccd9eccd83f056bbfde02a8441ec37c36206",
+  "originalStaging": {
+    "at": "2026-12-29T19:15:59.164Z",
+    "phase": "staged-owner-review-only",
+    "sharedBaseCommit": "38cb2b62e1f586829727e25468f2f22f49f48952",
+    "deploymentStatus": "pending",
+    "savedVersionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_a1a004e1943481919c79d38a705f3f1a",
+    "deploymentId": null,
+    "rootV14DocumentsPreservedAtStaging": true,
+    "historyURL": "https://github.com/KHANABBA/lookbom/blob/59f3ccd9eccd83f056bbfde02a8441ec37c36206/LOOKBOM_v15_temporal_candidate_status.json",
+    "originalRecordSHA256": "1757a091cdaa1df6baa65e38054d4bc8eda6953eeacbad241155ed205d3fa398"
   },
   "candidate": {
-    "scope": "Direct adjacent current-component observed-background evidence invalidation only",
+    "directAdjacentObservedBackgroundInvalidation": true,
     "moduleSHA256": "ed928f13210ec49949d675e0795e92a026d99c50ef1bc4670aeb338e287ca573",
     "newDonors": false,
     "writeProtectionUnchanged": true,
-    "restorationOrNaturalnessApproved": false,
-    "realPhoneVerified": false,
+    "sideBackPreviewEnabled": false,
     "reach4Included": false,
-    "opticsOrGroomIncluded": false
-  },
-  "checks": {
-    "status": "operator-provided-not-executed-by-stager",
-    "proofSHA256": "3b03201f043a43909c2692bc8b4434f960201c9d0df8c1b4d609bc6ba0a55d0f",
-    "sourceCommit": "fbfeaed3760ceba191ab0cf3379010461e64df1b",
-    "testsPassed": 221,
-    "syntaxPassed": true,
-    "buildPassed": true,
-    "browserReplay": {
-      "status": "passed",
-      "moduleSHA256": "ed928f13210ec49949d675e0795e92a026d99c50ef1bc4670aeb338e287ca573",
-      "records": 14,
-      "noFaceResult": null
-    }
+    "opticsOrGroomIncluded": false,
+    "fullRestorationApproved": false,
+    "naturalnessApproved": false,
+    "realPhoneVerified": false
   },
   "deployment": {
-    "status": "pending",
+    "status": "succeeded",
+    "version": 15,
     "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_a1a004e1943481919c79d38a705f3f1a",
-    "deploymentId": null,
-    "savedVersionReported": true,
-    "deploymentSubmittedReported": false,
+    "deploymentId": "appgdep_6b34076f93d4819197d24860b486d884",
     "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
     "audience": "public",
     "environmentRevision": 1,
-    "proofSHA256": null,
-    "sourceBinding": null,
-    "verification": "operator-provided proof only; stager does not call deployment service",
-    "succeededReported": false
+    "sourceCommit": "fbfeaed3760ceba191ab0cf3379010461e64df1b",
+    "proofSHA256": "dd3dbf0f55f5c433ff6e856fe237786ab9a9cd018dd930785146ce1f0a09e6e9",
+    "verification": "owner-provided actual deployment proof; helper makes no service call"
   },
-  "rootMetadataFollowup": [
-    "Existing root/lens/collaboration files remain byte-preserved; v14 current records are not rewritten by this tool.",
-    "After owner verifies deployment/public commit/CI, update current entry documents explicitly while retaining v14 history.",
-    "Do not treat pending candidate data as a newer confirmed public release."
-  ]
+  "checks": {
+    "node": {
+      "tests": 221,
+      "passed": 221,
+      "failed": 0,
+      "buildAssets": 68,
+      "workerBytes": 10280515,
+      "reportRecoveredFromOriginalLogs": true,
+      "commandsRepeated": 0,
+      "individualChildExitReceiptsPersisted": false
+    },
+    "browserCacheReplay": {
+      "status": "passed",
+      "calls": 14,
+      "knownFlagsInvalidated": 77,
+      "reset": 2,
+      "dispose": 2,
+      "freshCases": 2,
+      "strictFailures": 0,
+      "transferRows": 184,
+      "verifiedOutputFiles": 42,
+      "rawRunnerExitCode": 1,
+      "immediateTeardownClean": false,
+      "followupRecordedAndProfileLiveCount": 0,
+      "originalExitNullAndFailurePreserved": true,
+      "newSDKCalls": 0,
+      "modelCalls": 0,
+      "cameraCalls": 0,
+      "noFace": null,
+      "recovery": null,
+      "fullCompositing": null
+    },
+    "ci": {
+      "status": "completed",
+      "conclusion": "success",
+      "nativeSourceCommit": "fbfeaed3760ceba191ab0cf3379010461e64df1b",
+      "sourceCommit": "59f3ccd9eccd83f056bbfde02a8441ec37c36206",
+      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52594581780",
+      "testsPassed": 221,
+      "syntaxPassed": true,
+      "buildPassed": true,
+      "assets": 68,
+      "linuxWorkerBytes": 10279279,
+      "nativeWindowsWorkerBytes": 10280515,
+      "platformBuildByteEqualityAsserted": false,
+      "proofSHA256": "2cdf86fb67b7f6813ee30cd69b4bc8184bb6e91be6d946db064f546a92cd77c8"
+    },
+    "publicServed": {
+      "status": "passed-scoped",
+      "sourceCommit": "fbfeaed3760ceba191ab0cf3379010461e64df1b",
+      "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
+      "executedLive": true,
+      "publishedAssets": 68,
+      "nonHTMLCompared": 65,
+      "nonHTMLExact": true,
+      "HTMLRawOnly": 3,
+      "htmlSmokePassed": true,
+      "htmlIntegrityEstablished": false,
+      "all70ServedByteExact": false,
+      "sourceOnly": 2,
+      "catalogueAssets": 6,
+      "sideBackFlag": false,
+      "directModuleSHA256": "ed928f13210ec49949d675e0795e92a026d99c50ef1bc4670aeb338e287ca573",
+      "proofSHA256": "b524ee40f694519edaa9fe375dfb1b38b909d599589389a919a0d3ff27afde9b",
+      "runtimeNativeVersionVerified": null
+    }
+  },
+  "previousPublishedRecord": {
+    "version": 14,
+    "sourceCommit": "591b00d174216e6925667f38caa5e5ee836de7d6",
+    "statusAtFunctionalCommit": "59f3ccd9eccd83f056bbfde02a8441ec37c36206",
+    "path": "LOOKBOM_integration_status.json",
+    "historyURL": "https://github.com/KHANABBA/lookbom/blob/59f3ccd9eccd83f056bbfde02a8441ec37c36206/LOOKBOM_integration_status.json",
+    "sha256": "351076fda6bca3a8a677bac146fcde6253545aac0cc824239459acd69c6266de"
+  },
+  "finalizedMetadataByHelper": true,
+  "committedByHelper": false,
+  "pushedByHelper": false,
+  "deployedByHelper": false,
+  "limitation": "Actual deployment occurred outside this helper; staging history and teardown failure remain distinct."
 }
