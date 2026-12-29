@@ -15,3 +15,5 @@ v4 팀 시안은 정적 검토만 마쳤으며 앱 미반영입니다. 실제 �
 [Drive 제출](https://drive.google.com/drive/folders/1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD) 또는 Fork/PR로 협업합니다. 개인 얼굴·비밀·의존성·브라우저 상태는 공유하지 마세요.
 
 Site v13 source: 79fc7d9a50370dac0a279153be8f103f9457bde4. 최신 상태는 LOOKBOM_integration_status.json, 상세 검증은 앱 VALIDATION.md에 있습니다.
+
+검증 소스6da2e8905f7cb06217e1c3eb31ff69b1e3232ebd의 Node24 Linux CI가197개 검사·구문·빌드를 통과했습니다. [CI 결과](https://github.com/KHANABBA/lookbom/actions/runs/52459981103). 자체 측면 모델은 계속 미출시이며 [검증 한계](tools/browser-qa/evidence/v13-fixture-limitations.json)를 참고하세요.

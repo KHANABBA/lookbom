@@ -1,0 +1,185 @@
+{
+  "schema": "lookbom-v13-known-head-fixture-limitations-v1",
+  "createdAt": "2026-12-29T05:52:58.632Z",
+  "readOnlyClarification": true,
+  "rerunPerformed": false,
+  "applicationModified": false,
+  "boundQAJsonModified": false,
+  "boundRelease": {
+    "path": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\outputs\\LOOKBOM_v13_실제SDK_시뮬레이터_검증.json",
+    "sourceCommit": "79fc7d9a50370dac0a279153be8f103f9457bde4",
+    "sha256Before": "20fc37b28aca2cc56e1becbe706655105e53a4526edb8d55a781892962e66131",
+    "releaseScope": "simulator-only",
+    "hybridQualityApproved": false
+  },
+  "references": {
+    "productionEngine": {
+      "path": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_core_v13_candidate_v4_framing\\web\\browser-hair\\engine.mjs",
+      "sha256": "093393f0c8d16c283226734c5cc1f47c12dfcaba565de76efc5dedcdc3f6fef6",
+      "scope": "Frozen packaged-production V4 reference used for read-only comparison"
+    },
+    "geometryFixture": {
+      "path": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\geometry.mjs",
+      "sha256": "780a091042cb8e515336ca04e6cd1fc1a5634aec4370b0d289ca4507e36b9bcb"
+    },
+    "evidenceLines": {
+      "productionPhotographicTransform": [
+        119,
+        120,
+        121
+      ],
+      "productionPhotographicOccluder": [
+        125,
+        126,
+        127,
+        185,
+        186
+      ],
+      "fixtureEllipsoid": 13,
+      "fixtureFrontTransform": 30
+    }
+  },
+  "confirmedMismatches": [
+    {
+      "id": "photographic-front-local-transform",
+      "production": {
+        "condition": "hair.userData.photoTexture === true",
+        "defaultSettings": {
+          "scale": 1.08,
+          "lift": 1.4
+        },
+        "scaleExpression": "settings.scale / 1.08",
+        "positionExpression": "[0, settings.lift - 1.4, 0]",
+        "effectiveDefault": {
+          "scale": 1,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "fixture": {
+        "frontScale": 1.08,
+        "frontPosition": [
+          0,
+          1.4,
+          -0.3
+        ],
+        "sideProxyScale": 1.08,
+        "sideProxyPosition": [
+          0,
+          1.4,
+          -0.3
+        ]
+      },
+      "interpretation": "The fixture applied the side/procedural sibling alignment to the photographic front group. This is not the production photographic default. Earlier shorthand statements that both siblings exactly matched production transforms were incorrect."
+    },
+    {
+      "id": "occluder-mesh-tessellation",
+      "production": {
+        "sphereGeometry": {
+          "radius": 1,
+          "widthSegments": 24,
+          "heightSegments": 16
+        },
+        "photographicScale": [
+          5.9,
+          8.8,
+          5.8
+        ],
+        "photographicPosition": [
+          0,
+          0.3,
+          -3.4
+        ],
+        "material": {
+          "colorWrite": false,
+          "depthWrite": true,
+          "depthTest": true
+        },
+        "renderOrder": -10
+      },
+      "fixture": {
+        "sphereGeometry": {
+          "radius": 1,
+          "widthSegments": 64,
+          "heightSegments": 48
+        },
+        "radii": [
+          5.9,
+          8.8,
+          5.8
+        ],
+        "position": [
+          0,
+          0.3,
+          -3.4
+        ],
+        "description": "The fixture uses createEllipsoid for the guide/depth head, with separate guide passes and synthetic readback controls."
+      },
+      "interpretation": "Matching ellipsoid radii and center did not make the triangulated depth silhouette production-equivalent. Different tessellation can change rasterized depth boundaries; no measured causal contribution is established."
+    }
+  ],
+  "historicalObservation": {
+    "scope": "Internal rejected V2, one synthetic layered yaw+45 pose",
+    "pixelDiagnostic": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\runs\\candidate-geometry-2026-12-29T05-32-55-860Z\\PIXEL_DIAGNOSTIC.json",
+    "rawOverlapPixels": 1,
+    "interior3x3OverlapPixels": 0,
+    "pixel": {
+      "x": 364,
+      "y": 334,
+      "proxyRGBA": [
+        35,
+        30,
+        26,
+        59
+      ],
+      "guideRGBA": [
+        0,
+        255,
+        0,
+        255
+      ],
+      "fullRGBA": [
+        172,
+        136,
+        112,
+        250
+      ],
+      "interior3x3": false,
+      "interior5x5": false
+    },
+    "criterionChanged": false,
+    "causalRelationToAntiAliasing": "Uncertain and not established. The one boundary pixel must not be attributed conclusively to AA, front-transform mismatch, tessellation or a production face leak without a controlled differential rerun."
+  },
+  "validationLimits": {
+    "baseline102Poses": "Historical results certify only the declared original fixture and its own passes; they do not certify exact production photographic alignment or production depth-edge equivalence.",
+    "blockedHybridCandidate": "The strict raw fixture failure remains recorded and quality approval remains false. The fixture does not establish that the same one-pixel event occurs in production.",
+    "actualSDK": "The actual SDK runs exercised the real production engine separately; this clarification does not invalidate those results or turn them into true-human-yaw/naturalness validation.",
+    "productionLab": "The actual production lab page was tested separately with its own declared simulator scope; this clarification does not certify it as anatomically correct or photorealistic.",
+    "currentReleaseAffected": false,
+    "releaseReason": "Production is simulator-only and the rejected optional side/back volume is gated OFF. No current-release rerun or source change was performed."
+  },
+  "nextIterationRequirements": [
+    "Use the exact production photographic transform expressions, including default scale1 and position[0,0,0], separately from the side/procedural sibling transform.",
+    "Use the production occluder sphere24x16 and the same positions/scales/depth settings for any claimed production-equivalence comparison; preferably share the actual construction/configuration.",
+    "Declare original geometric guide tests separately from production-equivalence tests and record the exact geometry, render/readback state and transforms for each.",
+    "Fix these fixture mismatches before further baseline/candidate geometry comparisons or depth-edge certification.",
+    "Re-run the corrected fixture as a new iteration before drawing any causal conclusion about the boundary pixel. Preserve old raw evidence and do not retroactively relabel V13 as production-equivalent.",
+    "Keep the current rejected-hybrid quality status and strict raw result unchanged; this clarification does not relax the criterion."
+  ],
+  "integrityVerification": {
+    "before": {
+      "boundQA": "20fc37b28aca2cc56e1becbe706655105e53a4526edb8d55a781892962e66131",
+      "productionEngine": "093393f0c8d16c283226734c5cc1f47c12dfcaba565de76efc5dedcdc3f6fef6",
+      "fixture": "780a091042cb8e515336ca04e6cd1fc1a5634aec4370b0d289ca4507e36b9bcb"
+    },
+    "after": {
+      "boundQA": "20fc37b28aca2cc56e1becbe706655105e53a4526edb8d55a781892962e66131",
+      "productionEngine": "093393f0c8d16c283226734c5cc1f47c12dfcaba565de76efc5dedcdc3f6fef6",
+      "fixture": "780a091042cb8e515336ca04e6cd1fc1a5634aec4370b0d289ca4507e36b9bcb"
+    },
+    "referencesUnchanged": true
+  }
+}

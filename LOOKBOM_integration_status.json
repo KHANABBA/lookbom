@@ -1955,9 +1955,15 @@
     "mobilePerformanceMeasured": false,
     "fullNaturalnessApproved": false,
     "ci": {
-      "status": "pending",
-      "sourceVersion": 13
-    }
+      "status": "success",
+      "sourceVersion": 13,
+      "functionalCommit": "6da2e8905f7cb06217e1c3eb31ff69b1e3232ebd",
+      "workflowRunId": 52459981103,
+      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52459981103",
+      "node": 24,
+      "appTests": 197
+    },
+    "knownHeadFixtureLimits": "tools/browser-qa/evidence/v13-fixture-limitations.json"
   },
   "newSubmission": {
     "version": "v4",

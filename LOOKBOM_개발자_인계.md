@@ -17,3 +17,5 @@ Node24에서 LOOKBOM_interactive 폴더의 npm ci → npm run check → npm test
 팀 v4 시안(개발 문서12/안내11)의 매장 등록·승인·상담 취소는 정적 검토와 보존만 마쳤으며 앱 미반영입니다. 실제 계정/OAuth/SMS/알림톡/교차기기 서버·하루3회 제한·자동 사진 삭제는 구현하거나 준수 중이라고 표시하지 않습니다. 현재 상담·사진은 같은 브라우저의 localStorage/IndexedDB 프로토타입이며 실매장 동기화·예약·결제가 아닙니다.
 
 이전 배포/CI는 LOOKBOM_integration_status.json의 previousDeployment/previousVerification에 보존합니다. 새 공유 저장소 CI 상태는 아래 JSON을 따릅니다. 문제가 생기면 권한 있는 소유자가 보존된 이전 저장 버전으로 복구합니다.
+
+검증 소스6da2e8905f7cb06217e1c3eb31ff69b1e3232ebd의 Node24 Linux CI가197개 검사·구문·빌드를 통과했습니다. [CI 결과](https://github.com/KHANABBA/lookbom/actions/runs/52459981103). 자체 측면 모델은 계속 미출시이며 [검증 한계](tools/browser-qa/evidence/v13-fixture-limitations.json)를 참고하세요.
