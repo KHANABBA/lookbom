@@ -9,6 +9,7 @@ if(path.dirname(dist)!==path.resolve(project)||path.basename(dist)!=='dist')thro
 const indexHtml=await readFile(path.join(web,'index.html'),'utf8');
 const csp=contentSecurityPolicy(indexHtml);
 if(contentSecurityPolicy(await readFile(path.join(web,'mobile.html'),'utf8'))!==csp)throw new Error('Mobile import map must match the main page');
+if(contentSecurityPolicy(await readFile(path.join(web,'hair-lab.html'),'utf8'))!==csp)throw new Error('Simulator import map must match the main page');
 await mkdir(path.join(web,'vendor'),{recursive:true});
 await build({entryPoints:[path.join(project,'sdk','snap-entry.js')],outfile:path.join(web,'vendor','snap-camera-kit.js'),bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,legalComments:'inline',logLevel:'warning'});
 await copyFile(path.join(project,'node_modules','@snap','camera-kit','LICENSE.md'),path.join(web,'vendor','snap-camera-kit-LICENSE.txt'));

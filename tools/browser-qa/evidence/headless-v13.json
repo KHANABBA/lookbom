@@ -1,0 +1,1304 @@
+{
+  "release": 13,
+  "releaseScope": "simulator-only",
+  "sourceCommit": "79fc7d9a50370dac0a279153be8f103f9457bde4",
+  "sourceCommitStatus": "Bound by root to the exact Sites packaged/saved/deployed source;68 working-file hashes equal final V4 snapshot",
+  "testsPassed": 197,
+  "syntaxPassed": true,
+  "buildPassed": true,
+  "rootChecksScope": "Root reported197/check/build passing production code; packaged sourceCommit is intentionally not inferred.",
+  "actualSDKPassed": true,
+  "syntheticInputOnly": true,
+  "paidAPICalls": 0,
+  "deploymentEligible": true,
+  "sideBackReleased": false,
+  "deploymentEligibilityScope": {
+    "simulatorOnly": true,
+    "hybridVolume": false
+  },
+  "deploymentScope": "Existing front-reference camera preview and camera-free reference-photo simulator; no side/back volume released.",
+  "fullGoalCompleted": false,
+  "fullCoreGoalCompleted": false,
+  "naturalnessValidated": false,
+  "realPhoneCameraTested": false,
+  "actualHumanYawTested": false,
+  "inputScope": {
+    "cameraFrameSource": "Existing owned synthetic assets/current.png",
+    "styleReferences": "Six existing owned catalogue images; no external face collection or personal photo upload",
+    "geometry": "Original ellipsoid/known matrices are geometric diagnostics, not human reconstruction ground truth"
+  },
+  "testedSources": {
+    "baseline": {
+      "manifest": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_core_v13_baseline\\MANIFEST.json",
+      "sourceCommit": "565a8c0cebd99f2c21ec782f5c8433e43957aa4e",
+      "filesVerified": 62,
+      "run": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\runs\\baseline-2026-12-29T05-04-11-119Z"
+    },
+    "finalCandidate": {
+      "root": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_core_v13_candidate_v4_framing",
+      "manifest": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_core_v13_candidate_v4_framing\\MANIFEST.json",
+      "manifestSha256": "54dc1c0a73e08c5e7dedff7530a369f8fb5306682d44041c4a4a628b66869356",
+      "filesVerified": 68,
+      "bytesVerified": 10027774,
+      "mismatches": []
+    },
+    "sdkRuntime": {
+      "root": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_core_v13_candidate_v3_simulator",
+      "run": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\runs\\candidate-2026-12-29T05-40-03-873Z",
+      "sourceUnchanged": true,
+      "localDependencies": {
+        "assets/current.png": "14172c3932e6bc6876db7fab1411dc0a0bd6afb0c885fe99880639710ac9fc93",
+        "assets/style-bob.webp": "69a3dffb87a37f356d59942434f910693bab28a3123df9febc57b2e776ff652f",
+        "assets/style-color.webp": "6cfefa45f118a5983dbe611a621b60209e34d2f6230f10a1c409318c78fe3f88",
+        "assets/style-layered.webp": "cc85889c9fdef807a4c4c06f6d58c5ddde203962b3477b49b3ebdabfd5ca9ca5",
+        "assets/style-parting.webp": "9f745b2d86e6ec57d7676dadb9630449266dbe3940868ace07faf8067b1f5d66",
+        "assets/style-softbob.webp": "f449a6733841fcc627012c23c64d5840c97b0aa0682587038bb786cbd0228ae0",
+        "assets/style-wave.webp": "669781c7df82c1e50a7f6cf6be389176dd2a4cedc9fbdfd28427caa44d82e062",
+        "browser-ar.js": "a70b1c9be3b495c3ec0b71665ea8dfb7f2bec76d02616ec7928b1e31bc3e8d14",
+        "browser-hair/cleanup-temporal.mjs": "c424344abda0f93d37af1ddbf29545376c97e9147f93919989864d27526a509c",
+        "browser-hair/cleanup.mjs": "778001499beddc86077c8153028cbff72e5c70e46f0c06587d5764384bde6abc",
+        "browser-hair/edge-rgb.mjs": "c4710e0b3b6c670ead2c92039e13b650041c616c96831f03c6a8bf7ebf47a708",
+        "browser-hair/engine.mjs": "093393f0c8d16c283226734c5cc1f47c12dfcaba565de76efc5dedcdc3f6fef6",
+        "browser-hair/exposure.mjs": "247ed233cd8840bf13cbdb07c535cc691adf3479de99ecf6b19fdbd5ebdb1a83",
+        "browser-hair/features.mjs": "25be39ff8b4e3b1deba9e1341a68422406843e8b5e9f435f4a89b812ca6f0d34",
+        "browser-hair/fit.mjs": "9ebf0bdac143030ea8f0a338535575a730637d25cd687e09a1b6b95b3c7178aa",
+        "browser-hair/geometry.mjs": "182518ec51b72e9391315de1d92e025929a77e9319fbd32d774def037a9ff539",
+        "browser-hair/hybrid-hair.mjs": "66f7ee1efe31e646c15e076cf125a22a533aed804fd68363987ff2c1ba5a9ee3",
+        "browser-hair/material.mjs": "4b48a5eeca42d788d842525aed9a9b3c418c6517824f12ca7a337160d154783e",
+        "browser-hair/photo-depth.mjs": "6a1000bde3125ad5fce1357a1d323a101998dbbec5703d187e58963f0bc238ce",
+        "browser-hair/photo-hair.mjs": "a2b2d637f929de30a595262f4a0c63c21ac5e74a15c92d8c9c2c9ba04dfe3840",
+        "browser-hair/pose-filter.mjs": "c4ef58d14546d0865fe980ab826e0eefb1178851f049fc6273b9fc82a7835e12",
+        "browser-hair/renderer.mjs": "f9424b63b67b94a0c77919376f0e1b8b85ba47580ce6e85f2af9284cd6590275",
+        "browser-hair/styles.mjs": "ed1893900e893a73f44e3a1706febded7998d19d77a8669a564948f2cc570583"
+      },
+      "dependenciesMatchFinalV4": true,
+      "wholeV4SdkRuntimeFresh": false,
+      "scopeProof": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\V3_TO_V4_SCOPED_VALIDATION.json"
+    },
+    "labRuntime": {
+      "mainRoot": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_core_v13_candidate_v4_framing",
+      "mainResult": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\runs\\candidate-lab-2026-12-29T05-46-23-748Z\\result.json",
+      "sourceUnchanged": true,
+      "mainV4Fresh": true,
+      "fallbackRoot": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_core_v13_candidate_v3_simulator",
+      "fallbackResult": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\runs\\candidate-lab-fallback-2026-12-29T05-42-39-441Z\\result.json",
+      "fallbackV4Fresh": false,
+      "scopedReuseReason": "V3→V4 only resize function changed; mandatory-reference fallback/retry and AR hidden-side logic outside that body are byte-identical.",
+      "workerScopeProof": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\V3_V4_SCOPE_PROOF.json"
+    }
+  },
+  "actualSDK": {
+    "engine": "lookbom-web-ar-5",
+    "sdk": "1.5.0",
+    "three": "0.188.0",
+    "staticCases": 12,
+    "videoFrames": 36,
+    "decodedInputHashesEqualBaseline": true,
+    "timestampsEqualBaseline": true,
+    "originalRoundTripMaxChangedPixels": 0,
+    "staticFaceMaxChanged": 0,
+    "staticNeckMaxChanged": 0,
+    "videoFaceMaxChanged": 0,
+    "videoNeckMaxChanged": 0,
+    "noFace": "no_face",
+    "recovery": "tracked",
+    "invalidDimensions": [
+      {
+        "case": "invalid_dimensions",
+        "rejected": true,
+        "code": "invalid_dimensions"
+      }
+    ],
+    "capture": {
+      "width": 1152,
+      "height": 1536,
+      "sourceBytes": 168423,
+      "resultBytes": 156398
+    },
+    "tracksEnded": true,
+    "driverStatus": "stopped",
+    "explicitRejectedHybridRequest": {
+      "requested": true,
+      "status": "unavailable",
+      "applied": false,
+      "opacity": 0,
+      "triangles": 0,
+      "restoredOff": true
+    },
+    "referenceEdges": [
+      {
+        "styleId": "layered",
+        "edgeRGB": {
+          "enabled": true,
+          "method": "foreground-only-edge-rgb",
+          "physicalUnmix": false,
+          "alphaUnchanged": true,
+          "foregroundSeedPixels": 46675,
+          "eligibleEdgePixels": 5567,
+          "correctedEdgePixels": 2977,
+          "noDonorEdgePixels": 1998,
+          "paddedTransparentPixels": 1651,
+          "protectedTransparentPixels": 83366,
+          "donorRadius": 6,
+          "paddingRadius": 2,
+          "seedFallback": false,
+          "foregroundSeedThresholds": {
+            "hair": 0.9,
+            "background": 0.025,
+            "protected": 0.025,
+            "epsilon": 0.000001
+          }
+        }
+      },
+      {
+        "styleId": "bob",
+        "edgeRGB": {
+          "enabled": true,
+          "method": "foreground-only-edge-rgb",
+          "physicalUnmix": false,
+          "alphaUnchanged": true,
+          "foregroundSeedPixels": 34004,
+          "eligibleEdgePixels": 2519,
+          "correctedEdgePixels": 2074,
+          "noDonorEdgePixels": 169,
+          "paddedTransparentPixels": 1608,
+          "protectedTransparentPixels": 102827,
+          "donorRadius": 6,
+          "paddingRadius": 2,
+          "seedFallback": false,
+          "foregroundSeedThresholds": {
+            "hair": 0.9,
+            "background": 0.025,
+            "protected": 0.025,
+            "epsilon": 0.000001
+          }
+        }
+      },
+      {
+        "styleId": "parting",
+        "edgeRGB": {
+          "enabled": true,
+          "method": "foreground-only-edge-rgb",
+          "physicalUnmix": false,
+          "alphaUnchanged": true,
+          "foregroundSeedPixels": 21804,
+          "eligibleEdgePixels": 2347,
+          "correctedEdgePixels": 1678,
+          "noDonorEdgePixels": 445,
+          "paddedTransparentPixels": 943,
+          "protectedTransparentPixels": 122358,
+          "donorRadius": 6,
+          "paddingRadius": 2,
+          "seedFallback": false,
+          "foregroundSeedThresholds": {
+            "hair": 0.9,
+            "background": 0.025,
+            "protected": 0.025,
+            "epsilon": 0.000001
+          }
+        }
+      },
+      {
+        "styleId": "softbob",
+        "edgeRGB": {
+          "enabled": true,
+          "method": "foreground-only-edge-rgb",
+          "physicalUnmix": false,
+          "alphaUnchanged": true,
+          "foregroundSeedPixels": 32933,
+          "eligibleEdgePixels": 3047,
+          "correctedEdgePixels": 2172,
+          "noDonorEdgePixels": 499,
+          "paddedTransparentPixels": 1126,
+          "protectedTransparentPixels": 100572,
+          "donorRadius": 6,
+          "paddingRadius": 2,
+          "seedFallback": false,
+          "foregroundSeedThresholds": {
+            "hair": 0.9,
+            "background": 0.025,
+            "protected": 0.025,
+            "epsilon": 0.000001
+          }
+        }
+      },
+      {
+        "styleId": "wave",
+        "edgeRGB": {
+          "enabled": true,
+          "method": "foreground-only-edge-rgb",
+          "physicalUnmix": false,
+          "alphaUnchanged": true,
+          "foregroundSeedPixels": 63294,
+          "eligibleEdgePixels": 6348,
+          "correctedEdgePixels": 3649,
+          "noDonorEdgePixels": 2054,
+          "paddedTransparentPixels": 1756,
+          "protectedTransparentPixels": 80604,
+          "donorRadius": 6,
+          "paddingRadius": 2,
+          "seedFallback": false,
+          "foregroundSeedThresholds": {
+            "hair": 0.9,
+            "background": 0.025,
+            "protected": 0.025,
+            "epsilon": 0.000001
+          }
+        }
+      },
+      {
+        "styleId": "color",
+        "edgeRGB": {
+          "enabled": true,
+          "method": "foreground-only-edge-rgb",
+          "physicalUnmix": false,
+          "alphaUnchanged": true,
+          "foregroundSeedPixels": 57500,
+          "eligibleEdgePixels": 2633,
+          "correctedEdgePixels": 2243,
+          "noDonorEdgePixels": 111,
+          "paddedTransparentPixels": 1668,
+          "protectedTransparentPixels": 79326,
+          "donorRadius": 6,
+          "paddingRadius": 2,
+          "seedFallback": false,
+          "foregroundSeedThresholds": {
+            "hair": 0.9,
+            "background": 0.025,
+            "protected": 0.025,
+            "epsilon": 0.000001
+          }
+        }
+      }
+    ],
+    "runtimeExceptions": [],
+    "network": {
+      "origins": {
+        "http://127.0.0.1:55390": 37,
+        "https://cdn.jsdelivr.net": 12,
+        "https://storage.googleapis.com": 8,
+        "null": 6
+      },
+      "blocked": 0,
+      "nonGET": 0
+    },
+    "rawResult": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\runs\\candidate-2026-12-29T05-40-03-873Z\\result.json"
+  },
+  "labUI": {
+    "summary": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\SUMMARY_V4.json",
+    "main": {
+      "status": "passed",
+      "initial": {
+        "status": "ready",
+        "styleId": "bob",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0
+        },
+        "sideEnabled": false,
+        "syntheticHead": true,
+        "cameraRequested": false,
+        "photoUpload": false,
+        "naturalnessValidated": false,
+        "sideBackReleased": false,
+        "dependencies": {
+          "graphics": true,
+          "front": true,
+          "side": false
+        },
+        "availableStyles": [
+          "layered",
+          "bob",
+          "parting",
+          "softbob",
+          "wave",
+          "color"
+        ],
+        "frame": {
+          "styleId": "bob",
+          "pose": {
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0
+          },
+          "sideEnabled": false,
+          "sideVisible": false,
+          "sideOpacity": 0,
+          "renderedTriangles": 15120
+        }
+      },
+      "styleControls": [
+        "layered",
+        "bob",
+        "parting",
+        "softbob",
+        "wave",
+        "color"
+      ],
+      "angleControls": [
+        {
+          "key": "yaw",
+          "value": 30,
+          "label": "30°",
+          "pose": {
+            "yaw": 30,
+            "pitch": 0,
+            "roll": 0
+          }
+        },
+        {
+          "key": "pitch",
+          "value": 12,
+          "label": "12°",
+          "pose": {
+            "yaw": 30,
+            "pitch": 12,
+            "roll": 0
+          }
+        },
+        {
+          "key": "roll",
+          "value": -8,
+          "label": "-8°",
+          "pose": {
+            "yaw": 30,
+            "pitch": 12,
+            "roll": -8
+          }
+        },
+        {
+          "key": "pitch",
+          "value": 0,
+          "label": "0°",
+          "pose": {
+            "yaw": 30,
+            "pitch": 0,
+            "roll": -8
+          }
+        },
+        {
+          "key": "roll",
+          "value": 0,
+          "label": "0°",
+          "pose": {
+            "yaw": 30,
+            "pitch": 0,
+            "roll": 0
+          }
+        }
+      ],
+      "forcedSideAttempts": [
+        {
+          "label": "layered",
+          "state": {
+            "status": "ready",
+            "styleId": "layered",
+            "pose": {
+              "yaw": 30,
+              "pitch": 0,
+              "roll": 0
+            },
+            "sideEnabled": false,
+            "syntheticHead": true,
+            "cameraRequested": false,
+            "photoUpload": false,
+            "naturalnessValidated": false,
+            "sideBackReleased": false,
+            "dependencies": {
+              "graphics": true,
+              "front": true,
+              "side": false
+            },
+            "availableStyles": [
+              "layered",
+              "bob",
+              "parting",
+              "softbob",
+              "wave",
+              "color"
+            ],
+            "frame": {
+              "styleId": "layered",
+              "pose": {
+                "yaw": 30,
+                "pitch": 0,
+                "roll": 0
+              },
+              "sideEnabled": false,
+              "sideVisible": false,
+              "sideOpacity": 0,
+              "renderedTriangles": 18192
+            }
+          }
+        },
+        {
+          "label": "bob",
+          "state": {
+            "status": "ready",
+            "styleId": "bob",
+            "pose": {
+              "yaw": 30,
+              "pitch": 0,
+              "roll": 0
+            },
+            "sideEnabled": false,
+            "syntheticHead": true,
+            "cameraRequested": false,
+            "photoUpload": false,
+            "naturalnessValidated": false,
+            "sideBackReleased": false,
+            "dependencies": {
+              "graphics": true,
+              "front": true,
+              "side": false
+            },
+            "availableStyles": [
+              "layered",
+              "bob",
+              "parting",
+              "softbob",
+              "wave",
+              "color"
+            ],
+            "frame": {
+              "styleId": "bob",
+              "pose": {
+                "yaw": 30,
+                "pitch": 0,
+                "roll": 0
+              },
+              "sideEnabled": false,
+              "sideVisible": false,
+              "sideOpacity": 0,
+              "renderedTriangles": 18192
+            }
+          }
+        },
+        {
+          "label": "parting",
+          "state": {
+            "status": "ready",
+            "styleId": "parting",
+            "pose": {
+              "yaw": 30,
+              "pitch": 0,
+              "roll": 0
+            },
+            "sideEnabled": false,
+            "syntheticHead": true,
+            "cameraRequested": false,
+            "photoUpload": false,
+            "naturalnessValidated": false,
+            "sideBackReleased": false,
+            "dependencies": {
+              "graphics": true,
+              "front": true,
+              "side": false
+            },
+            "availableStyles": [
+              "layered",
+              "bob",
+              "parting",
+              "softbob",
+              "wave",
+              "color"
+            ],
+            "frame": {
+              "styleId": "parting",
+              "pose": {
+                "yaw": 30,
+                "pitch": 0,
+                "roll": 0
+              },
+              "sideEnabled": false,
+              "sideVisible": false,
+              "sideOpacity": 0,
+              "renderedTriangles": 18192
+            }
+          }
+        },
+        {
+          "label": "softbob",
+          "state": {
+            "status": "ready",
+            "styleId": "softbob",
+            "pose": {
+              "yaw": 30,
+              "pitch": 0,
+              "roll": 0
+            },
+            "sideEnabled": false,
+            "syntheticHead": true,
+            "cameraRequested": false,
+            "photoUpload": false,
+            "naturalnessValidated": false,
+            "sideBackReleased": false,
+            "dependencies": {
+              "graphics": true,
+              "front": true,
+              "side": false
+            },
+            "availableStyles": [
+              "layered",
+              "bob",
+              "parting",
+              "softbob",
+              "wave",
+              "color"
+            ],
+            "frame": {
+              "styleId": "softbob",
+              "pose": {
+                "yaw": 30,
+                "pitch": 0,
+                "roll": 0
+              },
+              "sideEnabled": false,
+              "sideVisible": false,
+              "sideOpacity": 0,
+              "renderedTriangles": 18192
+            }
+          }
+        },
+        {
+          "label": "wave",
+          "state": {
+            "status": "ready",
+            "styleId": "wave",
+            "pose": {
+              "yaw": 30,
+              "pitch": 0,
+              "roll": 0
+            },
+            "sideEnabled": false,
+            "syntheticHead": true,
+            "cameraRequested": false,
+            "photoUpload": false,
+            "naturalnessValidated": false,
+            "sideBackReleased": false,
+            "dependencies": {
+              "graphics": true,
+              "front": true,
+              "side": false
+            },
+            "availableStyles": [
+              "layered",
+              "bob",
+              "parting",
+              "softbob",
+              "wave",
+              "color"
+            ],
+            "frame": {
+              "styleId": "wave",
+              "pose": {
+                "yaw": 30,
+                "pitch": 0,
+                "roll": 0
+              },
+              "sideEnabled": false,
+              "sideVisible": false,
+              "sideOpacity": 0,
+              "renderedTriangles": 18192
+            }
+          }
+        },
+        {
+          "label": "color",
+          "state": {
+            "status": "ready",
+            "styleId": "color",
+            "pose": {
+              "yaw": 30,
+              "pitch": 0,
+              "roll": 0
+            },
+            "sideEnabled": false,
+            "syntheticHead": true,
+            "cameraRequested": false,
+            "photoUpload": false,
+            "naturalnessValidated": false,
+            "sideBackReleased": false,
+            "dependencies": {
+              "graphics": true,
+              "front": true,
+              "side": false
+            },
+            "availableStyles": [
+              "layered",
+              "bob",
+              "parting",
+              "softbob",
+              "wave",
+              "color"
+            ],
+            "frame": {
+              "styleId": "color",
+              "pose": {
+                "yaw": 30,
+                "pitch": 0,
+                "roll": 0
+              },
+              "sideEnabled": false,
+              "sideVisible": false,
+              "sideOpacity": 0,
+              "renderedTriangles": 18192
+            }
+          }
+        },
+        {
+          "label": "layered-turned",
+          "state": {
+            "status": "ready",
+            "styleId": "layered",
+            "pose": {
+              "yaw": 45,
+              "pitch": 0,
+              "roll": 0
+            },
+            "sideEnabled": false,
+            "syntheticHead": true,
+            "cameraRequested": false,
+            "photoUpload": false,
+            "naturalnessValidated": false,
+            "sideBackReleased": false,
+            "dependencies": {
+              "graphics": true,
+              "front": true,
+              "side": false
+            },
+            "availableStyles": [
+              "layered",
+              "bob",
+              "parting",
+              "softbob",
+              "wave",
+              "color"
+            ],
+            "frame": {
+              "styleId": "layered",
+              "pose": {
+                "yaw": 45,
+                "pitch": 0,
+                "roll": 0
+              },
+              "sideEnabled": false,
+              "sideVisible": false,
+              "sideOpacity": 0,
+              "renderedTriangles": 18192
+            }
+          }
+        },
+        {
+          "label": "wave-turned",
+          "state": {
+            "status": "ready",
+            "styleId": "wave",
+            "pose": {
+              "yaw": -45,
+              "pitch": 0,
+              "roll": 0
+            },
+            "sideEnabled": false,
+            "syntheticHead": true,
+            "cameraRequested": false,
+            "photoUpload": false,
+            "naturalnessValidated": false,
+            "sideBackReleased": false,
+            "dependencies": {
+              "graphics": true,
+              "front": true,
+              "side": false
+            },
+            "availableStyles": [
+              "layered",
+              "bob",
+              "parting",
+              "softbob",
+              "wave",
+              "color"
+            ],
+            "frame": {
+              "styleId": "wave",
+              "pose": {
+                "yaw": -45,
+                "pitch": 0,
+                "roll": 0
+              },
+              "sideEnabled": false,
+              "sideVisible": false,
+              "sideOpacity": 0,
+              "renderedTriangles": 18192
+            }
+          }
+        },
+        {
+          "label": "restarted",
+          "state": {
+            "status": "ready",
+            "styleId": "bob",
+            "pose": {
+              "yaw": 0,
+              "pitch": 0,
+              "roll": 0
+            },
+            "sideEnabled": false,
+            "syntheticHead": true,
+            "cameraRequested": false,
+            "photoUpload": false,
+            "naturalnessValidated": false,
+            "sideBackReleased": false,
+            "dependencies": {
+              "graphics": true,
+              "front": true,
+              "side": false
+            },
+            "availableStyles": [
+              "layered",
+              "bob",
+              "parting",
+              "softbob",
+              "wave",
+              "color"
+            ],
+            "frame": {
+              "styleId": "bob",
+              "pose": {
+                "yaw": 0,
+                "pitch": 0,
+                "roll": 0
+              },
+              "sideEnabled": false,
+              "sideVisible": false,
+              "sideOpacity": 0,
+              "renderedTriangles": 15120
+            }
+          }
+        }
+      ],
+      "layout": [
+        {
+          "label": "desktop",
+          "width": 1280,
+          "documentWidth": 1265,
+          "controlsWidth": 328,
+          "controlsLeft": 888.5,
+          "controlsRight": 1216.5,
+          "stageRect": {
+            "x": 49.5,
+            "y": 295.96875,
+            "width": 814,
+            "height": 690,
+            "top": 295.96875,
+            "right": 863.5,
+            "bottom": 985.96875,
+            "left": 49.5
+          },
+          "canvasRect": {
+            "x": 49.5,
+            "y": 295.96875,
+            "width": 814,
+            "height": 690,
+            "top": 295.96875,
+            "right": 863.5,
+            "bottom": 985.96875,
+            "left": 49.5
+          },
+          "previewRect": {
+            "x": 48.5,
+            "y": 238.78125,
+            "width": 816,
+            "height": 832.375,
+            "top": 238.78125,
+            "right": 864.5,
+            "bottom": 1071.15625,
+            "left": 48.5
+          }
+        },
+        {
+          "label": "mobile360",
+          "width": 360,
+          "documentWidth": 360,
+          "controlsWidth": 324,
+          "controlsLeft": 18,
+          "controlsRight": 342,
+          "stageRect": {
+            "x": 19,
+            "y": 300.40625,
+            "width": 322,
+            "height": 402.5,
+            "top": 300.40625,
+            "right": 341,
+            "bottom": 702.90625,
+            "left": 19
+          },
+          "canvasRect": {
+            "x": 19,
+            "y": 300.40625,
+            "width": 322,
+            "height": 402.5,
+            "top": 300.40625,
+            "right": 341,
+            "bottom": 702.90625,
+            "left": 19
+          },
+          "previewRect": {
+            "x": 18,
+            "y": 251.21875,
+            "width": 324,
+            "height": 525.265625,
+            "top": 251.21875,
+            "right": 342,
+            "bottom": 776.484375,
+            "left": 18
+          }
+        },
+        {
+          "label": "mobile360-controls",
+          "width": 360,
+          "documentWidth": 360,
+          "controlsWidth": 324,
+          "controlsLeft": 18,
+          "controlsRight": 342,
+          "stageRect": {
+            "x": 19,
+            "y": -491.59375,
+            "width": 322,
+            "height": 402.5,
+            "top": -491.59375,
+            "right": 341,
+            "bottom": -89.09375,
+            "left": 19
+          },
+          "canvasRect": {
+            "x": 19,
+            "y": -491.59375,
+            "width": 322,
+            "height": 402.5,
+            "top": -491.59375,
+            "right": 341,
+            "bottom": -89.09375,
+            "left": 19
+          },
+          "previewRect": {
+            "x": 18,
+            "y": -540.78125,
+            "width": 324,
+            "height": 525.265625,
+            "top": -540.78125,
+            "right": 342,
+            "bottom": -15.515625,
+            "left": 18
+          }
+        }
+      ],
+      "disposed": {
+        "status": "closed",
+        "styleId": "bob",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0
+        },
+        "sideEnabled": false,
+        "syntheticHead": true,
+        "cameraRequested": false,
+        "photoUpload": false,
+        "naturalnessValidated": false,
+        "sideBackReleased": false,
+        "dependencies": {
+          "graphics": false,
+          "front": false,
+          "side": false
+        },
+        "availableStyles": [],
+        "frame": null
+      },
+      "restarted": {
+        "status": "ready",
+        "styleId": "bob",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0
+        },
+        "sideEnabled": false,
+        "syntheticHead": true,
+        "cameraRequested": false,
+        "photoUpload": false,
+        "naturalnessValidated": false,
+        "sideBackReleased": false,
+        "dependencies": {
+          "graphics": true,
+          "front": true,
+          "side": false
+        },
+        "availableStyles": [
+          "layered",
+          "bob",
+          "parting",
+          "softbob",
+          "wave",
+          "color"
+        ],
+        "frame": {
+          "styleId": "bob",
+          "pose": {
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0
+          },
+          "sideEnabled": false,
+          "sideVisible": false,
+          "sideOpacity": 0,
+          "renderedTriangles": 15120
+        }
+      },
+      "hybridModuleRequests": 0,
+      "runtimeExceptions": [],
+      "network": {
+        "origins": {
+          "http://127.0.0.1:57669": 31,
+          "https://cdn.jsdelivr.net": 8,
+          "https://storage.googleapis.com": 4
+        },
+        "blocked": 0,
+        "nonGET": 0,
+        "hybridModuleRequests": 0
+      }
+    },
+    "fallback": {
+      "status": "passed",
+      "initial": {
+        "status": "partial",
+        "styleId": "bob",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0
+        },
+        "sideEnabled": false,
+        "syntheticHead": true,
+        "cameraRequested": false,
+        "photoUpload": false,
+        "naturalnessValidated": false,
+        "sideBackReleased": false,
+        "dependencies": {
+          "graphics": true,
+          "front": false,
+          "side": false
+        },
+        "availableStyles": [],
+        "frame": {
+          "styleId": "bob",
+          "pose": {
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0
+          },
+          "sideEnabled": false,
+          "sideVisible": false,
+          "sideOpacity": 0,
+          "renderedTriangles": 15120
+        }
+      },
+      "failureCopy": "참조 헤어를 불러오지 못했어요. 현재는 합성 두상만 표시됩니다. 연결을 확인하고 다시 불러와 주세요.",
+      "recovered": {
+        "status": "ready",
+        "styleId": "bob",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0
+        },
+        "sideEnabled": false,
+        "syntheticHead": true,
+        "cameraRequested": false,
+        "photoUpload": false,
+        "naturalnessValidated": false,
+        "sideBackReleased": false,
+        "dependencies": {
+          "graphics": true,
+          "front": true,
+          "side": false
+        },
+        "availableStyles": [
+          "layered",
+          "bob",
+          "parting",
+          "softbob",
+          "wave",
+          "color"
+        ],
+        "frame": {
+          "styleId": "bob",
+          "pose": {
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0
+          },
+          "sideEnabled": false,
+          "sideVisible": false,
+          "sideOpacity": 0,
+          "renderedTriangles": 15120
+        }
+      },
+      "intentionalBlockedRequests": 2,
+      "runtimeExceptions": [],
+      "network": {
+        "origins": {
+          "http://127.0.0.1:56333": 37,
+          "https://cdn.jsdelivr.net": 8,
+          "https://storage.googleapis.com": 4
+        },
+        "blocked": 2,
+        "nonGET": 0,
+        "hybridModuleRequests": 0
+      }
+    },
+    "cameraModalWithoutStarting": {
+      "openedWithoutStart": true,
+      "hidden": true,
+      "display": "none",
+      "rects": 0,
+      "checkboxDisabled": true,
+      "cameraCalls": 0,
+      "newResources": [
+        "http://127.0.0.1:56333/ar-camera.js",
+        "http://127.0.0.1:56333/snap-ar.js",
+        "http://127.0.0.1:56333/browser-ar.js",
+        "http://127.0.0.1:56333/api/ar/config"
+      ]
+    }
+  },
+  "hybridCandidate": {
+    "qualityApproved": false,
+    "productionEnabled": false,
+    "internalVersion": 2,
+    "strictRawFaceGuideGate": "failed; zero criterion retained",
+    "failedPose": {
+      "styleId": "layered",
+      "yaw": 45,
+      "pitch": 0,
+      "roll": 0,
+      "faceLeak": {
+        "targetPixels": 11150,
+        "coveredPixels": 1,
+        "coverageFraction": 0.00008968609865470852,
+        "meanAlphaOnTarget": 0.00002075090125736393,
+        "hairPixels": 130292
+      },
+      "capCoverage": {
+        "targetPixels": 57176,
+        "coveredPixels": 18419,
+        "coverageFraction": 0.3221456555197985,
+        "meanAlphaOnTarget": 0.28176555636942224,
+        "hairPixels": 130292
+      },
+      "metadata": {
+        "styleId": "layered",
+        "version": 2,
+        "representation": "original-procedural-back-volume",
+        "unseenBackReconstructed": false,
+        "frontReferencePixelsUsed": false,
+        "backPlaneZ": -2,
+        "minimumFrontAngle": 1.5707963267948966,
+        "maxSelectedZ": -2.0456302165985107,
+        "minSelectedFrontAngle": 1.5866371121612615,
+        "sourceCards": 370,
+        "eligibleCards": 164,
+        "cards": 120,
+        "triangles": 9044,
+        "vertices": 7143,
+        "maxCards": 120,
+        "rejectedFrontSector": 206,
+        "rejectedCentralFront": 115,
+        "leftCards": 60,
+        "rightCards": 60,
+        "bounds": {
+          "min": [
+            -10.593877792358398,
+            -25.876081466674805,
+            -10.736122131347656
+          ],
+          "max": [
+            10.890018463134766,
+            12.210338592529297,
+            -2.0456302165985107
+          ]
+        },
+        "opacity": 0.6,
+        "yawDegrees": 45,
+        "visible": true,
+        "disposed": false
+      },
+      "pixelDiagnostic": {
+        "width": 640,
+        "height": 800,
+        "rawOverlapPixels": 1,
+        "interior3x3OverlapPixels": 0,
+        "interior5x5OverlapPixels": 0,
+        "overlaps": [
+          {
+            "x": 364,
+            "y": 334,
+            "proxyRGBA": [
+              35,
+              30,
+              26,
+              59
+            ],
+            "guideRGBA": [
+              0,
+              255,
+              0,
+              255
+            ],
+            "fullRGBA": [
+              172,
+              136,
+              112,
+              250
+            ],
+            "interior3x3": false,
+            "interior5x5": false
+          }
+        ],
+        "criterionChanged": false,
+        "note": "Offline diagnostic only; eroded counts are not substituted for the strict gate"
+      }
+    },
+    "fullCandidate102PoseRunCompleted": false,
+    "baselinePhotoOnly102PoseRun": {
+      "run": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\runs\\baseline-geometry-2026-12-29T05-12-53-616Z",
+      "status": "passed",
+      "scope": "Photo-only baseline simulator; not hybrid approval"
+    },
+    "rawResult": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\runs\\candidate-geometry-2026-12-29T05-32-55-860Z\\result.json",
+    "interpretation": "One raw boundary pixel failed the strict gate. No threshold/mask relaxation or full102 pass is claimed. Parallel curtain/stripe appearance, photo/PBR mismatch and rotation distortion remain; the optional volume is gated out of production."
+  },
+  "remainingCoreWork": [
+    "Natural removal of existing long hair beneath short styles remains incomplete.",
+    "Natural strand/groom continuity and matching front/side/back appearance remain incomplete.",
+    "Unseen hair/skin/neck/clothing are not reconstructed.",
+    "Actual user-phone permission flow, human yaw, hair motion, and smartphone performance remain unvalidated."
+  ],
+  "failureIterations": {
+    "path": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\FAILURE_ITERATIONS.json",
+    "snapshotCorrection": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_automation\\SNAPSHOT_CORRECTION_v13.json",
+    "v2StrictFailurePreserved": true,
+    "v3MobileFramingIssue": "Root visually found clipped bob hair; V4 changes only resize framing. New V4 desktop/mobile captures show the full outline."
+  },
+  "timingDiagnostics": {
+    "baseline": {
+      "staticEngineProcessWallMs": {
+        "count": 10,
+        "min": 36.29999999701977,
+        "p50": 42.5,
+        "p95": 45.5,
+        "max": 47.30000000447035
+      },
+      "videoEngineProcessWallMs": {
+        "count": 34,
+        "min": 11.299999997019768,
+        "p50": 28.799999997019768,
+        "p95": 64.60000000149012,
+        "max": 90
+      },
+      "coldAndWholeRunElapsedMs": 38153
+    },
+    "productionSdkV3": {
+      "staticEngineProcessWallMs": {
+        "count": 10,
+        "min": 36.100000001490116,
+        "p50": 39.79999999701977,
+        "p95": 60.099999994039536,
+        "max": 62.599999994039536
+      },
+      "videoEngineProcessWallMs": {
+        "count": 34,
+        "min": 10.600000001490116,
+        "p50": 30.899999998509884,
+        "p95": 50.19999999552965,
+        "max": 87.29999999701977
+      },
+      "coldAndWholeRunElapsedMs": 38181
+    },
+    "scope": "Engine.process CPU wall timing excludes compositor/GPU completion/PNG readback. Concurrent GPU lab work and variable cold model loads prevent speed comparisons or phone-FPS claims.",
+    "hardware": {
+      "browser": "Chrome/159.0.8154.113",
+      "delegate": "GPU",
+      "system": "Local Windows headless Chrome, existing Node24; no new GPU environment or asset installation",
+      "actualPhoneBenchmarked": false
+    }
+  },
+  "images": {
+    "ab-static-contact.png": {
+      "path": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\outputs\\LOOKBOM_v13_검증자료\\ab-static-contact.png",
+      "source": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\runs\\candidate-2026-12-29T05-40-03-873Z\\ab-static-contact.png",
+      "sha256": "1f144f793dda50da7b1f0f396efee69d93434e2e5c2ea7c920bcd301638ef24b",
+      "scope": "Production default SDK A/B; unchanged local dependencies scoped from V3 runtime to V4."
+    },
+    "replay-contact.png": {
+      "path": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\outputs\\LOOKBOM_v13_검증자료\\replay-contact.png",
+      "source": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\runs\\candidate-2026-12-29T05-40-03-873Z\\replay-contact.png",
+      "sha256": "50adef3c4c1c5255e78857661d46f25851e62129edab8eb723028218daf5ac8a",
+      "scope": "Owned synthetic2D image replay; not a real human head-yaw test."
+    },
+    "known-head-contact.png": {
+      "path": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\outputs\\LOOKBOM_v13_검증자료\\known-head-contact.png",
+      "source": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\runs\\candidate-geometry-2026-12-29T05-32-55-860Z\\geometry-failing-pose-contact.png",
+      "sha256": "feb6f7dd609ee3ed56cca4a3e52af13197a94533f997b7abdd32665b97a80442",
+      "scope": "REJECTED INTERNAL V2 hybrid single-pose diagnostic; strict face-guide FAIL. Not production approval or completed102poses."
+    },
+    "lab-mobile.png": {
+      "path": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\outputs\\LOOKBOM_v13_검증자료\\lab-mobile.png",
+      "source": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\runs\\candidate-lab-2026-12-29T05-46-23-748Z\\lab-mobile.png",
+      "sha256": "149031f1e2644d893385a58398d322ebb44a2a0f8bc1b872ddeacad08d8cc84c",
+      "scope": "Production V4 reference-only simulator, desktop Chrome emulated360px; no real phone camera."
+    },
+    "lab-desktop.png": {
+      "path": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\outputs\\LOOKBOM_v13_검증자료\\lab-desktop.png",
+      "source": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\runs\\candidate-lab-2026-12-29T05-46-23-748Z\\lab-desktop.png",
+      "sha256": "84bfb9a728a0b8b94afb92be8d6d2270af67d5bf8677f26b848bc9b93857e341",
+      "scope": "Production V4 reference-only simulator, new full-width framing; no hybrid volume."
+    }
+  },
+  "profileHandling": {
+    "ownCompletedCleanupProofs": [
+      "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\PROFILE_CLEANUP_PART1.json",
+      "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\LOOKBOM_headless_v13\\PROFILE_CLEANUP_PART2.json"
+    ],
+    "ownBytesRemoved": 1244589672,
+    "retainedWorkerProfiles": [
+      "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\runs\\candidate-lab-2026-12-29T05-26-25-689Z\\chrome-profile",
+      "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\runs\\candidate-lab-2026-12-29T05-33-32-931Z\\chrome-profile",
+      "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\runs\\candidate-lab-2026-12-29T05-40-45-641Z\\chrome-profile",
+      "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\runs\\candidate-lab-2026-12-29T05-46-23-748Z\\chrome-profile",
+      "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\runs\\candidate-lab-fallback-2026-12-29T05-27-30-105Z\\chrome-profile",
+      "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\runs\\candidate-lab-fallback-2026-12-29T05-34-59-073Z\\chrome-profile",
+      "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\runs\\candidate-lab-fallback-2026-12-29T05-42-39-441Z\\chrome-profile"
+    ],
+    "retentionReason": "Automatic approval review rejected renderer-owned profile deletion as blocked by policy without a specific reason. Those profiles were left untouched; no alternate agent or shell was used to delete them.",
+    "workerTermination": "C:\\Users\\parkjinwoo\\Documents\\Codex\\2026-12-24\\https-claude-ai-artifact-cc9n4hhyvgoabpmqm4cbkj-https\\work\\hairlab_qa_v13\\PROCESS_TERMINATION_V4.json",
+    "teamUiServer50829Touched": false
+  },
+  "finalInterpretation": "Production simulator-only functional validation passed. The core promise of natural real-time personal hairstyle synthesis is still incomplete. Rejected hybrid volume is not released or quality-approved.",
+  "deployment": {
+    "status": "succeeded",
+    "version": 13,
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_e8ae4360eba0819196e28be7af3b1f41",
+    "deploymentId": "appgdep_6b3349f630d88191b3694d531251d0f7",
+    "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
+    "audience": "public",
+    "envSetRevision": 1
+  },
+  "rootBinding": {
+    "checkedAt": "2026-12-29T05:50:25.156Z",
+    "all68WorkingBytesEqualFinalFrozenSnapshot": true,
+    "versionFromSitesSave": 13,
+    "sourceCommitFromSitesPackageAndSave": true,
+    "headlessClaimsRemainScoped": true
+  }
+}

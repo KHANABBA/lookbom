@@ -392,7 +392,7 @@ test('manual alignment redraws the same frozen frame and is used for subsequent 
   assert.equal(updated.alignmentScale, 1.23); assert.equal(updated.alignmentLift, 2.5);
   assert.equal(f.calls.rendered.length, processed, 'manual placement redraw does not infer another frame');
   assert.equal(f.target.pixels, 'camera-frame-A+overlay:camera-frame-A');
-  assert.deepEqual(f.calls.redrawn.at(-1), { showHair:true, removeHair:true, occlusion:true, scale:1.23, lift:2.5 });
+  assert.deepEqual(f.calls.redrawn.at(-1), { showHair:true, removeHair:true, sideBack:false, occlusion:true, scale:1.23, lift:2.5 });
   assert.equal(f.states.at(-1).alignmentScale, 1.23);
   f.driver.setShowHair(false);
   assert.equal(f.calls.redrawn.at(-1).scale, 1.23); assert.equal(f.calls.redrawn.at(-1).lift, 2.5);
@@ -506,6 +506,7 @@ test('style and cleanup changes cannot race an asynchronous capture', async () =
   await until(() => f.encoders.length === 2);
   await assert.rejects(f.driver.applyStyle('color'), error => error.code === 'capture_unavailable');
   assert.throws(() => f.driver.setHairCleanup(true), error => error.code === 'busy');
+  assert.throws(() => f.driver.setSideBack(true), error => error.code === 'busy');
   f.encoders.splice(0).forEach(complete => complete());
   const payload = await pending;
   assert.equal(payload.styleId, 'softbob'); assert.equal(f.calls.styles.length, 0);
@@ -553,4 +554,63 @@ test('cleanup status is categorical and unavailable or malformed processed bases
     assert.equal(f.driver.getState().hairCleanupApplied, false);
     await f.driver.stop();
   }
+});
+
+test('side/back volume is opt-in, categorical and resets after stop and a new camera start',async()=>{
+  const f=fixture();
+  assert.equal(f.driver.getState().sideBack,false);assert.equal(f.driver.getState().hybridSideBackStatus,'off');
+  assert.throws(()=>f.driver.setSideBack(true),error=>error.code==='busy');
+  f.setStats({faces:1,state:'tracked',rendered:true,hybridSideBackStatus:'active',hybridSideBackApplied:true,hybridYaw:45,sideBackVertices:[1,2,3]});
+  await f.driver.start({config,canvas:f.target,styleId:'bob'});
+  assert.equal(f.calls.rendered[0].params.sideBack,false);assert.equal(f.driver.getState().hybridSideBackStatus,'off');assert.equal(f.driver.getState().hybridSideBackApplied,false);
+  const processed=f.calls.rendered.length;
+  f.setStats({faces:1,state:'tracked',rendered:true,hybridSideBackStatus:'ready',hybridSideBackApplied:false});
+  f.driver.setSideBack(true);assert.equal(f.calls.redrawn.at(-1).sideBack,true);assert.equal(f.calls.rendered.length,processed);
+  assert.equal(f.driver.getState().sideBack,true);assert.equal(f.driver.getState().hybridSideBackStatus,'ready');
+  f.setStats({faces:1,state:'tracked',rendered:true,hybridSideBackStatus:'active',hybridSideBackApplied:true,hybridYaw:45,sideBackVertices:[1,2,3]});f.frame();
+  assert.equal(f.driver.getState().hybridSideBackStatus,'active');assert.equal(f.driver.getState().hybridSideBackApplied,true);
+  assert.ok(f.states.every(s=>!('hybridYaw' in s)&&!('sideBackVertices' in s)&&!('poseMatrix' in s)));
+  await f.driver.stop();assert.equal(f.driver.getState().sideBack,false);assert.equal(f.driver.getState().hybridSideBackStatus,'off');assert.equal(f.driver.getState().hybridSideBackApplied,false);
+  f.track.readyState='live';await f.driver.start({config,canvas:f.target,styleId:'wave',facing:'environment'});
+  assert.equal(f.calls.rendered.at(-1).params.sideBack,false);assert.equal(f.driver.getState().sideBack,false);await f.driver.dispose();
+});
+
+test('side/back setting survives alignment, original comparison, cleanup, style, live frames and exact capture',async()=>{
+  const f=fixture();f.setStats({faces:1,state:'tracked',rendered:true,hybridSideBackStatus:'active',hybridSideBackApplied:true});
+  await f.driver.start({config,canvas:f.target,styleId:'layered'});f.driver.setSideBack(true);
+  f.driver.setAlignment({scale:1.2,lift:2});assert.equal(f.calls.redrawn.at(-1).sideBack,true);
+  f.driver.setShowHair(false);assert.equal(f.calls.redrawn.at(-1).sideBack,true);assert.equal(f.driver.getState().sideBack,true);
+  assert.equal(f.driver.getState().hybridSideBackStatus,'off');assert.equal(f.driver.getState().hybridSideBackApplied,false);
+  f.driver.setShowHair(true);assert.equal(f.calls.redrawn.at(-1).sideBack,true);assert.equal(f.driver.getState().hybridSideBackApplied,true);
+  f.driver.setHairCleanup(false);assert.equal(f.calls.redrawn.at(-1).sideBack,true);
+  await f.driver.applyStyle('color');assert.equal(f.calls.redrawn.at(-1).sideBack,true);
+  f.video.pixels='same-frozen-hybrid-frame';f.frame();assert.equal(f.calls.rendered.at(-1).params.sideBack,true);
+  const payload=await f.driver.capture();assert.equal(f.calls.rendered.at(-1).params.sideBack,true);assert.equal(f.calls.rendered.at(-1).params.smoothPose,false);
+  assert.equal(JSON.parse(await payload.sourceFile.text()).pixels,'same-frozen-hybrid-frame');
+  assert.equal(JSON.parse(await payload.resultFile.text()).pixels,'same-frozen-hybrid-frame+overlay:same-frozen-hybrid-frame');
+  assert.equal(payload.styleId,'color');assert.equal(f.driver.getState().sideBack,false);assert.equal(f.driver.getState().hybridSideBackStatus,'off');
+});
+
+test('invalid side/back settings and unknown diagnostics cannot mutate the setting or expose raw engine data',async()=>{
+  const f=fixture();await f.driver.start({config,canvas:f.target,styleId:'softbob'});
+  const redrawn=f.calls.redrawn.length;
+  for(const value of [1,0,'true',null,{},undefined])assert.throws(()=>f.driver.setSideBack(value),error=>error.code==='alignment_invalid');
+  assert.equal(f.calls.redrawn.length,redrawn);assert.equal(f.driver.getState().sideBack,false);
+  f.setStats({faces:1,state:'tracked',rendered:true,hybridSideBackStatus:'private-model-state',hybridSideBackApplied:true,sideBackMatrix:[1,2,3]});
+  f.driver.setSideBack(true);assert.equal(f.driver.getState().hybridSideBackStatus,'unavailable');assert.equal(f.driver.getState().hybridSideBackApplied,false);
+  for(const state of ['no_face','fit_rejected']){
+    f.setStats({faces:state==='no_face'?0:1,state,rendered:false,hybridSideBackStatus:'active',hybridSideBackApplied:true});f.frame();
+    assert.equal(f.driver.getState().hybridSideBackStatus,'ready');assert.equal(f.driver.getState().hybridSideBackApplied,false);
+  }
+  f.driver.setSideBack(false);assert.equal(f.calls.redrawn.at(-1).sideBack,false);assert.equal(f.driver.getState().hybridSideBackStatus,'off');
+  assert.ok(f.states.every(s=>!('sideBackMatrix' in s)));await f.driver.dispose();
+});
+
+test('a side/back redraw failure releases camera resources and clears its state',async()=>{
+  const f=fixture();await f.driver.start({config,canvas:f.target,styleId:'parting'});
+  f.engine.redraw=()=>{throw Error('private renderer failure');};
+  assert.throws(()=>f.driver.setSideBack(true),error=>error.code==='camera_frame');
+  assert.equal(f.driver.getState().status,'error');assert.equal(f.driver.getState().sideBack,false);
+  assert.equal(f.driver.getState().hybridSideBackStatus,'off');assert.equal(f.driver.getState().hybridSideBackApplied,false);
+  assert.equal(f.track.readyState,'ended');assert.equal(f.frames.size,0);await f.driver.dispose();
 });

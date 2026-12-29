@@ -2,6 +2,7 @@ import { HAIR_STYLE_IDS } from './browser-hair/styles.mjs';
 
 const STYLE_IDS = new Set(HAIR_STYLE_IDS);
 const CLEANUP_STATUSES = new Set(['off', 'loading', 'ready', 'partial', 'unavailable']);
+const SIDE_BACK_STATUSES = new Set(['off','ready','active','unavailable']);
 const COPY = {
   setup_required:'실시간 헤어 체험을 준비 중이에요.',
   style_unavailable:'이 스타일의 실시간 체험은 아직 준비 중이에요. 체험할 수 있는 스타일을 선택해 주세요.',
@@ -115,6 +116,7 @@ export function createBrowserARDriver(options = {}) {
     errorCode:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', showHair:true,
     alignmentScale:DEFAULT_ALIGNMENT.scale, alignmentLift:DEFAULT_ALIGNMENT.lift,
     removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false,
+    sideBack:false, hybridSideBackStatus:'off', hybridSideBackApplied:false,
   };
 
   function getState() { return { ...state }; }
@@ -168,7 +170,8 @@ export function createBrowserARDriver(options = {}) {
     if (!owns(resource)) return;
     ++epoch; current = null;
     publish({ status:'error', startupStage:null, activeLens:false, styleId:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:code,
-      removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false });
+      removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false,
+      sideBack:false, hybridSideBackStatus:'off', hybridSideBackApplied:false });
     void cleanup(resource);
   }
 
@@ -213,10 +216,15 @@ export function createBrowserARDriver(options = {}) {
     // Only categorical tracking state is exposed; no landmarks, pose, or face images.
     const hairCleanupStatus = resource.removeHair && CLEANUP_STATUSES.has(stats?.hairCleanupStatus)
       ? stats.hairCleanupStatus : resource.removeHair ? 'unavailable' : 'off';
+    let hybridSideBackStatus = resource.sideBack && resource.showHair
+      ? SIDE_BACK_STATUSES.has(stats?.hybridSideBackStatus) ? stats.hybridSideBackStatus : 'unavailable'
+      : 'off';
+    if(hybridSideBackStatus==='active'&&!activeLens)hybridSideBackStatus='ready';
     resource.lastStats = { faceDetected, poseValid, activeLens, trackingStatus,
-      hairCleanupStatus, hairCleanupApplied:resource.removeHair && stats?.hairCleanupApplied === true };
+      hairCleanupStatus, hairCleanupApplied:resource.removeHair && stats?.hairCleanupApplied === true,
+      hybridSideBackStatus,hybridSideBackApplied:hybridSideBackStatus==='active'&&activeLens&&stats?.hybridSideBackApplied===true };
     const recovered = activeLens && ['face_required','fit_rejected','capture_unavailable'].includes(state.errorCode);
-    publish({ ...resource.lastStats, showHair:resource.showHair, removeHair:resource.removeHair, ...(recovered ? { errorCode:null } : {}) });
+    publish({ ...resource.lastStats, showHair:resource.showHair, removeHair:resource.removeHair,sideBack:resource.sideBack,...(recovered ? { errorCode:null } : {}) });
     return resource.lastStats;
   }
 
@@ -237,7 +245,7 @@ export function createBrowserARDriver(options = {}) {
     guard(resource);
     const stats = resource.engine.process(source, {
       width:size.width, height:size.height, timestamp:timestamp(resource),
-      showHair:resource.showHair, removeHair:resource.removeHair, occlusion:true,
+      showHair:resource.showHair, removeHair:resource.removeHair,sideBack:resource.sideBack,occlusion:true,
       scale:resource.alignment.scale, lift:resource.alignment.lift,
       smoothPose,
     });
@@ -301,7 +309,7 @@ export function createBrowserARDriver(options = {}) {
     const resource = {
       ticket:++epoch, canvas, config, engine:null, stream:null, video:null,
       controller:new AbortController(), cleanups:[], waiters:new Set(), cleanupPromise:null,
-      frame:null, closed:false, capturing:false, busy:true, showHair:true, removeHair:true, lastStats:null,
+      frame:null, closed:false, capturing:false, busy:true, showHair:true, removeHair:true,sideBack:false,lastStats:null,
       lastTimestamp:-1, lastProcessedAt:-Infinity, mirrorApplied:false,
       overlayCanvas:null, frameCanvas:null, lastSize:null,
       alignment:{ ...DEFAULT_ALIGNMENT },
@@ -311,6 +319,7 @@ export function createBrowserARDriver(options = {}) {
     publish({ status:'starting', startupStage:null, activeLens:false, styleId:entry.styleId, facing:resource.facing, width:0, height:0,
       faceDetected:false, poseValid:false, trackingStatus:'loading', errorCode:null, showHair:true,
       removeHair:true, hairCleanupStatus:'loading', hairCleanupApplied:false,
+      sideBack:false, hybridSideBackStatus:'off', hybridSideBackApplied:false,
       alignmentScale:DEFAULT_ALIGNMENT.scale, alignmentLift:DEFAULT_ALIGNMENT.lift });
     listen(resource, globalThis.document, 'visibilitychange', () => { if (globalThis.document?.visibilityState === 'hidden') void stop(); });
     listen(resource, globalThis.window, 'pagehide', () => { void stop(); });
@@ -372,7 +381,8 @@ export function createBrowserARDriver(options = {}) {
       if (owns(resource)) {
         current = null; ++epoch;
         publish({ status:'error', startupStage:null, activeLens:false, styleId:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:error.code,
-          removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false });
+          removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false,
+          sideBack:false, hybridSideBackStatus:'off', hybridSideBackApplied:false });
       }
       await cleanup(resource);
       throw error;
@@ -386,7 +396,7 @@ export function createBrowserARDriver(options = {}) {
     configuredStyle(resource.config, styleId);
     try {
       resource.engine.setStyle(styleId);
-      const stats = resource.engine.redraw({ showHair:resource.showHair, removeHair:resource.removeHair, occlusion:true,
+      const stats = resource.engine.redraw({ showHair:resource.showHair, removeHair:resource.removeHair,sideBack:resource.sideBack,occlusion:true,
         scale:resource.alignment.scale, lift:resource.alignment.lift });
       if (resource.lastSize) compose(resource, resource.frameCanvas, resource.lastSize);
       resource.styleId = styleId;
@@ -404,7 +414,7 @@ export function createBrowserARDriver(options = {}) {
     if (!resource || !running(resource) || resource.busy || resource.capturing) throw new BrowserARError('busy');
     resource.showHair = show !== false;
     try {
-      const stats = resource.engine.redraw({ showHair:resource.showHair, removeHair:resource.removeHair, occlusion:true,
+      const stats = resource.engine.redraw({ showHair:resource.showHair, removeHair:resource.removeHair,sideBack:resource.sideBack,occlusion:true,
         scale:resource.alignment.scale, lift:resource.alignment.lift });
       if (resource.lastSize) compose(resource, resource.frameCanvas, resource.lastSize);
       tracking(resource, stats);
@@ -422,7 +432,7 @@ export function createBrowserARDriver(options = {}) {
     if (typeof enabled !== 'boolean') throw new BrowserARError('alignment_invalid');
     resource.removeHair = enabled;
     try {
-      const stats = resource.engine.redraw({ showHair:resource.showHair, removeHair:enabled, occlusion:true,
+      const stats = resource.engine.redraw({ showHair:resource.showHair, removeHair:enabled,sideBack:resource.sideBack,occlusion:true,
         scale:resource.alignment.scale, lift:resource.alignment.lift });
       if (resource.lastSize) compose(resource, resource.frameCanvas, resource.lastSize);
       tracking(resource, stats);
@@ -432,6 +442,19 @@ export function createBrowserARDriver(options = {}) {
       fail(resource, 'camera_frame');
       throw new BrowserARError('camera_frame');
     }
+  }
+
+  function setSideBack(enabled) {
+    const resource=current;
+    if(!resource||!running(resource)||resource.busy||resource.capturing)throw new BrowserARError('busy');
+    if(typeof enabled!=='boolean')throw new BrowserARError('alignment_invalid');
+    resource.sideBack=enabled;
+    try{
+      const stats=resource.engine.redraw({showHair:resource.showHair,removeHair:resource.removeHair,sideBack:enabled,occlusion:true,
+        scale:resource.alignment.scale,lift:resource.alignment.lift});
+      if(resource.lastSize)compose(resource,resource.frameCanvas,resource.lastSize);
+      tracking(resource,stats);publish({sideBack:enabled,errorCode:null});return getState();
+    }catch(_){fail(resource,'camera_frame');throw new BrowserARError('camera_frame');}
   }
 
   function setAlignment(value) {
@@ -450,7 +473,7 @@ export function createBrowserARDriver(options = {}) {
       throw new BrowserARError('alignment_invalid');
     }
     try {
-      const stats = resource.engine.redraw({ showHair:resource.showHair, removeHair:resource.removeHair, occlusion:true, scale, lift });
+      const stats = resource.engine.redraw({ showHair:resource.showHair, removeHair:resource.removeHair,sideBack:resource.sideBack,occlusion:true,scale,lift });
       if (resource.lastSize) compose(resource, resource.frameCanvas, resource.lastSize);
       resource.alignment = { scale, lift };
       tracking(resource, stats);
@@ -536,9 +559,10 @@ export function createBrowserARDriver(options = {}) {
     const resource = current; current = null;
     publish({ status:'stopped', startupStage:null, activeLens:false, styleId:null, width:0, height:0,
       faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:null,
-      removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false });
+      removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false,
+      sideBack:false, hybridSideBackStatus:'off', hybridSideBackApplied:false });
     return cleanup(resource);
   }
   function dispose() { if (disposed) return cleanup(null); disposed = true; return stop(); }
-  return { start, applyStyle, capture, stop, dispose, getState, setShowHair, setAlignment, setHairCleanup };
+  return { start, applyStyle, capture, stop, dispose, getState, setShowHair, setAlignment, setHairCleanup,setSideBack };
 }

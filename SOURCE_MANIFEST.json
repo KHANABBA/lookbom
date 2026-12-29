@@ -1,5 +1,5 @@
 {
-  "baselineSiteCommit": "565a8c0cebd99f2c21ec782f5c8433e43957aa4e",
+  "baselineSiteCommit": "79fc7d9a50370dac0a279153be8f103f9457bde4",
   "repository": "https://github.com/KHANABBA/lookbom",
   "secretPatternScanPassed": true,
   "canonicalGitIndexBytes": true,
@@ -42,8 +42,8 @@
     },
     {
       "path": "LOOKBOM_START_HERE.md",
-      "bytes": 3715,
-      "sha256": "5e23497f7aab74d6ffe250455662aa7a8bfa266d44d9c94a6ea3c47fa14e26de"
+      "bytes": 3154,
+      "sha256": "566b98740a8dfbb16c34726543b088f6a567d5a7fe501add5b52820f7fbad743"
     },
     {
       "path": "LOOKBOM_Snap_setup.md",
@@ -57,8 +57,8 @@
     },
     {
       "path": "LOOKBOM_integration_status.json",
-      "bytes": 27913,
-      "sha256": "2a13693fcc0b27cb033b351c23c7dab0eaf89ad34254e9e7660c0b0e6ebf828d"
+      "bytes": 74045,
+      "sha256": "8902f937f167b058ed88b8047484386766b09b18245f8ae73a64706c5d234a2a"
     },
     {
       "path": "LOOKBOM_interactive/.env.example",
@@ -81,29 +81,34 @@
       "sha256": "a5ded6557f91015f62c8f3b8ecb61c75c9b517e13240ef46b297016fda13485f"
     },
     {
+      "path": "LOOKBOM_interactive/HYBRID_HAIR.md",
+      "bytes": 3946,
+      "sha256": "bda752e76030fd010c3364ff35c67106bb8776b8d5af49570c96df8011cd161d"
+    },
+    {
       "path": "LOOKBOM_interactive/README.md",
-      "bytes": 11518,
-      "sha256": "cfbce9ddf02cc10d0db1b1d7750fca445f7a379f8b2265560097e9d384e493c8"
+      "bytes": 12787,
+      "sha256": "0bb724f8303eb2b1f0eea5fce58500f59be5a27c16823fe37c3fea4d659e287d"
     },
     {
       "path": "LOOKBOM_interactive/VALIDATION.md",
-      "bytes": 21594,
-      "sha256": "fb4172756b173f7d09812b7cb0f60113b9cc279e5db5b5397589fb0f439cbedf"
+      "bytes": 24892,
+      "sha256": "c2fdecc6019b15933c9db5df8caceb789a65eafb52995b6a4a8a8743814537f4"
     },
     {
       "path": "LOOKBOM_interactive/build.mjs",
-      "bytes": 3899,
-      "sha256": "f198d95521c05fb31c1f8f1b75d4abc532ba37dc24af4f98f27906856ef89a14"
+      "bytes": 4051,
+      "sha256": "00deeb7c4c7be966bf825978a2dd4dced33c093c289ed1287c97bea547c3b332"
     },
     {
       "path": "LOOKBOM_interactive/package-lock.json",
       "bytes": 19508,
-      "sha256": "ffe0a94880d87ca431d4f5a6e17055fd0b6482b49ba24c3f01db168e76702399"
+      "sha256": "32926c1a855a3bf81323f98bf9616b218bda1c497741b1382e3cecfabac6c5a8"
     },
     {
       "path": "LOOKBOM_interactive/package.json",
-      "bytes": 1665,
-      "sha256": "317dc6b89621114201ca1a3249b4082a4abad4941e5b73b2c5405d40bcd1f36d"
+      "bytes": 1792,
+      "sha256": "e77c2683e29a2e565e3e524220e2f0356d15f72c114ffb83ca24fada4c82258c"
     },
     {
       "path": "LOOKBOM_interactive/sdk/snap-entry.js",
@@ -138,12 +143,12 @@
     {
       "path": "LOOKBOM_interactive/test/ar-config.test.mjs",
       "bytes": 8399,
-      "sha256": "b97d307f05db008504368c3bb5ec481b4b0eb5c431a127ed6ea580b5b0d5a895"
+      "sha256": "d20862eb2b1bfa11b4eeb43697a50212f186366b800c4d5a6ab20e6c056f2867"
     },
     {
       "path": "LOOKBOM_interactive/test/browser-ar.test.mjs",
-      "bytes": 31528,
-      "sha256": "82e9eed088ef5164d54e4ffb6fdbfeaa166eb9c7429c5c9f01db608abbbda415"
+      "bytes": 37251,
+      "sha256": "e4b9471a2a655da499fef284eb5f8c5d38a456ecdbb809311ae76df86228f087"
     },
     {
       "path": "LOOKBOM_interactive/test/browser-fit.test.mjs",
@@ -189,6 +194,11 @@
       "path": "LOOKBOM_interactive/test/hair-geometry.test.mjs",
       "bytes": 3144,
       "sha256": "8660bcfd86ff93756ffeb096ed4233a119585266362539008909e396c60b0b14"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/hybrid-hair.test.mjs",
+      "bytes": 10932,
+      "sha256": "78011656c57fd42844821cd9ea8f8b91f463f39b34639d69794bf16288f52a02"
     },
     {
       "path": "LOOKBOM_interactive/test/media-kind.test.mjs",
@@ -267,13 +277,13 @@
     },
     {
       "path": "LOOKBOM_interactive/web/ar-camera.css",
-      "bytes": 11775,
-      "sha256": "07fa1c4f02d0f063023e37739a8885f1aa285412ae488770abafa74a11c4d980"
+      "bytes": 12157,
+      "sha256": "fdc0efe0274b45d8128fd09ebb4172382fe049f8eaeb51e490cedcb7348afc7f"
     },
     {
       "path": "LOOKBOM_interactive/web/ar-camera.js",
-      "bytes": 37730,
-      "sha256": "10bb8d59d8b3e59c14afc45fcc7204e0bd00f0a6eb359a63300c2111e9e25407"
+      "bytes": 39798,
+      "sha256": "0a3fe52de47c6ee57f2e3e598cf6eade3e79556d539607956ae819883d659196"
     },
     {
       "path": "LOOKBOM_interactive/web/assets/app-icon.png",
@@ -352,8 +362,8 @@
     },
     {
       "path": "LOOKBOM_interactive/web/browser-ar.js",
-      "bytes": 29629,
-      "sha256": "fece50a5989fe81526b887581f55316ea0a99bc3a1cc3f9bd2e6ef36e267be64"
+      "bytes": 31448,
+      "sha256": "a70b1c9be3b495c3ec0b71665ea8dfb7f2bec76d02616ec7928b1e31bc3e8d14"
     },
     {
       "path": "LOOKBOM_interactive/web/browser-hair/LICENSES/Apache-2.0.txt",
@@ -377,8 +387,8 @@
     },
     {
       "path": "LOOKBOM_interactive/web/browser-hair/cleanup.mjs",
-      "bytes": 26414,
-      "sha256": "3814a60622aca1924e992b45b90f132d0a73f2b1544cfb39a789a8edf6b1ae9e"
+      "bytes": 31395,
+      "sha256": "778001499beddc86077c8153028cbff72e5c70e46f0c06587d5764384bde6abc"
     },
     {
       "path": "LOOKBOM_interactive/web/browser-hair/edge-rgb.mjs",
@@ -387,13 +397,18 @@
     },
     {
       "path": "LOOKBOM_interactive/web/browser-hair/engine.mjs",
-      "bytes": 16299,
-      "sha256": "e1fcda44bd3193795d240802878901cbb33e059aa17b9e7c4331655cf9b61fb2"
+      "bytes": 19244,
+      "sha256": "093393f0c8d16c283226734c5cc1f47c12dfcaba565de76efc5dedcdc3f6fef6"
     },
     {
       "path": "LOOKBOM_interactive/web/browser-hair/exposure.mjs",
       "bytes": 2138,
       "sha256": "247ed233cd8840bf13cbdb07c535cc691adf3479de99ecf6b19fdbd5ebdb1a83"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/features.mjs",
+      "bytes": 214,
+      "sha256": "25be39ff8b4e3b1deba9e1341a68422406843e8b5e9f435f4a89b812ca6f0d34"
     },
     {
       "path": "LOOKBOM_interactive/web/browser-hair/fit.mjs",
@@ -404,6 +419,11 @@
       "path": "LOOKBOM_interactive/web/browser-hair/geometry.mjs",
       "bytes": 7995,
       "sha256": "182518ec51b72e9391315de1d92e025929a77e9319fbd32d774def037a9ff539"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/browser-hair/hybrid-hair.mjs",
+      "bytes": 11363,
+      "sha256": "66f7ee1efe31e646c15e076cf125a22a533aed804fd68363987ff2c1ba5a9ee3"
     },
     {
       "path": "LOOKBOM_interactive/web/browser-hair/material.mjs",
@@ -469,6 +489,21 @@
       "path": "LOOKBOM_interactive/web/consultation.mjs",
       "bytes": 10347,
       "sha256": "b0ac2c4a7b66273bba489e04c1c0f09011cdd72856425c3d8f2eada70d845872"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/hair-lab.css",
+      "bytes": 10223,
+      "sha256": "152558d08e9f175a994e8478b26def52769378b185d887edfee81506a182b359"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/hair-lab.html",
+      "bytes": 6124,
+      "sha256": "28952b5e63e39f4cc9d7ec87106112943897cab57536c1b5307ba6c5aca0d4a9"
+    },
+    {
+      "path": "LOOKBOM_interactive/web/hair-lab.js",
+      "bytes": 14658,
+      "sha256": "033b3338e0f4205bcb560214cb61ce08a071d54a66ba1bf52c57a808e0e11ea5"
     },
     {
       "path": "LOOKBOM_interactive/web/icons.js",
@@ -548,7 +583,7 @@
     {
       "path": "LOOKBOM_interactive/worker/api.js",
       "bytes": 36812,
-      "sha256": "b1f393c607ae84159e75cda02da176d89216fda599bc0cb66b68656081d8ab17"
+      "sha256": "c30241e985ebf72c1864efec5f890b7d730603907de42f86408a89ac8bc28f18"
     },
     {
       "path": "LOOKBOM_lens_authoring/LICENSE.txt",
@@ -612,8 +647,8 @@
     },
     {
       "path": "LOOKBOM_개발자_인계.md",
-      "bytes": 3715,
-      "sha256": "5e23497f7aab74d6ffe250455662aa7a8bfa266d44d9c94a6ea3c47fa14e26de"
+      "bytes": 3154,
+      "sha256": "566b98740a8dfbb16c34726543b088f6a567d5a7fe501add5b52820f7fbad743"
     },
     {
       "path": "LOOKBOM_작업_제출_양식.md",
@@ -627,8 +662,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 1736,
-      "sha256": "e20e2330fadc9a320440daa0959a53911e039cfdcbe795d44ccf24c72cfe5c13"
+      "bytes": 1873,
+      "sha256": "9df1b8b3b21ff6dda1080b9572e00078c4475119bccf5e8c89dd8ace4f3d3e61"
     },
     {
       "path": "TELEGRAM_HANDOFF.md",
@@ -681,6 +716,11 @@
       "sha256": "5b7b7d760af2daece01fd3925fd9c3db30a495303df49112b2222e99017d9540"
     },
     {
+      "path": "tools/browser-qa/evidence/headless-v13.json",
+      "bytes": 44913,
+      "sha256": "20fc37b28aca2cc56e1becbe706655105e53a4526edb8d55a781892962e66131"
+    },
+    {
       "path": "tools/browser-qa/evidence/headless-v8.json",
       "bytes": 3399,
       "sha256": "a5678a8e427b2bba4d74d6beda11c53732ff68b78281af93913fd7294b2cbba1"
@@ -702,6 +742,41 @@
     },
     {
       "path": "tools/browser-qa/evidence/v12-replay-contact.png",
+      "bytes": 694256,
+      "sha256": "50adef3c4c1c5255e78857661d46f25851e62129edab8eb723028218daf5ac8a"
+    },
+    {
+      "path": "tools/browser-qa/evidence/v13-review.md",
+      "bytes": 4574,
+      "sha256": "1e2125ac6b298b38fec909983257f2acdc0a8e8767a2900a4c7e404d23f60209"
+    },
+    {
+      "path": "tools/browser-qa/evidence/v13/ab-static-contact.png",
+      "bytes": 1185978,
+      "sha256": "1f144f793dda50da7b1f0f396efee69d93434e2e5c2ea7c920bcd301638ef24b"
+    },
+    {
+      "path": "tools/browser-qa/evidence/v13/known-head-contact.png",
+      "bytes": 70289,
+      "sha256": "feb6f7dd609ee3ed56cca4a3e52af13197a94533f997b7abdd32665b97a80442"
+    },
+    {
+      "path": "tools/browser-qa/evidence/v13/known-head-failed-p45.png",
+      "bytes": 70289,
+      "sha256": "feb6f7dd609ee3ed56cca4a3e52af13197a94533f997b7abdd32665b97a80442"
+    },
+    {
+      "path": "tools/browser-qa/evidence/v13/lab-desktop.png",
+      "bytes": 527762,
+      "sha256": "84bfb9a728a0b8b94afb92be8d6d2270af67d5bf8677f26b848bc9b93857e341"
+    },
+    {
+      "path": "tools/browser-qa/evidence/v13/lab-mobile.png",
+      "bytes": 150038,
+      "sha256": "149031f1e2644d893385a58398d322ebb44a2a0f8bc1b872ddeacad08d8cc84c"
+    },
+    {
+      "path": "tools/browser-qa/evidence/v13/replay-contact.png",
       "bytes": 694256,
       "sha256": "50adef3c4c1c5255e78857661d46f25851e62129edab8eb723028218daf5ac8a"
     },

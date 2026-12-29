@@ -166,7 +166,7 @@ function arConfiguration(env) {
   return {
     provider: 'lookbom-web-ar', ready: true, status: 'available', experimental: true,
     trackerVersion: '1.5.0', rendererVersion: '0.188.0',
-    assetVersion: 'lookbom-hair-5',
+    assetVersion: 'lookbom-hair-6',
     styles: Object.keys(STYLE_PROMPTS).map(styleId => ({ styleId, profileId: styleId }))
   };
 }

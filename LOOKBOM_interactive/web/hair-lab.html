@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf0ed">
+  <meta name="description" content="카메라 없이 합성 두상을 돌려보는 룩봄 헤어 시뮬레이터.">
+  <title>lookbom · 헤어 시뮬레이터</title>
+  <link rel="icon" href="./assets/app-icon.png">
+  <link rel="stylesheet" href="./hair-lab.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#lab-controls">조절 메뉴로 이동</a>
+  <header class="lab-header">
+    <a class="brand" href="./#customer" aria-label="룩봄 앱으로"><img src="./assets/logo-english.png" alt="lookbom"></a>
+    <span class="header-label">HAIR STUDY</span>
+    <a class="back-link" href="./#customer">앱으로 돌아가기</a>
+  </header>
+  <main class="lab-shell">
+    <section class="intro" aria-labelledby="lab-title">
+      <div><p class="eyebrow">LOOKBOM HAIR SIMULATOR</p><h1 id="lab-title">돌려보고, 비교해보세요.</h1></div>
+      <p>카메라 없이 살펴보는 <strong>합성 두상</strong> 실험실.<br>실제 얼굴에 적용한 결과와는 다릅니다.</p>
+    </section>
+    <div class="lab-layout">
+      <section class="preview-card" aria-label="합성 두상 미리보기">
+        <div class="preview-topline"><span class="model-label"><span class="status-dot" aria-hidden="true"></span>합성 두상</span><span id="lab-view-label">기본 보기</span></div>
+        <div class="preview-stage" id="lab-stage" aria-busy="true">
+          <canvas id="lab-canvas" class="preview-canvas" aria-label="회전 가능한 회색 합성 두상과 헤어 모형"></canvas>
+          <div class="preview-empty" id="lab-empty"><span class="loading-ring" aria-hidden="true"></span><p>헤어 실험실을 준비하고 있어요.</p></div>
+          <div class="pose-badge" id="lab-pose-badge">좌우 0° · 상하 0° · 기울기 0°</div>
+          <p class="canvas-caption">SYNTHETIC HEAD · 카메라 사용 없음</p>
+        </div>
+        <div class="preview-bottom"><div><span class="small-label">선택한 스타일</span><strong id="lab-current-style">슬릭 보브</strong></div><p id="lab-layer-caption">참조 헤어 + 회색 합성 두상</p></div>
+      </section>
+      <aside class="controls-card" id="lab-controls" tabindex="-1">
+        <section class="control-section" aria-labelledby="style-title"><div class="section-heading"><h2 id="style-title">스타일</h2><span>6 LOOKS</span></div><div class="style-grid" id="lab-styles" aria-label="헤어스타일 선택"></div></section>
+        <section class="control-section" aria-labelledby="view-title">
+          <div class="section-heading"><h2 id="view-title">비교하기</h2><span class="experiment-tag">EXPERIMENT</span></div>
+          <div class="view-switch" role="group" aria-label="측면 보완 비교"><button type="button" id="lab-baseline" aria-pressed="true">기본</button><button type="button" id="lab-side" aria-pressed="false" disabled>측면 보완 <span>준비 중</span></button></div>
+          <p class="control-note" id="lab-side-note">측면 모형은 자연스러운 표현과 겹침을 개선하고 있어요. 현재는 기본 헤어를 돌려볼 수 있습니다.</p>
+        </section>
+        <section class="control-section" aria-labelledby="pose-title">
+          <div class="section-heading"><h2 id="pose-title">각도</h2><button class="text-button" type="button" id="lab-reset">초기화</button></div>
+          <div class="range-control"><label for="lab-yaw">좌우 회전 <output id="lab-yaw-value" for="lab-yaw">0°</output></label><input id="lab-yaw" type="range" min="-60" max="60" value="0" step="1" aria-valuetext="0도"><div class="range-ends"><span>왼쪽</span><span>오른쪽</span></div></div>
+          <div class="range-control"><label for="lab-pitch">상하 회전 <output id="lab-pitch-value" for="lab-pitch">0°</output></label><input id="lab-pitch" type="range" min="-20" max="20" value="0" step="1" aria-valuetext="0도"></div>
+          <div class="range-control"><label for="lab-roll">기울기 <output id="lab-roll-value" for="lab-roll">0°</output></label><input id="lab-roll" type="range" min="-20" max="20" value="0" step="1" aria-valuetext="0도"></div>
+          <div class="angle-presets" role="group" aria-label="회전 바로 선택"><button type="button" data-lab-yaw="-30">왼쪽 30°</button><button type="button" data-lab-yaw="0">정면</button><button type="button" data-lab-yaw="30">오른쪽 30°</button></div>
+          <p class="control-note">45°를 넘는 회전은 참고용입니다.</p>
+        </section>
+      </aside>
+    </div>
+    <section class="readiness" aria-label="미리보기 준비 상태">
+      <div class="readiness-copy"><span class="readiness-icon" aria-hidden="true">○</span><p id="lab-status" role="status" aria-live="polite">모형과 헤어 레퍼런스를 불러오는 중이에요.</p></div>
+      <button type="button" class="retry-button" id="lab-retry" hidden>다시 불러오기</button>
+      <ul class="dependency-list" aria-label="준비 항목"><li id="lab-dep-graphics">화면 준비 중</li><li id="lab-dep-front">참조 헤어 준비 중</li><li id="lab-dep-side">측면 모형 준비 중</li></ul>
+    </section>
+    <p class="scope-note">이 화면은 회색 합성 두상에서 겹침과 각도를 확인하는 도구입니다. 얼굴 사진을 올리거나 카메라를 켜지 않습니다. 사진에 없는 머리를 복원하거나, 기존 머리를 제거하는 기능은 포함하지 않습니다. 실제 얼굴에서의 자연스러움과 스마트폰 성능은 별도로 확인해야 합니다.</p>
+  </main>
+  <noscript><p class="noscript-note">시뮬레이터를 보려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+  <script type="module" src="./hair-lab.js"></script>
+</body>
+</html>
