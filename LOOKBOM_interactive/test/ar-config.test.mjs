@@ -27,7 +27,7 @@ test('default browser AR lists all six implemented matching profiles and needs n
   assert.equal(configuration.provider, 'lookbom-web-ar');
   assert.equal(configuration.ready, true);
   assert.deepEqual(configuration.styles, ['layered', 'bob', 'parting', 'softbob', 'wave', 'color'].map(styleId => ({ styleId, profileId: styleId })));
-  assert.equal(configuration.assetVersion, 'lookbom-hair-4');
+  assert.equal(configuration.assetVersion, 'lookbom-hair-5');
   assert.equal(configuration.experimental, true);
   assert.equal(Object.hasOwn(configuration, 'apiToken'), false);
 });

@@ -1,4 +1,5 @@
 import {isRealtimeHair} from './media-kind.mjs';
+import {createSearchInputController} from './search-input.mjs';
 
 export function mountCustomer(root, ctx) {
   const e = ctx.escape;
@@ -13,7 +14,6 @@ export function mountCustomer(root, ctx) {
   let tone = '내추럴';
   let bangs = '기본';
   let cardDraft = null;
-  let typingTimer;
   let disposed = false;
   let lastCardAIId = ctx.getState().card.aiResultId || null;
   let lastAIResultId = ctx.ai?.getState().currentResultId || null;
@@ -21,6 +21,11 @@ export function mountCustomer(root, ctx) {
   let pendingRefresh = false;
   let pendingCardNavigation = false;
   let photoBusy = false;
+  let pointerAction = false, pendingSearchResults = false, searchComposing = false;
+  const searchInput = createSearchInputController({
+    onQuery:value=>{query=value;},
+    onResults:value=>{if(!disposed&&page==='discover'&&value===query)refreshSearchResults();},
+  });
   const style = (id) => ctx.styles.find(s => s.id === id) || ctx.styles[0];
   const current = () => style(ctx.getState().selectedStyle);
   const img = (id, klass = '', attrs = '') => ctx.photo(id, `c-portrait ${klass}`, attrs);
@@ -114,10 +119,14 @@ export function mountCustomer(root, ctx) {
     return `<section class="c-ai-studio" aria-label="룩봄 AI 스튜디오"><div class="c-ai-studio-heading"><span>LOOKBOM AI</span><strong>나에게 맞는 머리, 함께 찾아요.</strong></div><button class="c-ai-feature-main" data-c="ar-camera">${ico('camera',24)}<span><strong>실시간 헤어 카메라</strong><small>내 얼굴을 보며 헤어스타일을 체험해요.<br>기본 카메라는 로그인·API 키 없이, 사진 AI는 별도로 이용해요.</small></span>${ico('plus',19)}</button><button class="c-ai-gallery" data-c="ai-analysis">저장된 사진으로 분석·추천받기</button><div class="c-ai-feature-row"><button data-c="ai-custom">${ico('image',19)}참고 사진으로 합성</button><button data-c="ai-consult">${ico('cards',19)}AI 헤어 상담</button></div></section>`;
   }
 
+  function discoveryResults() {
+    const list=filtered();
+    return `<div class="c-section-heading"><div><span class="c-overline">FIND YOUR NEXT LOOK</span><h2>${query?'찾고 있던 스타일':category==='추천'?'새로운 나를 발견하는 순간':`${category} 스타일 모아보기`}</h2></div><span class="c-count">${list.length} styles</span></div><div class="c-style-grid">${list.length?list.map(cardTile).join(''):`<div class="c-empty">${ico('search',32)}<h3>다른 스타일도 찾아볼까요?</h3><p>검색어나 필터를 조금 바꿔보세요.</p><button class="btn btn-secondary" data-c="reset-filters">전체 스타일 보기</button></div>`}</div>`;
+  }
+
   function discover() {
-    const list = filtered();
     const count = Object.values(filters).filter(v=>v!=='전체').length;
-    return `${logoHeader()}<div class="c-scroll"><div class="c-search-wrap"><label class="c-search">${ico('search',21)}<input id="c-search" type="search" placeholder="레이어드컷, 묶이는 단발" value="${e(query)}" aria-label="원하는 헤어스타일 검색"></label><button class="c-search-filter" data-c="filters" aria-label="스타일 필터 ${count}개 선택">${ico('sliders',22)}${count?`<b>${count}</b>`:''}</button></div><div class="c-categories" role="tablist" aria-label="스타일 분류">${['추천','커트','펌','컬러','남성'].map(c=>`<button role="tab" aria-selected="${category===c}" class="${category===c?'is-active':''}" data-c="category" data-value="${c}">${c}</button>`).join('')}</div><div class="c-filter-row">${[['length','길이'],['bangs','앞머리'],['care','손질'],['mood','분위기']].map(([key,label])=>`<button class="c-filter-chip ${filters[key]!=='전체'?'is-selected':''}" data-c="filters" data-key="${key}">${filters[key]==='전체'?label:e(filters[key])}${ico('chevron',14)}</button>`).join('')}</div>${aiFeatures()}<div class="c-section-heading"><div><span class="c-overline">FIND YOUR NEXT LOOK</span><h2>${query?'찾고 있던 스타일':category==='추천'?'새로운 나를 발견하는 순간':`${category} 스타일 모아보기`}</h2></div><span class="c-count">${list.length} styles</span></div><div class="c-style-grid">${list.length?list.map(cardTile).join(''):`<div class="c-empty">${ico('search',32)}<h3>다른 스타일도 찾아볼까요?</h3><p>검색어나 필터를 조금 바꿔보세요.</p><button class="btn btn-secondary" data-c="reset-filters">전체 스타일 보기</button></div>`}</div><div class="c-small-banner"><span class="c-banner-symbol">${ico('face',27)}</span><div><b>사진으로 보는 것과 나에게 하는 건 다르니까</b><p>내 모질을 기록하고 상담을 준비해보세요.</p></div><button class="icon-btn" data-c="hair" aria-label="내 모질 기록">${ico('plus',20)}</button></div><div class="c-bottom-space"></div></div>`;
+    return `${logoHeader()}<div class="c-scroll"><div class="c-search-wrap"><label class="c-search">${ico('search',21)}<input id="c-search" type="search" placeholder="레이어드컷, 묶이는 단발" value="${e(query)}" aria-label="원하는 헤어스타일 검색"></label><button class="c-search-filter" data-c="filters" aria-label="스타일 필터 ${count}개 선택">${ico('sliders',22)}${count?`<b>${count}</b>`:''}</button></div><div class="c-categories" role="tablist" aria-label="스타일 분류">${['추천','커트','펌','컬러','남성'].map(c=>`<button role="tab" aria-selected="${category===c}" class="${category===c?'is-active':''}" data-c="category" data-value="${c}">${c}</button>`).join('')}</div><div class="c-filter-row">${[['length','길이'],['bangs','앞머리'],['care','손질'],['mood','분위기']].map(([key,label])=>`<button class="c-filter-chip ${filters[key]!=='전체'?'is-selected':''}" data-c="filters" data-key="${key}">${filters[key]==='전체'?label:e(filters[key])}${ico('chevron',14)}</button>`).join('')}</div>${aiFeatures()}<div data-c-search-results>${discoveryResults()}</div><div class="c-small-banner"><span class="c-banner-symbol">${ico('face',27)}</span><div><b>사진으로 보는 것과 나에게 하는 건 다르니까</b><p>내 모질을 기록하고 상담을 준비해보세요.</p></div><button class="icon-btn" data-c="hair" aria-label="내 모질 기록">${ico('plus',20)}</button></div><div class="c-bottom-space"></div></div>`;
   }
 
   function detail(id) {
@@ -227,6 +236,15 @@ export function mountCustomer(root, ctx) {
     const scroll=root.querySelector('.c-scroll')?.scrollTop||0;
     root.innerHTML=`<section class="c-app" aria-label="룩봄 고객 앱">${page==='discover'?discover():page==='tryon'?tryon():page==='card'?card():saved()}<input type="file" id="c-consult-photo-input" accept="image/jpeg,image/png,image/webp" hidden aria-label="상담용 내 사진 선택">${nav()}</section>`;
     const scroller=root.querySelector('.c-scroll'); if(scroller) scroller.scrollTop=scroll;
+    searchInput.input(query);
+  }
+
+  function refreshSearchResults() {
+    if(disposed||page!=='discover'||searchComposing)return;
+    if(pointerAction){pendingSearchResults=true;return;}
+    const region=root.querySelector('[data-c-search-results]');
+    if(region)region.innerHTML=discoveryResults();
+    pendingSearchResults=false;
   }
 
   function toggleSave(id) {
@@ -237,7 +255,7 @@ export function mountCustomer(root, ctx) {
   }
 
   function filtersModal() {
-    const options={length:['전체','짧은','중간','긴'],bangs:['전체','없음','시스루','커튼'],care:['전체','5분','10분','15분'],mood:['전체','내추럴','차분한','러블리','시크']};
+    const options=Object.fromEntries(['length','bangs','care','mood'].map(key=>[key,['전체',...new Set(ctx.styles.map(style=>style[key]).filter(Boolean))]]));
     const labels={length:'길이',bangs:'앞머리',care:'손질 시간',mood:'분위기'};
     ctx.openModal(`<div class="c-modal c-filter-modal"><span class="c-overline">STYLE FILTER</span><h2>어떤 스타일을 찾나요?</h2><form id="c-filters-form">${Object.entries(options).map(([key,values])=>`<fieldset><legend>${labels[key]}</legend><div class="c-radio-chips">${values.map(v=>`<label><input type="radio" name="${key}" value="${v}" ${filters[key]===v?'checked':''}><span>${v}</span></label>`).join('')}</div></fieldset>`).join('')}<div class="c-modal-actions"><button type="button" class="btn btn-secondary" id="c-filter-reset">초기화</button><button class="btn btn-primary" type="submit">스타일 보기</button></div></form></div>`,{onMount:(el)=>{
       const scope=el?.querySelector?el:document;
@@ -348,9 +366,7 @@ export function mountCustomer(root, ctx) {
 
   function input(ev) {
     if(ev.target.id==='c-search'){
-      query=ev.target.value;
-      clearTimeout(typingTimer);
-      typingTimer=setTimeout(()=>{const start=ev.target.selectionStart;render();const target=root.querySelector('#c-search');target?.focus();try{target?.setSelectionRange(start,start);}catch{}},180);
+      searchInput.input(ev);
     }
     if(ev.target.closest('#c-card-form') && ev.target.name){ensureDraft()[ev.target.name]=ev.target.value;}
     if(ev.target.classList.contains('c-compare-range')){
@@ -399,22 +415,40 @@ export function mountCustomer(root, ctx) {
       const result=activeAIResult();
       if(result){bangs=result.bangs||'기본';tone=result.tone||'내추럴';compare=false;}
     }
-    if(cardFormFocused()){pendingRefresh=true;return;}
+    if(cardFormFocused()||pointerAction||(page==='discover'&&root.contains(document.activeElement)&&document.activeElement?.id==='c-search')){pendingRefresh=true;return;}
     if(pendingCardNavigation){page='card';pendingCardNavigation=false;}
     pendingRefresh=false;
     render();
   }
 
-  function focusout() {
-    queueMicrotask(()=>{if(!disposed&&pendingRefresh&&!cardFormFocused())refreshFromState();});
+  function focusout(ev) {
+    // A pointer action must receive its click before a deferred state refresh
+    // replaces its button. Keyboard movement within the app follows the same rule.
+    if(pointerAction||root.contains(ev.relatedTarget))return;
+    queueMicrotask(()=>{if(!disposed&&pendingRefresh&&!pointerAction&&!cardFormFocused())refreshFromState();});
   }
 
+  function pointerdown(ev) {pointerAction=!!ev.target.closest?.('button,a,[role="button"],input[type="submit"]');}
+  function settlePointer() {
+    pointerAction=false;
+    queueMicrotask(()=>{
+      if(disposed)return;
+      if(pendingRefresh&&!cardFormFocused())refreshFromState();
+      else if(pendingSearchResults)refreshSearchResults();
+    });
+  }
+  function outsidePointer(ev) {if(!root.contains(ev.target))settlePointer();}
+  function compositionstart(ev) {if(ev.target.id==='c-search'){searchComposing=true;searchInput.compositionstart(ev);}}
+  function compositionend(ev) {if(ev.target.id==='c-search'){searchComposing=false;searchInput.compositionend(ev);}}
+
   root.addEventListener('click',click);root.addEventListener('input',input);root.addEventListener('change',change);root.addEventListener('submit',submit);root.addEventListener('focusout',focusout);
+  root.addEventListener('pointerdown',pointerdown);root.addEventListener('pointercancel',settlePointer);root.addEventListener('click',settlePointer);
+  root.addEventListener('compositionstart',compositionstart);root.addEventListener('compositionend',compositionend);document.addEventListener('pointerdown',outsidePointer,true);
   const unsubscribe=ctx.subscribe(refreshFromState);
   const unsubscribeAI=ctx.ai?.subscribe(refreshFromState);
   render();
   ctx.ai?.hydrate?.().catch(()=>{});
-  return ()=>{disposed=true;unsubscribe?.();unsubscribeAI?.();clearTimeout(typingTimer);root.removeEventListener('click',click);root.removeEventListener('input',input);root.removeEventListener('change',change);root.removeEventListener('submit',submit);root.removeEventListener('focusout',focusout);};
+  return ()=>{disposed=true;unsubscribe?.();unsubscribeAI?.();searchInput.dispose();root.removeEventListener('click',click);root.removeEventListener('input',input);root.removeEventListener('change',change);root.removeEventListener('submit',submit);root.removeEventListener('focusout',focusout);root.removeEventListener('pointerdown',pointerdown);root.removeEventListener('pointercancel',settlePointer);root.removeEventListener('click',settlePointer);root.removeEventListener('compositionstart',compositionstart);root.removeEventListener('compositionend',compositionend);document.removeEventListener('pointerdown',outsidePointer,true);};
 }
 
 

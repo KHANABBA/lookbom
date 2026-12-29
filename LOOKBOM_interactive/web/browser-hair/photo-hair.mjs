@@ -1,11 +1,13 @@
 import { HAIR_STYLE_IDS, HAIR_STYLE_PROFILES } from './styles.mjs';
 import { fitOrthographicAnchors, transformPoint4 } from './fit.mjs';
 import { referenceHairTransform, referencePixelToCanonical, generateReferenceHairSurface } from './photo-depth.mjs';
+import { prepareReferenceTextureRGBA } from './edge-rgb.mjs';
 export { referenceHairTransform, referencePixelToCanonical } from './photo-depth.mjs';
 
 const FACE_MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 const HAIR_MODEL='https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite';
 const LABELS=['background','hair','body-skin','face-skin','clothes','others'];
+const RGB_SEED=Object.freeze({hair:.90,background:.025,protected:.025,epsilon:1e-6});
 // Google MediaPipe v0.10.32 canonical_face_model.obj subset (Apache-2.0),
 // identical to the runtime engine's canonical centimeter anchors.
 const ANCHORS=[
@@ -44,8 +46,8 @@ export function referenceHairAlpha({width,height,maskWidth,maskHeight,confidence
   if([...points,...innerPoints].some(p=>!p))throw fail('reference_face_missing');
   const center=points.reduce((sum,p)=>({x:sum.x+p.x/points.length,y:sum.y+p.y/points.length}),{x:0,y:0});
   const protectedPolygon=innerPoints.map(p=>({x:center.x+(p.x-center.x)*1.035,y:center.y+(p.y-center.y)*1.035}));
-  const alpha=new Uint8ClampedArray(width*height);
-  let hairPixels=0,protectedFacePixels=0;
+  const alpha=new Uint8ClampedArray(width*height),foregroundSeeds=new Uint8Array(width*height),protectedMask=new Uint8Array(width*height);
+  let hairPixels=0,protectedFacePixels=0,foregroundSeedPixels=0;
   function sample(mask,x,y){
     const px=Math.max(0,Math.min(maskWidth-1,(x+0.5)*maskWidth/width-0.5)),py=Math.max(0,Math.min(maskHeight-1,(y+0.5)*maskHeight/height-0.5));
     const x0=Math.floor(px),y0=Math.floor(py),x1=Math.min(maskWidth-1,x0+1),y1=Math.min(maskHeight-1,y0+1),fx=px-x0,fy=py-y0;
@@ -53,21 +55,27 @@ export function referenceHairAlpha({width,height,maskWidth,maskHeight,confidence
   }
   for(let y=0;y<height;y++)for(let x=0;x<width;x++){
     const pixel=y*width+x;
-    if(insidePolygon(x+0.5,y+0.5,protectedPolygon)){protectedFacePixels++;continue;}
+    if(insidePolygon(x+0.5,y+0.5,protectedPolygon)){protectedFacePixels++;protectedMask[pixel]=1;continue;}
     const values=confidenceMasks.map(mask=>sample(mask,x,y));
-    if(values.some(v=>!Number.isFinite(v)||v<0||v>1))continue;
+    if(values.some(v=>!Number.isFinite(v)||v<0||v>1)){protectedMask[pixel]=1;continue;}
     const hair=values[1],protectedProbability=Math.max(values[2],values[3],values[4],values[5]);
+    // Separate RGB-only filtering guard. This does not change the established
+    // identity-safe alpha; it prevents donors/padding from crossing skin/clothes.
+    if(protectedProbability>RGB_SEED.protected+RGB_SEED.epsilon)protectedMask[pixel]=1;
     const forehead=insidePolygon(x+0.5,y+0.5,points);
     // Forehead pixels lie near source skin: retain only extremely certain hair,
     // independently of the more forgiving external contour threshold.
-    if(forehead&&(hair<0.975||protectedProbability>=0.025))continue;
+    if(forehead&&(hair<0.975||protectedProbability>=0.025)){protectedMask[pixel]=1;continue;}
     // Conservative thresholds deliberately sacrifice a few wisps rather than copy
     // another model's face, ears, skin or clothing into the user's camera image.
     if(hair<0.70||protectedProbability>=0.12||hair<values[0]+0.18)continue;
     const value=Math.round(255*smooth(0.70,0.95,hair)*(1-smooth(0.035,0.12,protectedProbability)));
     alpha[pixel]=value;if(value>0)hairPixels++;
+    // Model confidence is not a coverage matte. Only these strict foreground
+    // samples can lend their original RGB to a nearby soft edge.
+    if(value>0&&!protectedMask[pixel]&&hair>=RGB_SEED.hair-RGB_SEED.epsilon&&values[0]<=RGB_SEED.background+RGB_SEED.epsilon&&protectedProbability<=RGB_SEED.protected+RGB_SEED.epsilon){foregroundSeeds[pixel]=1;foregroundSeedPixels++;}
   }
-  return {alpha,hairPixels,protectedFacePixels};
+  return {alpha,hairPixels,protectedFacePixels,foregroundSeeds,protectedMask,foregroundSeedPixels};
 }
 
 export function maskReferenceRGBA(rgba,alpha){
@@ -85,9 +93,10 @@ export function maskReferenceRGBA(rgba,alpha){
  * sends the reference pixels or camera frames to a remote inference service.
  * This improves frontal appearance; it is not a reconstructed 3D hairstyle.
  */
-export async function createPhotoHairLibrary({FaceLandmarker,ImageSegmenter,fileset,signal,onLoad=()=>{},depthMode='curved'}={}){
+export async function createPhotoHairLibrary({FaceLandmarker,ImageSegmenter,fileset,signal,onLoad=()=>{},depthMode='curved',edgeMode='foreground-only'}={}){
   if(!FaceLandmarker?.createFromOptions||!ImageSegmenter?.createFromOptions||!fileset)throw fail('photo_hair_sdk_unavailable');
   if(!['curved','flat'].includes(depthMode))throw fail('reference_surface_invalid');
+  if(!['foreground-only','none'].includes(edgeMode))throw fail('reference_edge_mode_invalid');
   let disposed=false,faceTask=null,hairTask=null;
   const entries=new Map(),THREE=await import('three');
   function assertActive(){if(disposed||signal?.aborted)throw fail('initialization_cancelled');}
@@ -144,7 +153,9 @@ export async function createPhotoHairLibrary({FaceLandmarker,ImageSegmenter,file
         if(!masks)throw fail('reference_mask_invalid');
         const extracted=referenceHairAlpha({width:512,height:512,maskWidth,maskHeight,confidenceMasks:masks,landmarks});masks=null;
         if(extracted.hairPixels<600)throw fail('reference_hair_missing');
-        const rgba=maskReferenceRGBA(pixels.data,extracted.alpha);
+        const prepared=edgeMode==='foreground-only'?prepareReferenceTextureRGBA({rgba:pixels.data,alpha:extracted.alpha,foregroundSeeds:extracted.foregroundSeeds,protectedMask:extracted.protectedMask,width:512,height:512}):null;
+        const rgba=prepared?.rgba||maskReferenceRGBA(pixels.data,extracted.alpha);
+        const edgeRGB=prepared?{enabled:true,...prepared.stats,foregroundSeedThresholds:{...RGB_SEED}}:{enabled:false,method:'none',physicalUnmix:false,alphaUnchanged:true,foregroundSeedPixels:extracted.foregroundSeedPixels,foregroundSeedThresholds:{...RGB_SEED},correctedEdgePixels:0,paddedTransparentPixels:0,noDonorEdgePixels:0,seedFallback:false};
         const texture=new THREE.DataTexture(rgba,512,512,THREE.RGBAFormat);
         texture.colorSpace=THREE.SRGBColorSpace;texture.flipY=true;texture.generateMipmaps=true;
         texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;
@@ -153,7 +164,7 @@ export async function createPhotoHairLibrary({FaceLandmarker,ImageSegmenter,file
         let surface=null,surfaceFallback=false;
         try{surface=generateReferenceHairSurface({matrix:matrix.data,fit,styleId,curved:depthMode==='curved'});}
         catch{surfaceFallback=true;}
-        assertActive();entries.set(styleId,{texture,corners,surface,surfaceFallback,hairPixels:extracted.hairPixels,protectedFacePixels:extracted.protectedFacePixels,fitRmse:Number(fit.rmse.toFixed(2))});
+        assertActive();entries.set(styleId,{texture,corners,surface,surfaceFallback,edgeRGB,hairPixels:extracted.hairPixels,protectedFacePixels:extracted.protectedFacePixels,fitRmse:Number(fit.rmse.toFixed(2))});
       }catch(error){
         if(disposed||signal?.aborted||error?.code==='initialization_cancelled')throw error;
         // A failed reference is unavailable, never relabelled as another style.
@@ -185,7 +196,7 @@ export async function createPhotoHairLibrary({FaceLandmarker,ImageSegmenter,file
       const group=new THREE.Group();group.name='LOOKBOM_photo_hair_'+styleId;group.add(mesh);
       group.userData.photoTexture=true;
       group.userData.photoExposure=1;
-      group.userData.hair={styleId,version:5,profileLabel:HAIR_STYLE_PROFILES[styleId].label,triangles:entry.surface?.stats.triangles||2,cards:0,photoTexture:true,projection:entry.surface?.stats.projection||'reference-front-plane',depthSurfaceFallback:entry.surfaceFallback,depthRange:entry.surface?[entry.surface.stats.minDepth,entry.surface.stats.maxDepth]:[5,5],referenceProjectionError:entry.surface?.stats.maxReferenceProjectionError??null,unseenHairReconstructed:false,refHairPixelCount:entry.hairPixels,sourceFacePixelsExcluded:true,sourceFaceProtectedPixels:entry.protectedFacePixels,referenceFitRmse:entry.fitRmse};
+      group.userData.hair={styleId,version:6,profileLabel:HAIR_STYLE_PROFILES[styleId].label,triangles:entry.surface?.stats.triangles||2,cards:0,photoTexture:true,projection:entry.surface?.stats.projection||'reference-front-plane',depthSurfaceFallback:entry.surfaceFallback,depthRange:entry.surface?[entry.surface.stats.minDepth,entry.surface.stats.maxDepth]:[5,5],referenceProjectionError:entry.surface?.stats.maxReferenceProjectionError??null,unseenHairReconstructed:false,refHairPixelCount:entry.hairPixels,sourceFacePixelsExcluded:true,sourceFaceProtectedPixels:entry.protectedFacePixels,referenceFitRmse:entry.fitRmse,edgeRGB:{...entry.edgeRGB}};
       return group;
     },
     availableStyles(){return [...entries.keys()];},

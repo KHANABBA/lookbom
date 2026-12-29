@@ -7,8 +7,8 @@ import { createHeadPoseFilter } from './pose-filter.mjs';
 import { createExposureTracker, sampleFaceLuminance } from './exposure.mjs';
 import { fitOrthographicAnchors, transformPoint4 } from './fit.mjs';
 
-export const ENGINE_VERSION = 'lookbom-web-ar-3';
-export const DEPENDENCIES = Object.freeze({ mediapipe: '1.5.0', three: '0.188.0', assetVersion: 'lookbom-hair-4' });
+export const ENGINE_VERSION = 'lookbom-web-ar-4';
+export const DEPENDENCIES = Object.freeze({ mediapipe: '1.5.0', three: '0.188.0', assetVersion: 'lookbom-hair-5' });
 const CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 // Google MediaPipe v0.10.32 canonical_face_model.obj vertex subset, Apache-2.0.
@@ -73,7 +73,7 @@ export async function createBrowserHairEngine({ canvas, signal, onLoad = () => {
     assertActive(); settings = { ...settings, ...supplied };
     if (!Number.isFinite(settings.scale) || settings.scale < 0.5 || settings.scale > 2 || !Number.isFinite(settings.lift) || Math.abs(settings.lift) > 10) throw failure('invalid_alignment');
     const landmarks = result?.faceLandmarks?.[0], matrix = result?.facialTransformationMatrixes?.[0];
-    const base = { engine: ENGINE_VERSION, sdk: DEPENDENCIES.mediapipe, three: DEPENDENCIES.three, styleId:selectedStyle, delegate, mode, faces: result?.faceLandmarks?.length || 0, input: { width, height }, originalMode: !settings.showHair, ...cleanupStats, longHairRemoval:false, inferenceMs:Number(inferenceMs.toFixed(1)), hairTriangles:hair.userData?.hair?.triangles || 0, representation:hair.userData?.photoTexture ? (hair.userData?.hair?.projection === 'reference-curved-surface' ? 'photo-2.5d-curved' : 'photo-2.5d-flat') : 'procedural-3d', unseenHairReconstructed:false };
+    const base = { engine: ENGINE_VERSION, sdk: DEPENDENCIES.mediapipe, three: DEPENDENCIES.three, styleId:selectedStyle, delegate, mode, faces: result?.faceLandmarks?.length || 0, input: { width, height }, originalMode: !settings.showHair, ...cleanupStats, longHairRemoval:false, inferenceMs:Number(inferenceMs.toFixed(1)), hairTriangles:hair.userData?.hair?.triangles || 0, representation:hair.userData?.photoTexture ? (hair.userData?.hair?.projection === 'reference-curved-surface' ? 'photo-2.5d-curved' : 'photo-2.5d-flat') : 'procedural-3d', unseenHairReconstructed:false, referenceEdgeRGB:hair.userData?.hair?.edgeRGB ? {...hair.userData.hair.edgeRGB} : null };
     if (!landmarks || matrix?.rows !== 4 || matrix?.columns !== 4 || matrix.data?.length !== 16 || !matrix.data.every(Number.isFinite)) {
       processedSource = lastSource;
       resetTemporal();

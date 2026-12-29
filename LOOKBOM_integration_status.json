@@ -1,13 +1,13 @@
 {
   "project": "LOOKBOM",
   "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-  "sourceVersion": "11.0.0",
-  "sourceBaseCommit": "243a89173aa1d600364acda401e9bd3614e161b5",
+  "sourceVersion": "12.0.0",
+  "sourceBaseCommit": "565a8c0cebd99f2c21ec782f5c8433e43957aa4e",
   "deployment": {
     "status": "succeeded",
-    "version": 11,
-    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_f61080a652c48191990a03012c8c637c",
-    "deploymentId": "appgdep_6b3333635184819181b562e962945fc7",
+    "version": 12,
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_d8ad68fe6f3881918675341b0cd29a0f",
+    "deploymentId": "appgdep_6b333a19302881918b2360038353c9d3",
     "audience": "public",
     "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site"
   },
@@ -33,7 +33,8 @@
     "exposure": "bounded same-user relative uniform gain",
     "previewMaxLongEdge": 960,
     "captureMaxLongEdge": 1536,
-    "captureHairDetailMaxLongEdge": 960
+    "captureHairDetailMaxLongEdge": 960,
+    "referenceEdgeRGB": "foreground-only with protected alpha invariant"
   },
   "hairCleanup": {
     "default": true,
@@ -49,7 +50,7 @@
     "headAndEarGeometryProtection": true
   },
   "verification": {
-    "automatedTestsPassed": 167,
+    "automatedTestsPassed": 186,
     "syntaxCheckPassed": true,
     "buildPassed": true,
     "actualSixPhotoReferencesRendered": true,
@@ -72,11 +73,8 @@
     "openaiPaidCallLastStatus": "api_billing_required",
     "paidCallsMadeThisRelease": 0,
     "ci": {
-      "status": "success",
-      "testedCommit": "8dfb2e42a213d1c02dfc2d7dcc0ecd990fc0e54d",
-      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52447246077",
-      "tests": 167,
-      "platform": "Ubuntu Node24"
+      "status": "pending",
+      "sourceVersion": 12
     },
     "previousCI": {
       "status": "completed",
@@ -144,29 +142,174 @@
     },
     "actualHeadlessV11": {
       "release": 11,
-      "functionalStatus": "passed",
-      "releaseScope": "limited experimental preview improvement",
-      "fullNaturalnessApproved": false,
-      "fullHairReplacementCompleted": false,
       "testsPassed": 167,
+      "sourceCommit": "243a89173aa1d600364acda401e9bd3614e161b5",
+      "actualSDK": {
+        "staticCases": 12,
+        "videoFrames": 36,
+        "protectedVideoFaceAndNeckChangedPixels": 0,
+        "maxObservedBackgroundFill": 133,
+        "physicalPhoneVerified": false,
+        "fullHairReplacementCompleted": false,
+        "fullNaturalnessApproved": false,
+        "deployedModuleHashesMatched": 4
+      }
+    },
+    "fullNaturalnessApproved": false,
+    "actualHeadlessV12": {
+      "release": 12,
+      "testsPassed": 186,
       "node": "v24.16.0",
+      "syntaxPassed": true,
+      "buildPending": false,
       "browser": "Chrome/159.0.8154.113",
-      "sourceUnchanged": true,
-      "matchingReplayPixelsAndTimestamps": true,
       "staticCases": 12,
       "replayFrames": 36,
-      "protectedVideoFaceChangedPixels": 0,
-      "protectedVideoNeckChangedPixels": 0,
-      "staticOriginalRoundTripMaxChanged": 0,
-      "staticCleanupOnMaxChanged": 0,
-      "maxObservedReplayFilled": 133,
+      "matchingInputs": true,
+      "sourceUnchanged": true,
+      "edgeStyles": [
+        {
+          "styleId": "layered",
+          "enabled": true,
+          "method": "foreground-only-edge-rgb",
+          "physicalUnmix": false,
+          "alphaUnchanged": true,
+          "foregroundSeedPixels": 46675,
+          "eligibleEdgePixels": 5567,
+          "correctedEdgePixels": 2977,
+          "noDonorEdgePixels": 1998,
+          "paddedTransparentPixels": 1651,
+          "protectedTransparentPixels": 83366,
+          "donorRadius": 6,
+          "paddingRadius": 2,
+          "seedFallback": false,
+          "foregroundSeedThresholds": {
+            "hair": 0.9,
+            "background": 0.025,
+            "protected": 0.025,
+            "epsilon": 0.000001
+          }
+        },
+        {
+          "styleId": "bob",
+          "enabled": true,
+          "method": "foreground-only-edge-rgb",
+          "physicalUnmix": false,
+          "alphaUnchanged": true,
+          "foregroundSeedPixels": 34004,
+          "eligibleEdgePixels": 2519,
+          "correctedEdgePixels": 2074,
+          "noDonorEdgePixels": 169,
+          "paddedTransparentPixels": 1608,
+          "protectedTransparentPixels": 102827,
+          "donorRadius": 6,
+          "paddingRadius": 2,
+          "seedFallback": false,
+          "foregroundSeedThresholds": {
+            "hair": 0.9,
+            "background": 0.025,
+            "protected": 0.025,
+            "epsilon": 0.000001
+          }
+        },
+        {
+          "styleId": "parting",
+          "enabled": true,
+          "method": "foreground-only-edge-rgb",
+          "physicalUnmix": false,
+          "alphaUnchanged": true,
+          "foregroundSeedPixels": 21804,
+          "eligibleEdgePixels": 2347,
+          "correctedEdgePixels": 1678,
+          "noDonorEdgePixels": 445,
+          "paddedTransparentPixels": 943,
+          "protectedTransparentPixels": 122358,
+          "donorRadius": 6,
+          "paddingRadius": 2,
+          "seedFallback": false,
+          "foregroundSeedThresholds": {
+            "hair": 0.9,
+            "background": 0.025,
+            "protected": 0.025,
+            "epsilon": 0.000001
+          }
+        },
+        {
+          "styleId": "softbob",
+          "enabled": true,
+          "method": "foreground-only-edge-rgb",
+          "physicalUnmix": false,
+          "alphaUnchanged": true,
+          "foregroundSeedPixels": 32933,
+          "eligibleEdgePixels": 3047,
+          "correctedEdgePixels": 2172,
+          "noDonorEdgePixels": 499,
+          "paddedTransparentPixels": 1126,
+          "protectedTransparentPixels": 100572,
+          "donorRadius": 6,
+          "paddingRadius": 2,
+          "seedFallback": false,
+          "foregroundSeedThresholds": {
+            "hair": 0.9,
+            "background": 0.025,
+            "protected": 0.025,
+            "epsilon": 0.000001
+          }
+        },
+        {
+          "styleId": "wave",
+          "enabled": true,
+          "method": "foreground-only-edge-rgb",
+          "physicalUnmix": false,
+          "alphaUnchanged": true,
+          "foregroundSeedPixels": 63294,
+          "eligibleEdgePixels": 6348,
+          "correctedEdgePixels": 3649,
+          "noDonorEdgePixels": 2054,
+          "paddedTransparentPixels": 1756,
+          "protectedTransparentPixels": 80604,
+          "donorRadius": 6,
+          "paddingRadius": 2,
+          "seedFallback": false,
+          "foregroundSeedThresholds": {
+            "hair": 0.9,
+            "background": 0.025,
+            "protected": 0.025,
+            "epsilon": 0.000001
+          }
+        },
+        {
+          "styleId": "color",
+          "enabled": true,
+          "method": "foreground-only-edge-rgb",
+          "physicalUnmix": false,
+          "alphaUnchanged": true,
+          "foregroundSeedPixels": 57500,
+          "eligibleEdgePixels": 2633,
+          "correctedEdgePixels": 2243,
+          "noDonorEdgePixels": 111,
+          "paddedTransparentPixels": 1668,
+          "protectedTransparentPixels": 79326,
+          "donorRadius": 6,
+          "paddingRadius": 2,
+          "seedFallback": false,
+          "foregroundSeedThresholds": {
+            "hair": 0.9,
+            "background": 0.025,
+            "protected": 0.025,
+            "epsilon": 0.000001
+          }
+        }
+      ],
+      "protectedVideoFaceChanged": 0,
+      "protectedVideoNeckChanged": 0,
       "capture": {
         "fixtureCalls": 1,
         "permissionBeforeEngine": true,
         "originalCaptureRejected": true,
         "driverProcessCount": 6,
         "preCaptureStats": {
-          "engine": "lookbom-web-ar-3",
+          "engine": "lookbom-web-ar-4",
           "sdk": "1.5.0",
           "three": "0.188.0",
           "styleId": "bob",
@@ -179,42 +322,42 @@
           },
           "originalMode": false,
           "hairCleanupStatus": "partial",
-          "hairCleanupApplied": true,
+          "hairCleanupApplied": false,
           "method": "segmentation-observed-background",
           "reconstructionMode": "observed-background-only",
           "generativeInpainting": false,
           "model": "SelfieMulticlass-256-float32-v1",
-          "inferenceMs": 10.7,
-          "hairCleanupInferenceMs": 13.9,
-          "hairCleanupReconstructionMs": 7.7,
-          "hairCleanupPatchMs": 5.3,
-          "hairCleanupTotalMs": 27.1,
-          "hairPixels": 8410,
-          "filledPixels": 21,
+          "inferenceMs": 13.2,
+          "hairCleanupInferenceMs": 17.4,
+          "hairCleanupReconstructionMs": 7.9,
+          "hairCleanupPatchMs": 0.1,
+          "hairCleanupTotalMs": 25.4,
+          "hairPixels": 8347,
+          "filledPixels": 0,
           "spatialFilledPixels": 0,
-          "unresolvedHairPixels": 8389,
+          "unresolvedHairPixels": 8347,
           "backgroundSeedPixels": 198,
           "reachableHairPixels": 0,
-          "barrierPixels": 11959,
-          "transitionPixels": 29447,
+          "barrierPixels": 12030,
+          "transitionPixels": 29439,
           "bodyOcclusionPreservedPixels": 4335,
           "softEdgeHairPixels": 30,
           "nearHairExpansionPixels": 862,
           "multiDonorFilledPixels": 0,
           "spatialDonorSamples": 0,
-          "headEnvelopePreservedPixels": 3377,
+          "headEnvelopePreservedPixels": 3354,
           "headEnvelopeGeometryProxy": true,
           "headEnvelopeMarginPixels": 2,
           "temporalCacheStatus": "stable",
           "temporalCacheReason": null,
-          "temporalFilledPixels": 21,
-          "temporalNewlyFilledPixels": 21,
+          "temporalFilledPixels": 0,
+          "temporalNewlyFilledPixels": 0,
           "temporalGenerativeRestoration": false,
-          "protectedPixels": 12972,
+          "protectedPixels": 13035,
           "temporalExpiredPixels": 0,
           "temporalObservedBackgroundPixels": 27559,
-          "temporalCommonBackgroundPixels": 26652,
-          "temporalSceneDifference": 0.87,
+          "temporalCommonBackgroundPixels": 26658,
+          "temporalSceneDifference": 1.19,
           "temporalCacheTTL": 750,
           "temporalAssumption": "stationary-screen-background",
           "maskWidth": 192,
@@ -227,18 +370,39 @@
           "hairTriangles": 1536,
           "representation": "photo-2.5d-curved",
           "unseenHairReconstructed": false,
+          "referenceEdgeRGB": {
+            "enabled": true,
+            "method": "foreground-only-edge-rgb",
+            "physicalUnmix": false,
+            "alphaUnchanged": true,
+            "foregroundSeedPixels": 34004,
+            "eligibleEdgePixels": 2519,
+            "correctedEdgePixels": 2074,
+            "noDonorEdgePixels": 169,
+            "paddedTransparentPixels": 1608,
+            "protectedTransparentPixels": 102827,
+            "donorRadius": 6,
+            "paddingRadius": 2,
+            "seedFallback": false,
+            "foregroundSeedThresholds": {
+              "hair": 0.9,
+              "background": 0.025,
+              "protected": 0.025,
+              "epsilon": 0.000001
+            }
+          },
           "poseFilterApplied": true,
           "poseFilterReset": false,
-          "translationLagCanonical": 0.044667572592007036,
-          "rotationLagRadians": 0.0006081764195541343,
+          "translationLagCanonical": 0.028405164143560084,
+          "rotationLagRadians": 0.00024106303508422187,
           "exposureGain": 1,
-          "renderMs": 0.1,
+          "renderMs": 0.3,
           "state": "tracked",
           "rendered": true,
-          "fitRmse": 3.59,
+          "fitRmse": 3.52,
           "fitAnchors": 12,
           "renderedTriangles": 3792,
-          "processMs": 39.4
+          "processMs": 40.1
         },
         "inputSize": {
           "width": 1440,
@@ -248,12 +412,12 @@
           "width": 1152,
           "height": 1536,
           "sourceBytes": 172246,
-          "resultBytes": 160730
+          "resultBytes": 160484
         },
         "tracksEnded": true,
         "status": "stopped",
         "lastStats": {
-          "engine": "lookbom-web-ar-3",
+          "engine": "lookbom-web-ar-4",
           "sdk": "1.5.0",
           "three": "0.188.0",
           "styleId": "bob",
@@ -266,20 +430,20 @@
           },
           "originalMode": false,
           "hairCleanupStatus": "partial",
-          "hairCleanupApplied": true,
+          "hairCleanupApplied": false,
           "method": "segmentation-observed-background",
           "reconstructionMode": "observed-background-only",
           "generativeInpainting": false,
           "model": "SelfieMulticlass-256-float32-v1",
-          "inferenceMs": 30.4,
-          "hairCleanupInferenceMs": 12.2,
-          "hairCleanupReconstructionMs": 7.4,
-          "hairCleanupPatchMs": 5,
-          "hairCleanupTotalMs": 24.8,
+          "inferenceMs": 27,
+          "hairCleanupInferenceMs": 16.9,
+          "hairCleanupReconstructionMs": 7.1,
+          "hairCleanupPatchMs": 0,
+          "hairCleanupTotalMs": 24.1,
           "hairPixels": 8354,
-          "filledPixels": 18,
+          "filledPixels": 0,
           "spatialFilledPixels": 0,
-          "unresolvedHairPixels": 8336,
+          "unresolvedHairPixels": 8354,
           "backgroundSeedPixels": 200,
           "reachableHairPixels": 0,
           "barrierPixels": 12027,
@@ -294,8 +458,8 @@
           "headEnvelopeMarginPixels": 2,
           "temporalCacheStatus": "stable",
           "temporalCacheReason": null,
-          "temporalFilledPixels": 18,
-          "temporalNewlyFilledPixels": 18,
+          "temporalFilledPixels": 0,
+          "temporalNewlyFilledPixels": 0,
           "temporalGenerativeRestoration": false,
           "protectedPixels": 13029,
           "temporalExpiredPixels": 0,
@@ -314,44 +478,104 @@
           "hairTriangles": 1536,
           "representation": "photo-2.5d-curved",
           "unseenHairReconstructed": false,
+          "referenceEdgeRGB": {
+            "enabled": true,
+            "method": "foreground-only-edge-rgb",
+            "physicalUnmix": false,
+            "alphaUnchanged": true,
+            "foregroundSeedPixels": 34004,
+            "eligibleEdgePixels": 2519,
+            "correctedEdgePixels": 2074,
+            "noDonorEdgePixels": 169,
+            "paddedTransparentPixels": 1608,
+            "protectedTransparentPixels": 102827,
+            "donorRadius": 6,
+            "paddingRadius": 2,
+            "seedFallback": false,
+            "foregroundSeedThresholds": {
+              "hair": 0.9,
+              "background": 0.025,
+              "protected": 0.025,
+              "epsilon": 0.000001
+            }
+          },
           "poseFilterApplied": false,
           "poseFilterReset": true,
           "translationLagCanonical": 0,
           "rotationLagRadians": 0,
           "exposureGain": 1,
-          "renderMs": 0.3,
+          "renderMs": 0.2,
           "state": "tracked",
           "rendered": true,
-          "fitRmse": 3.52,
+          "fitRmse": 3.55,
           "fitAnchors": 12,
           "renderedTriangles": 3792,
-          "processMs": 56.6
+          "processMs": 52.7
         }
       },
-      "headlessTiming": {
-        "static": {
-          "count": 12,
-          "min": 41.79999999701977,
-          "p50": 52.20000000298023,
-          "p95": 997.4000000059605,
-          "max": 1249.8000000044703
+      "ui": {
+        "status": "passed",
+        "ime": {
+          "firstSame": true,
+          "secondSame": true,
+          "finalSame": true,
+          "value": "김",
+          "focused": true
         },
-        "replay": {
-          "count": 36,
-          "min": 11.900000005960464,
-          "p50": 38.79999999701977,
-          "p95": 69.80000000447035,
-          "max": 1966.7999999970198
-        }
+        "firstClick": {
+          "externalCallbackWhileFieldFocused": true,
+          "buttonSurvivedFocusoutMicrotask": true,
+          "sendCalls": 1,
+          "sent": true,
+          "status": "pending"
+        },
+        "primaryContrast": [
+          {
+            "text": "미용실로 전달",
+            "foreground": "rgb(255, 255, 255)",
+            "background": {
+              "r": 40,
+              "g": 53,
+              "b": 65,
+              "a": 1
+            },
+            "ratio": 12.531364106808494,
+            "fontSize": "14px",
+            "fontWeight": "400"
+          }
+        ],
+        "viewport": {
+          "innerWidth": 360,
+          "documentWidth": 360,
+          "rootWidth": 360
+        },
+        "realOSKeyboardTested": false,
+        "wholeAppShellTested": false,
+        "context": "Actual mountCustomer + store + production CSS, injected service context; synthetic DOM input/pointer events"
+      },
+      "visualReview": {
+        "mildEdgeSeamReductionObserved": true,
+        "fullNaturalnessApproved": false,
+        "completeOldHairRemoval": false,
+        "realPhoneVerified": false,
+        "remaining": [
+          "Original long hair below short styles",
+          "Small hairline/ear seam remains",
+          "Unseen skin/clothes and side/back hair are not reconstructed"
+        ]
+      },
+      "newSubmission": {
+        "htmlFileId": "1XEb50NmAnPo7TfbvPAnOC5lZXOpK0Riy",
+        "htmlSHA256": "c20d7b34b438a4aad940b5756a367423fdcaf1d80b7b80d46b8af2e87792b168",
+        "designDocFileId": "1FsHoNTjqsguAgmOJsth8eyJcizf7OeP1V5F18DHp_KI",
+        "designDocRevision": "5",
+        "guideRevision": "8",
+        "previewURL": "http://127.0.0.1:4187/#both",
+        "mockOnly": true,
+        "realOAuthOrSMSOrRetentionAdded": false
       },
       "paidAPICalls": 0,
-      "realCameraPermissionRequested": false,
-      "physicalPhoneVerified": false,
-      "trueYawVerified": false,
-      "hiddenSurfaceGroundTruth": null,
-      "oldHairResidualGroundTruth": null,
-      "candidateRun": "candidate-2026-12-29T04-10-20-565Z",
-      "sourceManifest": {
+      "SDKInputManifest": {
         "assets/current.png": "14172c3932e6bc6876db7fab1411dc0a0bd6afb0c885fe99880639710ac9fc93",
         "assets/style-bob.webp": "69a3dffb87a37f356d59942434f910693bab28a3123df9febc57b2e776ff652f",
         "assets/style-color.webp": "6cfefa45f118a5983dbe611a621b60209e34d2f6230f10a1c409318c78fe3f88",
@@ -362,26 +586,34 @@
         "browser-ar.js": "fece50a5989fe81526b887581f55316ea0a99bc3a1cc3f9bd2e6ef36e267be64",
         "browser-hair/cleanup-temporal.mjs": "c424344abda0f93d37af1ddbf29545376c97e9147f93919989864d27526a509c",
         "browser-hair/cleanup.mjs": "3814a60622aca1924e992b45b90f132d0a73f2b1544cfb39a789a8edf6b1ae9e",
-        "browser-hair/engine.mjs": "64a48a98198b41439037e36b553f1916844aab452766aef895c1e305dade8a65",
+        "browser-hair/edge-rgb.mjs": "c4710e0b3b6c670ead2c92039e13b650041c616c96831f03c6a8bf7ebf47a708",
+        "browser-hair/engine.mjs": "e1fcda44bd3193795d240802878901cbb33e059aa17b9e7c4331655cf9b61fb2",
         "browser-hair/exposure.mjs": "247ed233cd8840bf13cbdb07c535cc691adf3479de99ecf6b19fdbd5ebdb1a83",
         "browser-hair/fit.mjs": "9ebf0bdac143030ea8f0a338535575a730637d25cd687e09a1b6b95b3c7178aa",
         "browser-hair/geometry.mjs": "182518ec51b72e9391315de1d92e025929a77e9319fbd32d774def037a9ff539",
         "browser-hair/material.mjs": "4b48a5eeca42d788d842525aed9a9b3c418c6517824f12ca7a337160d154783e",
         "browser-hair/photo-depth.mjs": "6a1000bde3125ad5fce1357a1d323a101998dbbec5703d187e58963f0bc238ce",
-        "browser-hair/photo-hair.mjs": "ffd0ac0a433aa9466ea2ca6b8252052b558b17e276ac9ff2afa3db70f75e8544",
+        "browser-hair/photo-hair.mjs": "a2b2d637f929de30a595262f4a0c63c21ac5e74a15c92d8c9c2c9ba04dfe3840",
         "browser-hair/pose-filter.mjs": "c4ef58d14546d0865fe980ab826e0eefb1178851f049fc6273b9fc82a7835e12",
         "browser-hair/renderer.mjs": "f9424b63b67b94a0c77919376f0e1b8b85ba47580ce6e85f2af9284cd6590275",
         "browser-hair/styles.mjs": "ed1893900e893a73f44e3a1706febded7998d19d77a8669a564948f2cc570583"
       },
-      "limitations": [
-        "Original long hair remains below short styles",
-        "Small fringe/mesh seams remain",
-        "Only frontal curved 2.5D, no unseen side/back reconstruction",
-        "Observed background reuse is a stationary-screen heuristic with conservative head/ear protection",
-        "Real phone speed, heat, permissions and user-face quality are unverified"
-      ]
-    },
-    "fullNaturalnessApproved": false
+      "UIRelevantManifest": {
+        "client.js": "a22384ddc3c8eb97844da4dd9035720e5176b31d2b184ecfc454bcb931aa56a2",
+        "client.css": "e011c1dee66677c1e09347cf7d93b58c85a9af84446357e856b718b1427b9d07",
+        "search-input.mjs": "0cf80c623055b715e2711854071a0a5badb21899ed18207d4f36e0c5234343f9",
+        "store.js": "42182c5e3fba71e98a1bce673369f0effce6b3761af85caf36de1c8aec184bb7"
+      },
+      "buildPassed": true,
+      "deployment": {
+        "version": 12,
+        "status": "succeeded",
+        "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_d8ad68fe6f3881918675341b0cd29a0f",
+        "deploymentId": "appgdep_6b333a19302881918b2360038353c9d3",
+        "audience": "public",
+        "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site"
+      }
+    }
   },
   "drive": {
     "projectFolder": "1m9GH_b1hqmJXafMeV1fqwzUmsPZkh3Ht",
@@ -433,9 +665,9 @@
   },
   "previousDeployment": {
     "status": "succeeded",
-    "version": 10,
-    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_75dcf59efe18819186dfd89f4ba88575",
-    "deploymentId": "appgdep_6b323b1dbea08191872b40fd5266422e",
+    "version": 11,
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_f61080a652c48191990a03012c8c637c",
+    "deploymentId": "appgdep_6b3333635184819181b562e962945fc7",
     "audience": "public",
     "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site"
   },
@@ -509,5 +741,55 @@
     "physicalPhonePermissionVerified": false,
     "deviceSettingsStillRequired": true,
     "clipboardOnPhoneVerified": false
+  },
+  "uiV12": {
+    "status": "passed",
+    "ime": {
+      "firstSame": true,
+      "secondSame": true,
+      "finalSame": true,
+      "value": "김",
+      "focused": true
+    },
+    "firstClick": {
+      "externalCallbackWhileFieldFocused": true,
+      "buttonSurvivedFocusoutMicrotask": true,
+      "sendCalls": 1,
+      "sent": true,
+      "status": "pending"
+    },
+    "primaryContrast": [
+      {
+        "text": "미용실로 전달",
+        "foreground": "rgb(255, 255, 255)",
+        "background": {
+          "r": 40,
+          "g": 53,
+          "b": 65,
+          "a": 1
+        },
+        "ratio": 12.531364106808494,
+        "fontSize": "14px",
+        "fontWeight": "400"
+      }
+    ],
+    "viewport": {
+      "innerWidth": 360,
+      "documentWidth": 360,
+      "rootWidth": 360
+    },
+    "realOSKeyboardTested": false,
+    "wholeAppShellTested": false,
+    "context": "Actual mountCustomer + store + production CSS, injected service context; synthetic DOM input/pointer events"
+  },
+  "newSubmission": {
+    "htmlFileId": "1XEb50NmAnPo7TfbvPAnOC5lZXOpK0Riy",
+    "htmlSHA256": "c20d7b34b438a4aad940b5756a367423fdcaf1d80b7b80d46b8af2e87792b168",
+    "designDocFileId": "1FsHoNTjqsguAgmOJsth8eyJcizf7OeP1V5F18DHp_KI",
+    "designDocRevision": "5",
+    "guideRevision": "8",
+    "previewURL": "http://127.0.0.1:4187/#both",
+    "mockOnly": true,
+    "realOAuthOrSMSOrRetentionAdded": false
   }
 }
