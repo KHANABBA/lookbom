@@ -1,7 +1,7 @@
 {
   "project": "LOOKBOM",
-  "siteVersion": 15,
-  "sourceSiteCommit": "fbfeaed3760ceba191ab0cf3379010461e64df1b",
+  "siteVersion": 16,
+  "sourceSiteCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
   "inboxFolderId": "1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD",
   "reviewFolderId": "1jaFJA389iRvrASdie-o_d56QlXP-vhK_",
   "lastCheck": "2026-12-29T07:55:41.750Z",
@@ -66,15 +66,15 @@
       "sourceCommit": "7f4abb0c51015ec728c3446bfa76dfa50f911dcb"
     }
   },
-  "appVersion": 15,
+  "appVersion": 16,
   "uiBaselineVersion": 14,
-  "releaseMetadataUpdatedAt": "2026-12-29T19:26:11.775Z",
+  "releaseMetadataUpdatedAt": "2026-12-29T23:03:52.040Z",
   "currentRelease": {
-    "version": 15,
-    "sourceCommit": "fbfeaed3760ceba191ab0cf3379010461e64df1b",
-    "sharedFunctionalCommit": "59f3ccd9eccd83f056bbfde02a8441ec37c36206",
-    "deploymentId": "appgdep_6b34076f93d4819197d24860b486d884",
-    "ciURL": "https://github.com/KHANABBA/lookbom/actions/runs/52594581780",
-    "scope": "limited-direct-temporal; UI14 submissions unchanged"
+    "version": 16,
+    "sourceCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
+    "sharedFunctionalCommit": "9c8a05cedbca078a0c7542cfb0340382ce539511",
+    "deploymentId": "appgdep_6b343b86e7bc8191aba1828def636727",
+    "ciURL": "https://github.com/KHANABBA/lookbom/actions/runs/52632363678",
+    "scope": "qualified bounded cache evidence discard; UI14 submissions unchanged"
   }
 }

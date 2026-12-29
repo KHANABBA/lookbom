@@ -1,3 +1,20 @@
+<!-- LOOKBOM_CURRENT_V16_QUALIFIED_TEMPORAL -->
+# 현재 기준 — 룩봄 v16 · qualified temporal 수정
+
+현재 공개 배포는 **v16**, 고객·미용실 UI는 v14 기준입니다. 아래 이전 기록은 역사로 보존합니다.
+
+[최신 인계](LOOKBOM_v16_개발인계.md) · [현재 상태](LOOKBOM_integration_status.json) · [CI](https://github.com/KHANABBA/lookbom/actions/runs/52632363678) · [모바일 앱](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer)
+
+Native source: 78b6fc19f9fafa4975666a4a7d6195bf33775268; 공유 기능 C: 9c8a05cedbca078a0c7542cfb0340382ce539511; saved16: appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_cac01bca8d508191b9b2090d08a2bd8e; deployment: appgdep_6b343b86e7bc8191aba1828def636727. Public/environment revision1 유지.
+
+Node228/228·69assets, 원 CI spec reporter를 TAP로 오인한 최초 proof parser 수정은 기존 로그 재파싱만이며 CI/test 재실행0입니다. Linux worker 10284624B와 native Windows 10285860B는 분리하고 빌드 byte 동일성을 주장하지 않습니다. Browser cache18회/출력54/39stats×18=702 exact, supplemental known74·E밖변경0입니다. 원 tool/Chrome exit0이지만 PowerShell wait 관찰 경고와 미보관 전체 stderr를 보존하고, 별도 후속 direct CIM에서 기록11/profile/helper PID0을 확인했습니다.
+
+기존 direct를 유지하고 changed cue8-connected size3 이상에 한해 Chebyshev4칸의 현재 eligible·known evidence만 추가 폐기합니다. 새 donor/피부·목·옷·배경 생성은 없으며 채움이 줄거나 원래 머리가 남을 수 있습니다. 동일 인물 heldT2 wrong244→31/correct182 유지라는 제한적 결과이며 실폰·전체합성·자연스러움 승인이 아닙니다. Canvas/no-face/recovery는 null입니다. B/거절된 whole-component Reach4는 제외합니다.
+
+공개66nonHTML exact·HTML3 raw-only smoke·alias2를 구분하며 HTML integrity/all71 exact는 미확립입니다. ZIP LOOKBOM_external_source_v16_qualified_verified.zip는 최종 metadata M에서 root가 만든 뒤 [외부 Drive 인계기록](https://drive.google.com/drive/folders/15Uno9p866TSjjMLqVd84oiPxxgpmkSmU)에 SHA/원격 검증을 남깁니다. 이 문서는 ZIP 준비·업로드 완료나 미래 M hash를 주장하지 않습니다.
+
+## 아래는 기존 v15 및 이전 기록 — 역사로 보존
+
 # 룩봄 v16 · qualified temporal 후보 소스
 
 이 문서는 공유 소스의 후보 staging 기록입니다. Helper는 commit/push/배포를 하지 않았습니다. 기존 v15 current·협업·lens 문서를 보존합니다.
