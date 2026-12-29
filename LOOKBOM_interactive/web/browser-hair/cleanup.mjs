@@ -1,5 +1,6 @@
 // On-device segmentation plus conservative local-background reconstruction.
 // This is not generative inpainting and cannot recover a never-seen surface.
+import { createObservedBackgroundCache } from './cleanup-temporal.mjs';
 export const CLEANUP_MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite';
 export const CLEANUP_LABELS = Object.freeze(['background', 'hair', 'body-skin', 'face-skin', 'clothes', 'others']);
 const fail = code => Object.assign(new Error(code), { code });
@@ -42,13 +43,13 @@ export function protectedFaceBox(landmarks, width, height) {
 }
 
 /** Pure, bounded reconstruction. Only hair pixels near confident background change. */
-export function reconstructHair({ rgba, width, height, confidenceMasks, faceBox, maxDistance = Math.max(8, Math.round(Math.min(width, height) * 0.10)) }) {
+export function reconstructHair({ rgba, width, height, confidenceMasks, faceBox, maxDistance = Math.max(8, Math.round(Math.min(width, height) * 0.10)),backgroundFill=true }) {
   validateSize(width, height);
   const count = width * height;
   if (!(rgba instanceof Uint8ClampedArray) || rgba.length !== count * 4 || !Array.isArray(confidenceMasks) || confidenceMasks.length !== 6 || confidenceMasks.some(mask => !(mask instanceof Float32Array) || mask.length !== count)) throw fail('invalid_segmentation_input');
   if (!Number.isInteger(maxDistance) || maxDistance < 1 || maxDistance > 64) throw fail('invalid_fill_distance');
   const output = new Uint8ClampedArray(rgba), alpha = new Uint8ClampedArray(count), writable = new Uint8Array(count);
-  if (!faceBox || !['left', 'right', 'top', 'bottom'].every(key => Number.isFinite(faceBox[key])) || faceBox.left >= faceBox.right || faceBox.top >= faceBox.bottom) return { rgba: output, alpha, writable, stats: { hairPixels: 0, filledPixels: 0, unresolvedHairPixels: 0, protectedPixels: count, backgroundSeedPixels: 0, reachableHairPixels: 0, barrierPixels: count, transitionPixels: 0, bodyOcclusionPreservedPixels: 0, softEdgeHairPixels: 0, nearHairExpansionPixels: 0, reason: 'face_not_found' } };
+  if (!faceBox || !['left', 'right', 'top', 'bottom'].every(key => Number.isFinite(faceBox[key])) || faceBox.left >= faceBox.right || faceBox.top >= faceBox.bottom) return { rgba: output, alpha, writable, stats: { hairPixels: 0, filledPixels: 0, unresolvedHairPixels: 0, protectedPixels: count, backgroundSeedPixels: 0, reachableHairPixels: 0, barrierPixels: count, transitionPixels: 0, bodyOcclusionPreservedPixels: 0, softEdgeHairPixels: 0, nearHairExpansionPixels: 0,multiDonorFilledPixels:0,spatialDonorSamples:0,reason: 'face_not_found' } };
   const nearest = new Int32Array(count); nearest.fill(-1);
   const distances = new Uint16Array(count), queue = new Int32Array(count), barriers = new Uint8Array(count), hardProtected = new Uint8Array(count), hair = new Uint8Array(count), hairAnchor = new Uint8Array(count), bodyProtected = new Uint8Array(count), softEdge = new Uint8Array(count), expanded = new Uint8Array(count);
   let queueStart = 0, queueEnd = 0, hairPixels = 0, protectedCount = 0, barrierCount = 0, transitionPixels = 0, bodyOcclusionPreservedPixels = 0, softEdgeHairPixels = 0, nearHairExpansionPixels = 0;
@@ -122,6 +123,9 @@ export function reconstructHair({ rgba, width, height, confidenceMasks, faceBox,
       }
     }
   }
+  // Production only needs eligibility/protection for observed temporal pixels.
+  // Do not run a background distance field or sample spatial donors in that mode.
+  if(backgroundFill===false)return {rgba:output,alpha,writable,stats:{hairPixels,filledPixels:0,unresolvedHairPixels:hairPixels,protectedPixels:protectedCount,backgroundSeedPixels,reachableHairPixels:0,barrierPixels:barrierCount,transitionPixels,bodyOcclusionPreservedPixels,softEdgeHairPixels,nearHairExpansionPixels,multiDonorFilledPixels:0,spatialDonorSamples:0}};
   // Four-neighbour distances cap the support region. Never cross confident skin,
   // clothing, accessories, or the protected face rectangle. Uncertain transition
   // pixels can carry the distance field, but are never edited by that fact alone.
@@ -135,7 +139,7 @@ export function reconstructHair({ rgba, width, height, confidenceMasks, faceBox,
       nearest[next] = nearest[current]; distances[next] = distances[current] + 1; queue[queueEnd++] = next;
     }
   }
-  let filledPixels = 0, unresolvedHairPixels = 0, reachableHairPixels = 0;
+  let filledPixels = 0, unresolvedHairPixels = 0, reachableHairPixels = 0, multiDonorFilledPixels = 0, spatialDonorSamples = 0;
   for (let index = 0; index < count; index++) {
     if (!hair[index]) continue;
     if(bodyProtected[index]){unresolvedHairPixels++;continue;}
@@ -147,12 +151,23 @@ export function reconstructHair({ rgba, width, height, confidenceMasks, faceBox,
     const confidenceAlpha=expanded[index]?1:softEdge[index]?smooth(0.50,0.76,confidenceMasks[1][index]):smooth(0.70,0.86,confidenceMasks[1][index]);
     alpha[index] = Math.round(255 * confidenceAlpha * (1 - smooth(0.06, 0.18, protectedConfidence)) * edge);
     if (!alpha[index]) { unresolvedHairPixels++; continue; }
-    // The RGB is a nearby, directly observed background sample, never an invented
-    // skin/clothing colour. Alpha is applied separately over the full source.
-    output[index * 4] = rgba[origin * 4]; output[index * 4 + 1] = rgba[origin * 4 + 1]; output[index * 4 + 2] = rgba[origin * 4 + 2];
+    // Blend a bounded 3x3 set of directly observed background donors instead of
+    // stretching one donor into a stripe. Never borrow a protected/hair pixel or
+    // blend across a strong background colour edge. This adds no invented surface.
+    const ox=origin%width,oy=Math.floor(origin/width),op=origin*4;
+    let red=0,green=0,blue=0,weight=0,samples=0;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      const x=ox+dx,y=oy+dy;if(x<0||x>=width||y<0||y>=height)continue;
+      const donor=y*width+x,p=donor*4;
+      if(nearest[donor]!==donor||Math.max(Math.abs(rgba[p]-rgba[op]),Math.abs(rgba[p+1]-rgba[op+1]),Math.abs(rgba[p+2]-rgba[op+2]))>28)continue;
+      const w=(!dx&&!dy)?4:(!dx||!dy)?2:1;
+      red+=rgba[p]*w;green+=rgba[p+1]*w;blue+=rgba[p+2]*w;weight+=w;samples++;
+    }
+    output[index*4]=Math.round(red/weight);output[index*4+1]=Math.round(green/weight);output[index*4+2]=Math.round(blue/weight);
+    spatialDonorSamples+=samples;if(samples>1)multiDonorFilledPixels++;
     filledPixels++;
   }
-  return { rgba: output, alpha, writable, stats: { hairPixels, filledPixels, unresolvedHairPixels, protectedPixels: protectedCount, backgroundSeedPixels, reachableHairPixels, barrierPixels: barrierCount, transitionPixels, bodyOcclusionPreservedPixels, softEdgeHairPixels, nearHairExpansionPixels } };
+  return { rgba: output, alpha, writable, stats: { hairPixels, filledPixels, unresolvedHairPixels, protectedPixels: protectedCount, backgroundSeedPixels, reachableHairPixels, barrierPixels: barrierCount, transitionPixels, bodyOcclusionPreservedPixels, softEdgeHairPixels, nearHairExpansionPixels, multiDonorFilledPixels, spatialDonorSamples } };
 }
 
 /** Smooth the low-resolution matte while keeping protected source cells exact. */
@@ -178,22 +193,23 @@ export function upsampleHairPatch(cleaned,width,height,targetWidth,targetHeight,
 }
 
 /** Owns one segmenter and its canvases. Never persists or transmits camera data. */
-export async function createHairCleanup({ fileset, ImageSegmenter, signal, onStatus = () => {}, createCanvas = () => document.createElement('canvas') } = {}) {
+export async function createHairCleanup({ fileset, ImageSegmenter, signal, onStatus = () => {}, createCanvas = () => document.createElement('canvas'),spatialFill=false } = {}) {
   if (!ImageSegmenter?.createFromOptions || signal?.aborted) throw fail('initialization_cancelled');
   let detector = null, disposed = false, mode = 'VIDEO', delegate = null, previousTimestamp = -Infinity;
   let cached = null, lastStats = null, lastWidth = 0, lastHeight = 0;
+  const backgroundCache = createObservedBackgroundCache();
   const original = createCanvas(), analysis = createCanvas(), output = createCanvas(), patch = createCanvas();
   const originalContext = original.getContext('2d', { alpha: false }), analysisContext = analysis.getContext('2d', { willReadFrequently: true }), outputContext = output.getContext('2d', { alpha: false }), patchContext = patch.getContext('2d');
   if (!originalContext || !analysisContext || !outputContext || !patchContext) throw fail('cleanup_canvas_unavailable');
   const assertActive = () => { if (disposed || signal?.aborted) throw fail('initialization_cancelled'); };
   function dispose() {
     if (disposed) return;
-    disposed = true; signal?.removeEventListener('abort', dispose); detector?.close?.(); detector = null; cached = lastStats = null;
+    disposed = true; signal?.removeEventListener('abort', dispose); detector?.close?.(); detector = null; cached = lastStats = null;backgroundCache.dispose();
     for (const canvas of [original, analysis, output, patch]) canvas.width = canvas.height = 0;
   }
   signal?.addEventListener('abort', dispose, { once: true });
   function stats(status, extra = {}) {
-    return { hairCleanupStatus: status, hairCleanupApplied: false, method: 'segmentation-local-background', generativeInpainting: false, model: 'SelfieMulticlass-256-float32-v1', delegate, inferenceMs: 0, hairPixels: 0, filledPixels: 0, unresolvedHairPixels: 0, backgroundSeedPixels: 0, reachableHairPixels: 0, barrierPixels: 0, transitionPixels: 0, bodyOcclusionPreservedPixels: 0, softEdgeHairPixels: 0, nearHairExpansionPixels: 0, ...extra };
+    return { hairCleanupStatus: status, hairCleanupApplied: false, method: 'segmentation-observed-background',reconstructionMode:spatialFill===true?'spatial-experimental':'observed-background-only',generativeInpainting: false, model: 'SelfieMulticlass-256-float32-v1', delegate, inferenceMs: 0, hairCleanupInferenceMs:0,hairCleanupReconstructionMs:0,hairCleanupPatchMs:0,hairCleanupTotalMs:0,hairPixels: 0, filledPixels: 0, spatialFilledPixels:0,unresolvedHairPixels: 0, backgroundSeedPixels: 0, reachableHairPixels: 0, barrierPixels: 0, transitionPixels: 0, bodyOcclusionPreservedPixels: 0, softEdgeHairPixels: 0, nearHairExpansionPixels: 0,multiDonorFilledPixels:0,spatialDonorSamples:0,headEnvelopePreservedPixels:0,headEnvelopeGeometryProxy:spatialFill!==true,headEnvelopeMarginPixels:spatialFill===true?0:2,temporalCacheStatus:'inactive',temporalCacheReason:null,temporalFilledPixels:0,temporalNewlyFilledPixels:0,temporalGenerativeRestoration:false, ...extra };
   }
   function result(enabled) {
     if (!enabled) return { canvas: original, stats: stats('off') };
@@ -215,19 +231,20 @@ export async function createHairCleanup({ fileset, ImageSegmenter, signal, onSta
   return Object.freeze({
     async setMode(next) {
       assertActive(); if (!['VIDEO', 'IMAGE'].includes(next)) throw fail('invalid_mode');
-      if (mode !== next) { await detector.setOptions({ runningMode: next }); mode = next; previousTimestamp = -Infinity; cached = null; lastStats = null; }
+      if (mode !== next) { await detector.setOptions({ runningMode: next }); mode = next; previousTimestamp = -Infinity; cached = null; lastStats = null;backgroundCache.reset('mode_change'); }
     },
     process(source, { width, height, timestamp, enabled = false, landmarks } = {}) {
       assertActive(); validateSize(width, height);
       if (!source) throw fail('invalid_source');
-      if (lastWidth !== width || lastHeight !== height) { original.width = output.width = patch.width = width; original.height = output.height = patch.height = height; lastWidth = width; lastHeight = height; }
+      const totalBefore=performance.now(),roundMs=value=>Math.round(value*10)/10;
+      if (lastWidth !== width || lastHeight !== height) { original.width = output.width = patch.width = width; original.height = output.height = patch.height = height; lastWidth = width; lastHeight = height;backgroundCache.reset('source_dimensions'); }
       originalContext.drawImage(source, 0, 0, width, height); cached = null; lastStats = null;
-      if (!enabled) return result(false);
+      if (!enabled) {backgroundCache.reset('disabled');return result(false);}
       const factor = Math.min(1, 256 / Math.max(width, height));
       const aw = Math.max(1, Math.round(width * factor)), ah = Math.max(1, Math.round(height * factor));
       const faceBox = protectedFaceBox(landmarks, aw, ah);
-      if (!faceBox) { lastStats = stats('unavailable', { reason: 'face_not_found' }); return result(true); }
-      if (mode === 'VIDEO' && (!Number.isFinite(timestamp) || timestamp <= previousTimestamp)) throw fail('invalid_timestamp');
+      if (!faceBox) {backgroundCache.reset('face_not_found');lastStats = stats('unavailable', { reason: 'face_not_found',hairCleanupTotalMs:roundMs(performance.now()-totalBefore) }); return result(true); }
+      if (mode === 'VIDEO' && (!Number.isFinite(timestamp) || timestamp <= previousTimestamp)) {backgroundCache.reset('invalid_timestamp');throw fail('invalid_timestamp');}
       if (analysis.width !== aw || analysis.height !== ah) { analysis.width = aw; analysis.height = ah; }
       analysisContext.drawImage(original, 0, 0, aw, ah);
       let masks = null, elapsed = 0, maskWidth = 0, maskHeight = 0;
@@ -245,8 +262,33 @@ export async function createHairCleanup({ fileset, ImageSegmenter, signal, onSta
         else detector.segment(analysis, readMasks);
         elapsed = performance.now() - before;
         if (!masks) throw fail('cleanup_masks_invalid');
+        const reconstructionBefore=performance.now();
         const pixels = analysisContext.getImageData(0, 0, aw, ah);
-        const cleaned = reconstructHair({ rgba: pixels.data, width: aw, height: ah, confidenceMasks: masks, faceBox });
+        const cleaned = reconstructHair({ rgba: pixels.data, width: aw, height: ah, confidenceMasks: masks, faceBox,backgroundFill:spatialFill===true });
+        if(spatialFill!==true){
+          // A former background observation does not prove the currently hidden
+          // surface is background: a moving lock may now cover an ear or scalp.
+          // Preserve a conservative head envelope plus two analysis-pixel margin.
+          // This is a geometric safety proxy, never a recovered head surface.
+          const cx=(faceBox.left+faceBox.right)/2,cy=(faceBox.top+faceBox.bottom)/2;
+          const rx=(faceBox.right-faceBox.left)*.9+2,ry=(faceBox.bottom-faceBox.top)*.75+2;
+          let preserved=0;
+          for(let y=0;y<ah;y++)for(let x=0;x<aw;x++){
+            const i=y*aw+x;if(!cleaned.writable[i])continue;
+            const dx=(x+.5-cx)/rx,dy=(y+.5-cy)/ry;
+            if(dx*dx+dy*dy<=1){cleaned.writable[i]=0;preserved++;}
+          }
+          cleaned.stats.headEnvelopePreservedPixels=preserved;
+          cleaned.stats.headEnvelopeGeometryProxy=true;cleaned.stats.headEnvelopeMarginPixels=2;
+        }
+        const spatialFilledPixels=cleaned.stats.filledPixels;
+        let temporal={temporalCacheStatus:'not_applicable',temporalCacheReason:'image_mode',temporalFilledPixels:0,temporalNewlyFilledPixels:0};
+        if(mode==='VIDEO'){
+          temporal=backgroundCache.process({rgba:pixels.data,width:aw,height:ah,confidenceMasks:masks,timestamp},cleaned);
+          cleaned.stats.filledPixels+=temporal.temporalNewlyFilledPixels;
+          cleaned.stats.unresolvedHairPixels=Math.max(0,cleaned.stats.unresolvedHairPixels-temporal.temporalNewlyFilledPixels);
+        }else backgroundCache.reset('image_mode');
+        const reconstructionMs=performance.now()-reconstructionBefore,patchBefore=performance.now();
         masks = null;
         outputContext.drawImage(original, 0, 0, width, height);
         if (cleaned.stats.filledPixels > 0) {
@@ -257,9 +299,9 @@ export async function createHairCleanup({ fileset, ImageSegmenter, signal, onSta
           patchContext.putImageData(layer, 0, 0); outputContext.drawImage(patch, 0, 0);
         }
         const partial = cleaned.stats.unresolvedHairPixels > 0;
-        cached = { stats: stats(partial ? 'partial' : 'ready', { ...cleaned.stats, hairCleanupApplied: cleaned.stats.filledPixels > 0, inferenceMs: Math.round(elapsed * 10) / 10, hairCleanupInferenceMs: Math.round(elapsed * 10) / 10, maskWidth, maskHeight, sourceMaskWidth: aw, sourceMaskHeight: ah, sourceWidth: width, sourceHeight: height }) };
+        cached = { stats: stats(partial ? 'partial' : 'ready', { ...cleaned.stats,...temporal,spatialFilledPixels,hairCleanupApplied: cleaned.stats.filledPixels > 0, inferenceMs:roundMs(elapsed),hairCleanupInferenceMs:roundMs(elapsed),hairCleanupReconstructionMs:roundMs(reconstructionMs),hairCleanupPatchMs:roundMs(performance.now()-patchBefore),hairCleanupTotalMs:roundMs(performance.now()-totalBefore),maskWidth, maskHeight, sourceMaskWidth: aw, sourceMaskHeight: ah, sourceWidth: width, sourceHeight: height }) };
       } catch {
-        masks = null; cached = null; lastStats = stats('unavailable', { reason: 'segmentation_failed', inferenceMs: Math.round(elapsed * 10) / 10 });
+        masks = null; cached = null;backgroundCache.reset('segmentation_failed');lastStats = stats('unavailable', { reason: 'segmentation_failed', inferenceMs:roundMs(elapsed),hairCleanupInferenceMs:roundMs(elapsed),hairCleanupTotalMs:roundMs(performance.now()-totalBefore) });
       }
       return result(true);
     },

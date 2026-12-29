@@ -1,13 +1,13 @@
 {
   "name": "lookbom-a3-interactive",
-  "version": "10.0.0",
+  "version": "11.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
     "build": "node build.mjs",
     "test": "node --test test/*.test.mjs",
-    "check": "node --check web/app.js && node --check web/store.js && node --check web/icons.js && node --check web/client.js && node --check web/salon.js && node --check web/ai-ui.js && node --check web/ai-advisor.js && node --check web/camera.js && node --check web/snap-ar.js && node --check web/ar-camera.js && node --check worker/api.js && node --check server.mjs && node --check build.mjs && node --check web/browser-ar.js && node --check web/browser-hair/engine.mjs && node --check web/browser-hair/fit.mjs && node --check security.mjs && node --check web/browser-hair/styles.mjs && node --check web/browser-hair/geometry.mjs && node --check web/browser-hair/material.mjs && node --check web/browser-hair/renderer.mjs && node --check web/browser-hair/cleanup.mjs && node --check web/browser-hair/photo-hair.mjs && node --check web/consultation.mjs && node --check web/consultation-export.mjs && node --check web/navigation.mjs && node --check web/media-kind.mjs"
+    "check": "node --check web/app.js && node --check web/store.js && node --check web/icons.js && node --check web/client.js && node --check web/salon.js && node --check web/ai-ui.js && node --check web/ai-advisor.js && node --check web/camera.js && node --check web/snap-ar.js && node --check web/ar-camera.js && node --check worker/api.js && node --check server.mjs && node --check build.mjs && node --check web/browser-ar.js && node --check web/browser-hair/engine.mjs && node --check web/browser-hair/fit.mjs && node --check security.mjs && node --check web/browser-hair/styles.mjs && node --check web/browser-hair/geometry.mjs && node --check web/browser-hair/material.mjs && node --check web/browser-hair/renderer.mjs && node --check web/browser-hair/cleanup.mjs && node --check web/browser-hair/photo-hair.mjs && node --check web/consultation.mjs && node --check web/consultation-export.mjs && node --check web/navigation.mjs && node --check web/media-kind.mjs && node --check web/browser-hair/photo-depth.mjs && node --check web/browser-hair/pose-filter.mjs && node --check web/browser-hair/exposure.mjs && node --check web/browser-hair/cleanup-temporal.mjs"
   },
   "dependencies": {
     "@snap/camera-kit": "1.24.1"

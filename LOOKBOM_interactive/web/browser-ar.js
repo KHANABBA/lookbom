@@ -87,6 +87,13 @@ function photoSize(width, height) {
   return { width: Math.max(1, Math.round(width * ratio)), height: Math.max(1, Math.round(height * ratio)) };
 }
 
+function previewSize(video) {
+  const actual = frameSize(video);
+  if (!actual.width) return actual;
+  const ratio = Math.min(1, 960 / Math.max(actual.width, actual.height));
+  return {width:Math.max(1,Math.round(actual.width*ratio)),height:Math.max(1,Math.round(actual.height*ratio))};
+}
+
 /** Lazy, on-device hair preview. Creating a driver requests no camera or model. */
 export function createBrowserARDriver(options = {}) {
   const importEngine = options.importEngine || (() => import('./browser-hair/engine.mjs'));
@@ -226,12 +233,13 @@ export function createBrowserARDriver(options = {}) {
     drawing.drawImage(resource.overlayCanvas, 0, 0, size.width, size.height);
   }
 
-  function process(resource, source, size) {
+  function process(resource, source, size, {smoothPose = true} = {}) {
     guard(resource);
     const stats = resource.engine.process(source, {
       width:size.width, height:size.height, timestamp:timestamp(resource),
       showHair:resource.showHair, removeHair:resource.removeHair, occlusion:true,
       scale:resource.alignment.scale, lift:resource.alignment.lift,
+      smoothPose,
     });
     if (resource.overlayCanvas.width !== size.width || resource.overlayCanvas.height !== size.height) throw new BrowserARError('camera_frame');
     // The reusable engine emits transparent 3D pixels. Compose the original in a
@@ -262,7 +270,7 @@ export function createBrowserARDriver(options = {}) {
       resource.frame = null;
       if (!owns(resource) || resource.capturing) return;
       if (!liveStream(resource)) return fail(resource, 'camera_ended');
-      const size = frameSize(resource.video);
+      const size = previewSize(resource.video);
       if (!size.width || resource.video.readyState < 2) return fail(resource, 'camera_frame');
       const time = now();
       if (time - resource.lastProcessedAt >= intervalMs) {
@@ -293,7 +301,7 @@ export function createBrowserARDriver(options = {}) {
     const resource = {
       ticket:++epoch, canvas, config, engine:null, stream:null, video:null,
       controller:new AbortController(), cleanups:[], waiters:new Set(), cleanupPromise:null,
-      frame:null, closed:false, capturing:false, busy:true, showHair:true, removeHair:false, lastStats:null,
+      frame:null, closed:false, capturing:false, busy:true, showHair:true, removeHair:true, lastStats:null,
       lastTimestamp:-1, lastProcessedAt:-Infinity, mirrorApplied:false,
       overlayCanvas:null, frameCanvas:null, lastSize:null,
       alignment:{ ...DEFAULT_ALIGNMENT },
@@ -302,7 +310,7 @@ export function createBrowserARDriver(options = {}) {
     current = resource;
     publish({ status:'starting', startupStage:null, activeLens:false, styleId:entry.styleId, facing:resource.facing, width:0, height:0,
       faceDetected:false, poseValid:false, trackingStatus:'loading', errorCode:null, showHair:true,
-      removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false,
+      removeHair:true, hairCleanupStatus:'loading', hairCleanupApplied:false,
       alignmentScale:DEFAULT_ALIGNMENT.scale, alignmentLift:DEFAULT_ALIGNMENT.lift });
     listen(resource, globalThis.document, 'visibilitychange', () => { if (globalThis.document?.visibilityState === 'hidden') void stop(); });
     listen(resource, globalThis.window, 'pagehide', () => { void stop(); });
@@ -352,7 +360,7 @@ export function createBrowserARDriver(options = {}) {
         canvas.style.transform = resource.facing === 'user' ? 'scaleX(-1)' : '';
         canvas.style.transformOrigin = 'center';
       }
-      const size = frameSize(video);
+      const size = previewSize(video);
       processVideo(resource, size);
       guard(resource);
       resource.busy = false;
@@ -469,24 +477,31 @@ export function createBrowserARDriver(options = {}) {
     resource.capturing = true;
     if (resource.frame !== null) { cancelFrame(resource.frame); resource.frame = null; }
     publish({ status:'capturing', errorCode:null });
-    const sourceCanvas = createCanvas(), resultCanvas = createCanvas();
+    const sourceCanvas = createCanvas(), resultCanvas = createCanvas(), trackingCanvas = createCanvas();
     try {
       guard(resource);
       const actual = frameSize(resource.video);
       if (!actual.width || resource.video.readyState < 2) throw new BrowserARError('camera_frame');
       const size = photoSize(actual.width, actual.height);
+      const analysisSize = previewSize(resource.video);
       sourceCanvas.width = size.width; sourceCanvas.height = size.height;
       resultCanvas.width = size.width; resultCanvas.height = size.height;
+      trackingCanvas.width = analysisSize.width; trackingCanvas.height = analysisSize.height;
       const sourceDrawing = sourceCanvas.getContext('2d', { alpha:false });
       const resultDrawing = resultCanvas.getContext('2d', { alpha:false });
-      if (!sourceDrawing || !resultDrawing) throw new BrowserARError('capture_failed');
+      const trackingDrawing = trackingCanvas.getContext('2d', {alpha:false});
+      if (!sourceDrawing || !resultDrawing || !trackingDrawing) throw new BrowserARError('capture_failed');
       // Freeze one whole, unmirrored frame. Run tracking and render on that exact
       // snapshot, then copy the rendered pixels before either asynchronous JPEG.
       sourceDrawing.drawImage(resource.video, 0, 0, size.width, size.height);
-      const check = process(resource, sourceCanvas, size);
+      // Analyze this exact frozen frame at the live preview coordinates. A larger
+      // saved source must not reset the observed-background cache at capture.
+      // The saved result scales this <=960px render; it adds no unseen detail.
+      trackingDrawing.drawImage(sourceCanvas, 0, 0, analysisSize.width, analysisSize.height);
+      const check = process(resource, trackingCanvas, analysisSize, {smoothPose:false});
       if (!check.faceDetected) throw new BrowserARError('face_required');
       if (!check.poseValid) throw new BrowserARError('fit_rejected');
-      if (!check.activeLens || resource.canvas.width !== size.width || resource.canvas.height !== size.height) throw new BrowserARError('capture_unavailable');
+      if (!check.activeLens || resource.canvas.width !== analysisSize.width || resource.canvas.height !== analysisSize.height) throw new BrowserARError('capture_unavailable');
       resultDrawing.drawImage(resource.canvas, 0, 0, size.width, size.height);
       const [sourceBlob, resultBlob] = await Promise.all([jpeg(sourceCanvas), jpeg(resultCanvas)]);
       guard(resource);
@@ -512,6 +527,7 @@ export function createBrowserARDriver(options = {}) {
     } finally {
       sourceCanvas.width = 0; sourceCanvas.height = 0;
       resultCanvas.width = 0; resultCanvas.height = 0;
+      trackingCanvas.width = 0; trackingCanvas.height = 0;
     }
   }
 

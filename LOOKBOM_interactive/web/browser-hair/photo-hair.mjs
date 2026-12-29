@@ -1,5 +1,7 @@
 import { HAIR_STYLE_IDS, HAIR_STYLE_PROFILES } from './styles.mjs';
 import { fitOrthographicAnchors, transformPoint4 } from './fit.mjs';
+import { referenceHairTransform, referencePixelToCanonical, generateReferenceHairSurface } from './photo-depth.mjs';
+export { referenceHairTransform, referencePixelToCanonical } from './photo-depth.mjs';
 
 const FACE_MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 const HAIR_MODEL='https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite';
@@ -20,25 +22,6 @@ export const PHOTO_FACE_OVAL=Object.freeze([10,338,297,332,284,251,389,356,454,3
 export const PHOTO_INNER_FACE=Object.freeze([70,63,105,66,107,336,296,334,293,300,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234]);
 const fail=code=>Object.assign(new Error(code),{code});
 const smooth=(a,b,value)=>{const t=Math.max(0,Math.min(1,(value-a)/(b-a)));return t*t*(3-2*t);};
-
-/** Weak-perspective reference projection at a fixed canonical z, plus inverse. */
-export function referenceHairTransform(matrix,fit,z=5.0){
-  if((!Array.isArray(matrix)&&!ArrayBuffer.isView(matrix))||matrix.length!==16||!Array.from(matrix).every(Number.isFinite)||!fit?.valid||![fit.scale,fit.tx,fit.ty,z].every(Number.isFinite)||fit.scale<=0)throw fail('reference_alignment_invalid');
-  if(Math.abs(matrix[3])+Math.abs(matrix[7])+Math.abs(matrix[11])>1e-6||Math.abs(matrix[15]-1)>1e-6)throw fail('reference_alignment_invalid');
-  const a=fit.scale*matrix[0],b=fit.scale*matrix[4],c=-fit.scale*matrix[1],d=-fit.scale*matrix[5];
-  const tx=fit.tx+fit.scale*(matrix[8]*z+matrix[12]),ty=fit.ty-fit.scale*(matrix[9]*z+matrix[13]);
-  const determinant=a*d-b*c;
-  if(!Number.isFinite(determinant)||Math.abs(determinant)<fit.scale*fit.scale*0.18)throw fail('reference_pose_unsupported');
-  return Object.freeze({a,b,c,d,tx,ty,determinant,z});
-}
-
-export function referencePixelToCanonical(transform,x,y){
-  if(!transform||![transform.a,transform.b,transform.c,transform.d,transform.tx,transform.ty,transform.determinant,transform.z,x,y].every(Number.isFinite)||Math.abs(transform.determinant)<1e-10)throw fail('reference_alignment_invalid');
-  const dx=x-transform.tx,dy=y-transform.ty;
-  const xCanonical=(transform.d*dx-transform.b*dy)/transform.determinant,yCanonical=(-transform.c*dx+transform.a*dy)/transform.determinant;
-  if(![xCanonical,yCanonical].every(Number.isFinite))throw fail('reference_alignment_invalid');
-  return {x:xCanonical||0,y:yCanonical||0,z:transform.z};
-}
 
 function insidePolygon(x,y,points){
   let inside=false;
@@ -102,8 +85,9 @@ export function maskReferenceRGBA(rgba,alpha){
  * sends the reference pixels or camera frames to a remote inference service.
  * This improves frontal appearance; it is not a reconstructed 3D hairstyle.
  */
-export async function createPhotoHairLibrary({FaceLandmarker,ImageSegmenter,fileset,signal,onLoad=()=>{}}={}){
+export async function createPhotoHairLibrary({FaceLandmarker,ImageSegmenter,fileset,signal,onLoad=()=>{},depthMode='curved'}={}){
   if(!FaceLandmarker?.createFromOptions||!ImageSegmenter?.createFromOptions||!fileset)throw fail('photo_hair_sdk_unavailable');
+  if(!['curved','flat'].includes(depthMode))throw fail('reference_surface_invalid');
   let disposed=false,faceTask=null,hairTask=null;
   const entries=new Map(),THREE=await import('three');
   function assertActive(){if(disposed||signal?.aborted)throw fail('initialization_cancelled');}
@@ -166,7 +150,10 @@ export async function createPhotoHairLibrary({FaceLandmarker,ImageSegmenter,file
         texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;
         texture.wrapS=texture.wrapT=THREE.ClampToEdgeWrapping;texture.needsUpdate=true;
         const corners=[[0,0],[512,0],[512,512],[0,512]].map(([x,y])=>referencePixelToCanonical(transform,x,y));
-        assertActive();entries.set(styleId,{texture,corners,hairPixels:extracted.hairPixels,protectedFacePixels:extracted.protectedFacePixels,fitRmse:Number(fit.rmse.toFixed(2))});
+        let surface=null,surfaceFallback=false;
+        try{surface=generateReferenceHairSurface({matrix:matrix.data,fit,styleId,curved:depthMode==='curved'});}
+        catch{surfaceFallback=true;}
+        assertActive();entries.set(styleId,{texture,corners,surface,surfaceFallback,hairPixels:extracted.hairPixels,protectedFacePixels:extracted.protectedFacePixels,fitRmse:Number(fit.rmse.toFixed(2))});
       }catch(error){
         if(disposed||signal?.aborted||error?.code==='initialization_cancelled')throw error;
         // A failed reference is unavailable, never relabelled as another style.
@@ -182,19 +169,38 @@ export async function createPhotoHairLibrary({FaceLandmarker,ImageSegmenter,file
       if(!HAIR_STYLE_IDS.includes(styleId))throw fail('style_unavailable');
       const entry=entries.get(styleId);if(!entry)return null;
       const geometry=new THREE.BufferGeometry();
-      geometry.setAttribute('position',new THREE.Float32BufferAttribute(entry.corners.flatMap(p=>[p.x,p.y,p.z]),3));
-      geometry.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));
-      geometry.setIndex([0,3,1,1,3,2]);geometry.computeVertexNormals();geometry.computeBoundingSphere();
+      if(entry.surface){
+        geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(entry.surface.positions),3));
+        geometry.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(entry.surface.uvs),2));
+        geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(entry.surface.indices),1));
+      }else{
+        // Explicit reference-plane fallback if a curved mesh could not be made.
+        geometry.setAttribute('position',new THREE.Float32BufferAttribute(entry.corners.flatMap(p=>[p.x,p.y,p.z]),3));
+        geometry.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));
+        geometry.setIndex([0,3,1,1,3,2]);
+      }
+      geometry.computeVertexNormals();geometry.computeBoundingSphere();
       const material=new THREE.MeshBasicMaterial({name:'LOOKBOM_reference_hair_'+styleId,map:entry.texture,transparent:true,opacity:1,alphaTest:0.01,depthTest:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
       const mesh=new THREE.Mesh(geometry,material);mesh.name='LOOKBOM_reference_front_hair';mesh.frustumCulled=false;mesh.renderOrder=2;
       const group=new THREE.Group();group.name='LOOKBOM_photo_hair_'+styleId;group.add(mesh);
       group.userData.photoTexture=true;
-      group.userData.hair={styleId,version:4,profileLabel:HAIR_STYLE_PROFILES[styleId].label,triangles:2,cards:0,photoTexture:true,projection:'reference-front-plane',refHairPixelCount:entry.hairPixels,sourceFacePixelsExcluded:true,sourceFaceProtectedPixels:entry.protectedFacePixels,referenceFitRmse:entry.fitRmse};
+      group.userData.photoExposure=1;
+      group.userData.hair={styleId,version:5,profileLabel:HAIR_STYLE_PROFILES[styleId].label,triangles:entry.surface?.stats.triangles||2,cards:0,photoTexture:true,projection:entry.surface?.stats.projection||'reference-front-plane',depthSurfaceFallback:entry.surfaceFallback,depthRange:entry.surface?[entry.surface.stats.minDepth,entry.surface.stats.maxDepth]:[5,5],referenceProjectionError:entry.surface?.stats.maxReferenceProjectionError??null,unseenHairReconstructed:false,refHairPixelCount:entry.hairPixels,sourceFacePixelsExcluded:true,sourceFaceProtectedPixels:entry.protectedFacePixels,referenceFitRmse:entry.fitRmse};
       return group;
     },
     availableStyles(){return [...entries.keys()];},
     dispose,
   });
+}
+
+/** Uniform, bounded exposure change only; not a relighting or recoloring model. */
+export function setPhotoHairExposure(group,gain=1){
+  if(!group?.userData?.photoTexture)return false;
+  if(!Number.isFinite(gain))throw fail('reference_exposure_invalid');
+  const bounded=Math.max(.72,Math.min(1.22,gain));
+  group.traverse(object=>{for(const material of object.material?(Array.isArray(object.material)?object.material:[object.material]):[])material.color?.setRGB?.(bounded,bounded,bounded);});
+  group.userData.photoExposure=bounded;
+  return true;
 }
 
 /** Geometry/material belong to this instance; the library owns cached textures. */

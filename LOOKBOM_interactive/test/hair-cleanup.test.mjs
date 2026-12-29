@@ -24,6 +24,32 @@ test('confirmed nearby hair is reconstructed from observed background and source
   for (let i = 0; i < f.width * f.height; i++) if (i !== index) { assert.equal(result.alpha[i], 0); assert.deepEqual(result.rgba.slice(i * 4, i * 4 + 4), before.slice(i * 4, i * 4 + 4)); }
 });
 
+test('multiple background donors blend local texture without borrowing a protected or contrasting colour',()=>{
+  const f=fixture();for(let i=0;i<f.width*f.height;i++)f.rgba.set([100,100,100,255],i*4);
+  const target=setClass(f,3,7,1);
+  f.rgba.set([112,110,108,255],(5*f.width+3)*4);
+  f.rgba.set([250,0,0,255],(6*f.width+4)*4); // observed, but across a strong colour edge
+  const clothes=setClass(f,2,6,4);f.rgba.set([0,250,0,255],clothes*4);
+  const before=new Uint8ClampedArray(f.rgba),result=reconstructHair(f),rgb=result.rgba.slice(target*4,target*4+3);
+  assert.equal(result.alpha[target],255);assert.equal(result.stats.multiDonorFilledPixels,1);
+  assert.ok(result.stats.spatialDonorSamples>1&&result.stats.spatialDonorSamples<=9);
+  assert.ok(rgb[0]>100&&rgb[0]<=112);assert.ok(rgb[1]>=100&&rgb[1]<=110);assert.ok(rgb[2]>=100&&rgb[2]<=108);
+  for(let i=0;i<f.width*f.height;i++)if(i!==target)assert.deepEqual(result.rgba.slice(i*4,i*4+4),before.slice(i*4,i*4+4));
+});
+
+test('eligibility-only reconstruction skips spatial fill while preserving morphology and protected writable cells',()=>{
+  const f=fixture(44,40);f.faceBox={left:12,top:17,right:30,bottom:36};f.maxDistance=6;
+  setClass(f,20,9,1);const border=setClass(f,21,9,5,.9);f.confidenceMasks[1][border]=.05;f.confidenceMasks[0][border]=.05;
+  const skin=setClass(f,20,10,2),facePixel=setClass(f,20,22,1),clothes=setClass(f,19,9,4);
+  const full=reconstructHair(f),safe=reconstructHair({...f,backgroundFill:false});
+  assert.deepEqual(safe.rgba,f.rgba);assert.ok(safe.alpha.every(value=>value===0));assert.deepEqual(safe.writable,full.writable);
+  assert.equal(safe.writable[border],1);for(const i of [skin,facePixel,clothes])assert.equal(safe.writable[i],0);
+  assert.ok(safe.stats.hairPixels>0);assert.equal(safe.stats.unresolvedHairPixels,safe.stats.hairPixels);
+  for(const key of ['filledPixels','reachableHairPixels','multiDonorFilledPixels','spatialDonorSamples'])assert.equal(safe.stats[key],0,key);
+  for(const key of ['hairPixels','protectedPixels','backgroundSeedPixels','barrierPixels','transitionPixels','bodyOcclusionPreservedPixels','softEdgeHairPixels','nearHairExpansionPixels'])assert.equal(safe.stats[key],full.stats[key],key);
+  assert.ok(full.stats.filledPixels>0);
+});
+
 test('face bounds preserve misclassified foreground hair pixels and never source facial colours', () => {
   const f = fixture(), index = setClass(f, 11, 8, 1), original = f.rgba.slice(index * 4, index * 4 + 4);
   const result = reconstructHair(f);
@@ -188,7 +214,7 @@ const face = [{x:0.35,y:0.25},{x:0.65,y:0.7},{x:0.5,y:0.5}];
 
 test('cleanup is opt-in per frame, redraw never runs inference, and old masks cannot leak into a new source', async () => {
   const mock = mockSegmenter(), canvases = [];
-  const cleanup = await createHairCleanup({ ImageSegmenter: mock.ImageSegmenter, createCanvas() { const canvas = mockCanvas(); canvases.push(canvas); return canvas; } });
+  const cleanup = await createHairCleanup({ ImageSegmenter: mock.ImageSegmenter,spatialFill:true,createCanvas() { const canvas = mockCanvas(); canvases.push(canvas); return canvas; } });
   let result = cleanup.process({}, { width: 64, height: 96, timestamp: 1, enabled: false, landmarks: face });
   assert.equal(mock.state.calls.length, 0); assert.equal(result.stats.hairCleanupStatus, 'off');
   result = cleanup.process({}, { width: 64, height: 96, timestamp: 2, enabled: true, landmarks: face });
@@ -231,4 +257,86 @@ test('late initialization after abort closes the returned detector and never exp
   let resolve; const delayed = new Promise(done => { resolve = done; }), mock = mockSegmenter({ delayed }), controller = new AbortController();
   const pending = createHairCleanup({ ImageSegmenter: mock.ImageSegmenter, signal:controller.signal, createCanvas:mockCanvas });
   controller.abort(); resolve(); await assert.rejects(pending, /initialization_cancelled/); assert.equal(mock.state.closed, 1);
+});
+
+test('VIDEO cache resets on disabled, no-face, resize, mode and segmentation failure frames',async()=>{
+  let failed=false;
+  const detector={getLabels:()=>[...CLEANUP_LABELS],close(){},async setOptions(){},segmentForVideo(source,timestamp,callback){this.segment(source,callback);},segment(source,callback){
+    if(failed)throw Error('segment_failed');
+    const count=source.width*source.height,arrays=Array.from({length:6},()=>new Float32Array(count));arrays[0].fill(1);
+    callback({confidenceMasks:arrays.map(data=>({width:source.width,height:source.height,getAsFloat32Array:()=>data}))});
+  }};
+  const cleanup=await createHairCleanup({ImageSegmenter:{async createFromOptions(){return detector;}},createCanvas(){
+    const canvas=mockCanvas();canvas.context.getImageData=(x,y,width,height)=>{const data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++)data.set([100,140,180,255],i*4);return {data};};return canvas;
+  }});
+  const process=(timestamp,extra={})=>cleanup.process({},{width:64,height:96,timestamp,enabled:true,landmarks:face,...extra}).stats;
+  assert.equal(process(10).temporalCacheStatus,'warming');assert.equal(process(30).temporalCacheStatus,'stable');
+  process(40,{enabled:false});assert.equal(process(50).temporalCacheReason,'disabled');assert.equal(process(70).temporalCacheStatus,'stable');
+  assert.equal(process(80,{landmarks:[]}).reason,'face_not_found');assert.equal(process(90).temporalCacheReason,'face_not_found');
+  process(110);assert.equal(process(130,{width:80}).temporalCacheStatus,'warming');process(140);
+  await cleanup.setMode('IMAGE');assert.equal(process(150).temporalCacheStatus,'not_applicable');await cleanup.setMode('VIDEO');
+  assert.equal(process(170).temporalCacheReason,'mode_change');process(190);
+  failed=true;assert.equal(process(210).reason,'segmentation_failed');failed=false;assert.equal(process(230).temporalCacheReason,'segmentation_failed');
+  const stats=process(250);for(const key of ['hairCleanupInferenceMs','hairCleanupReconstructionMs','hairCleanupPatchMs','hairCleanupTotalMs'])assert.ok(Number.isFinite(stats[key])&&stats[key]>=0,key);
+  assert.ok(stats.hairCleanupTotalMs>=stats.hairCleanupInferenceMs);cleanup.dispose();
+});
+
+test('observed temporal background reduces a large spatially unresolved hair region without double counting',async()=>{
+  let withHair=false;
+  const detector={getLabels:()=>[...CLEANUP_LABELS],close(){},segmentForVideo(source,timestamp,callback){
+    const count=source.width*source.height,arrays=Array.from({length:6},()=>new Float32Array(count));arrays[0].fill(1);
+    if(withHair)for(let y=0;y<19;y++)for(let x=0;x<19;x++){const i=y*source.width+x;arrays[0][i]=0;arrays[1][i]=1;}
+    callback({confidenceMasks:arrays.map(data=>({width:source.width,height:source.height,getAsFloat32Array:()=>data}))});
+  }};
+  const cleanup=await createHairCleanup({ImageSegmenter:{async createFromOptions(){return detector;}},spatialFill:true,createCanvas(){
+    const canvas=mockCanvas();canvas.context.getImageData=(x,y,width,height)=>{const data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++)data.set(withHair&&i%width<19&&Math.floor(i/width)<19?[16,9,5,255]:[100,140,180,255],i*4);return {data};};return canvas;
+  }});
+  cleanup.process({},{width:64,height:96,timestamp:10,enabled:true,landmarks:face});withHair=true;
+  const {stats}=cleanup.process({},{width:64,height:96,timestamp:30,enabled:true,landmarks:face});
+  assert.equal(stats.temporalCacheStatus,'stable');assert.ok(stats.temporalNewlyFilledPixels>0);assert.ok(stats.spatialFilledPixels>0);
+  assert.equal(stats.filledPixels,stats.spatialFilledPixels+stats.temporalNewlyFilledPixels);
+  assert.equal(stats.filledPixels,stats.hairPixels);assert.equal(stats.unresolvedHairPixels,0);assert.equal(stats.hairCleanupStatus,'ready');
+  cleanup.dispose();
+});
+
+test('safe default never fills static hair with guessed spatial colour; only previously observed same-screen background can fill',async()=>{
+  let withHair=true;
+  const detector={getLabels:()=>[...CLEANUP_LABELS],close(){},segmentForVideo(source,timestamp,callback){
+    const count=source.width*source.height,arrays=Array.from({length:6},()=>new Float32Array(count));arrays[0].fill(1);
+    if(withHair)for(const i of [2*source.width+2,40*source.width+32]){arrays[0][i]=0;arrays[1][i]=1;}
+    callback({confidenceMasks:arrays.map(data=>({width:source.width,height:source.height,getAsFloat32Array:()=>data}))});
+  }};
+  const layers=[];
+  const cleanup=await createHairCleanup({ImageSegmenter:{async createFromOptions(){return detector;}},createCanvas(){
+    const canvas=mockCanvas();canvas.context.getImageData=(x,y,width,height)=>{const data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++)data.set(withHair&&[2*width+2,40*width+32].includes(i)?[16,9,5,255]:[100,140,180,255],i*4);return {data};};
+    canvas.context.putImageData=layer=>layers.push(new Uint8ClampedArray(layer.data));return canvas;
+  }});
+  const process=timestamp=>cleanup.process({},{width:64,height:96,timestamp,enabled:true,landmarks:face}).stats;
+  for(const timestamp of [10,30]){
+    const stats=process(timestamp);assert.equal(stats.reconstructionMode,'observed-background-only');assert.equal(stats.spatialFilledPixels,0);assert.equal(stats.filledPixels,0);assert.equal(stats.unresolvedHairPixels,stats.hairPixels);assert.equal(stats.hairCleanupApplied,false);
+  }
+  assert.equal(layers.length,0);
+  withHair=false;process(50);withHair=true;const stats=process(70);
+  assert.equal(stats.spatialFilledPixels,0);assert.equal(stats.temporalNewlyFilledPixels,1);assert.equal(stats.filledPixels,1);assert.equal(stats.unresolvedHairPixels,0);
+  const last=layers.at(-1),target=(2*64+2)*4,facePixel=(40*64+32)*4;
+  assert.deepEqual(last.slice(target,target+4),new Uint8ClampedArray([100,140,180,255]));
+  assert.equal(last[facePixel+3],0);cleanup.dispose();
+});
+
+test('safe head envelope preserves possible ear/scalp surfaces despite previous background, while far exterior hair can fill',async()=>{
+  let withHair=false;const layers=[];
+  const detector={getLabels:()=>[...CLEANUP_LABELS],close(){},segmentForVideo(source,timestamp,callback){
+    const count=source.width*source.height,arrays=Array.from({length:6},()=>new Float32Array(count));arrays[0].fill(1);
+    if(withHair)for(const i of [40*source.width+19,20*source.width+2]){arrays[0][i]=0;arrays[1][i]=1;}
+    callback({confidenceMasks:arrays.map(data=>({width:source.width,height:source.height,getAsFloat32Array:()=>data}))});
+  }};
+  const cleanup=await createHairCleanup({ImageSegmenter:{async createFromOptions(){return detector;}},createCanvas(){
+    const canvas=mockCanvas();canvas.context.getImageData=(x,y,width,height)=>{const data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++)data.set(withHair&&[40*width+19,20*width+2].includes(i)?[16,9,5,255]:[100,140,180,255],i*4);return {data};};
+    canvas.context.putImageData=layer=>layers.push(new Uint8ClampedArray(layer.data));return canvas;
+  }});
+  cleanup.process({},{width:64,height:96,timestamp:10,enabled:true,landmarks:face});withHair=true;
+  const {stats}=cleanup.process({},{width:64,height:96,timestamp:30,enabled:true,landmarks:face});
+  assert.equal(stats.headEnvelopeGeometryProxy,true);assert.equal(stats.headEnvelopeMarginPixels,2);assert.equal(stats.headEnvelopePreservedPixels,1);
+  assert.equal(stats.temporalNewlyFilledPixels,1);assert.equal(stats.filledPixels,1);assert.equal(stats.unresolvedHairPixels,1);
+  const last=layers.at(-1);assert.equal(last[(40*64+19)*4+3],0);assert.equal(last[(20*64+2)*4+3],255);cleanup.dispose();
 });

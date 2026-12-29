@@ -121,12 +121,26 @@ test('driver construction and unsupported styles request no model or camera', as
   assert.equal(f.calls.media, 0);
 });
 
+test('portrait preview preserves the whole aspect ratio while capture retains its larger source', async () => {
+  const f = fixture({width:1080,height:1920});
+  await f.driver.start({config,canvas:f.target,styleId:'bob'});
+  assert.deepEqual([f.target.width,f.target.height],[540,960]);
+  assert.equal(f.calls.rendered[0].params.removeHair,true);
+  const payload=await f.driver.capture();
+  const source=JSON.parse(await payload.sourceFile.text());
+  assert.deepEqual([source.width,source.height],[864,1536]);
+  assert.equal(f.calls.rendered.at(-1).params.smoothPose,false,'saved source uses its exact raw pose');
+  assert.deepEqual([f.calls.rendered.at(-1).params.width,f.calls.rendered.at(-1).params.height],[540,960],'capture keeps the observed-background coordinate system');
+  assert.equal(source.pixels,'camera-frame-A');
+  assert.equal(f.driver.getState().status,'stopped');
+});
+
 test('explicit start requests video only and displays a whole-frame composite with CSS-only mirroring', async () => {
   const f = fixture();
   await f.driver.start({ config, canvas:f.target, styleId:'bob' });
   assert.equal(f.calls.media, 1); assert.equal(f.calls.constraints[0].audio, false);
   assert.equal(f.calls.constraints[0].video.facingMode.ideal, 'user');
-  assert.deepEqual([f.target.width, f.target.height], [1600, 900]);
+  assert.deepEqual([f.target.width, f.target.height], [960, 540]);
   assert.equal(f.target.style.transform, 'scaleX(-1)');
   assert.equal(f.target.pixels, 'camera-frame-A+overlay:camera-frame-A');
   assert.equal(f.driver.getState().activeLens, true);
@@ -378,7 +392,7 @@ test('manual alignment redraws the same frozen frame and is used for subsequent 
   assert.equal(updated.alignmentScale, 1.23); assert.equal(updated.alignmentLift, 2.5);
   assert.equal(f.calls.rendered.length, processed, 'manual placement redraw does not infer another frame');
   assert.equal(f.target.pixels, 'camera-frame-A+overlay:camera-frame-A');
-  assert.deepEqual(f.calls.redrawn.at(-1), { showHair:true, removeHair:false, occlusion:true, scale:1.23, lift:2.5 });
+  assert.deepEqual(f.calls.redrawn.at(-1), { showHair:true, removeHair:true, occlusion:true, scale:1.23, lift:2.5 });
   assert.equal(f.states.at(-1).alignmentScale, 1.23);
   f.driver.setShowHair(false);
   assert.equal(f.calls.redrawn.at(-1).scale, 1.23); assert.equal(f.calls.redrawn.at(-1).lift, 2.5);
@@ -501,8 +515,8 @@ test('hair cleanup redraw and capture use a same-frame processed base while save
   const f = fixture({cleanupBase:true});
   f.setStats({faces:1,state:'tracked',rendered:true,hairCleanupStatus:'ready',hairCleanupApplied:true,mask:'private pixels'});
   await f.driver.start({config,canvas:f.target,styleId:'parting'});
-  assert.equal(f.driver.getState().removeHair, false);
-  assert.equal(f.driver.getState().hairCleanupStatus, 'off');
+  assert.equal(f.driver.getState().removeHair, true);
+  assert.equal(f.driver.getState().hairCleanupStatus, 'ready');
   f.video.pixels = 'next-not-yet-processed';
   f.driver.setHairCleanup(true);
   assert.equal(f.target.pixels, 'cleaned:camera-frame-A+overlay:camera-frame-A');

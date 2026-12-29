@@ -2,11 +2,13 @@ import * as THREE from 'three';
 import { createHairStyle, disposeHairStyle } from './renderer.mjs';
 import { HAIR_STYLE_IDS } from './styles.mjs';
 import { createHairCleanup } from './cleanup.mjs';
-import { createPhotoHairLibrary, disposePhotoHairStyle } from './photo-hair.mjs';
+import { createPhotoHairLibrary, disposePhotoHairStyle, setPhotoHairExposure } from './photo-hair.mjs';
+import { createHeadPoseFilter } from './pose-filter.mjs';
+import { createExposureTracker, sampleFaceLuminance } from './exposure.mjs';
 import { fitOrthographicAnchors, transformPoint4 } from './fit.mjs';
 
-export const ENGINE_VERSION = 'lookbom-web-ar-2';
-export const DEPENDENCIES = Object.freeze({ mediapipe: '1.5.0', three: '0.188.0', assetVersion: 'lookbom-hair-3' });
+export const ENGINE_VERSION = 'lookbom-web-ar-3';
+export const DEPENDENCIES = Object.freeze({ mediapipe: '1.5.0', three: '0.188.0', assetVersion: 'lookbom-hair-4' });
 const CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 // Google MediaPipe v0.10.32 canonical_face_model.obj vertex subset, Apache-2.0.
@@ -22,24 +24,34 @@ const ANCHORS = [
 const failure = code => Object.assign(new Error(code), { code });
 
 /** Browser-only. Caller owns camera consent, MediaStream and track cleanup. */
-export async function createBrowserHairEngine({ canvas, signal, onLoad = () => {}, styleId = 'bob' } = {}) {
+export async function createBrowserHairEngine({ canvas, signal, onLoad = () => {}, styleId = 'bob', onDiagnostics } = {}) {
   if (!canvas || signal?.aborted) throw failure('initialization_cancelled');
   if (!HAIR_STYLE_IDS.includes(styleId)) throw failure('style_unavailable');
   let disposed = false, detector = null, renderer = null, scene = null, hair = null, head = null, occluder = null;
   let mode = 'VIDEO', delegate = null, width = 0, height = 0, lastResult = null, inferenceMs = 0;
   let cleanup = null, photoLibrary = null, lastSource = null, processedSource = null, selectedStyle = styleId;
+  let lastTimestamp = null, exposureCanvas = null, exposureGain = 1;
+  const poseFilter = createHeadPoseFilter(), exposureTracker = createExposureTracker();
+  const poseMatrix = new THREE.Matrix4();
+  let poseStats = { poseFilterApplied:false, poseFilterReset:true, translationLagCanonical:0, rotationLagRadians:0 };
   let cleanupStats = { hairCleanupStatus:'off', hairCleanupApplied:false };
-  let settings = { showHair: true, occlusion: true, scale: 1.08, lift: 1.4, removeHair:false };
+  let settings = { showHair: true, occlusion: true, scale: 1.08, lift: 1.4, removeHair:true, smoothPose:true };
   const camera = new THREE.OrthographicCamera(0, 1, 1, 0, 0.1, 10000);
   camera.position.z = 3000;
   function assertActive() { if (disposed || signal?.aborted) throw failure('initialization_cancelled'); }
   function releaseHair(group) { if (group?.userData?.photoTexture) disposePhotoHairStyle(group); else disposeHairStyle(group); }
   function makeHair(id) { return photoLibrary?.createStyle(id) || createHairStyle(id); }
+  function resetTemporal() {
+    poseFilter.reset(); exposureTracker.reset(); exposureGain = 1;
+    poseStats = { poseFilterApplied:false, poseFilterReset:true, translationLagCanonical:0, rotationLagRadians:0 };
+  }
   function dispose() {
     if (disposed) return;
     disposed = true;
     signal?.removeEventListener('abort', dispose);
     detector?.close?.(); detector = null; lastResult = null;
+    resetTemporal();
+    if (exposureCanvas) { exposureCanvas.width = exposureCanvas.height = 0; exposureCanvas = null; }
     cleanup?.dispose(); cleanup = null; lastSource = processedSource = null;
     if (hair) { head?.remove(hair); releaseHair(hair); hair = null; }
     photoLibrary?.dispose(); photoLibrary = null;
@@ -54,16 +66,17 @@ export async function createBrowserHairEngine({ canvas, signal, onLoad = () => {
   function dimensions(w, h) {
     if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || w > 8192 || h > 8192) throw failure('invalid_dimensions');
     if (width === w && height === h) return;
-    width = w; height = h; renderer.setSize(w, h, false);
+    resetTemporal(); width = w; height = h; renderer.setSize(w, h, false);
     camera.left = 0; camera.right = w; camera.top = h; camera.bottom = 0; camera.updateProjectionMatrix();
   }
   function draw(result, supplied = {}) {
     assertActive(); settings = { ...settings, ...supplied };
     if (!Number.isFinite(settings.scale) || settings.scale < 0.5 || settings.scale > 2 || !Number.isFinite(settings.lift) || Math.abs(settings.lift) > 10) throw failure('invalid_alignment');
     const landmarks = result?.faceLandmarks?.[0], matrix = result?.facialTransformationMatrixes?.[0];
-    const base = { engine: ENGINE_VERSION, sdk: DEPENDENCIES.mediapipe, three: DEPENDENCIES.three, styleId:selectedStyle, delegate, mode, faces: result?.faceLandmarks?.length || 0, input: { width, height }, originalMode: !settings.showHair, ...cleanupStats, longHairRemoval:false, inferenceMs:Number(inferenceMs.toFixed(1)), hairTriangles:hair.userData?.hair?.triangles || 0, representation:hair.userData?.photoTexture?'photo-2.5d':'procedural-3d' };
+    const base = { engine: ENGINE_VERSION, sdk: DEPENDENCIES.mediapipe, three: DEPENDENCIES.three, styleId:selectedStyle, delegate, mode, faces: result?.faceLandmarks?.length || 0, input: { width, height }, originalMode: !settings.showHair, ...cleanupStats, longHairRemoval:false, inferenceMs:Number(inferenceMs.toFixed(1)), hairTriangles:hair.userData?.hair?.triangles || 0, representation:hair.userData?.photoTexture ? (hair.userData?.hair?.projection === 'reference-curved-surface' ? 'photo-2.5d-curved' : 'photo-2.5d-flat') : 'procedural-3d', unseenHairReconstructed:false };
     if (!landmarks || matrix?.rows !== 4 || matrix?.columns !== 4 || matrix.data?.length !== 16 || !matrix.data.every(Number.isFinite)) {
       processedSource = lastSource;
+      resetTemporal();
       head.visible = false; renderer.clear(); return { ...base, hairCleanupStatus:settings.removeHair?'unavailable':'off', hairCleanupApplied:false, state:'no_face', rendered:false };
     }
     const from = ANCHORS.map(([, point]) => transformPoint4(matrix.data, point));
@@ -71,20 +84,62 @@ export async function createBrowserHairEngine({ canvas, signal, onLoad = () => {
     const fit = fitOrthographicAnchors(from, to, { trimFraction: 0.15, maxRmse: Math.max(18, width * 0.05) });
     if (!fit.valid) {
       processedSource = lastSource;
+      resetTemporal();
       head.visible = false; renderer.clear();
       return { ...base, hairCleanupStatus:settings.removeHair?'unavailable':'off', hairCleanupApplied:false, state:'fit_rejected', rendered:false, fitRmse:Number.isFinite(fit.rmse)?Number(fit.rmse.toFixed(2)):null };
     }
     // Real model pose + uniform weak-perspective screen fit. Image y points down.
     const screen = new THREE.Matrix4().makeScale(fit.scale, fit.scale, fit.scale);
     screen.setPosition(fit.tx, height - fit.ty, 0);
-    head.matrix.copy(screen).multiply(new THREE.Matrix4().fromArray(matrix.data));
+    poseMatrix.copy(screen).multiply(new THREE.Matrix4().fromArray(matrix.data));
+    head.matrix.copy(poseMatrix);
+    if (mode === 'VIDEO' && settings.smoothPose !== false && Number.isFinite(lastTimestamp)) {
+      try {
+        const filtered = poseFilter.update(poseMatrix.elements, lastTimestamp);
+        head.matrix.fromArray(filtered.matrix);
+        poseStats = { poseFilterApplied:filtered.applied, poseFilterReset:filtered.reset, translationLagCanonical:filtered.translationLagCanonical, rotationLagRadians:filtered.rotationLagRadians };
+      } catch { resetTemporal(); }
+    } else {
+      poseFilter.reset();
+      poseStats = {poseFilterApplied:false,poseFilterReset:true,translationLagCanonical:0,rotationLagRadians:0};
+    }
     head.visible = true; hair.visible = !!settings.showHair;
     const photographic = hair.userData?.photoTexture === true;
     hair.scale.setScalar(settings.scale / (photographic ? 1.08 : 1));
     hair.position.set(0, settings.lift - (photographic ? 1.4 : 0), photographic ? 0 : -0.3);
-    occluder.visible = !!settings.showHair && !!settings.occlusion && !photographic;
+    const curved = hair.userData?.hair?.projection === 'reference-curved-surface';
+    // A conservative inner-head depth mask hides far-side locks on the curved
+    // surface. It does not erase the camera image or reconstruct missing hair.
+    occluder.visible = !!settings.showHair && !!settings.occlusion && (!photographic || curved);
+    occluder.position.set(0, photographic ? 0.3 : 0.5, photographic ? -3.4 : -2.3);
+    occluder.scale.set(photographic ? 5.9 : 7.05, photographic ? 8.8 : 10.1, photographic ? 5.8 : 7.1);
+    if (photographic) setPhotoHairExposure(hair, exposureGain);
+    const beforeRender = performance.now();
     renderer.render(scene, camera);
-    return { ...base, state: 'tracked', rendered: true, fitRmse: Number(fit.rmse.toFixed(2)), fitAnchors: fit.used, renderedTriangles: renderer.info.render.triangles };
+    return { ...base, ...poseStats, exposureGain, renderMs:Number((performance.now()-beforeRender).toFixed(2)), state: 'tracked', rendered: true, fitRmse: Number(fit.rmse.toFixed(2)), fitAnchors: fit.used, renderedTriangles: renderer.info.render.triangles };
+  }
+  function finish(stats, started, kind) {
+    const result = { ...stats, processMs:Number((performance.now()-started).toFixed(2)) };
+    // Explicit local QA hook only. Production does not supply this callback;
+    // no diagnostics, landmarks or poses are sent or persisted by this engine.
+    if (typeof onDiagnostics === 'function') {
+      try { onDiagnostics({kind, stats:result, landmarks:lastResult?.faceLandmarks?.[0] || null,
+        matrix:lastResult?.facialTransformationMatrixes?.[0]?.data?.slice() || null,
+        headMatrix:head?.visible ? head.matrix.elements.slice() : null}); } catch {}
+    }
+    return result;
+  }
+  function updateExposure(source) {
+    const landmarks = lastResult?.faceLandmarks?.[0];
+    if (mode !== 'VIDEO' || !landmarks) { exposureGain = 1; return; }
+    try {
+      exposureCanvas ||= document.createElement('canvas');
+      if (exposureCanvas.width !== 64) exposureCanvas.width = exposureCanvas.height = 64;
+      const context = exposureCanvas.getContext('2d', {willReadFrequently:true});
+      context.drawImage(source, 0, 0, 64, 64);
+      const pixels = context.getImageData(0, 0, 64, 64).data;
+      exposureGain = exposureTracker.update(sampleFaceLuminance(pixels, 64, 64, landmarks), lastTimestamp);
+    } catch { exposureGain = 1; exposureTracker.reset(); }
   }
   try {
     onLoad('renderer');
@@ -134,8 +189,10 @@ export async function createBrowserHairEngine({ canvas, signal, onLoad = () => {
       assertActive(); if (!['IMAGE', 'VIDEO'].includes(nextMode)) throw failure('invalid_mode');
       if (mode !== nextMode) {
         await detector.setOptions({ runningMode:nextMode });
+        assertActive();
         try { await cleanup?.setMode(nextMode); } catch { cleanup?.dispose(); cleanup = null; }
-        mode = nextMode; lastResult = null; lastSource = processedSource = null;
+        assertActive();
+        mode = nextMode; lastResult = null; lastSource = processedSource = null; lastTimestamp = null; resetTemporal();
       }
     },
     process(source, options = {}) {
@@ -143,8 +200,10 @@ export async function createBrowserHairEngine({ canvas, signal, onLoad = () => {
       if (mode === 'VIDEO' && !Number.isFinite(options.timestamp)) throw failure('invalid_timestamp');
       const before = performance.now(); lastResult = mode === 'IMAGE' ? detector.detect(source) : detector.detectForVideo(source, options.timestamp);
       inferenceMs = performance.now() - before;
+      lastTimestamp = options.timestamp;
       lastSource = source;
       settings = { ...settings, ...options };
+      updateExposure(source);
       const enabled = settings.removeHair === true && settings.showHair !== false && lastResult?.faceLandmarks?.length === 1;
       if (cleanup) {
         try {
@@ -153,17 +212,17 @@ export async function createBrowserHairEngine({ canvas, signal, onLoad = () => {
         } catch { cleanup.dispose(); cleanup = null; }
       }
       if (!cleanup) { processedSource = source; cleanupStats = { hairCleanupStatus:enabled?'unavailable':'off', hairCleanupApplied:false }; }
-      return draw(lastResult, options);
+      return finish(draw(lastResult, options), before, 'process');
     },
     redraw(options = {}) {
-      assertActive(); settings = { ...settings, ...options };
+      assertActive(); const before = performance.now(); settings = { ...settings, ...options };
       const enabled = settings.removeHair === true && settings.showHair !== false && lastResult?.faceLandmarks?.length === 1;
       if (cleanup && lastSource) {
         try { const result = cleanup.redraw(enabled); processedSource = result.canvas; cleanupStats = result.stats; }
         catch { cleanup.dispose(); cleanup = null; }
       }
       if (!cleanup || !lastSource) { processedSource = lastSource; cleanupStats = { hairCleanupStatus:enabled?'unavailable':'off', hairCleanupApplied:false }; }
-      return draw(lastResult, options);
+      return finish(draw(lastResult, options), before, 'redraw');
     },
     setStyle(nextStyle) {
       assertActive(); if (!HAIR_STYLE_IDS.includes(nextStyle)) throw failure('style_unavailable');
