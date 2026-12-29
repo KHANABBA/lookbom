@@ -73,8 +73,11 @@
     "openaiPaidCallLastStatus": "api_billing_required",
     "paidCallsMadeThisRelease": 0,
     "ci": {
-      "status": "pending",
-      "sourceVersion": 12
+      "status": "success",
+      "testedCommit": "3fbe4d768d91bb32ab2bc7f4661b98cd6889268a",
+      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52451049093",
+      "tests": 186,
+      "platform": "Ubuntu Node24"
     },
     "previousCI": {
       "status": "completed",

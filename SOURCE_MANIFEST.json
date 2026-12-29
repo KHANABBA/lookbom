@@ -53,12 +53,12 @@
     {
       "path": "LOOKBOM_TEAM_INTAKE.json",
       "bytes": 1506,
-      "sha256": "fe88d95fa51974f667bb830f44fef638e22e445f670de74bdbd388c59cf4f521"
+      "sha256": "cc5323463c65fb8e07f96c84f41d4b8678f0eb800706291b29bbb05ffb829a7b"
     },
     {
       "path": "LOOKBOM_integration_status.json",
-      "bytes": 27742,
-      "sha256": "2743966d8650dc69db2820192f3dd1e4511cbd58f20aca5d62759d825d5c796c"
+      "bytes": 27913,
+      "sha256": "2a13693fcc0b27cb033b351c23c7dab0eaf89ad34254e9e7660c0b0e6ebf828d"
     },
     {
       "path": "LOOKBOM_interactive/.env.example",
@@ -622,8 +622,8 @@
     },
     {
       "path": "LOOKBOM_팀원_업로드_안내.md",
-      "bytes": 4158,
-      "sha256": "1238e52e8e55984ad81eab8c3735aa9216d55d53dd51f7ccde513ccd5f7e29e3"
+      "bytes": 4446,
+      "sha256": "fbdcda87e7109f07267e6a1c88fdec69bab5685e6e1be68f7bc9fe449e3a0553"
     },
     {
       "path": "README.md",
@@ -632,8 +632,8 @@
     },
     {
       "path": "TELEGRAM_HANDOFF.md",
-      "bytes": 1254,
-      "sha256": "a71ef9dae60817ef5322fe017b070a90a151443cbe92b40a2bcef25666e19854"
+      "bytes": 1263,
+      "sha256": "e3c2def3dc06b2fc2460ba4fa406cfda17f523f64583f012d0e073fa5f688a5b"
     },
     {
       "path": "docs/hair-core-v1/README.md",
