@@ -1,6 +1,7 @@
 import {isRealtimeHair} from './media-kind.mjs';
 import {createSearchInputController} from './search-input.mjs';
 import {cardContent,photoHero} from './customer-v5.mjs';
+import {formatVisitDate} from './consultation.mjs';
 
 export function mountCustomer(root, ctx) {
   const e = ctx.escape;
@@ -227,7 +228,7 @@ export function mountCustomer(root, ctx) {
     const cards=ctx.getAllConsultations?.()||[ctx.getState().card];
     const results=ctx.ai?.getState().results||[];
     const tabs='<div class="c-categories" role="tablist" aria-label="보관함 분류">'+[['styles','스타일'],['looks','내 미리보기'],['visits','상담·방문 기록']].map(([id,label])=>'<button role="tab" aria-selected="'+(savedView===id)+'" data-c="saved-tab" data-value="'+id+'">'+label+'</button>').join('')+'</div>';
-    const history='<div class="c-history-list">'+cards.map(c=>'<button class="c-card-section" data-c="open-consultation" data-id="'+e(c.id)+'"><span>'+e(c.salon)+'</span><strong>'+e(style(c.styleId).name)+'</strong><span>'+e(statuses[c.status]||'작성 중')+' · '+e(c.preferredDate||'방문일 미정')+'</span></button>').join('')+'</div>';
+    const history='<div class="c-history-list">'+cards.map(c=>'<button class="c-card-section" data-c="open-consultation" data-id="'+e(c.id)+'"><span>'+e(c.salon)+'</span><strong>'+e(style(c.styleId).name)+'</strong><span>'+e(statuses[c.status]||'작성 중')+' · '+e(formatVisitDate(c.preferredDate))+'</span></button>').join('')+'</div>';
     const looks='<div class="c-style-grid">'+(results.length?results.map(r=>'<article class="c-style-tile"><button class="c-image-button" data-c="saved-result" data-id="'+e(r.id)+'" aria-label="저장한 미리보기 확인"><img src="'+e(ctx.ai.getResultURL(r.id))+'" alt="'+e(style(r.styleId).name)+' 내 미리보기"></button><h3>'+e(style(r.styleId).name)+'</h3><p>이 브라우저에 저장됨</p></article>').join(''):'<div class="c-empty"><h3>아직 저장한 미리보기가 없어요</h3><p>내 사진이나 카메라로 스타일을 먼저 확인해 보세요.</p><button class="btn btn-primary" data-c="page" data-page="tryon">내 얼굴로 보기</button></div>')+'</div>';
     const stylesHTML='<div class="c-style-grid">'+(items.length?items.map(cardTile).join(''):'<div class="c-empty"><h3>마음에 드는 머리를 모아보세요</h3><button class="btn btn-primary" data-c="page" data-page="discover">스타일 둘러보기</button></div>')+'</div>';
     return header('보관함')+'<div class="c-scroll">'+tabs+(savedView==='visits'?history:savedView==='looks'?looks:stylesHTML)+'<div class="c-bottom-space"></div></div>';
@@ -310,7 +311,7 @@ export function mountCustomer(root, ctx) {
         <figure><div class="c-show-card-photo">${img(result?'card-result':s.id)}</div><figcaption>${result?resultLabel(result):'고른 스타일 · 예시'}</figcaption></figure>
       </div>
       <div class="c-show-style"><h3>${e(s.name)}</h3>${statusBadge(c)}</div>
-      <dl><div><dt>원하는 점</dt><dd>${e(c.wants||'상담하며 정할게요')}</dd></div><div><dt>피하고 싶은 점</dt><dd>${e(c.avoids||'없음')}</dd></div><div><dt>기록한 모질</dt><dd>${e(hairSummary(h))}</dd></div><div><dt>아침 손질</dt><dd>${e(h.time)}</dd></div><div><dt>최근 시술</dt><dd>${e(c.treatmentHistory||'미기입')}</dd></div><div><dt>방문 희망일</dt><dd>${e(c.preferredDate||'매장과 상담')} · 예약 확정 전</dd></div>${result?`<div><dt>${isRealtimeHair(result)?'체험 설정':'합성 설정'}</dt><dd>${e(result.bangs || '기본')} · ${e(result.tone || '내추럴')}</dd></div>`:''}${c.clientNote?`<div><dt>추가로 전할 말</dt><dd>${e(c.clientNote)}</dd></div>`:''}${c.designerNote?`<div><dt>디자이너 답장</dt><dd>${e(c.designerNote)}</dd></div>`:''}</dl>
+      <dl><div><dt>원하는 점</dt><dd>${e(c.wants||'상담하며 정할게요')}</dd></div><div><dt>피하고 싶은 점</dt><dd>${e(c.avoids||'없음')}</dd></div><div><dt>기록한 모질</dt><dd>${e(hairSummary(h))}</dd></div><div><dt>아침 손질</dt><dd>${e(h.time)}</dd></div><div><dt>최근 시술</dt><dd>${e(c.treatmentHistory||'미기입')}</dd></div><div><dt>방문 희망일</dt><dd>${e(formatVisitDate(c.preferredDate))} · 예약 확정 전</dd></div>${result?`<div><dt>${isRealtimeHair(result)?'체험 설정':'합성 설정'}</dt><dd>${e(result.bangs || '기본')} · ${e(result.tone || '내추럴')}</dd></div>`:''}${c.clientNote?`<div><dt>추가로 전할 말</dt><dd>${e(c.clientNote)}</dd></div>`:''}${c.designerNote?`<div><dt>디자이너 답장</dt><dd>${e(c.designerNote)}</dd></div>`:''}</dl>
       ${serviceRecord(c)}
       <p class="c-control-note">${result?`${isRealtimeHair(result)?'기기에서 촬영한 헤어 체험 사진':'AI 생성 참고 이미지'} · 실제 시술 결과와 다를 수 있어요.`:'스타일 예시 · 최종 시술은 상담 후 결정해요.'}</p>
       <button class="btn btn-primary c-full" id="c-show-download">카드 파일로 저장</button>

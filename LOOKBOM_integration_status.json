@@ -1,193 +1,67 @@
 {
-  "schema": "lookbom-current-limited-release-v16",
+  "schema": "lookbom-current-ui-release-v17",
   "project": "LOOKBOM",
   "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-  "sourceVersion": "16.0.0",
-  "sourceBaseCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
-  "uiBaselineVersion": 14,
-  "sharedFunctionalCommit": "9c8a05cedbca078a0c7542cfb0340382ce539511",
-  "updatedAt": "2026-12-29T23:03:52.040Z",
-  "metadataPhase": "root-documents-staged-owner-review",
-  "metadataCommitReference": "Enclosing Git commit M of this document; helper creates no commit and stores no self-referential future hash",
+  "sourceVersion": "17.0.0",
+  "sourceBaseCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
+  "uiBaselineVersion": 17,
+  "sharedFunctionalCommit": null,
+  "updatedAt": "2026-12-30T04:27:30.233Z",
+  "metadataPhase": "staged-owner-review-not-committed",
+  "metadataCommitReference": "The eventual enclosing owner commit; stager creates no commit and invents no future hash",
   "deployment": {
+    "version": 17,
     "status": "succeeded",
-    "version": 16,
-    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_cac01bca8d508191b9b2090d08a2bd8e",
-    "deploymentId": "appgdep_6b343b86e7bc8191aba1828def636727",
+    "sourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_431bae2944e08191bbd515b8597c1f93",
+    "deploymentId": "appgdep_6b348729a7948191a56443ff3c0409ce",
     "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
     "audience": "public",
     "environmentRevision": 1,
-    "sourceCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
-    "proofSHA256": "85b5af6dc9f5d085f5b86545067f994711be97dfab869e974fd9098fda2183f9",
-    "verification": "Owner-provided actual deployment proof; helper makes no service call"
+    "proofSHA256": "34e983e386152dd38400ac0acea1bc21cea4f4fa9cfee2ff09b1fbaff6cdbe70",
+    "verification": "Owner-provided actual proof; no service call by stager"
   },
   "verification": {
     "node": {
-      "tests": 228,
-      "passed": 228,
-      "failed": 0,
-      "buildAssets": 69,
-      "nativeWindowsWorkerBytes": 10285860,
-      "commandsExecutedByFinalizer": 0
-    },
-    "browserCacheReplay": {
-      "status": "passed-cache-parity-with-teardown-observer-warning",
-      "records": 18,
-      "outputFiles": 54,
-      "statKeyComparisons": 702,
-      "transfers": 237,
-      "inputReferenceFiles": 234,
-      "knownDiscarded": 74,
-      "freshCases": 2,
-      "reset": 2,
-      "dispose": 2,
-      "strictFailures": 0,
-      "inputUnchanged": true,
-      "outsideEChangedPixels": 0,
-      "moduleSHA256": "1bc9423f598f3cbaebe333a6df7e5c09b6216c236c4ba75a684f350e32f8f259",
-      "helperSHA256": "85e7acd6e8975df0bc9f53d79d1571b550f0b0f280f64ac1cd4566fbc153f7b5",
-      "rawToolExit": 0,
-      "rawChromeExit": 0,
-      "rawChromeSignal": null,
-      "waitHelperProofTrusted": false,
-      "warning": "Observed nonterminating PowerShell Object[] to Int32 errors; complete stderr not archived",
-      "completeWaitStderrArchived": false,
-      "separateDirectCIMOwnedPID0": true,
-      "trackedChromeAbsent": 11,
-      "profileLiveCount": 0,
-      "ownedHelperNodeLiveCount": 0,
-      "noFace": null,
-      "recovery": null,
-      "CanvasCompositing": null,
-      "newSDKCalls": 0,
-      "modelCalls": 0,
-      "cameraCalls": 0,
-      "fullPipeline": null,
-      "phone": null,
-      "naturalness": null,
-      "proofSHA256": "49294de964786fc9e275b1d0a150352845916ff424b59a7d235fdab6e6835009",
-      "linkedEvidence": [
-        {
-          "path": "ACTUAL_READBACK.json",
-          "bytes": 272667,
-          "sha256": "7bd850e96e5909ddbdca55b4b29b72489673500650ae3b63b38a3ce07cd6d8d0"
-        },
-        {
-          "path": "ACTUAL_README.md",
-          "bytes": 3385,
-          "sha256": "c3fdf46c06721e62f5c8c4e113fd87b4c4191a44393ae2a795b3b967b84f9064"
-        },
-        {
-          "path": "TEARDOWN_OBSERVER_WARNING.json",
-          "bytes": 1390,
-          "sha256": "7ecd8f5ae21eb57bcddaa73f9c4b409604c5a82041b99fbbf6d06a297133815a"
-        },
-        {
-          "path": "POST_DRIVER_PROCESS_PROOF.json",
-          "bytes": 705,
-          "sha256": "166446d5b4e49552d42514ef938174438d9631484a656c501375778ffd183f8d"
-        },
-        {
-          "path": "review/ACTUAL_REVIEW.md",
-          "bytes": 4511,
-          "sha256": "056326874ffbd0061b81084379173a92bd95f905210fff292b6b625e777c13e5"
-        },
-        {
-          "path": "review/ACTUAL_PROOF.json",
-          "bytes": 40195,
-          "sha256": "b9a62677779a8f9b72562a0f8e7fb4498c57122247070b74051b48d07cc0262c"
-        },
-        {
-          "path": "review/HELPER_REVIEW.md",
-          "bytes": 5631,
-          "sha256": "6d4778d4b64544c3b9853ec250515f47c7897ccb2a6cea38010bd90e7829bc83"
-        },
-        {
-          "path": "review/DATA_CONTRACT_REVIEW.md",
-          "bytes": 8884,
-          "sha256": "22f185fe6c063b088375761e804cbc9992b4947459aadce21907196eaa0fbceb"
-        },
-        {
-          "path": "PRODUCTION_SOURCE_FREEZE.json",
-          "bytes": 12541,
-          "sha256": "f4981c63e2b9e5cda9614e7c9582dd86732a6e180e7af8da2ea0fc4e22c9d5ca"
-        },
-        {
-          "path": "HELPER_MANIFEST.json",
-          "bytes": 3536,
-          "sha256": "f89fd5c5bd2ed966809eb1b2fb9a1f862310334c4e6aa43784690e464d3a446a"
-        },
-        {
-          "path": "ROOT_CANDIDATE_SOURCE_PROOF.json",
-          "bytes": 21187,
-          "sha256": "9c64ea4e7197db4cf78e2636cfc5a635ea09049513cf050ef71b34572b4bf176"
-        },
-        {
-          "path": "ACTUAL_EXECUTION_SIGNAL.json",
-          "bytes": 1265,
-          "sha256": "e566ee715fc73600172d359998f41d4804b89d275327c893b049e0d4af882f50"
-        },
-        {
-          "path": "runs/browser-cache-2026-12-29T22-44-37-753Z/result.json",
-          "bytes": 129477,
-          "sha256": "88f6a80ce1894b1ce0b507a996432cae4e7971a1aa97e3d5c6cb1b3da7e7b283"
-        },
-        {
-          "path": "runs/browser-cache-2026-12-29T22-44-37-753Z/SUMMARY.json",
-          "bytes": 21071,
-          "sha256": "7a752668c961f774fd40d6c1ce243074cfc03e585f9dad98e9da245e5491ad42"
-        },
-        {
-          "path": "runs/browser-cache-2026-12-29T22-44-37-753Z/PROCESS_EXIT.json",
-          "bytes": 487,
-          "sha256": "8b2b97fe9c70794ac5e3856b32c3505c65f2077021562b2d010ce1e0cbdb7f37"
-        },
-        {
-          "path": "runs/browser-cache-2026-12-29T22-44-37-753Z/OWNED_CHROME_AFTER_WAIT.json",
-          "bytes": 234,
-          "sha256": "f67ae0038f8cdff7c803dcf15a85bbb6c2b9aced92949810174848cb556e2c3e"
-        }
-      ]
-    },
-    "ci": {
-      "status": "completed",
-      "conclusion": "success",
-      "nativeSourceCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
-      "sourceCommit": "9c8a05cedbca078a0c7542cfb0340382ce539511",
-      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52632363678",
-      "testsPassed": 228,
-      "testsFailed": 0,
+      "sourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
       "syntaxPassed": true,
+      "testsPassed": 232,
+      "testsFailed": 0,
       "buildPassed": true,
       "assets": 69,
-      "linuxWorkerBytes": 10284624,
-      "nativeWindowsWorkerBytes": 10285860,
-      "platformBuildByteEqualityAsserted": false,
-      "reporterCorrection": "Initial proof parser expected TAP #, while CI used ℹ spec reporter. Parsed saved original log by exact CI step. No CI or test rerun.",
-      "CIOrTestRerun": false,
-      "proofSHA256": "6341eafa48055889d4524ba17bf74ef96ebbd811daef880a2cfb6665abc75d92"
+      "nativeWindowsWorkerBytes": 10289220,
+      "proofSHA256": "91eec848283b6239b5dcfe5c701e0398c5a2c31d5117b873f871f164c2d8ae56",
+      "executedByStager": false
+    },
+    "actualUI": {
+      "sourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
+      "status": "passed",
+      "actualApp": true,
+      "summary": "Actual local app8stages: real #both upload yields exactly1final receipt toast; controlled remove-media preserves sticky once-only request/receipt and salon+together fallback; existing reply/confirm/complete/cancel/history/consent/settings flows and320/360/1280/1600responsive pass. Desktop headless, no real phone/hair quality claim.",
+      "stagesPassed": 8,
+      "proofSHA256": "e5a6c5548f31bc2a1c3f43d91ed3c776795f89cee7e5a2654e990cc087adc5c3",
+      "paidCalls": 0,
+      "sdkCalls": 0,
+      "cameraCalls": 0,
+      "uncaughtExceptions": 0,
+      "nonGETAttempts": 0,
+      "sourceChanges": 0,
+      "rawToolExit": 0,
+      "rawChromeExit": 0,
+      "actualPhoneTested": false,
+      "executedByStager": false
+    },
+    "ci": {
+      "status": "pending-owner-commit-and-ci",
+      "conclusion": null,
+      "sourceCommit": null,
+      "url": null,
+      "executedByStager": false
     },
     "publicServed": {
-      "status": "passed-scoped",
-      "sourceCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
-      "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-      "executedLive": true,
-      "publishedAssets": 69,
-      "nonHTMLCompared": 66,
-      "nonHTMLExact": true,
-      "HTMLRawOnly": 3,
-      "htmlSmokePassed": true,
-      "aliases": 2,
-      "aliasPassed": true,
-      "htmlIntegrityEstablished": false,
-      "all71ServedByteExact": false,
-      "sourceOnly": 2,
-      "catalogueAssets": 6,
-      "sideBackFlag": false,
-      "qualifiedModuleSHA256": "1bc9423f598f3cbaebe333a6df7e5c09b6216c236c4ba75a684f350e32f8f259",
-      "supplementalModuleSHA256": "85e7acd6e8975df0bc9f53d79d1571b550f0b0f280f64ac1cd4566fbc153f7b5",
-      "proofSHA256": "5b14e6fc1953b45212298e9a3ec4774d20ead5b887f11d066e273178f0b4381a",
-      "runtimeNativeVersionVerified": null
+      "status": "pending-separate-served-verification",
+      "sourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
+      "executedByStager": false
     }
   },
   "scope": {
@@ -220,40 +94,233 @@
     "UI14 local features retained; actual account/shop verification, SMS and cross-device/server retention/deletion remain incomplete."
   ],
   "previousRelease": {
-    "version": 15,
-    "sourceCommit": "fbfeaed3760ceba191ab0cf3379010461e64df1b",
-    "statusAtFunctionalCommit": "9c8a05cedbca078a0c7542cfb0340382ce539511",
-    "path": "LOOKBOM_integration_status.json",
-    "historyURL": "https://github.com/KHANABBA/lookbom/blob/9c8a05cedbca078a0c7542cfb0340382ce539511/LOOKBOM_integration_status.json",
-    "sha256": "df81f01f045d81e3631cd9a1a59b8706fb0fc5c95ff1273685d610dbb2bdf49e"
+    "version": 16,
+    "sourceCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
+    "sharedBaseCommit": "3a361644cac22bcaab44c013ce311b72a6619d39",
+    "historyURL": "https://github.com/KHANABBA/lookbom/blob/3a361644cac22bcaab44c013ce311b72a6619d39/LOOKBOM_integration_status.json",
+    "deployment": {
+      "status": "succeeded",
+      "version": 16,
+      "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_cac01bca8d508191b9b2090d08a2bd8e",
+      "deploymentId": "appgdep_6b343b86e7bc8191aba1828def636727",
+      "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
+      "audience": "public",
+      "environmentRevision": 1,
+      "sourceCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
+      "proofSHA256": "85b5af6dc9f5d085f5b86545067f994711be97dfab869e974fd9098fda2183f9",
+      "verification": "Owner-provided actual deployment proof; helper makes no service call"
+    },
+    "verification": {
+      "node": {
+        "tests": 228,
+        "passed": 228,
+        "failed": 0,
+        "buildAssets": 69,
+        "nativeWindowsWorkerBytes": 10285860,
+        "commandsExecutedByFinalizer": 0
+      },
+      "browserCacheReplay": {
+        "status": "passed-cache-parity-with-teardown-observer-warning",
+        "records": 18,
+        "outputFiles": 54,
+        "statKeyComparisons": 702,
+        "transfers": 237,
+        "inputReferenceFiles": 234,
+        "knownDiscarded": 74,
+        "freshCases": 2,
+        "reset": 2,
+        "dispose": 2,
+        "strictFailures": 0,
+        "inputUnchanged": true,
+        "outsideEChangedPixels": 0,
+        "moduleSHA256": "1bc9423f598f3cbaebe333a6df7e5c09b6216c236c4ba75a684f350e32f8f259",
+        "helperSHA256": "85e7acd6e8975df0bc9f53d79d1571b550f0b0f280f64ac1cd4566fbc153f7b5",
+        "rawToolExit": 0,
+        "rawChromeExit": 0,
+        "rawChromeSignal": null,
+        "waitHelperProofTrusted": false,
+        "warning": "Observed nonterminating PowerShell Object[] to Int32 errors; complete stderr not archived",
+        "completeWaitStderrArchived": false,
+        "separateDirectCIMOwnedPID0": true,
+        "trackedChromeAbsent": 11,
+        "profileLiveCount": 0,
+        "ownedHelperNodeLiveCount": 0,
+        "noFace": null,
+        "recovery": null,
+        "CanvasCompositing": null,
+        "newSDKCalls": 0,
+        "modelCalls": 0,
+        "cameraCalls": 0,
+        "fullPipeline": null,
+        "phone": null,
+        "naturalness": null,
+        "proofSHA256": "49294de964786fc9e275b1d0a150352845916ff424b59a7d235fdab6e6835009",
+        "linkedEvidence": [
+          {
+            "path": "ACTUAL_READBACK.json",
+            "bytes": 272667,
+            "sha256": "7bd850e96e5909ddbdca55b4b29b72489673500650ae3b63b38a3ce07cd6d8d0"
+          },
+          {
+            "path": "ACTUAL_README.md",
+            "bytes": 3385,
+            "sha256": "c3fdf46c06721e62f5c8c4e113fd87b4c4191a44393ae2a795b3b967b84f9064"
+          },
+          {
+            "path": "TEARDOWN_OBSERVER_WARNING.json",
+            "bytes": 1390,
+            "sha256": "7ecd8f5ae21eb57bcddaa73f9c4b409604c5a82041b99fbbf6d06a297133815a"
+          },
+          {
+            "path": "POST_DRIVER_PROCESS_PROOF.json",
+            "bytes": 705,
+            "sha256": "166446d5b4e49552d42514ef938174438d9631484a656c501375778ffd183f8d"
+          },
+          {
+            "path": "review/ACTUAL_REVIEW.md",
+            "bytes": 4511,
+            "sha256": "056326874ffbd0061b81084379173a92bd95f905210fff292b6b625e777c13e5"
+          },
+          {
+            "path": "review/ACTUAL_PROOF.json",
+            "bytes": 40195,
+            "sha256": "b9a62677779a8f9b72562a0f8e7fb4498c57122247070b74051b48d07cc0262c"
+          },
+          {
+            "path": "review/HELPER_REVIEW.md",
+            "bytes": 5631,
+            "sha256": "6d4778d4b64544c3b9853ec250515f47c7897ccb2a6cea38010bd90e7829bc83"
+          },
+          {
+            "path": "review/DATA_CONTRACT_REVIEW.md",
+            "bytes": 8884,
+            "sha256": "22f185fe6c063b088375761e804cbc9992b4947459aadce21907196eaa0fbceb"
+          },
+          {
+            "path": "PRODUCTION_SOURCE_FREEZE.json",
+            "bytes": 12541,
+            "sha256": "f4981c63e2b9e5cda9614e7c9582dd86732a6e180e7af8da2ea0fc4e22c9d5ca"
+          },
+          {
+            "path": "HELPER_MANIFEST.json",
+            "bytes": 3536,
+            "sha256": "f89fd5c5bd2ed966809eb1b2fb9a1f862310334c4e6aa43784690e464d3a446a"
+          },
+          {
+            "path": "ROOT_CANDIDATE_SOURCE_PROOF.json",
+            "bytes": 21187,
+            "sha256": "9c64ea4e7197db4cf78e2636cfc5a635ea09049513cf050ef71b34572b4bf176"
+          },
+          {
+            "path": "ACTUAL_EXECUTION_SIGNAL.json",
+            "bytes": 1265,
+            "sha256": "e566ee715fc73600172d359998f41d4804b89d275327c893b049e0d4af882f50"
+          },
+          {
+            "path": "runs/browser-cache-2026-12-29T22-44-37-753Z/result.json",
+            "bytes": 129477,
+            "sha256": "88f6a80ce1894b1ce0b507a996432cae4e7971a1aa97e3d5c6cb1b3da7e7b283"
+          },
+          {
+            "path": "runs/browser-cache-2026-12-29T22-44-37-753Z/SUMMARY.json",
+            "bytes": 21071,
+            "sha256": "7a752668c961f774fd40d6c1ce243074cfc03e585f9dad98e9da245e5491ad42"
+          },
+          {
+            "path": "runs/browser-cache-2026-12-29T22-44-37-753Z/PROCESS_EXIT.json",
+            "bytes": 487,
+            "sha256": "8b2b97fe9c70794ac5e3856b32c3505c65f2077021562b2d010ce1e0cbdb7f37"
+          },
+          {
+            "path": "runs/browser-cache-2026-12-29T22-44-37-753Z/OWNED_CHROME_AFTER_WAIT.json",
+            "bytes": 234,
+            "sha256": "f67ae0038f8cdff7c803dcf15a85bbb6c2b9aced92949810174848cb556e2c3e"
+          }
+        ]
+      },
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "nativeSourceCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
+        "sourceCommit": "9c8a05cedbca078a0c7542cfb0340382ce539511",
+        "url": "https://github.com/KHANABBA/lookbom/actions/runs/52632363678",
+        "testsPassed": 228,
+        "testsFailed": 0,
+        "syntaxPassed": true,
+        "buildPassed": true,
+        "assets": 69,
+        "linuxWorkerBytes": 10284624,
+        "nativeWindowsWorkerBytes": 10285860,
+        "platformBuildByteEqualityAsserted": false,
+        "reporterCorrection": "Initial proof parser expected TAP #, while CI used ℹ spec reporter. Parsed saved original log by exact CI step. No CI or test rerun.",
+        "CIOrTestRerun": false,
+        "proofSHA256": "6341eafa48055889d4524ba17bf74ef96ebbd811daef880a2cfb6665abc75d92"
+      },
+      "publicServed": {
+        "status": "passed-scoped",
+        "sourceCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
+        "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
+        "executedLive": true,
+        "publishedAssets": 69,
+        "nonHTMLCompared": 66,
+        "nonHTMLExact": true,
+        "HTMLRawOnly": 3,
+        "htmlSmokePassed": true,
+        "aliases": 2,
+        "aliasPassed": true,
+        "htmlIntegrityEstablished": false,
+        "all71ServedByteExact": false,
+        "sourceOnly": 2,
+        "catalogueAssets": 6,
+        "sideBackFlag": false,
+        "qualifiedModuleSHA256": "1bc9423f598f3cbaebe333a6df7e5c09b6216c236c4ba75a684f350e32f8f259",
+        "supplementalModuleSHA256": "85e7acd6e8975df0bc9f53d79d1571b550f0b0f280f64ac1cd4566fbc153f7b5",
+        "proofSHA256": "5b14e6fc1953b45212298e9a3ec4774d20ead5b887f11d066e273178f0b4381a",
+        "runtimeNativeVersionVerified": null
+      }
+    }
   },
   "sourceZIP": {
     "status": "external-receipt-after-archive",
-    "filename": "LOOKBOM_external_source_v16_qualified_verified.zip",
-    "sourceCommitReference": "Enclosing final metadata commit M; app/lens/workflow tree remains exact functional C",
+    "filename": "LOOKBOM_external_source_v17_qualified_verified.zip",
     "deliveryRecordFolder": "https://drive.google.com/drive/folders/15Uno9p866TSjjMLqVd84oiPxxgpmkSmU",
     "sha256": null,
     "remoteFileId": null,
     "remoteVerified": null,
-    "verification": "Root creates archive from final metadata M, then records checksum/remote verification in an external receipt; this document does not assert archive/upload completion"
+    "note": "Owner creates/verifies archive after final commit; stager has not uploaded or sent Telegram"
   },
   "proofInputs": {
+    "checks": {
+      "bytes": 415,
+      "sha256": "91eec848283b6239b5dcfe5c701e0398c5a2c31d5117b873f871f164c2d8ae56"
+    },
+    "ui": {
+      "bytes": 837,
+      "sha256": "e5a6c5548f31bc2a1c3f43d91ed3c776795f89cee7e5a2654e990cc087adc5c3"
+    },
     "deployment": {
-      "sha256": "85b5af6dc9f5d085f5b86545067f994711be97dfab869e974fd9098fda2183f9",
-      "bytes": 491
-    },
-    "ci": {
-      "sha256": "6341eafa48055889d4524ba17bf74ef96ebbd811daef880a2cfb6665abc75d92",
-      "bytes": 835
-    },
-    "public": {
-      "sha256": "5b14e6fc1953b45212298e9a3ec4774d20ead5b887f11d066e273178f0b4381a",
-      "bytes": 76543
-    },
-    "browser": {
-      "sha256": "49294de964786fc9e275b1d0a150352845916ff424b59a7d235fdab6e6835009",
-      "bytes": 6217
+      "bytes": 469,
+      "sha256": "34e983e386152dd38400ac0acea1bc21cea4f4fa9cfee2ff09b1fbaff6cdbe70"
     }
   },
-  "history": "Full previous15 status remains in Git at previousRelease.historyURL; raw/private arrays/photos are not copied into metadata"
+  "history": "Full previous15 status remains in Git at previousRelease.historyURL; raw/private arrays/photos are not copied into metadata",
+  "previousSharedFunctionalCommit": "9c8a05cedbca078a0c7542cfb0340382ce539511",
+  "uiScope": {
+    "submission": "2026-12-30 UI1",
+    "HTMLSHA256": "6e7a579d306e3fbcda8c095ac7f01bf7909e46392d6f0603e70f71ff77248810",
+    "features": [
+      "방문일 오늘·실제 요일 표시",
+      "알려진 상담의 첫 사진 수신만 한 번 안내",
+      "사진 수신 후 삭제 상태의 재요청 제한 설명",
+      "고객·미용실 보관 안내 균형 줄바꿈"
+    ],
+    "localOnly": true,
+    "hairCodeChanged": false
+  },
+  "nextRequiredWork": [
+    "상담/사진/알림은 같은 브라우저의 로컬 기능이며 실제 계정·매장 인증, SMS/알림톡, 다른 기기 서버 동기화는 미완입니다.",
+    "서버 권한·쿼터·보관삭제와 외부 홍보 게시 중단은 별도 구현/운영 확인이 필요합니다.",
+    "기존 qualified cache는 보존합니다. 비공개 실패 groom/V39는 제외하고 SIDE_BACK_PREVIEW_ENABLED=false를 유지합니다.",
+    "실제 스마트폰 얼굴 추적·OS 카메라 권한·속도·발열·완전 제거·자연스러움 승인은 미완입니다."
+  ]
 }

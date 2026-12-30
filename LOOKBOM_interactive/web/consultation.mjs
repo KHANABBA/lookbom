@@ -37,6 +37,15 @@ export function localCalendarDate(date = new Date()) {
   return `${String(date.getFullYear()).padStart(4, '0')}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
+/** Presentation only: the stored civil date is never parsed as a UTC instant. */
+export function formatVisitDate(value,{today=localCalendarDate()}={}) {
+  if(!isCalendarDate(value))return '방문 날짜 미정';
+  if(value===today)return '오늘';
+  const [year,month,day]=value.split('-').map(Number),date=new Date(0);
+  date.setUTCHours(12,0,0,0);date.setUTCFullYear(year,month-1,day);
+  return `${month}월 ${day}일 ${'일월화수목금토'[date.getUTCDay()]}요일`;
+}
+
 export function calendarDatePlusDays(value,days) {
   if(!isCalendarDate(value)||!Number.isInteger(days)||Math.abs(days)>36600)error('사진 기한의 기준 날짜를 확인해 주세요.');
   const [year,month,day]=value.split('-').map(Number),date=new Date(0);

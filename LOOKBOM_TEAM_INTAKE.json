@@ -1,7 +1,7 @@
 {
   "project": "LOOKBOM",
-  "siteVersion": 16,
-  "sourceSiteCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
+  "siteVersion": 17,
+  "sourceSiteCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
   "inboxFolderId": "1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD",
   "reviewFolderId": "1jaFJA389iRvrASdie-o_d56QlXP-vhK_",
   "lastCheck": "2026-12-29T07:55:41.750Z",
@@ -25,6 +25,23 @@
       "tests": 218,
       "actualUIStagesPassed": 11,
       "remaining": "실제 인증·SMS/알림톡·기기 간 서버 동기화·서버 보관삭제·실폰/자연스러움 미검증"
+    },
+    {
+      "version": "UI1",
+      "title": "2026-12-30 최신 UI 수정",
+      "status": "deployed-local-ui",
+      "sourceSiteCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
+      "deploymentId": "appgdep_6b348729a7948191a56443ff3c0409ce",
+      "localScope": true,
+      "tests": 232,
+      "actualUISummary": "Actual local app8stages: real #both upload yields exactly1final receipt toast; controlled remove-media preserves sticky once-only request/receipt and salon+together fallback; existing reply/confirm/complete/cancel/history/consent/settings flows and320/360/1280/1600responsive pass. Desktop headless, no real phone/hair quality claim.",
+      "actualUIProofSHA256": "e5a6c5548f31bc2a1c3f43d91ed3c776795f89cee7e5a2654e990cc087adc5c3",
+      "remaining": [
+        "상담/사진/알림은 같은 브라우저의 로컬 기능이며 실제 계정·매장 인증, SMS/알림톡, 다른 기기 서버 동기화는 미완입니다.",
+        "서버 권한·쿼터·보관삭제와 외부 홍보 게시 중단은 별도 구현/운영 확인이 필요합니다.",
+        "기존 qualified cache는 보존합니다. 비공개 실패 groom/V39는 제외하고 SIDE_BACK_PREVIEW_ENABLED=false를 유지합니다.",
+        "실제 스마트폰 얼굴 추적·OS 카메라 권한·속도·발열·완전 제거·자연스러움 승인은 미완입니다."
+      ]
     }
   ],
   "automaticScheduleCreated": true,
@@ -44,32 +61,40 @@
   "localCanonicalLedger": "work/LOOKBOM_automation/STATE.json",
   "mobile": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer",
   "latestIntegratedSubmission": {
-    "version": "v5",
-    "developmentRevision": "16",
-    "guideRevision": "15",
+    "version": "UI1",
+    "title": "2026-12-30 최신 UI 수정",
     "status": "deployed-local-ui",
-    "sourceSiteCommit": "591b00d174216e6925667f38caa5e5ee836de7d6",
-    "deploymentId": "appgdep_6b33666ad1748191a2432cffb6057e88",
+    "sourceSiteCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
+    "deploymentId": "appgdep_6b348729a7948191a56443ff3c0409ce",
     "localScope": true,
-    "tests": 218,
-    "actualUIStagesPassed": 11,
-    "queueTestsPassed": 4,
+    "tests": 232,
+    "actualUISummary": "Actual local app8stages: real #both upload yields exactly1final receipt toast; controlled remove-media preserves sticky once-only request/receipt and salon+together fallback; existing reply/confirm/complete/cancel/history/consent/settings flows and320/360/1280/1600responsive pass. Desktop headless, no real phone/hair quality claim.",
+    "actualUIProofSHA256": "e5a6c5548f31bc2a1c3f43d91ed3c776795f89cee7e5a2654e990cc087adc5c3",
     "remaining": [
-      "Real account/shop verification, SMS/Alimtalk and cross-device/server synchronization remain unimplemented.",
-      "Server authorization, quota, retention/deletion and external-post removal need separate implementation.",
-      "Hair V14 experimental candidates are excluded; real-phone permissions, tracking, naturalness, speed and heat remain unverified."
-    ],
-    "publicFunctionalCommit": "7f4abb0c51015ec728c3446bfa76dfa50f911dcb",
-    "ci": {
-      "status": "success",
-      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52477296472",
-      "sourceCommit": "7f4abb0c51015ec728c3446bfa76dfa50f911dcb"
-    }
+      "상담/사진/알림은 같은 브라우저의 로컬 기능이며 실제 계정·매장 인증, SMS/알림톡, 다른 기기 서버 동기화는 미완입니다.",
+      "서버 권한·쿼터·보관삭제와 외부 홍보 게시 중단은 별도 구현/운영 확인이 필요합니다.",
+      "기존 qualified cache는 보존합니다. 비공개 실패 groom/V39는 제외하고 SIDE_BACK_PREVIEW_ENABLED=false를 유지합니다.",
+      "실제 스마트폰 얼굴 추적·OS 카메라 권한·속도·발열·완전 제거·자연스러움 승인은 미완입니다."
+    ]
   },
-  "appVersion": 16,
-  "uiBaselineVersion": 14,
-  "releaseMetadataUpdatedAt": "2026-12-29T23:03:52.040Z",
+  "appVersion": 17,
+  "uiBaselineVersion": 17,
+  "releaseMetadataUpdatedAt": "2026-12-30T04:27:30.233Z",
   "currentRelease": {
+    "version": 17,
+    "sourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
+    "sharedFunctionalCommit": null,
+    "deploymentId": "appgdep_6b348729a7948191a56443ff3c0409ce",
+    "ci": {
+      "status": "pending-owner-commit-and-ci",
+      "conclusion": null,
+      "sourceCommit": null,
+      "url": null,
+      "executedByStager": false
+    },
+    "scope": "UI display/receipt feedback only; qualified cache unchanged"
+  },
+  "previousCurrentRelease": {
     "version": 16,
     "sourceCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
     "sharedFunctionalCommit": "9c8a05cedbca078a0c7542cfb0340382ce539511",

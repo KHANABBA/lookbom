@@ -177,6 +177,7 @@ body { font-size: 16px; line-height: 1.5; }
 .c-hair-summary b { font-size: 15px; line-height: 1.6; }
 .c-card-actions .btn, .c-designer-note > .btn, .c-card-form .btn { min-height: 50px; font-size: 15px; }
 .c-card-tip, .c-sent-note, .c-sent-note .c-text-btn, .c-local-photo-note, .c-card-ai-context { font-size: 14px; line-height: 1.65; color: var(--muted); }
+.c-local-photo-note, .s-expiry-note { text-wrap: balance; }
 .c-designer-note { padding: 18px; border-radius: 20px; background: #f3f0fa; }
 .c-designer-note > span { font-size: 16px; }
 .c-designer-note > p { font-size: 15px; line-height: 1.65; color: var(--v5-strong-muted); }

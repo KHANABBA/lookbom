@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizeCard,transitionCard,consultationPhotoAccess,calendarDatePlusDays} from '../web/consultation.mjs';
+import {spawnSync} from 'node:child_process';
+import {normalizeCard,transitionCard,consultationPhotoAccess,calendarDatePlusDays,formatVisitDate} from '../web/consultation.mjs';
 import {publicConsultationDetails} from '../web/consultation-export.mjs';
+import {photoReceiptArrivals} from '../web/salon.js';
 
 const clock={today:'2026-12-29',now:'2026-12-29T03:00:00.000Z'};
 const next={...clock,now:'2026-12-29T04:00:00.000Z'};
@@ -143,4 +145,58 @@ test('terminal hair-profile updates preserve historical snapshots and only the n
 test('accepted estimates remain in public exports after the active proposal is cleared',()=>{
   const card=act(act(base(),'reply',{styleId:'bob',note:'맞춰드려요',durationMinutes:90,price:'70,000원'}),'accept');
   assert.equal(card.proposal,null);const json=JSON.stringify(publicConsultationDetails(card,{},[]));assert.ok(json.includes('90분'));assert.ok(json.includes('70,000원'));assert.ok(!json.includes('PRIVATE SALON MEMO'));
+});
+
+test('visit labels preserve Gregorian year and weekday while comparing the actual local civil day',()=>{
+  assert.equal(formatVisitDate('2026-12-31',{today:'2026-12-31'}),'오늘');
+  assert.equal(formatVisitDate('2027-01-01',{today:'2026-12-31'}),'1월 1일 금요일');
+  assert.equal(formatVisitDate('2024-02-29',{today:'2024-02-28'}),'2월 29일 목요일');
+  assert.equal(formatVisitDate('2028-02-29',{today:'2028-02-28'}),'2월 29일 화요일');
+  assert.equal(formatVisitDate('0001-01-01',{today:'2026-12-31'}),'1월 1일 월요일');
+  assert.equal(formatVisitDate('2027-01-01',{today:'not-a-date'}),'1월 1일 금요일');
+  for(const value of ['',null,undefined,'2027-02-29','1900-02-29','2027-04-31','2027-1-01','2027-01-01T00:00:00Z'])
+    assert.equal(formatVisitDate(value,{today:'2027-01-01'}),'방문 날짜 미정');
+});
+
+test('visit labels do not shift a YYYY-MM-DD selection to yesterday in a western timezone',()=>{
+  const moduleURL=new URL('../web/consultation.mjs',import.meta.url).href;
+  const source=`import {formatVisitDate,localCalendarDate} from ${JSON.stringify(moduleURL)};
+    const today=localCalendarDate(new Date('2027-01-01T00:30:00.000Z'));
+    console.log(JSON.stringify({today,current:formatVisitDate('2026-12-31',{today}),visit:formatVisitDate('2027-01-01',{today})}));`;
+  const child=spawnSync(process.execPath,['--input-type=module','--eval',source],{
+    encoding:'utf8',env:{...process.env,TZ:'America/Los_Angeles'},windowsHide:true,timeout:10000,maxBuffer:65536,
+  });
+  assert.equal(child.error,undefined,child.error?.message);
+  assert.equal(child.status,0,child.stderr);
+  assert.deepEqual(JSON.parse(child.stdout),{today:'2026-12-31',current:'오늘',visit:'1월 1일 금요일'});
+});
+
+test('photo receipt notices identify known empty-to-received transitions once without hydration or selection notices',()=>{
+  const requested={...base(),photoRequest:{requestedAt:clock.now,receivedAt:null}};
+  const other={...requested,id:'other-card',customerName:'다른 고객'};
+  const received={...requested,photoId:'received-photo',photoRequest:{...requested.photoRequest,receivedAt:next.now}};
+  const previous=[requested,other],current=[other,received],before=structuredClone({previous,current});
+  const arrivals=photoReceiptArrivals(previous,current);
+  assert.deepEqual(arrivals,[received]);assert.equal(arrivals[0],received);
+  assert.deepEqual({previous,current},before);
+  assert.deepEqual(photoReceiptArrivals([],current),[]);
+  assert.deepEqual(photoReceiptArrivals([other],[received]),[]);
+  assert.deepEqual(photoReceiptArrivals(current,[received,other]),[]);
+  assert.deepEqual(photoReceiptArrivals([received],[{...received,photoRequest:{...received.photoRequest,receivedAt:'2026-12-29T05:00:00.000Z'}}]),[]);
+  assert.deepEqual(photoReceiptArrivals([requested],[received,received]),[received]);
+  for(const empty of [null,undefined,''])assert.deepEqual(photoReceiptArrivals([{...requested,photoRequest:{...requested.photoRequest,receivedAt:empty}}],[received]),[received]);
+});
+
+test('photo receipt notices exclude terminal history, drafts, replaced requests and invalid receipt times',()=>{
+  const requested={...base(),photoRequest:{requestedAt:clock.now,receivedAt:null}};
+  const received={...requested,photoId:'received-photo',photoRequest:{...requested.photoRequest,receivedAt:next.now}};
+  for(const status of ['draft','completed','cancelled']){
+    assert.deepEqual(photoReceiptArrivals([{...requested,status}],[received]),[]);
+    assert.deepEqual(photoReceiptArrivals([requested],[{...received,status}]),[]);
+  }
+  for(const previousRequest of [null,'not-a-timestamp','2026-12-29T02:00:00.000Z'])
+    assert.deepEqual(photoReceiptArrivals([{...requested,photoRequest:{requestedAt:previousRequest,receivedAt:null}}],[received]),[]);
+  for(const receipt of [null,'','not-a-timestamp','2026-12-29T02:59:59.000Z'])
+    assert.deepEqual(photoReceiptArrivals([requested],[{...received,photoRequest:{...received.photoRequest,receivedAt:receipt}}]),[]);
+  assert.deepEqual(photoReceiptArrivals([{...requested,photoRequest:{...requested.photoRequest,receivedAt:'invalid-but-not-empty'}}],[received]),[]);
 });

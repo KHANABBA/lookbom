@@ -1,3 +1,24 @@
+<!-- LOOKBOM_CURRENT_UI17 -->
+# 현재 기준 — 룩봄 v17 · 최신 팀원 UI
+
+[모바일 앱](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer) · [고객 앱](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/#customer) · [미용실](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/#salon) · [함께 써보기](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/#both) · [헤어 시뮬레이터](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/hair-lab.html) · [공동 소스](https://github.com/KHANABBA/lookbom)
+
+현재 Site 배포 v17의 UI 변경은 방문일 오늘/요일, 첫 사진 수신 알림, 수신 후 사진 삭제 상태의 한 번만 요청 안내와 보관 안내 줄바꿈입니다. 기존 qualified cache는 그대로이며 아래 v16 자료는 이전 이력입니다. 최신 기준은 [현재 상태](LOOKBOM_integration_status.json)·[최신 인계](LOOKBOM_START_HERE.md)·[파일 해시](SOURCE_MANIFEST.json)입니다.
+
+자동232/232·구문·빌드69assets/native Windows10,289,220B를 Owner 증빙으로 확인했습니다. 실제 UI 결과는 다음 증빙 요약 그대로이며 임의 단계 수를 만들지 않습니다.
+
+> Actual local app8stages: real #both upload yields exactly1final receipt toast; controlled remove-media preserves sticky once-only request/receipt and salon+together fallback; existing reply/confirm/complete/cancel/history/consent/settings flows and320/360/1280/1600responsive pass. Desktop headless, no real phone/hair quality claim.
+
+UI proof SHA256: e5a6c5548f31bc2a1c3f43d91ed3c776795f89cee7e5a2654e990cc087adc5c3. 새 유료/SDK/카메라 호출0회. 실폰·헤어 자연스러움 승인은 아닙니다.
+
+상담·사진·알림은 같은 브라우저의 로컬 기능입니다. 실제 인증·SMS/알림톡·다른 기기 서버 동기화·서버 자동삭제는 미완입니다. 기본 카메라는 기기 내 처리이며 별도 사진 AI에는 기존 동의/서버 키/크레딧 조건이 적용됩니다. SIDE_BACK_PREVIEW_ENABLED=false; 비공개 groom/V39 실패 후보는 이번 소스/배포에 포함하지 않습니다.
+
+Native source: 9d1e367c32ed50f241a704d58a8f6e45751dde60; saved17: appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_431bae2944e08191bbd515b8597c1f93; deployment: appgdep_6b348729a7948191a56443ff3c0409ce (Owner proof succeeded). Public URL/환경revision1 유지. 새 shared commit/CI/served 검증·ZIP/Drive 원격 업로드는 Owner의 후속 기록 전까지 미확정입니다. 이 스크립트는 commit/push/배포/업로드/Telegram 발송을 하지 않습니다.
+
+Node24에서 LOOKBOM_interactive의 npm ci → npm run check → npm test → npm run build → npm start로 실행합니다. 실제 비밀은 로컬에만 두고 .env.example만 공유합니다. [팀원 제출](https://drive.google.com/drive/folders/1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD) · [인계/ZIP 기록](https://drive.google.com/drive/folders/15Uno9p866TSjjMLqVd84oiPxxgpmkSmU) · [협업 안내](CONTRIBUTING.md).
+
+## 아래는 v16 및 과거 기록 — 역사로 보존
+
 <!-- LOOKBOM_CURRENT_V16_QUALIFIED_TEMPORAL -->
 # 현재 기준 — 룩봄 v16 · qualified temporal 수정
 
