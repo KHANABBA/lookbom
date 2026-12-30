@@ -10,7 +10,7 @@ function deferred() { let resolve, reject; const promise = new Promise((yes, no)
 async function until(check) { for (let i = 0; i < 50; i++) { if (check()) return; await Promise.resolve(); } assert.fail('Asynchronous stage was not reached'); }
 
 function fixture(options = {}) {
-  const calls = { imported:0, created:0, media:0, stopped:0, disposed:0, rendered:[], redrawn:[], draw:[], constraints:[], encoded:[], signals:[], styles:[], initialStyles:[] };
+  const calls = { imported:0, created:0, modes:0, media:0, stopped:0, disposed:0, rendered:[], redrawn:[], draw:[], constraints:[], encoded:[], signals:[], styles:[], initialStyles:[] };
   const order = [];
   const frames = new Map();
   const states = [];
@@ -25,7 +25,8 @@ function fixture(options = {}) {
   const track = new Track();
   const stream = { getTracks:() => [track], getVideoTracks:() => [track] };
   class Video extends EventTarget {
-    kind = 'video'; videoWidth = options.width || 1600; videoHeight = options.height || 900; readyState = 2;
+    kind = 'video'; videoWidth = options.width || 1600; videoHeight = options.height || 900; readyState = options.readyState ?? 2;
+    currentTime = 0;
     pixels = 'camera-frame-A';
     async play() { order.push('video-play'); if (options.playError) throw options.playError; return options.playPromise; }
     pause() { order.push('video-pause'); }
@@ -40,6 +41,7 @@ function fixture(options = {}) {
         assert.equal(type, '2d');
         return { drawImage(source, x, y, width, height) {
           assert.equal(x, 0); assert.equal(y, 0);
+          if (options.targetDrawError && canvas === target) throw options.targetDrawError;
           calls.draw.push({ target:canvas, source, width, height });
           if (source.kind === 'video' || !String(source.pixels).startsWith('overlay:')) {
             canvas.pixels = source.pixels;
@@ -76,7 +78,7 @@ function fixture(options = {}) {
     }
     const concrete = {
       canvas,
-      async setMode(mode) { assert.equal(mode, 'VIDEO'); },
+      async setMode(mode) { assert.equal(mode, 'VIDEO'); calls.modes++; order.push('engine-mode'); if (options.modeError) throw options.modeError; return options.modePromise; },
       process(source, params) {
         assert.equal(source.kind, 'canvas', 'tracking sees a frozen full-frame snapshot');
         assert.equal(params.occlusion, true);
@@ -152,8 +154,8 @@ test('explicit start requests video only and displays a whole-frame composite wi
   assert.equal(f.calls.rendered[0].params.scale, 1.08);
   assert.equal(f.calls.rendered[0].params.lift, 1.4);
   assert.ok(f.order.indexOf('media-request') < f.order.indexOf('engine-import'));
-  assert.ok(f.order.indexOf('engine-create') < f.order.indexOf('video-play'));
-  assert.deepEqual([...new Set(f.states.map(state => state.startupStage).filter(Boolean))], ['permission','models','video']);
+  assert.ok(f.order.indexOf('video-play') < f.order.indexOf('engine-import'));
+  assert.deepEqual([...new Set(f.states.map(state => state.startupStage).filter(Boolean))], ['permission','video','models']);
   assert.equal(f.driver.getState().startupStage, null);
   assert.ok(f.states.every(state => !('rawLandmarks' in state) && !('poseMatrix' in state)));
   const stopped = f.driver.stop();
@@ -177,6 +179,78 @@ test('no face and rejected pose keep the camera live but block AR capture', asyn
   await assert.rejects(f.driver.capture(), error => error.code === 'capture_unavailable');
   assert.equal(f.calls.encoded.length, 0);
   await f.driver.dispose();
+});
+
+test('permitted raw preview keeps moving through deferred engine and mode, then composes the same-time frame exactly once', async () => {
+  const created = deferred(), mode = deferred(), f = fixture({enginePromise:created.promise,modePromise:mode.promise});
+  const pending = f.driver.start({config,canvas:f.target,styleId:'bob'});
+  await until(() => f.calls.created === 1);
+  assert.equal(f.calls.media,1);assert.ok(f.order.indexOf('video-play') < f.order.indexOf('engine-import'));
+  assert.equal(f.driver.getState().status,'starting');assert.equal(f.driver.getState().previewMode,'raw-loading');
+  assert.deepEqual([f.driver.getState().activeLens,f.driver.getState().faceDetected,f.driver.getState().poseValid],[false,false,false]);
+  assert.equal(f.target.pixels,'camera-frame-A');assert.equal(f.target.style.transform,'scaleX(-1)');
+  assert.deepEqual([f.target.width,f.target.height],[960,540]);assert.equal(f.frames.size,1);
+  await assert.rejects(f.driver.capture(),error=>error.code==='capture_unavailable');
+  assert.throws(()=>f.driver.setAlignment({scale:1.1}),error=>error.code==='busy');
+  f.video.pixels='raw-frame-B';f.frame();
+  assert.equal(f.target.pixels,'raw-frame-B');assert.equal(f.calls.rendered.length,0);assert.equal(f.frames.size,1);
+  created.resolve(f.engine);await until(()=>f.calls.modes===1);
+  assert.equal(f.driver.getState().previewMode,'raw-loading');assert.equal(f.driver.getState().status,'starting');
+  f.video.pixels='raw-frame-C';f.frame();
+  assert.equal(f.target.pixels,'raw-frame-C');assert.equal(f.calls.rendered.length,0);assert.equal(f.calls.encoded.length,0);
+  assert.equal(f.video.currentTime,0);assert.equal(f.frames.size,1);
+  mode.resolve();await pending;
+  assert.equal(f.calls.rendered.length,1,'first AR composition cannot be skipped because the raw frame time is unchanged');
+  assert.equal(f.calls.rendered[0].pixels,'raw-frame-C');assert.equal(f.target.pixels,'raw-frame-C+overlay:raw-frame-C');
+  assert.equal(f.driver.getState().previewMode,'ar');assert.equal(f.driver.getState().status,'playing');
+  assert.equal(f.driver.getState().activeLens,true);assert.equal(f.frames.size,1,'handoff transfers one scheduler');
+  f.video.pixels='ar-frame-D';f.frame();
+  assert.equal(f.target.pixels,'ar-frame-D+overlay:ar-frame-D');assert.equal(f.calls.rendered.length,2);assert.equal(f.frames.size,1);
+  assert.equal(f.calls.media,1);assert.equal(f.calls.encoded.length,0);await f.driver.dispose();
+});
+
+test('raw preview waits for playback and usable dimensions, preserves both ratios and never substitutes a raw AR capture', async () => {
+  const play=deferred(),created=deferred(),f=fixture({playPromise:play.promise,enginePromise:created.promise,readyState:0,width:1080,height:1920,facing:'environment'});
+  const pending=f.driver.start({config,canvas:f.target,styleId:'wave',facing:'environment'});
+  await until(()=>f.order.includes('video-play'));
+  assert.equal(f.calls.imported,0);assert.equal(f.driver.getState().previewMode,'none');assert.equal(f.frames.size,0);
+  play.resolve();await Promise.resolve();await Promise.resolve();
+  assert.equal(f.calls.imported,0,'model startup waits for playable source dimensions');assert.equal(f.target.pixels,'');
+  f.video.readyState=2;f.video.dispatchEvent(new Event('loadedmetadata'));
+  await until(()=>f.calls.created===1);
+  assert.equal(f.driver.getState().previewMode,'raw-loading');assert.deepEqual([f.target.width,f.target.height],[540,960]);
+  assert.equal(f.target.style.transform,'');assert.equal(f.target.pixels,'camera-frame-A');
+  f.video.videoWidth=1920;f.video.videoHeight=1080;f.video.pixels='landscape-raw';f.frame();
+  assert.deepEqual([f.target.width,f.target.height],[960,540]);assert.equal(f.target.pixels,'landscape-raw');
+  await assert.rejects(f.driver.capture(),error=>error.code==='capture_unavailable');assert.equal(f.calls.encoded.length,0);
+  f.setStats({faces:0,state:'no_face',rendered:false});created.resolve(f.engine);await pending;
+  assert.equal(f.driver.getState().previewMode,'ar');assert.equal(f.driver.getState().status,'playing');
+  assert.equal(f.driver.getState().activeLens,false);await assert.rejects(f.driver.capture(),error=>error.code==='capture_unavailable');
+  assert.doesNotThrow(()=>f.driver.setAlignment({scale:1.1}),'established no-face manual alignment remains available after AR starts');
+  assert.equal(f.calls.encoded.length,0);await f.driver.dispose();
+});
+
+test('stop while VIDEO mode is pending retires raw callbacks and late completion cannot revive the camera', async () => {
+  const mode=deferred(),f=fixture({modePromise:mode.promise});
+  const pending=f.driver.start({config,canvas:f.target,styleId:'softbob'});
+  const rejected=assert.rejects(pending,error=>error.code==='cancelled');
+  await until(()=>f.calls.modes===1);
+  assert.equal(f.driver.getState().previewMode,'raw-loading');const queued=[...f.frames.values()];
+  const stopping=f.driver.stop();assert.equal(f.track.readyState,'ended');assert.equal(f.frames.size,0);
+  assert.equal(f.video.srcObject,null);assert.equal(f.target.style.transform,'');
+  const draws=f.calls.draw.length;for(const callback of queued)callback(1000);
+  assert.equal(f.calls.draw.length,draws);assert.equal(f.frames.size,0);
+  mode.resolve();await rejected;await stopping;
+  assert.equal(f.driver.getState().status,'stopped');assert.equal(f.driver.getState().previewMode,'none');
+  assert.equal(f.calls.rendered.length,0);assert.equal(f.calls.encoded.length,0);assert.equal(f.calls.disposed,1);
+});
+
+test('raw drawing failure releases the permitted camera before importing the hair engine', async () => {
+  const f=fixture({targetDrawError:Error('private canvas failure')});
+  await assert.rejects(f.driver.start({config,canvas:f.target,styleId:'bob'}),error=>error.code==='camera_frame'&&!error.message.includes('private'));
+  assert.equal(f.calls.media,1);assert.equal(f.calls.imported,0);assert.equal(f.calls.created,0);
+  assert.equal(f.track.readyState,'ended');assert.equal(f.video.srcObject,null);assert.equal(f.frames.size,0);
+  assert.equal(f.driver.getState().previewMode,'none');assert.equal(f.calls.encoded.length,0);await f.driver.dispose();
 });
 
 test('capture retracks the exact saved snapshot and waits for complete teardown', async () => {
@@ -325,10 +399,10 @@ test('a track ending while models initialize fails closed and disposes a later e
 test('video playback denial is distinct from permission denial and releases every resource', async () => {
   const f = fixture({playError:new DOMException('private autoplay detail', 'NotAllowedError')});
   await assert.rejects(f.driver.start({config,canvas:f.target,styleId:'bob'}), error => error.code === 'camera_playback' && !error.message.includes('private'));
-  assert.equal(f.calls.media, 1); assert.equal(f.calls.created, 1);
+  assert.equal(f.calls.media, 1); assert.equal(f.calls.imported, 0); assert.equal(f.calls.created, 0);
   assert.equal(f.driver.getState().errorCode, 'camera_playback'); assert.equal(f.driver.getState().startupStage, null);
   assert.equal(f.track.readyState, 'ended'); assert.equal(f.video.srcObject, null);
-  assert.equal(f.calls.disposed, 1); assert.equal(f.calls.rendered.length, 0);
+  assert.equal(f.calls.disposed, 0); assert.equal(f.calls.rendered.length, 0);
 });
 
 test('stop during asynchronous JPEG encoding suppresses the obsolete capture', async () => {

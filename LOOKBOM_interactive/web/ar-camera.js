@@ -32,11 +32,11 @@ const BROWSER_ERRORS = {
 const STARTUP_COPY = {
   permission:{title:'카메라 사용 허용을 기다리고 있어요.',copy:'카메라 허용창이 나타나면 허용을 눌러주세요. 허용창이 없거나 설정을 바꿀 수 없다면 아래 도움말을 열어주세요.',button:'카메라 허용 확인 중…',status:'카메라 권한 요청 중 · 휴대폰의 허용창을 확인해 주세요.'},
   models:{title:'헤어 체험을 준비하고 있어요.',copy:'카메라는 허용됐어요. 얼굴 추적과 헤어 파일을 준비하는 중이에요. 처음 실행할 때는 시간이 걸릴 수 있어요.',button:'헤어 파일 준비 중…',status:'카메라 허용 완료 · 처음 실행할 때는 헤어 파일 준비에 시간이 걸릴 수 있어요.'},
-  video:{title:'카메라 미리보기를 재생하고 있어요.',copy:'허용된 카메라의 영상을 연결하고 있어요. 재생이 막히면 안내를 확인한 뒤 카메라 켜기를 다시 눌러주세요.',button:'미리보기 재생 중…',status:'헤어 준비 완료 · 카메라 미리보기를 재생하고 있어요.'}
+  video:{title:'카메라 미리보기를 재생하고 있어요.',copy:'허용된 카메라의 영상을 연결하고 있어요. 재생이 막히면 안내를 확인한 뒤 카메라 켜기를 다시 눌러주세요.',button:'미리보기 재생 중…',status:'카메라 허용 완료 · 미리보기 재생을 준비하고 있어요.'}
 };
 const PERMISSION_HELP_ERRORS = new Set(['camera_permission','camera_playback','camera_policy','camera_context']);
 
-export function createARCamera(ctx) {
+export function createARCamera(ctx, {createBrowserDriver = createBrowserARDriver} = {}) {
   let current = null, disposed = false;
   const e = ctx.escape;
   const icon = (name, size = 22) => ctx.icon?.(name, size) || '';
@@ -49,7 +49,7 @@ export function createARCamera(ctx) {
       config:null, configLoading:true, configError:'', provider:BROWSER_PROVIDER, driver:null, driverEpoch:0,
       styleId:styleId || ctx.getState?.().selectedStyle || ctx.styles[0]?.id,
       busy:false, capturing:false, notice:'', localErrorCode:null, lastHelpError:null, version:0, configController:new AbortController(), onCapture, onCancel,
-      state:{status:'idle', startupStage:null, activeLens:false, facing:'user', width:0, height:0, errorCode:null, faceDetected:false, poseValid:false}
+      state:{status:'idle', startupStage:null, previewMode:'none', activeLens:false, facing:'user', width:0, height:0, errorCode:null, faceDetected:false, poseValid:false}
     };
     current = session;
 
@@ -65,19 +65,23 @@ export function createARCamera(ctx) {
     function selectedStyle() { return ctx.styles.find(style => style.id === session.styleId); }
     function configuredStyles() { return session.config?.ready ? session.config.styles : []; }
     function supported() { return configuredStyles().some(style => style.styleId === session.styleId); }
+    function rawPreview() { return browserMode() && session.state.previewMode === 'raw-loading'; }
+    function arReady() { return !browserMode() || session.state.previewMode === 'ar'; }
     function previewActive() {
-      return RUNNING_STATES.has(session.state.status) && session.state.width > 0 && session.state.height > 0 &&
-        (browserMode() || session.state.activeLens === true);
+      const visible = browserMode()
+        ? rawPreview() || arReady() && RUNNING_STATES.has(session.state.status)
+        : RUNNING_STATES.has(session.state.status) && session.state.activeLens === true;
+      return visible && session.state.width > 0 && session.state.height > 0;
     }
     function poseReady() {
-      return !browserMode() || (session.state.faceDetected === true && session.state.poseValid === true && session.state.showHair !== false);
+      return !browserMode() || (arReady() && session.state.faceDetected === true && session.state.poseValid === true && session.state.showHair !== false);
     }
     function canCapture() {
-      return supported() && previewActive() && session.state.activeLens === true && poseReady() &&
+      return supported() && arReady() && previewActive() && session.state.activeLens === true && poseReady() &&
         session.state.status === 'playing' && !session.busy && !session.capturing;
     }
     function canAdjust() {
-      return browserMode() && previewActive() && session.state.status === 'playing' &&
+      return browserMode() && arReady() && previewActive() && session.state.status === 'playing' &&
         !session.busy && !session.capturing && typeof session.driver?.setAlignment === 'function';
     }
     function errorMessage(error, fallback) {
@@ -91,13 +95,13 @@ export function createARCamera(ctx) {
       session.driver = null;
       void Promise.resolve(previous?.dispose()).catch(() => {});
       session.provider = provider;
-      const factory = provider === 'snap' ? createSnapARDriver : createBrowserARDriver;
+      const factory = provider === 'snap' ? createSnapARDriver : createBrowserDriver;
       session.driver = factory({onState(state) {
         if (session.ended || current !== session || epoch !== session.driverEpoch) return;
         const previousState = session.state;
         session.state = state;
         // The selected style changes only after a deliberate user selection.
-        if (['status','startupStage','activeLens','facing','width','height','errorCode','faceDetected','poseValid','showHair','trackingStatus','alignmentScale','alignmentLift','removeHair','hairCleanupStatus','hairCleanupApplied','sideBack','hybridSideBackStatus','hybridSideBackApplied'].some(key => previousState[key] !== state[key])) update();
+        if (['status','startupStage','previewMode','activeLens','facing','width','height','errorCode','faceDetected','poseValid','showHair','trackingStatus','alignmentScale','alignmentLift','removeHair','hairCleanupStatus','hairCleanupApplied','sideBack','hybridSideBackStatus','hybridSideBackApplied'].some(key => previousState[key] !== state[key])) update();
       }});
       session.state = session.driver.getState();
     }
@@ -133,7 +137,7 @@ export function createARCamera(ctx) {
       if (!valid()) return;
       if (typeof message === 'string') session.notice = message;
       const ui = refs(), state = session.state, configured = !!session.config?.ready, isBrowser = browserMode();
-      const running = previewActive(), loading = session.busy || BUSY_STATES.has(state.status), readyPose = poseReady();
+      const raw = rawPreview(), running = previewActive(), loading = raw || session.busy || BUSY_STATES.has(state.status), readyPose = poseReady();
       const startup = loading && isBrowser ? STARTUP_COPY[state.startupStage] : null;
       const errorCode = session.localErrorCode || state.errorCode;
       ui.canvas.hidden = !running; ui.placeholder.hidden = running; ui.badge.hidden = !running;
@@ -147,16 +151,16 @@ export function createARCamera(ctx) {
       ui.flip.setAttribute('aria-label', state.facing === 'user' ? '후면 카메라로 전환' : '전면 카메라로 전환');
       ui.off.disabled = !(running || loading) || session.capturing;
       ui.retry.hidden = !session.configError;
-      ui.compare.hidden = !isBrowser || !running;
+      ui.compare.hidden = !isBrowser || !running || raw;
       ui.compare.querySelectorAll('button').forEach(button => {
         const selected = (button.dataset.arView === 'hair') === (state.showHair !== false);
         button.setAttribute('aria-pressed', String(selected)); button.classList.toggle('selected', selected);
-        button.disabled = loading || session.capturing;
+        button.disabled = loading || session.capturing || !arReady();
       });
       const scale = Number.isFinite(state.alignmentScale) ? state.alignmentScale : 1.08;
       const lift = Number.isFinite(state.alignmentLift) ? state.alignmentLift : 1.4;
       const liftLabel = Math.abs(lift - 1.4) < 0.05 ? '기본' : lift > 1.4 ? '위로' : '아래로';
-      ui.fit.hidden = !isBrowser || !configured || !supported();
+      ui.fit.hidden = !isBrowser || !configured || !supported() || raw;
       ui.scale.disabled = ui.lift.disabled = !canAdjust();
       ui.scale.value = String(scale); ui.lift.value = String(lift);
       ui.scaleValue.textContent = `${Math.round(scale * 100)}%`; ui.liftValue.textContent = liftLabel;
@@ -206,11 +210,12 @@ export function createARCamera(ctx) {
         ui.placeholderTitle.textContent = unavailable ? '다음 스타일을 준비하고 있어요.' : '움직이는 내 모습에, 다음 헤어.';
         ui.placeholderCopy.textContent = unavailable ? '체험할 수 있는 스타일을 아래에서 선택해 주세요.' : '카메라를 켠 뒤 얼굴과 머리 전체가 화면에 보이도록 맞춰주세요.';
       }
-      ui.badge.textContent = !isBrowser ? 'AR 렌즈 실행 중' : state.showHair === false ? '원본 카메라' : readyPose ? '내 움직임을 따라가는 중' : state.faceDetected ? '얼굴을 정면으로 맞춰주세요' : '얼굴을 찾고 있어요';
+      ui.badge.textContent = !isBrowser ? 'AR 렌즈 실행 중' : raw ? '원본 카메라 · 헤어 준비 중' : state.showHair === false ? '원본 카메라' : readyPose ? '내 움직임을 따라가는 중' : state.faceDetected ? '얼굴을 정면으로 맞춰주세요' : '얼굴을 찾고 있어요';
       ui.badge.classList.toggle('is-tracking', isBrowser && readyPose);
-      ui.badge.classList.toggle('is-searching', isBrowser && !readyPose);
+      ui.badge.classList.toggle('is-searching', isBrowser && !raw && !readyPose);
       let text = session.notice || session.configError;
       if (!text && errorCode) text = (session.localErrorCode || isBrowser) ? BROWSER_ERRORS[errorCode] || '실시간 체험을 실행하지 못했어요. 다시 켜 주세요.' : new SnapARError(errorCode).message;
+      if (!text && raw) text = '카메라는 연결됐어요. 헤어를 준비하고 있어요.';
       if (!text) text = session.configLoading ? '실시간 체험 준비 상태 확인 중' : !configured ? '사진/촬영 방식으로 이동할 수 있어요.' : unavailable ? '스타일을 선택하면 카메라 켜기 버튼이 활성화돼요.' : loading ? startup?.status || '카메라와 헤어스타일을 연결하고 있어요.' : running ? isBrowser ? state.showHair === false ? '원래 머리와 비교하고 있어요. 헤어 보기를 선택하면 체험 사진을 담을 수 있어요.' : readyPose ? `${selectedStyle()?.name || '선택한 헤어'}가 얼굴을 따라가고 있어요. 마음에 드는 순간을 사진으로 담아보세요.` : '얼굴과 머리 전체를 화면에 맞춰주세요. 얼굴을 찾으면 선택한 헤어가 나타나고 사진을 담을 수 있어요.' : '헤어 렌즈가 실행 중이에요. 실제 적용 모습을 화면에서 확인해 주세요.' : state.status === 'stopped' ? '카메라를 껐어요. 다시 켤 수 있어요.' : '카메라 켜기를 누를 때만 카메라 권한을 요청해요.';
       // Text nodes change only when needed, so tracking updates do not repeatedly announce identical copy.
       if (ui.status.textContent !== text) ui.status.textContent = text;
@@ -274,7 +279,7 @@ export function createARCamera(ctx) {
       finally { if (valid() && version === session.version) { session.busy = false; update(); } }
     }
     async function applyStyle(id) {
-      if (!valid() || session.busy || session.capturing || !configuredStyles().some(style => style.styleId === id)) return;
+      if (!valid() || rawPreview() || session.busy || session.capturing || !configuredStyles().some(style => style.styleId === id)) return;
       session.styleId = id; session.notice = '';
       if (!previewActive()) { update(); return; }
       session.busy = true; update();
@@ -379,7 +384,7 @@ export function createARCamera(ctx) {
       });
       listen(ui.compare, 'click', event => {
         const button = event.target.closest('[data-ar-view]');
-        if (!button || !browserMode() || !previewActive() || session.busy || session.capturing) return;
+        if (!button || !browserMode() || !arReady() || !previewActive() || session.busy || session.capturing) return;
         session.notice = '';
         try { session.driver.setShowHair(button.dataset.arView === 'hair'); update(); }
         catch { update('원본 비교를 바꾸지 못했어요. 카메라를 다시 켜 주세요.'); }

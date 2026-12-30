@@ -112,7 +112,7 @@ export function createBrowserARDriver(options = {}) {
   let current = null, epoch = 0, disposed = false;
   const pendingCleanups = new Set();
   let state = {
-    status:'idle', startupStage:null, activeLens:false, styleId:null, facing:'user', width:0, height:0,
+    status:'idle', startupStage:null, previewMode:'none', activeLens:false, styleId:null, facing:'user', width:0, height:0,
     errorCode:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', showHair:true,
     alignmentScale:DEFAULT_ALIGNMENT.scale, alignmentLift:DEFAULT_ALIGNMENT.lift,
     removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false,
@@ -128,7 +128,7 @@ export function createBrowserARDriver(options = {}) {
   function owns(resource) { return !disposed && current === resource && resource.ticket === epoch && !resource.closed; }
   function guard(resource) { if (!owns(resource)) throw new BrowserARError('cancelled'); }
   function liveStream(resource) { return resource.stream?.getVideoTracks?.().some(track => track.readyState !== 'ended') === true; }
-  function running(resource) { return owns(resource) && resource.engine && resource.video && liveStream(resource); }
+  function running(resource) { return owns(resource) && resource.arReady && resource.engine && resource.video && liveStream(resource); }
   function timestamp(resource) {
     const next = Number(now());
     resource.lastTimestamp = Math.max(resource.lastTimestamp + 1, Number.isFinite(next) ? next : 0);
@@ -140,6 +140,7 @@ export function createBrowserARDriver(options = {}) {
     if (resource.cleanupPromise) return resource.cleanupPromise;
     resource.closed = true;
     resource.controller.abort();
+    resource.frameGeneration++;
     if (resource.frame !== null) { cancelFrame(resource.frame); resource.frame = null; }
     resource.cleanups.splice(0).forEach(remove => { try { remove(); } catch {} });
     resource.waiters.forEach(cancel => cancel()); resource.waiters.clear();
@@ -159,7 +160,7 @@ export function createBrowserARDriver(options = {}) {
       resource.canvas.style.transformOrigin = resource.previousTransformOrigin;
     }
     const engine = resource.engine;
-    resource.engine = null; resource.config = null; resource.lastStats = null; resource.lastSize = null;
+    resource.engine = null; resource.arReady = false; resource.config = null; resource.lastStats = null; resource.lastSize = null;
     resource.cleanupPromise = disposeEngine(engine);
     pendingCleanups.add(resource.cleanupPromise);
     void resource.cleanupPromise.then(() => pendingCleanups.delete(resource.cleanupPromise));
@@ -169,7 +170,7 @@ export function createBrowserARDriver(options = {}) {
   function fail(resource, code) {
     if (!owns(resource)) return;
     ++epoch; current = null;
-    publish({ status:'error', startupStage:null, activeLens:false, styleId:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:code,
+    publish({ status:'error', startupStage:null, previewMode:'none', activeLens:false, styleId:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:code,
       removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false,
       sideBack:false, hybridSideBackStatus:'off', hybridSideBackApplied:false });
     void cleanup(resource);
@@ -224,8 +225,21 @@ export function createBrowserARDriver(options = {}) {
       hairCleanupStatus, hairCleanupApplied:resource.removeHair && stats?.hairCleanupApplied === true,
       hybridSideBackStatus,hybridSideBackApplied:hybridSideBackStatus==='active'&&activeLens&&stats?.hybridSideBackApplied===true };
     const recovered = activeLens && ['face_required','fit_rejected','capture_unavailable'].includes(state.errorCode);
-    publish({ ...resource.lastStats, showHair:resource.showHair, removeHair:resource.removeHair,sideBack:resource.sideBack,...(recovered ? { errorCode:null } : {}) });
+    // The first process/compose commits together with AR readiness in start().
+    // Until then an assigned engine may still be awaiting its VIDEO mode.
+    if (resource.arReady) publish({ ...resource.lastStats, showHair:resource.showHair, removeHair:resource.removeHair,sideBack:resource.sideBack,...(recovered ? { errorCode:null } : {}) });
     return resource.lastStats;
+  }
+
+  function drawOriginal(resource, size) {
+    guard(resource);
+    if (!size.width || !size.height) throw new BrowserARError('camera_frame');
+    if (resource.canvas.width !== size.width) resource.canvas.width = size.width;
+    if (resource.canvas.height !== size.height) resource.canvas.height = size.height;
+    const drawing = resource.canvas.getContext('2d', { alpha:false });
+    if (!drawing) throw new BrowserARError('ar_unsupported');
+    try { drawing.drawImage(resource.video, 0, 0, size.width, size.height); }
+    catch { throw new BrowserARError('camera_frame'); }
   }
 
   function compose(resource, source, size) {
@@ -274,23 +288,31 @@ export function createBrowserARDriver(options = {}) {
   }
 
   function loop(resource) {
+    if (!owns(resource) || resource.capturing || resource.frame !== null) return;
+    const generation = ++resource.frameGeneration;
     const tick = () => {
+      if (!owns(resource) || generation !== resource.frameGeneration) return;
       resource.frame = null;
-      if (!owns(resource) || resource.capturing) return;
+      if (resource.capturing) return;
       if (!liveStream(resource)) return fail(resource, 'camera_ended');
       const size = previewSize(resource.video);
       if (!size.width || resource.video.readyState < 2) return fail(resource, 'camera_frame');
       const time = now();
-      if (time - resource.lastProcessedAt >= intervalMs) {
+      if (!resource.arReady) {
+        try {
+          drawOriginal(resource, size);
+          publish({ width:size.width, height:size.height });
+        } catch (_) { fail(resource, 'camera_frame'); return; }
+      } else if (time - resource.lastProcessedAt >= intervalMs) {
         try {
           processVideo(resource, size);
           resource.lastProcessedAt = time;
           publish({ width:size.width, height:size.height });
         } catch (_) { fail(resource, 'camera_frame'); return; }
       }
-      if (owns(resource)) resource.frame = requestFrame(tick);
+      if (owns(resource) && generation === resource.frameGeneration) resource.frame = requestFrame(tick);
     };
-    if (owns(resource) && !resource.capturing && resource.frame === null) resource.frame = requestFrame(tick);
+    resource.frame = requestFrame(tick);
   }
 
   async function start({ config, canvas, styleId, facing = 'user' } = {}) {
@@ -309,14 +331,14 @@ export function createBrowserARDriver(options = {}) {
     const resource = {
       ticket:++epoch, canvas, config, engine:null, stream:null, video:null,
       controller:new AbortController(), cleanups:[], waiters:new Set(), cleanupPromise:null,
-      frame:null, closed:false, capturing:false, busy:true, showHair:true, removeHair:true,sideBack:false,lastStats:null,
+      frame:null, frameGeneration:0, closed:false, capturing:false, busy:true, arReady:false, showHair:true, removeHair:true,sideBack:false,lastStats:null,
       lastTimestamp:-1, lastProcessedAt:-Infinity, mirrorApplied:false,
       overlayCanvas:null, frameCanvas:null, lastSize:null,
       alignment:{ ...DEFAULT_ALIGNMENT },
       facing:facing === 'environment' ? 'environment' : 'user', styleId:entry.styleId,
     };
     current = resource;
-    publish({ status:'starting', startupStage:null, activeLens:false, styleId:entry.styleId, facing:resource.facing, width:0, height:0,
+    publish({ status:'starting', startupStage:null, previewMode:'none', activeLens:false, styleId:entry.styleId, facing:resource.facing, width:0, height:0,
       faceDetected:false, poseValid:false, trackingStatus:'loading', errorCode:null, showHair:true,
       removeHair:true, hairCleanupStatus:'loading', hairCleanupApplied:false,
       sideBack:false, hybridSideBackStatus:'off', hybridSideBackApplied:false,
@@ -340,17 +362,7 @@ export function createBrowserARDriver(options = {}) {
       if (actualFacing === 'user' || actualFacing === 'environment') resource.facing = actualFacing;
       listen(resource, track, 'ended', () => fail(resource, 'camera_ended'));
       if (!liveStream(resource)) throw new BrowserARError('camera_ended');
-      publish({ startupStage:'models' }); guard(resource);
-      const module = await importEngine(); guard(resource);
-      if (typeof module.createBrowserHairEngine !== 'function') throw new BrowserARError('ar_unsupported');
-      resource.overlayCanvas = createCanvas(); resource.frameCanvas = createCanvas();
       if (!canvas.getContext('2d', { alpha:false })) throw new BrowserARError('ar_unsupported');
-      const engine = await module.createBrowserHairEngine({
-        canvas:resource.overlayCanvas, signal:resource.controller.signal, styleId:entry.styleId,
-      });
-      if (!owns(resource)) { await disposeEngine(engine); throw new BrowserARError('cancelled'); }
-      resource.engine = engine;
-      await engine.setMode('VIDEO'); guard(resource);
       const video = createVideo(); resource.video = video;
       video.muted = true; video.playsInline = true; video.srcObject = stream;
       publish({ startupStage:'video' }); guard(resource);
@@ -370,17 +382,38 @@ export function createBrowserARDriver(options = {}) {
         canvas.style.transformOrigin = 'center';
       }
       const size = previewSize(video);
-      processVideo(resource, size);
-      guard(resource);
-      resource.busy = false;
-      publish({ status:'playing', startupStage:null, styleId:resource.styleId, facing:resource.facing, width:size.width, height:size.height, errorCode:null });
+      // Show only the permitted original while the existing hair resources load.
+      // Raw drawing owns neither AR timestamps nor tracking/capture readiness.
+      drawOriginal(resource, size);
+      publish({ startupStage:'models', previewMode:'raw-loading', width:size.width, height:size.height, facing:resource.facing });
       loop(resource);
+      guard(resource);
+      const module = await importEngine(); guard(resource);
+      if (typeof module.createBrowserHairEngine !== 'function') throw new BrowserARError('ar_unsupported');
+      resource.overlayCanvas = createCanvas(); resource.frameCanvas = createCanvas();
+      const engine = await module.createBrowserHairEngine({
+        canvas:resource.overlayCanvas, signal:resource.controller.signal, styleId:entry.styleId,
+      });
+      if (!owns(resource)) { await disposeEngine(engine); throw new BrowserARError('cancelled'); }
+      resource.engine = engine;
+      await engine.setMode('VIDEO'); guard(resource);
+      // Do not inherit a raw-frame marker or wait for a new video.currentTime.
+      // This first current-frame compose precedes the single readiness commit.
+      const readySize = previewSize(video);
+      if (!liveStream(resource)) throw new BrowserARError('camera_ended');
+      if (!readySize.width || video.readyState < 2) throw new BrowserARError('camera_frame');
+      processVideo(resource, readySize);
+      guard(resource);
+      resource.arReady = true;
+      resource.lastProcessedAt = now();
+      resource.busy = false;
+      publish({ ...resource.lastStats, status:'playing', startupStage:null, previewMode:'ar', styleId:resource.styleId, facing:resource.facing, width:readySize.width, height:readySize.height, errorCode:null });
       return getState();
     } catch (reason) {
       const error = safeError(reason, 'ar_unsupported');
       if (owns(resource)) {
         current = null; ++epoch;
-        publish({ status:'error', startupStage:null, activeLens:false, styleId:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:error.code,
+        publish({ status:'error', startupStage:null, previewMode:'none', activeLens:false, styleId:null, faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:error.code,
           removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false,
           sideBack:false, hybridSideBackStatus:'off', hybridSideBackApplied:false });
       }
@@ -498,6 +531,7 @@ export function createBrowserARDriver(options = {}) {
       throw new BrowserARError('capture_unavailable');
     }
     resource.capturing = true;
+    resource.frameGeneration++;
     if (resource.frame !== null) { cancelFrame(resource.frame); resource.frame = null; }
     publish({ status:'capturing', errorCode:null });
     const sourceCanvas = createCanvas(), resultCanvas = createCanvas(), trackingCanvas = createCanvas();
@@ -557,7 +591,7 @@ export function createBrowserARDriver(options = {}) {
   function stop() {
     ++epoch;
     const resource = current; current = null;
-    publish({ status:'stopped', startupStage:null, activeLens:false, styleId:null, width:0, height:0,
+    publish({ status:'stopped', startupStage:null, previewMode:'none', activeLens:false, styleId:null, width:0, height:0,
       faceDetected:false, poseValid:false, trackingStatus:'stopped', errorCode:null,
       removeHair:false, hairCleanupStatus:'off', hairCleanupApplied:false,
       sideBack:false, hybridSideBackStatus:'off', hybridSideBackApplied:false });
