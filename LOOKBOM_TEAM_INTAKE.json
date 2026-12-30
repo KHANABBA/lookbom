@@ -41,7 +41,24 @@
         "서버 권한·쿼터·보관삭제와 외부 홍보 게시 중단은 별도 구현/운영 확인이 필요합니다.",
         "기존 qualified cache는 보존합니다. 비공개 실패 groom/V39는 제외하고 SIDE_BACK_PREVIEW_ENABLED=false를 유지합니다.",
         "실제 스마트폰 얼굴 추적·OS 카메라 권한·속도·발열·완전 제거·자연스러움 승인은 미완입니다."
-      ]
+      ],
+      "publicFunctionalCommit": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "nativeSourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
+        "sourceCommit": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
+        "headSha": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
+        "url": "https://github.com/KHANABBA/lookbom/actions/runs/52679178923",
+        "testsPassed": 232,
+        "testsFailed": 0,
+        "buildAssets": 69,
+        "linuxWorkerBytes": 10287984,
+        "nativeWindowsWorkerBytes": 10289220,
+        "platformBuildByteEqualityAsserted": false,
+        "proofSHA256": "85caffb01e2aa14c77d546b185ad05b4231c7e52a70773bf6f33fc5671c8399b",
+        "executedByFinalizer": false
+      }
     }
   ],
   "automaticScheduleCreated": true,
@@ -75,24 +92,164 @@
       "서버 권한·쿼터·보관삭제와 외부 홍보 게시 중단은 별도 구현/운영 확인이 필요합니다.",
       "기존 qualified cache는 보존합니다. 비공개 실패 groom/V39는 제외하고 SIDE_BACK_PREVIEW_ENABLED=false를 유지합니다.",
       "실제 스마트폰 얼굴 추적·OS 카메라 권한·속도·발열·완전 제거·자연스러움 승인은 미완입니다."
-    ]
+    ],
+    "publicFunctionalCommit": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
+    "ci": {
+      "status": "completed",
+      "conclusion": "success",
+      "nativeSourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
+      "sourceCommit": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
+      "headSha": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
+      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52679178923",
+      "testsPassed": 232,
+      "testsFailed": 0,
+      "buildAssets": 69,
+      "linuxWorkerBytes": 10287984,
+      "nativeWindowsWorkerBytes": 10289220,
+      "platformBuildByteEqualityAsserted": false,
+      "proofSHA256": "85caffb01e2aa14c77d546b185ad05b4231c7e52a70773bf6f33fc5671c8399b",
+      "executedByFinalizer": false
+    },
+    "publicVerification": {
+      "status": "passed-scoped",
+      "sourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
+      "deploymentId": "appgdep_6b348729a7948191a56443ff3c0409ce",
+      "changedUIFilesExact": [
+        {
+          "path": "web/consultation.mjs",
+          "bytes": 23934,
+          "sha256": "e5330c1f12c0449de73783e1199c6388115d288a00a3ed72664f46937787c2ca",
+          "exact": true
+        },
+        {
+          "path": "web/customer-v5.mjs",
+          "bytes": 9293,
+          "sha256": "9a9e1e524b4530532fd6a3d0e74e147b861f58822193d1b0812e18ade7d2953c",
+          "exact": true
+        },
+        {
+          "path": "web/client.js",
+          "bytes": 48324,
+          "sha256": "3616a9f9b4a909460344e8557a1cf93d3765859d7f6945cb24e02435206537ac",
+          "exact": true
+        },
+        {
+          "path": "web/salon.js",
+          "bytes": 44417,
+          "sha256": "6d21633e6cd9cd9c71c3102c452914a3583e4b0c7bfe24086da415f349968a7b",
+          "exact": true
+        },
+        {
+          "path": "web/team-v5.css",
+          "bytes": 41557,
+          "sha256": "b5ead332deb0a3ba3b878cbb3551e233f3588b3b874b5fad007a0b1628d42985",
+          "exact": true
+        }
+      ],
+      "exactUIFiles": 5,
+      "HTMLRawSmoke": [
+        {
+          "route": "/",
+          "status": 200,
+          "looksLikeHTML": true,
+          "integrityEstablished": false
+        },
+        {
+          "route": "/mobile.html",
+          "status": 200,
+          "looksLikeHTML": true,
+          "integrityEstablished": false
+        }
+      ],
+      "all71ServedByteExact": false,
+      "HTMLIntegrityEstablished": false,
+      "actualPhoneTested": false,
+      "proofSHA256": "04d468d4a5345267c5f4320b13d748d396338aa72c3db147414f795fe078a568",
+      "executedByFinalizer": false
+    }
   },
   "appVersion": 17,
   "uiBaselineVersion": 17,
-  "releaseMetadataUpdatedAt": "2026-12-30T04:27:30.233Z",
+  "releaseMetadataUpdatedAt": "2026-12-30T04:31:38.046Z",
   "currentRelease": {
     "version": 17,
     "sourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
-    "sharedFunctionalCommit": null,
+    "sharedFunctionalCommit": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
     "deploymentId": "appgdep_6b348729a7948191a56443ff3c0409ce",
     "ci": {
-      "status": "pending-owner-commit-and-ci",
-      "conclusion": null,
-      "sourceCommit": null,
-      "url": null,
-      "executedByStager": false
+      "status": "completed",
+      "conclusion": "success",
+      "nativeSourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
+      "sourceCommit": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
+      "headSha": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
+      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52679178923",
+      "testsPassed": 232,
+      "testsFailed": 0,
+      "buildAssets": 69,
+      "linuxWorkerBytes": 10287984,
+      "nativeWindowsWorkerBytes": 10289220,
+      "platformBuildByteEqualityAsserted": false,
+      "proofSHA256": "85caffb01e2aa14c77d546b185ad05b4231c7e52a70773bf6f33fc5671c8399b",
+      "executedByFinalizer": false
     },
-    "scope": "UI display/receipt feedback only; qualified cache unchanged"
+    "scope": "UI display/receipt feedback only; qualified cache unchanged",
+    "publicVerification": {
+      "status": "passed-scoped",
+      "sourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
+      "deploymentId": "appgdep_6b348729a7948191a56443ff3c0409ce",
+      "changedUIFilesExact": [
+        {
+          "path": "web/consultation.mjs",
+          "bytes": 23934,
+          "sha256": "e5330c1f12c0449de73783e1199c6388115d288a00a3ed72664f46937787c2ca",
+          "exact": true
+        },
+        {
+          "path": "web/customer-v5.mjs",
+          "bytes": 9293,
+          "sha256": "9a9e1e524b4530532fd6a3d0e74e147b861f58822193d1b0812e18ade7d2953c",
+          "exact": true
+        },
+        {
+          "path": "web/client.js",
+          "bytes": 48324,
+          "sha256": "3616a9f9b4a909460344e8557a1cf93d3765859d7f6945cb24e02435206537ac",
+          "exact": true
+        },
+        {
+          "path": "web/salon.js",
+          "bytes": 44417,
+          "sha256": "6d21633e6cd9cd9c71c3102c452914a3583e4b0c7bfe24086da415f349968a7b",
+          "exact": true
+        },
+        {
+          "path": "web/team-v5.css",
+          "bytes": 41557,
+          "sha256": "b5ead332deb0a3ba3b878cbb3551e233f3588b3b874b5fad007a0b1628d42985",
+          "exact": true
+        }
+      ],
+      "exactUIFiles": 5,
+      "HTMLRawSmoke": [
+        {
+          "route": "/",
+          "status": 200,
+          "looksLikeHTML": true,
+          "integrityEstablished": false
+        },
+        {
+          "route": "/mobile.html",
+          "status": 200,
+          "looksLikeHTML": true,
+          "integrityEstablished": false
+        }
+      ],
+      "all71ServedByteExact": false,
+      "HTMLIntegrityEstablished": false,
+      "actualPhoneTested": false,
+      "proofSHA256": "04d468d4a5345267c5f4320b13d748d396338aa72c3db147414f795fe078a568",
+      "executedByFinalizer": false
+    }
   },
   "previousCurrentRelease": {
     "version": 16,
