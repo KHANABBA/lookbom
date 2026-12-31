@@ -1,3 +1,6 @@
+<!-- LOOKBOM_V20_OWNER_VERIFIED -->
+현재 배포: v20 · 자동 테스트263개/구문/빌드와 [GitHub CI](https://github.com/KHANABBA/lookbom/actions/runs/52907088973) 통과. [검증된 소스 ZIP](https://drive.google.com/file/d/1NPGVqLA2Ei-ArtkdM6oU88Ndk2FFepi9/view?usp=drivesdk) · [검증 기록](https://drive.google.com/file/d/1GZOWxEIzcV45h2PRKGIcuZOLFIPey2eT/view?usp=drivesdk). 실제 브라우저·휴대폰 QA는 미완료입니다. ZIP은 기능 커밋 bff19de46b2eef9f82dffaab9192325aefdb224f의 canonical 원본이며, 이후 변경은 인계 문서·상태 기록입니다. 공개 advisor JS는 테스트한 CRLF 원본과 일치하고 Git 공유본은 검증된 LF 표현입니다. 아래 스테이징 당시 미확정 기록은 이 실제 결과로 보완합니다.
+
 # 현재 기준 — LOOKBOM v20
 
 [공개 앱](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site) · [현재 상태](LOOKBOM_integration_status.json) · [파일 해시](SOURCE_MANIFEST.json)
