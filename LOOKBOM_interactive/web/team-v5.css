@@ -141,6 +141,12 @@ body { font-size: 16px; line-height: 1.5; }
 .c-photo-empty small { font-size: 14px; }
 .c-date-time { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .c-date-time > label { min-width: 0; }
+.c-visit-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.c-visit-slot { min-height: 44px; padding: 8px 2px; border: 1.5px solid #cfd3db; border-radius: 14px; background: #fff; color: #283541; font: inherit; font-size: 13px; cursor: pointer; }
+.c-visit-slot.is-selected { background: #283541; border-color: #283541; color: #fff; font-weight: 600; }
+.c-visit-slot:disabled { background: #f3f4f7; border-color: #f3f4f7; color: #a3a9b3; cursor: default; }
+.c-card-section .c-visit-note { margin: 10px 0 0; color: #5b4b85; font-size: 14px; font-weight: 600; }
+.c-visit-note:empty { display: none; }
 .c-readonly-details { margin: 16px 0; }
 .c-readonly-details > div, .c-visit-result dl > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid #e9ebf0; }
 .c-readonly-details dt, .c-visit-result dt { font-size: 14px; line-height: 1.6; color: var(--muted); }

@@ -1,7 +1,7 @@
 {
   "project": "LOOKBOM",
-  "siteVersion": 17,
-  "sourceSiteCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
+  "siteVersion": 19,
+  "sourceSiteCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
   "inboxFolderId": "1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD",
   "reviewFolderId": "1jaFJA389iRvrASdie-o_d56QlXP-vhK_",
   "lastCheck": "2026-12-29T07:55:41.750Z",
@@ -59,6 +59,37 @@
         "proofSHA256": "85caffb01e2aa14c77d546b185ad05b4231c7e52a70773bf6f33fc5671c8399b",
         "executedByFinalizer": false
       }
+    },
+    {
+      "version": "UI2",
+      "title": "2026-12-31 지난 방문 희망시간 방지",
+      "status": "deployed-local-ui-browser-qa-unverified",
+      "sourceSiteCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
+      "deploymentId": "appgdep_6b35d9bc64708191858d277a66a48871",
+      "localScope": true,
+      "tests": 243,
+      "browserQA": {
+        "sourceCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
+        "status": "STOPPED_BY_USER_ESCAPE",
+        "notVerified": true,
+        "mustNotUseFurtherThisTurn": true,
+        "stagesPassed": null,
+        "actualAppVerified": false,
+        "actualPhoneTested": false,
+        "sdkCalls": null,
+        "cameraCalls": null,
+        "cleanupVerified": null,
+        "proofSHA256": "1aaf570e096835edb1cd226ce988db962edffd014f9afe232b16a86d671a52d1",
+        "executedByStager": false
+      },
+      "HTMLSHA256": "13e1930572ca87c7df5d8319876714b88ca32d1ed6d76855bf7c4f00884787a2",
+      "remaining": [
+        "UI19 브라우저 QA는 사용자 Escape로 중단되어 미검증입니다. 이 턴에서 재개하지 않습니다.",
+        "상담/사진/알림은 같은 브라우저의 로컬 기능이며 실제 계정·매장 인증, SMS/알림톡, 다른 기기 서버 동기화는 미완입니다.",
+        "서버 권한·쿼터·보관삭제와 외부 홍보 게시 중단은 별도 구현/운영 확인이 필요합니다.",
+        "기존 qualified cache와 SIDE_BACK_PREVIEW_ENABLED=false를 보존하며 비공개 실험·개인 사진·좌표·마스크·프로필은 공유하지 않습니다.",
+        "실제 스마트폰 얼굴 추적·OS 카메라 권한·속도·발열·완전 제거·자연스러움 승인은 미완입니다."
+      ]
     }
   ],
   "automaticScheduleCreated": true,
@@ -78,100 +109,68 @@
   "localCanonicalLedger": "work/LOOKBOM_automation/STATE.json",
   "mobile": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer",
   "latestIntegratedSubmission": {
-    "version": "UI1",
-    "title": "2026-12-30 최신 UI 수정",
-    "status": "deployed-local-ui",
-    "sourceSiteCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
-    "deploymentId": "appgdep_6b348729a7948191a56443ff3c0409ce",
+    "version": "UI2",
+    "title": "2026-12-31 지난 방문 희망시간 방지",
+    "status": "deployed-local-ui-browser-qa-unverified",
+    "sourceSiteCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
+    "deploymentId": "appgdep_6b35d9bc64708191858d277a66a48871",
     "localScope": true,
-    "tests": 232,
-    "actualUISummary": "Actual local app8stages: real #both upload yields exactly1final receipt toast; controlled remove-media preserves sticky once-only request/receipt and salon+together fallback; existing reply/confirm/complete/cancel/history/consent/settings flows and320/360/1280/1600responsive pass. Desktop headless, no real phone/hair quality claim.",
-    "actualUIProofSHA256": "e5a6c5548f31bc2a1c3f43d91ed3c776795f89cee7e5a2654e990cc087adc5c3",
+    "tests": 243,
+    "browserQA": {
+      "sourceCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
+      "status": "STOPPED_BY_USER_ESCAPE",
+      "notVerified": true,
+      "mustNotUseFurtherThisTurn": true,
+      "stagesPassed": null,
+      "actualAppVerified": false,
+      "actualPhoneTested": false,
+      "sdkCalls": null,
+      "cameraCalls": null,
+      "cleanupVerified": null,
+      "proofSHA256": "1aaf570e096835edb1cd226ce988db962edffd014f9afe232b16a86d671a52d1",
+      "executedByStager": false
+    },
+    "HTMLSHA256": "13e1930572ca87c7df5d8319876714b88ca32d1ed6d76855bf7c4f00884787a2",
     "remaining": [
+      "UI19 브라우저 QA는 사용자 Escape로 중단되어 미검증입니다. 이 턴에서 재개하지 않습니다.",
       "상담/사진/알림은 같은 브라우저의 로컬 기능이며 실제 계정·매장 인증, SMS/알림톡, 다른 기기 서버 동기화는 미완입니다.",
       "서버 권한·쿼터·보관삭제와 외부 홍보 게시 중단은 별도 구현/운영 확인이 필요합니다.",
-      "기존 qualified cache는 보존합니다. 비공개 실패 groom/V39는 제외하고 SIDE_BACK_PREVIEW_ENABLED=false를 유지합니다.",
+      "기존 qualified cache와 SIDE_BACK_PREVIEW_ENABLED=false를 보존하며 비공개 실험·개인 사진·좌표·마스크·프로필은 공유하지 않습니다.",
       "실제 스마트폰 얼굴 추적·OS 카메라 권한·속도·발열·완전 제거·자연스러움 승인은 미완입니다."
-    ],
-    "publicFunctionalCommit": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
-    "ci": {
-      "status": "completed",
-      "conclusion": "success",
-      "nativeSourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
-      "sourceCommit": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
-      "headSha": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
-      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52679178923",
-      "testsPassed": 232,
-      "testsFailed": 0,
-      "buildAssets": 69,
-      "linuxWorkerBytes": 10287984,
-      "nativeWindowsWorkerBytes": 10289220,
-      "platformBuildByteEqualityAsserted": false,
-      "proofSHA256": "85caffb01e2aa14c77d546b185ad05b4231c7e52a70773bf6f33fc5671c8399b",
-      "executedByFinalizer": false
-    },
-    "publicVerification": {
-      "status": "passed-scoped",
-      "sourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
-      "deploymentId": "appgdep_6b348729a7948191a56443ff3c0409ce",
-      "changedUIFilesExact": [
-        {
-          "path": "web/consultation.mjs",
-          "bytes": 23934,
-          "sha256": "e5330c1f12c0449de73783e1199c6388115d288a00a3ed72664f46937787c2ca",
-          "exact": true
-        },
-        {
-          "path": "web/customer-v5.mjs",
-          "bytes": 9293,
-          "sha256": "9a9e1e524b4530532fd6a3d0e74e147b861f58822193d1b0812e18ade7d2953c",
-          "exact": true
-        },
-        {
-          "path": "web/client.js",
-          "bytes": 48324,
-          "sha256": "3616a9f9b4a909460344e8557a1cf93d3765859d7f6945cb24e02435206537ac",
-          "exact": true
-        },
-        {
-          "path": "web/salon.js",
-          "bytes": 44417,
-          "sha256": "6d21633e6cd9cd9c71c3102c452914a3583e4b0c7bfe24086da415f349968a7b",
-          "exact": true
-        },
-        {
-          "path": "web/team-v5.css",
-          "bytes": 41557,
-          "sha256": "b5ead332deb0a3ba3b878cbb3551e233f3588b3b874b5fad007a0b1628d42985",
-          "exact": true
-        }
-      ],
-      "exactUIFiles": 5,
-      "HTMLRawSmoke": [
-        {
-          "route": "/",
-          "status": 200,
-          "looksLikeHTML": true,
-          "integrityEstablished": false
-        },
-        {
-          "route": "/mobile.html",
-          "status": 200,
-          "looksLikeHTML": true,
-          "integrityEstablished": false
-        }
-      ],
-      "all71ServedByteExact": false,
-      "HTMLIntegrityEstablished": false,
-      "actualPhoneTested": false,
-      "proofSHA256": "04d468d4a5345267c5f4320b13d748d396338aa72c3db147414f795fe078a568",
-      "executedByFinalizer": false
-    }
+    ]
   },
-  "appVersion": 17,
-  "uiBaselineVersion": 17,
-  "releaseMetadataUpdatedAt": "2026-12-30T04:31:38.046Z",
+  "appVersion": 19,
+  "uiBaselineVersion": 19,
+  "releaseMetadataUpdatedAt": "2026-12-31T04:37:43.238Z",
   "currentRelease": {
+    "version": 19,
+    "sourceCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
+    "sharedFunctionalCommit": null,
+    "deploymentId": "appgdep_6b35d9bc64708191858d277a66a48871",
+    "ci": {
+      "status": "pending-owner-commit-and-ci",
+      "conclusion": null,
+      "sourceCommit": null,
+      "url": null,
+      "executedByStager": false
+    },
+    "browserQA": {
+      "sourceCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
+      "status": "STOPPED_BY_USER_ESCAPE",
+      "notVerified": true,
+      "mustNotUseFurtherThisTurn": true,
+      "stagesPassed": null,
+      "actualAppVerified": false,
+      "actualPhoneTested": false,
+      "sdkCalls": null,
+      "cameraCalls": null,
+      "cleanupVerified": null,
+      "proofSHA256": "1aaf570e096835edb1cd226ce988db962edffd014f9afe232b16a86d671a52d1",
+      "executedByStager": false
+    },
+    "scope": "Device-local visit time expiry only; camera/photo-AI/qualified cache unchanged"
+  },
+  "previousCurrentRelease": {
     "version": 17,
     "sourceCommit": "9d1e367c32ed50f241a704d58a8f6e45751dde60",
     "sharedFunctionalCommit": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
@@ -251,12 +250,5 @@
       "executedByFinalizer": false
     }
   },
-  "previousCurrentRelease": {
-    "version": 16,
-    "sourceCommit": "78b6fc19f9fafa4975666a4a7d6195bf33775268",
-    "sharedFunctionalCommit": "9c8a05cedbca078a0c7542cfb0340382ce539511",
-    "deploymentId": "appgdep_6b343b86e7bc8191aba1828def636727",
-    "ciURL": "https://github.com/KHANABBA/lookbom/actions/runs/52632363678",
-    "scope": "qualified bounded cache evidence discard; UI14 submissions unchanged"
-  }
+  "previousApp18Source": "93d2c407e09675e2dff8b6281d9e72200faf135f"
 }

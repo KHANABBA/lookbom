@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {normalizeCard,transitionCard,consultationPhotoAccess,calendarDatePlusDays,formatVisitDate} from '../web/consultation.mjs';
+import {normalizeCard,transitionCard,consultationPhotoAccess,calendarDatePlusDays,formatVisitDate,visitTimeExpired,VISIT_TIME_SLOTS} from '../web/consultation.mjs';
+import {cardContent} from '../web/customer-v5.mjs';
 import {publicConsultationDetails} from '../web/consultation-export.mjs';
 import {photoReceiptArrivals} from '../web/salon.js';
 
@@ -199,4 +200,101 @@ test('photo receipt notices exclude terminal history, drafts, replaced requests 
   for(const receipt of [null,'','not-a-timestamp','2026-12-29T02:59:59.000Z'])
     assert.deepEqual(photoReceiptArrivals([requested],[{...received,photoRequest:{...received.photoRequest,receivedAt:receipt}}]),[]);
   assert.deepEqual(photoReceiptArrivals([{...requested,photoRequest:{...requested.photoRequest,receivedAt:'invalid-but-not-empty'}}],[received]),[]);
+});
+
+test('visit expiry uses the local minute and final suggested slot without requiring slot membership or a date',()=>{
+  assert.deepEqual(VISIT_TIME_SLOTS,['11:00','12:00','13:00','14:00','15:30','16:30','17:30','18:30']);
+  assert.equal(Object.isFrozen(VISIT_TIME_SLOTS),true);
+  const at=(hour,minute,second=0)=>new Date(2026,11,31,hour,minute,second);
+  assert.equal(visitTimeExpired('2026-12-31','11:00',{now:at(10,59,59)}),false);
+  for(const second of [0,59])assert.equal(visitTimeExpired('2026-12-31','11:00',{now:at(11,0,second)}),true);
+  assert.equal(visitTimeExpired('2026-12-30','23:59',{now:at(0,0)}),true);
+  assert.equal(visitTimeExpired('2027-01-01','00:00',{now:at(23,59)}),false);
+  assert.equal(visitTimeExpired('2026-12-31','',{now:at(18,29,59)}),false);
+  assert.equal(visitTimeExpired('2026-12-31','',{now:at(18,30)}),true);
+  assert.equal(visitTimeExpired('2026-12-31','19:00',{now:at(18,30)}),false);
+  assert.equal(visitTimeExpired('2026-12-31','14:15',{now:at(14,14)}),false);
+  assert.equal(visitTimeExpired('2026-12-31','14:15',{now:at(14,15)}),true);
+  for(const time of ['', '00:00','11:00'])assert.equal(visitTimeExpired('',time,{now:at(23,59)}),false);
+});
+
+test('final send rechecks expiry at the current minute without mutating the draft or restricting future custom times',()=>{
+  const at=(hour,minute)=>({today:'2026-12-31',now:new Date(2026,11,31,hour,minute).toISOString()});
+  const card=normalizeCard({...base(),status:'draft',sent:false,preferredDate:'2026-12-31',preferredTime:'14:15',photoId:'kept-photo'}),before=structuredClone(card);
+  const sent=transitionCard(card,'send',{},at(14,14));assert.equal(sent.status,'pending');assert.equal(sent.preferredTime,'14:15');
+  assert.throws(()=>transitionCard(card,'send',{},at(14,15)),error=>error.code==='VISIT_TIME_EXPIRED');
+  assert.deepEqual(card,before);
+  const retry=transitionCard({...card,preferredTime:'14:16'},'send',{},at(14,15));
+  for(const key of ['id','customerName','styleId','salon','clientNote','photoId'])assert.equal(retry[key],card[key],key);
+  assert.equal(retry.preferredTime,'14:16');
+  assert.equal(transitionCard({...card,preferredTime:'19:00'},'send',{},at(18,30)).status,'pending');
+  assert.equal(transitionCard({...card,preferredDate:'',preferredTime:''},'send',{},at(23,59)).status,'pending');
+  assert.equal(transitionCard({...card,preferredDate:'',preferredTime:'11:00'},'send',{},at(23,59)).status,'pending');
+  assert.throws(()=>transitionCard({...card,preferredTime:''},'send',{},at(18,30)),error=>error.code==='VISIT_TIME_EXPIRED');
+  assert.equal(transitionCard({...card,preferredDate:'2027-01-13',preferredTime:'00:01'},'send',{},at(23,59)).status,'pending');
+  assert.throws(()=>transitionCard({...card,preferredDate:'2027-01-14'},'send',{},at(11,0)),/14일/);
+  assert.throws(()=>transitionCard({...card,styleSelected:false,preferredTime:'11:00'},'send',{},at(18,30)),/스타일/);
+});
+
+test('visit expiry and the 14-day range use civil dates across local midnight, leap day and DST changes',()=>{
+  const moduleURL=new URL('../web/consultation.mjs',import.meta.url).href;
+  const source=`import {visitTimeExpired,localCalendarDate,calendarDatePlusDays,transitionCard} from ${JSON.stringify(moduleURL)};
+    const expiry=(day,time,instant)=>visitTimeExpired(day,time,{now:new Date(instant)});
+    const send=(day,instant)=>transitionCard({styleId:'bob',preferredDate:day,preferredTime:'23:59'},'send',{}, {now:instant}).status;
+    console.log(JSON.stringify({
+      beforeMidnight:localCalendarDate(new Date('2027-01-01T07:59:00Z')),
+      afterMidnight:localCalendarDate(new Date('2027-01-01T08:00:00Z')),
+      tomorrow:expiry('2027-01-01','00:00','2027-01-01T07:59:00Z'),
+      midnight:expiry('2027-01-01','00:00','2027-01-01T08:00:00Z'),
+      springBefore:expiry('2027-03-14','03:00','2027-03-14T09:59:00Z'),
+      springAfter:expiry('2027-03-14','03:00','2027-03-14T10:00:00Z'),
+      fallFirst:expiry('2027-11-07','01:30','2027-11-07T08:30:00Z'),
+      fallSecond:expiry('2027-11-07','01:30','2027-11-07T09:30:00Z'),
+      springRange:calendarDatePlusDays('2027-03-07',13),fallRange:calendarDatePlusDays('2027-10-31',13),
+      leapRange:calendarDatePlusDays('2028-02-20',13),springSend:send('2027-03-20','2027-03-07T20:00:00Z'),
+      fallSend:send('2027-11-13','2027-10-31T19:00:00Z'),leapSend:send('2028-03-04','2028-02-20T20:00:00Z')
+    }));`;
+  const child=spawnSync(process.execPath,['--input-type=module','--eval',source],{encoding:'utf8',env:{...process.env,TZ:'America/Los_Angeles'},windowsHide:true,timeout:10000,maxBuffer:65536});
+  assert.equal(child.error,undefined,child.error?.message);assert.equal(child.status,0,child.stderr);
+  assert.deepEqual(JSON.parse(child.stdout),{beforeMidnight:'2026-12-31',afterMidnight:'2027-01-01',tomorrow:false,midnight:true,springBefore:false,springAfter:true,fallFirst:true,fallSecond:true,springRange:'2027-03-20',fallRange:'2027-11-13',leapRange:'2028-03-04',springSend:'pending',fallSend:'pending',leapSend:'pending'});
+});
+
+test('expiry does not rewrite terminal visit history or block cancellation and photo-rights actions',()=>{
+  const old={...agreed(),preferredDate:'2026-12-29',preferredTime:'11:00'};
+  const completed=act(old,'complete',{services:'기록할 커트'});
+  const promoted=act(completed,'result-photo',{photoId:'service-photo',consentScope:'promotion',consentedAt:clock.now});
+  const cancelled=act(old,'cancel',{by:'customer',reason:'일정 변경'});
+  const later={today:'2027-01-01',now:new Date(2027,0,1,18,30).toISOString()};
+  for(const card of [promoted,cancelled]){
+    const before=structuredClone(card);assert.throws(()=>transitionCard(card,'send',{},later),/새 상담/);assert.deepEqual(card,before);
+    const memo=transitionCard(card,'save-salon-memo',{salonMemo:'내부 메모'},later);
+    assert.equal(memo.preferredDate,'2026-12-29');assert.equal(memo.preferredTime,'11:00');assert.deepEqual(memo.messages,card.messages);
+  }
+  const withdrawn=transitionCard(promoted,'withdraw-promotion',{},later);
+  assert.equal(withdrawn.resultPhoto.photoId,'service-photo');assert.equal(withdrawn.resultPhoto.promotionRevokedAt,later.now);
+  assert.equal(withdrawn.preferredTime,'11:00');assert.deepEqual(withdrawn.serviceRecord,promoted.serviceRecord);
+  const pending={...base(),preferredDate:'2026-12-29',preferredTime:'11:00'};
+  assert.equal(transitionCard(pending,'cancel',{by:'customer'},later).status,'cancelled');
+});
+
+test('customer visit controls render disabled elapsed slots, optional custom input and a focused status target',()=>{
+  const now=new Date(2026,11,31,14,15),card=normalizeCard({...base(),status:'draft',preferredDate:'2026-12-31',preferredTime:'14:16'});
+  const render=(draft,clock=now,visitWarning=false)=>cardContent({ctx:{getState:()=>({card,hair:{},salonSettings:{name:'QA 매장'}}),escape:value=>String(value??''),icon:()=>''},draft,style:{id:'layered'},img:()=>'',proposal:'',service:'',badge:()=>'',now:clock,visitWarning});
+  const before=structuredClone(card),html=render(card);
+  const input=(markup,name)=>markup.match(new RegExp('<input\\b[^>]*name="'+name+'"[^>]*>'))?.[0];
+  assert.equal((html.match(/data-c="visit-time"/g)||[]).length,8);
+  for(const time of ['11:00','12:00','13:00','14:00'])assert.match(html,new RegExp('<button[^>]*data-value="'+time+'"[^>]* disabled'));
+  assert.doesNotMatch(html,/<button[^>]*data-value="15:30"[^>]* disabled/);
+  assert.match(input(html,'preferredTime'),/min="14:16"/);assert.match(input(html,'preferredTime'),/value="14:16"/);
+  assert.doesNotMatch(input(html,'preferredDate'),/\brequired\b/);assert.doesNotMatch(input(html,'preferredTime'),/\brequired\b/);
+  assert.match(html,/id="c-visit-choice" tabindex="-1"/);assert.match(html,/id="c-visit-note" role="status"/);
+  assert.match(render(card,now,true),/골라둔 시간이 지났어요/);
+  const closed=render({...card,preferredTime:''},new Date(2026,11,31,18,30));
+  assert.match(input(closed,'preferredDate'),/min="2027-01-01"/);assert.match(input(closed,'preferredDate'),/max="2027-01-13"/);
+  assert.match(closed,/오늘은 고를 수 있는 시간이 지났어요/);
+  const custom=render({...card,preferredTime:'19:00'},new Date(2026,11,31,18,30));
+  assert.match(input(custom,'preferredDate'),/min="2026-12-31"/);assert.match(input(custom,'preferredTime'),/value="19:00"/);
+  const future=render({...card,preferredDate:'2027-01-01',preferredTime:'00:15'});
+  assert.doesNotMatch(input(future,'preferredTime'),/\bmin=/);assert.match(input(future,'preferredTime'),/value="00:15"/);
+  assert.deepEqual(card,before);
 });

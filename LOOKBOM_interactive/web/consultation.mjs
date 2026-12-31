@@ -37,6 +37,17 @@ export function localCalendarDate(date = new Date()) {
   return `${String(date.getFullYear()).padStart(4, '0')}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
+export const VISIT_TIME_SLOTS = Object.freeze(['11:00','12:00','13:00','14:00','15:30','16:30','17:30','18:30']);
+
+/** Device-local choice policy; an empty date stays optional and custom future times stay valid. */
+export function visitTimeExpired(day,time,{now=new Date(),today=localCalendarDate(now)}={}) {
+  if(!isCalendarDate(today)||!(now instanceof Date)||Number.isNaN(now.getTime()))error('기준 날짜를 확인하지 못했어요.');
+  if(!day)return false;
+  if(day!==today)return day<today;
+  const [hours,minutes]=(time||VISIT_TIME_SLOTS.at(-1)).split(':').map(Number);
+  return hours*60+minutes<=now.getHours()*60+now.getMinutes();
+}
+
 /** Presentation only: the stored civil date is never parsed as a UTC instant. */
 export function formatVisitDate(value,{today=localCalendarDate()}={}) {
   if(!isCalendarDate(value))return '방문 날짜 미정';
@@ -165,18 +176,20 @@ function editPatch(payload) {
 export function transitionCard(value, action, payload = {}, options = {}) {
   const card = normalizeCard(value);
   if (!isObject(payload)) error('상담 요청 내용을 확인해 주세요.');
-  const today = options.today === undefined ? localCalendarDate() : options.today;
+  const clock=options.now===undefined?new Date():new Date(options.now);
+  const today = options.today === undefined ? localCalendarDate(clock) : options.today;
   if (!isCalendarDate(today)) error('기준 날짜를 확인하지 못했어요.');
-  const now=options.now===undefined?new Date().toISOString():timestamp(options.now);
+  const now=options.now===undefined?clock.toISOString():timestamp(options.now);
   if(!now)error('처리 시각을 확인하지 못했어요.');
   const terminal=['completed','cancelled'].includes(card.status);
   const rightsActions=['save-salon-memo','remove-media','withdraw-promotion','delete-result-photo','confirm-takedown','result-photo'];
   if(terminal&&!rightsActions.includes(action))error(card.status==='cancelled'?'취소한 상담은 바꿀 수 없어요. 새 상담으로 이어가 주세요.':'시술을 마친 상담은 바꿀 수 없어요. 새 상담을 시작해 주세요.');
   switch (action) {
     case 'send':
+      if(!card.styleSelected)error('하고 싶은 스타일을 먼저 골라 주세요.');
       validateDate(card.preferredDate, '방문 희망일', today, true);
       if(card.preferredDate&&card.preferredDate>calendarDatePlusDays(today,13))error('방문 희망일은 오늘부터 14일 안에서 선택해 주세요.');
-      if(!card.styleSelected)error('하고 싶은 스타일을 먼저 골라 주세요.');
+      if(visitTimeExpired(card.preferredDate,card.preferredTime,{now:clock,today}))throw Object.assign(new Error('골라둔 시간이 지났어요. 다시 골라주세요.'),{code:'VISIT_TIME_EXPIRED'});
       return { ...card, sent: true,everSent:true,sentAt:card.sentAt||now,sentOn:card.sentOn||today,originalStyleId:card.originalStyleId||card.styleId,requestedStyleId:card.styleId, status: 'pending', proposal: null, customerApproved: false, salonApproved: false, designerNote: '' };
     case 'reply':
     case 'propose': {

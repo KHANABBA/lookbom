@@ -1,94 +1,190 @@
 {
-  "schema": "lookbom-current-release-v18",
+  "schema": "lookbom-current-ui-release-v19",
   "project": "LOOKBOM",
   "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-  "sourceVersion": "18.0.0",
-  "sourceBaseCommit": "93d2c407e09675e2dff8b6281d9e72200faf135f",
-  "uiBaselineVersion": 17,
-  "updatedAt": "2026-12-30T10:01:47.637Z",
+  "sourceVersion": "19.0.0",
+  "sourceBaseCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
+  "uiBaselineVersion": 19,
+  "updatedAt": "2026-12-31T04:37:43.238Z",
   "deployment": {
-    "release": 18,
-    "sourceCommit": "93d2c407e09675e2dff8b6281d9e72200faf135f",
-    "id": "appgdep_6b34d5f30d5c81918e99bd2cb64f9cd2",
-    "project_id": "appgprj_6b319b755f4481919ecbe6244311e6c3",
-    "title": "룩봄 · 앱 & 살롱 인터랙티브",
-    "version_id": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_c5823a5acb1c8191aa4b1d8c3907a528",
-    "type": "publish",
+    "version": 19,
     "status": "succeeded",
+    "sourceCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
+    "projectId": "appgprj_6b319b755f4481919ecbe6244311e6c3",
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_3d0d27b75adc8191a3425dfa623f9044",
+    "deploymentId": "appgdep_6b35d9bc64708191858d277a66a48871",
     "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-    "has_mcp": false,
-    "screenshot_asset_pointer": null,
-    "provider_deployment_id": "release---6b319dca658c81919ea9fb1b2605a59c",
-    "failure_message": null,
-    "env_set_revision": 1,
-    "updated_at": "2026-12-30T09:59:25.874477+00:00",
     "audience": "public",
-    "verifiedBy": "native succeeded deployment",
-    "actualPhone": false,
-    "hairNaturalnessApproved": false
+    "audienceVerification": "Root authorized and confirmed the same public audience; native deployment response does not expose audience",
+    "audienceObservedByStager": false,
+    "environmentRevision": 1,
+    "proofSHA256": "69665c95671f11dfafa3711e97f011ca5c2bdd004476571a9c886620e7e5790c",
+    "savedVersionProofSHA256": "3315d9addf17ce07829659560484d1f555b71aae8f6342c7b6368b18ad48b3c6",
+    "verification": "Exact native saved-source and succeeded deployment snapshots; no service call by stager; browser QA remains unverified"
   },
   "verification": {
     "node": {
+      "sourceCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
       "syntaxPassed": true,
-      "testsPassed": 238,
+      "testsPassed": 243,
       "testsFailed": 0,
+      "testsSkipped": 0,
       "buildPassed": true,
       "assets": 69,
-      "nativeWindowsWorkerBytes": 10292976
-    },
-    "browser": {
-      "mockAssertions": 13,
-      "actualPinnedSDKAssertions": 6,
-      "syntheticVideo": true,
-      "actualHardwareCamera": false,
-      "actualPhone": false,
-      "hairNaturalnessApproved": false
-    },
-    "publicServed": {
-      "at": "2026-12-30T10:00:04.679Z",
-      "status": "passed-scoped",
-      "release": 18,
-      "rows": [
+      "nativeWindowsWorkerBytes": 10299772,
+      "proofSHA256": "1aaf570e096835edb1cd226ce988db962edffd014f9afe232b16a86d671a52d1",
+      "testedSource": [
         {
-          "path": "/browser-ar.js",
-          "status": 200,
-          "bytes": 33626,
-          "sha256": "71c287ed286f6a8029c73bf644ddb3858b6d34ceffb57e9b78a7d305d4617fc2",
-          "byteExact": true
+          "path": "web/consultation.mjs",
+          "bytes": 24859,
+          "sha256": "c0c6a495532ed87641cda4c07d2447a9f8440bd6b1c5c728762af6bc97953fb1",
+          "testedWorktree": {
+            "bytes": 24859,
+            "sha256": "c0c6a495532ed87641cda4c07d2447a9f8440bd6b1c5c728762af6bc97953fb1"
+          },
+          "canonicalShared": {
+            "bytes": 24859,
+            "sha256": "c0c6a495532ed87641cda4c07d2447a9f8440bd6b1c5c728762af6bc97953fb1"
+          },
+          "normalization": "NONE"
         },
         {
-          "path": "/ar-camera.js",
-          "status": 200,
-          "bytes": 40840,
-          "sha256": "e80d4a6a2bb740d8afe124f022c537f03cffddc813d01e21dc51a34dab075627",
-          "byteExact": true
+          "path": "web/customer-v5.mjs",
+          "bytes": 10872,
+          "sha256": "1b176d8507fb2e74d653d1ad1548a2b920e9e00081f992e98a6bc597010ab05c",
+          "testedWorktree": {
+            "bytes": 10872,
+            "sha256": "1b176d8507fb2e74d653d1ad1548a2b920e9e00081f992e98a6bc597010ab05c"
+          },
+          "canonicalShared": {
+            "bytes": 10872,
+            "sha256": "1b176d8507fb2e74d653d1ad1548a2b920e9e00081f992e98a6bc597010ab05c"
+          },
+          "normalization": "NONE"
         },
         {
-          "path": "/",
-          "status": 200,
-          "htmlSmoke": true,
-          "rawHTMLByteIdentity": false
+          "path": "web/client.js",
+          "bytes": 50267,
+          "sha256": "7cc75037bb2041c495991f1ab595ab9eb5f4928293c37775be5f1c4986a0b20e",
+          "testedWorktree": {
+            "bytes": 50267,
+            "sha256": "7cc75037bb2041c495991f1ab595ab9eb5f4928293c37775be5f1c4986a0b20e"
+          },
+          "canonicalShared": {
+            "bytes": 50267,
+            "sha256": "7cc75037bb2041c495991f1ab595ab9eb5f4928293c37775be5f1c4986a0b20e"
+          },
+          "normalization": "NONE"
         },
         {
-          "path": "/mobile.html",
-          "status": 200,
-          "htmlSmoke": true,
-          "rawHTMLByteIdentity": false
+          "path": "web/team-v5.css",
+          "bytes": 42207,
+          "sha256": "8303aa3d644f9724cb64a02e04a9e9edade7d1286ec15198cccbe537a684b847",
+          "testedWorktree": {
+            "bytes": 42207,
+            "sha256": "8303aa3d644f9724cb64a02e04a9e9edade7d1286ec15198cccbe537a684b847"
+          },
+          "canonicalShared": {
+            "bytes": 42207,
+            "sha256": "8303aa3d644f9724cb64a02e04a9e9edade7d1286ec15198cccbe537a684b847"
+          },
+          "normalization": "NONE"
+        },
+        {
+          "path": "test/consultation-v5.test.mjs",
+          "bytes": 27701,
+          "sha256": "43c5368918db45b4e63896b5811114676cb38f2cb1bcf82e1a70eee09f43cada",
+          "testedWorktree": {
+            "bytes": 27701,
+            "sha256": "43c5368918db45b4e63896b5811114676cb38f2cb1bcf82e1a70eee09f43cada"
+          },
+          "canonicalShared": {
+            "bytes": 27701,
+            "sha256": "43c5368918db45b4e63896b5811114676cb38f2cb1bcf82e1a70eee09f43cada"
+          },
+          "normalization": "NONE"
+        },
+        {
+          "path": "package.json",
+          "bytes": 1886,
+          "sha256": "3d45e4b722496c067e59a52d3e14a89432c18a5519fa781c29a74b3b31b610ba",
+          "testedWorktree": {
+            "bytes": 1909,
+            "sha256": "67a56a20c4f878d4a0a54134ebf907536865488f7d436acedfbcb08c6415e876"
+          },
+          "canonicalShared": {
+            "bytes": 1886,
+            "sha256": "3d45e4b722496c067e59a52d3e14a89432c18a5519fa781c29a74b3b31b610ba"
+          },
+          "normalization": "CRLF_TO_LF_PACKAGE_JSON_ONLY"
+        },
+        {
+          "path": "package-lock.json",
+          "bytes": 19508,
+          "sha256": "f95a600b52462eec5d274a42627cda2d550236e8a62ece09904720b5500e4c5d",
+          "testedWorktree": {
+            "bytes": 20121,
+            "sha256": "5ffa1ca7a11608516e9f691ca3f8ee1430b371b52cdd19a4b1ff0cc979a8913d"
+          },
+          "canonicalShared": {
+            "bytes": 19508,
+            "sha256": "f95a600b52462eec5d274a42627cda2d550236e8a62ece09904720b5500e4c5d"
+          },
+          "normalization": "CRLF_TO_LF_PACKAGE_JSON_ONLY"
         }
       ],
-      "config": {
-        "status": 200,
-        "provider": "lookbom-web-ar",
-        "ready": true,
-        "styleCount": 6
+      "sourceBinding": {
+        "codeAndTestByteExact": 5,
+        "packageJSONCRLFToLF": 2,
+        "rawCheckpointUnchanged": true,
+        "jsonMeaningUnchanged": true
       },
-      "entireSiteByteIdentity": false,
+      "executedByStager": false
+    },
+    "actualUI": {
+      "sourceCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
+      "status": "STOPPED_BY_USER_ESCAPE",
+      "notVerified": true,
+      "mustNotUseFurtherThisTurn": true,
+      "stagesPassed": null,
+      "actualAppVerified": false,
+      "actualPhoneTested": false,
+      "sdkCalls": null,
+      "cameraCalls": null,
+      "cleanupVerified": null,
+      "proofSHA256": "1aaf570e096835edb1cd226ce988db962edffd014f9afe232b16a86d671a52d1",
+      "executedByStager": false
+    },
+    "ci": {
+      "status": "pending-owner-commit-and-ci",
+      "conclusion": null,
+      "sourceCommit": null,
+      "url": null,
+      "executedByStager": false
+    },
+    "publicServed": {
+      "sourceCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
+      "status": "passed-scoped",
+      "exactSourceFiles": 4,
+      "HTMLSmokeFiles": 2,
+      "rawHTMLByteIdentity": false,
+      "entireSiteIntegrityEstablished": false,
+      "browserInteractiveVerified": false,
+      "phoneVerified": false,
+      "paidCalls": 0,
       "cameraCalls": 0,
-      "paidCalls": 0
+      "SDKImports": 0,
+      "initialWrongRootProbePreserved": true,
+      "proofSHA256": "6f86d59beb3f902cd145969739288585e7f519236e64c78d48c2e9d5c3db1a9e",
+      "executedByStager": false
     }
   },
   "CI": {
-    "status": "pending-existing-workflow"
+    "status": "pending-owner-commit-and-ci",
+    "conclusion": null,
+    "sourceCommit": null,
+    "url": null,
+    "executedByStager": false
   },
   "previousRelease17": {
     "schema": "lookbom-current-ui-release-v17",
@@ -488,6 +584,151 @@
       "repository": "https://github.com/KHANABBA/lookbom",
       "currentPublicCommit": "dd9759ef6cca1c3f4ed9410795fda0316c20fb73",
       "status": "functional-commit-and-ci-verified-pending-owner-metadata-commit"
+    }
+  },
+  "sharedFunctionalCommit": null,
+  "previousSharedFunctionalCommit": "2398d96c223b336625234d6d3133edadde37ccb1",
+  "metadataPhase": "staged-owner-review-not-committed",
+  "metadataCommitReference": "The eventual enclosing owner commit; no future hash is invented",
+  "uiScope": {
+    "submission": "2026-12-31 UI2",
+    "HTMLSHA256": "13e1930572ca87c7df5d8319876714b88ca32d1ed6d76855bf7c4f00884787a2",
+    "features": [
+      "지난 방문 희망 날짜/시간 선택 방지",
+      "동일 기기 로컬 분 기준 제출 직전 재검증",
+      "날짜 변경 시 지난 시간만 해제",
+      "기본 시간8개와 기존 사용자 지정 미래시간 보존"
+    ],
+    "localOnly": true,
+    "hairCodeChanged": false,
+    "browserQAApproved": false
+  },
+  "previousRelease18": {
+    "version": 18,
+    "sourceCommit": "93d2c407e09675e2dff8b6281d9e72200faf135f",
+    "sharedBaseCommit": "2398d96c223b336625234d6d3133edadde37ccb1",
+    "historyURL": "https://github.com/KHANABBA/lookbom/blob/2398d96c223b336625234d6d3133edadde37ccb1/LOOKBOM_integration_status.json",
+    "deployment": {
+      "release": 18,
+      "sourceCommit": "93d2c407e09675e2dff8b6281d9e72200faf135f",
+      "id": "appgdep_6b34d5f30d5c81918e99bd2cb64f9cd2",
+      "project_id": "appgprj_6b319b755f4481919ecbe6244311e6c3",
+      "title": "룩봄 · 앱 & 살롱 인터랙티브",
+      "version_id": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_c5823a5acb1c8191aa4b1d8c3907a528",
+      "type": "publish",
+      "status": "succeeded",
+      "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
+      "has_mcp": false,
+      "screenshot_asset_pointer": null,
+      "provider_deployment_id": "release---6b319dca658c81919ea9fb1b2605a59c",
+      "failure_message": null,
+      "env_set_revision": 1,
+      "updated_at": "2026-12-30T09:59:25.874477+00:00",
+      "audience": "public",
+      "verifiedBy": "native succeeded deployment",
+      "actualPhone": false,
+      "hairNaturalnessApproved": false
+    },
+    "verification": {
+      "node": {
+        "syntaxPassed": true,
+        "testsPassed": 238,
+        "testsFailed": 0,
+        "buildPassed": true,
+        "assets": 69,
+        "nativeWindowsWorkerBytes": 10292976
+      },
+      "browser": {
+        "mockAssertions": 13,
+        "actualPinnedSDKAssertions": 6,
+        "syntheticVideo": true,
+        "actualHardwareCamera": false,
+        "actualPhone": false,
+        "hairNaturalnessApproved": false
+      },
+      "publicServed": {
+        "at": "2026-12-30T10:00:04.679Z",
+        "status": "passed-scoped",
+        "release": 18,
+        "rows": [
+          {
+            "path": "/browser-ar.js",
+            "status": 200,
+            "bytes": 33626,
+            "sha256": "71c287ed286f6a8029c73bf644ddb3858b6d34ceffb57e9b78a7d305d4617fc2",
+            "byteExact": true
+          },
+          {
+            "path": "/ar-camera.js",
+            "status": 200,
+            "bytes": 40840,
+            "sha256": "e80d4a6a2bb740d8afe124f022c537f03cffddc813d01e21dc51a34dab075627",
+            "byteExact": true
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "htmlSmoke": true,
+            "rawHTMLByteIdentity": false
+          },
+          {
+            "path": "/mobile.html",
+            "status": 200,
+            "htmlSmoke": true,
+            "rawHTMLByteIdentity": false
+          }
+        ],
+        "config": {
+          "status": 200,
+          "provider": "lookbom-web-ar",
+          "ready": true,
+          "styleCount": 6
+        },
+        "entireSiteByteIdentity": false,
+        "cameraCalls": 0,
+        "paidCalls": 0
+      }
+    },
+    "CI": {
+      "status": "pending-existing-workflow"
+    }
+  },
+  "nextRequiredWork": [
+    "UI19 브라우저 QA는 사용자 Escape로 중단되어 미검증입니다. 이 턴에서 재개하지 않습니다.",
+    "상담/사진/알림은 같은 브라우저의 로컬 기능이며 실제 계정·매장 인증, SMS/알림톡, 다른 기기 서버 동기화는 미완입니다.",
+    "서버 권한·쿼터·보관삭제와 외부 홍보 게시 중단은 별도 구현/운영 확인이 필요합니다.",
+    "기존 qualified cache와 SIDE_BACK_PREVIEW_ENABLED=false를 보존하며 비공개 실험·개인 사진·좌표·마스크·프로필은 공유하지 않습니다.",
+    "실제 스마트폰 얼굴 추적·OS 카메라 권한·속도·발열·완전 제거·자연스러움 승인은 미완입니다."
+  ],
+  "sourceZIP": {
+    "status": "pending-owner-canonical-archive-and-remote-verification",
+    "filename": "LOOKBOM_external_source_v19_qualified_verified.zip",
+    "deliveryRecordFolder": "https://drive.google.com/drive/folders/15Uno9p866TSjjMLqVd84oiPxxgpmkSmU",
+    "sha256": null,
+    "remoteFileId": null,
+    "remoteVerified": null,
+    "note": "Owner creates and verifies archive after final shared commit; this stager has not archived/uploaded/sent anything"
+  },
+  "proofInputs": {
+    "checks": {
+      "path": "work/LOOKBOM_ui_20261231_v19/TEST_BUILD_CHECKPOINT.json",
+      "bytes": 1769,
+      "sha256": "1aaf570e096835edb1cd226ce988db962edffd014f9afe232b16a86d671a52d1"
+    },
+    "deployment": {
+      "path": "work/LOOKBOM_ui_20261231_v19/DEPLOYMENT.json",
+      "bytes": 621,
+      "sha256": "69665c95671f11dfafa3711e97f011ca5c2bdd004476571a9c886620e7e5790c"
+    },
+    "savedVersion": {
+      "path": "work/LOOKBOM_ui_20261231_v19/SAVED_VERSION.json",
+      "bytes": 576,
+      "sha256": "3315d9addf17ce07829659560484d1f555b71aae8f6342c7b6368b18ad48b3c6"
+    },
+    "publicServed": {
+      "path": "work/LOOKBOM_ui_20261231_v19/PUBLIC_VERIFY.json",
+      "bytes": 2587,
+      "sha256": "6f86d59beb3f902cd145969739288585e7f519236e64c78d48c2e9d5c3db1a9e"
     }
   }
 }

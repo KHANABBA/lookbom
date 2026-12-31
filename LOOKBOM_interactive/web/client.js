@@ -1,7 +1,7 @@
 import {isRealtimeHair} from './media-kind.mjs';
 import {createSearchInputController} from './search-input.mjs';
 import {cardContent,photoHero} from './customer-v5.mjs';
-import {formatVisitDate} from './consultation.mjs';
+import {formatVisitDate,visitTimeExpired,VISIT_TIME_SLOTS} from './consultation.mjs';
 
 export function mountCustomer(root, ctx) {
   const e = ctx.escape;
@@ -18,6 +18,7 @@ export function mountCustomer(root, ctx) {
   let tone = '내추럴';
   let bangs = '기본';
   let cardDraft = null;
+  let visitWarning = false;
   let disposed = false;
   let lastCardAIId = ctx.getState().card.aiResultId || null;
   let lastAIResultId = ctx.ai?.getState().currentResultId || null;
@@ -50,6 +51,7 @@ export function mountCustomer(root, ctx) {
     ctx.startNewConsultation({retry:state.card.status==='cancelled',clearDate:true});
     if(keepSelection)ctx.setState({selectedStyle:selected});
     cardDraft=null;
+    visitWarning=false;
   }
 
   function serviceRecord(card) {
@@ -220,7 +222,7 @@ export function mountCustomer(root, ctx) {
 
   function card() {
     const c=ctx.getState().card;
-    return header('상담 카드','<button class="icon-btn" data-c="export" aria-label="상담 카드 파일 저장">'+ico('download',22)+'</button>')+'<div class="c-scroll c-card-scroll">'+cardContent({ctx,draft:ensureDraft(),style:style(c.styleId),img,proposal:proposalSection(c),service:serviceRecord(c),badge:statusBadge})+'<div class="c-bottom-space"></div></div>';
+    return header('상담 카드','<button class="icon-btn" data-c="export" aria-label="상담 카드 파일 저장">'+ico('download',22)+'</button>')+'<div class="c-scroll c-card-scroll">'+cardContent({ctx,draft:ensureDraft(),style:style(c.styleId),img,proposal:proposalSection(c),service:serviceRecord(c),badge:statusBadge,visitWarning})+'<div class="c-bottom-space"></div></div>';
   }
 
   function saved() {
@@ -300,6 +302,19 @@ export function mountCustomer(root, ctx) {
     return true;
   }
 
+  function reopenExpiredVisit(now=new Date()) {
+    const draft=ensureDraft();
+    if(!visitTimeExpired(draft.preferredDate,draft.preferredTime,{now}))return false;
+    draft.preferredTime='';
+    if(visitTimeExpired(draft.preferredDate,'',{now}))draft.preferredDate='';
+    visitWarning=true;page='card';render();
+    root.querySelector('#c-visit-choice')?.scrollIntoView?.({block:'center'});
+    const input=root.querySelector(`[name="${draft.preferredDate?'preferredTime':'preferredDate'}"]`);
+    input?.focus();
+    try{input?.showPicker?.();}catch{/* Focus remains available where native pickers require another gesture. */}
+    return true;
+  }
+
   function showCard() {
     if(!saveDraft(false))return;
     const c=ctx.getState().card,s=style(c.styleId),h=hair(),result=cardAIResult(c),source=hasCardPhoto(c);
@@ -335,13 +350,20 @@ export function mountCustomer(root, ctx) {
   }
 
   async function click(ev) {
-    const btn=ev.target.closest('[data-c]');if(!btn||!root.contains(btn))return;
+    const btn=ev.target.closest('[data-c]');if(!btn||!root.contains(btn)||btn.disabled)return;
     const a=btn.dataset.c;
     if(a==='hero-photo'){photoIntent='hero';root.querySelector('#c-consult-photo-input')?.click();}
     if(a==='saved-tab'){savedView=btn.dataset.value;render();}
     if(a==='open-consultation'){ctx.selectConsultation(btn.dataset.id);cardDraft=null;page='card';try{await ctx.ai.selectCardMedia(ctx.getState().card);}catch(error){ctx.toast(error.message||'상담 사진을 불러오지 못했어요.');}if(!disposed)render();}
     if(a==='saved-result'){ctx.ai.openResult(btn.dataset.id);}
     if(a==='new-consultation'){startDraft();page='card';render();ctx.toast('이전 기록을 남기고 새 상담을 만들었어요.');}
+    if(a==='visit-time'){
+      const value=btn.dataset.value,draft=ensureDraft();
+      if(!VISIT_TIME_SLOTS.includes(value))return;
+      if(visitTimeExpired(draft.preferredDate,value)){visitWarning=true;render();return;}
+      draft.preferredTime=value;visitWarning=false;render();
+      root.querySelector(`[data-c="visit-time"][data-value="${value}"]`)?.focus();
+    }
     if(a==='toggle-choice'){
       const d=ensureDraft(),key=btn.dataset.field,value=btn.dataset.value;
       if(!['wants','avoids','treatmentHistory'].includes(key))return;
@@ -416,8 +438,12 @@ export function mountCustomer(root, ctx) {
     if(a==='show-card')showCard();
     if(a==='salon')ctx.navigateMode('salon');
     if(a==='send-card'){
+      const card=ctx.getState().card;
+      if(['completed','cancelled'].includes(card.status)||card.styleSelected===false){act('send');return;}
+      if(reopenExpiredVisit())return;
       if(!saveDraft(false))return;
-      if(!act('send'))return;
+      try{ctx.consultationAction('send');}
+      catch(error){if(error?.code==='VISIT_TIME_EXPIRED'){reopenExpiredVisit();return;}ctx.toast(error?.message||'상담 상태를 변경하지 못했어요.');return;}
       ctx.toast('같은 브라우저의 매장 화면에 전달했어요.');render();
     }
     if(a==='accept'){if(!saveDraft(false)||!act('accept'))return;cardDraft=null;ctx.toast('양쪽이 확인한 상담 내용으로 확정했어요.');render();}
@@ -429,7 +455,7 @@ export function mountCustomer(root, ctx) {
     if(ev.target.id==='c-search'){
       searchInput.input(ev);
     }
-    if(ev.target.closest('#c-card-form') && ev.target.name){ensureDraft()[ev.target.name]=ev.target.value;}
+    if(ev.target.closest('#c-card-form') && ev.target.name){ensureDraft()[ev.target.name]=ev.target.value;if(['preferredDate','preferredTime'].includes(ev.target.name))visitWarning=false;}
     if(ev.target.classList.contains('c-compare-range')){
       compareValue=Number(ev.target.value);
       const before=root.querySelector('.c-compare-before'),divider=root.querySelector('.c-compare-divider');
@@ -460,7 +486,13 @@ export function mountCustomer(root, ctx) {
       }catch(error){ctx.toast(error?.message||'사진을 준비하지 못했어요. 다시 선택해 주세요.');}finally{photoBusy=false;if(!disposed)render();}
       return;
     }
-    if(ev.target.closest('#c-card-form') && ev.target.name)ensureDraft()[ev.target.name]=ev.target.value;
+    if(ev.target.closest('#c-card-form') && ev.target.name){
+      const draft=ensureDraft(),field=ev.target.name;draft[field]=ev.target.value;
+      if(['preferredDate','preferredTime'].includes(field)){
+        if(field==='preferredDate'&&draft.preferredTime&&visitTimeExpired(draft.preferredDate,draft.preferredTime))draft.preferredTime='';
+        visitWarning=false;render();root.querySelector(`[name="${field}"]`)?.focus();
+      }
+    }
   }
 
   function submit(ev){if(ev.target.id==='c-card-form'){ev.preventDefault();saveDraft();}}
@@ -472,7 +504,7 @@ export function mountCustomer(root, ctx) {
   function refreshFromState() {
     if(disposed)return;
     const card=ctx.getState().card;
-    if(card.id!==lastConsultationId){lastConsultationId=card.id;cardDraft=null;pendingCardNavigation=false;}
+    if(card.id!==lastConsultationId){lastConsultationId=card.id;cardDraft=null;visitWarning=false;pendingCardNavigation=false;}
     const nextCardId=card.aiResultId||null;
     if(nextCardId && nextCardId!==lastCardAIId && cardAIResult(card))pendingCardNavigation=true;
     if(!nextCardId)pendingCardNavigation=false;
