@@ -97,8 +97,9 @@ export function mountCustomer(root, ctx) {
   function refreshVisitControls(now=new Date()) {
     const controls=visitControls(ensureDraft(),{now,warning:visitWarning,incomplete:Object.values(visitIncomplete).some(Boolean)});
     const date=root.querySelector('[name="preferredDate"]'),time=root.querySelector('[name="preferredTime"]');
-    date?.setAttribute?.('min',controls.firstDate);date?.setAttribute?.('max',controls.lastDate);
-    if(controls.timeMin)time?.setAttribute?.('min',controls.timeMin);else time?.removeAttribute?.('min');
+    // Rewriting an unchanged bound can reset a native date/time edit buffer.
+    const setBound=(input,name,value)=>{if(!input)return;const next=value||null;if(input.getAttribute?.(name)===next)return;if(next)input.setAttribute?.(name,next);else input.removeAttribute?.(name);};
+    setBound(date,'min',controls.firstDate);setBound(date,'max',controls.lastDate);setBound(time,'min',controls.timeMin);
     const slots=root.querySelector('.c-visit-slots'),note=root.querySelector('#c-visit-note');
     if(slots)slots.innerHTML=controls.timeChoices;if(note)note.textContent=controls.dayNote;
   }
@@ -437,7 +438,7 @@ export function mountCustomer(root, ctx) {
         <figure><div class="c-show-card-photo">${img(result?'card-result':s.id)}</div><figcaption>${result?resultLabel(result):'고른 스타일 · 예시'}</figcaption></figure>
       </div>
       <div class="c-show-style"><h3>${e(s.name)}</h3>${statusBadge(c)}</div>
-      <dl>${[['미용실',salonDisplayName(c,ctx.getState())],['원하는 점',c.wants],['피하고 싶은 점',c.avoids],['기록한 모질',hairSummary(h)],['아침 손질',h.time],['최근 시술',c.treatmentHistory],['방문 희망일',c.preferredDate?`${formatVisitDate(c.preferredDate)} · 예약 확정 전`:''],['추가로 전할 말',c.clientNote],['디자이너 답장',c.designerNote]].filter(([,value])=>value).map(([label,value])=>`<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`).join('')}${result?`<div><dt>${isRealtimeHair(result)?'체험 설정':'합성 설정'}</dt><dd>${e(result.bangs || '기본')} · ${e(result.tone || '내추럴')}</dd></div>`:''}</dl>
+      <dl>${[['미용실',salonDisplayName(c,ctx.getState())],['원하는 점',c.wants],['피하고 싶은 점',c.avoids],['기록한 모질',hairSummary(h)],['최근 시술',c.treatmentHistory],['방문 희망일',c.preferredDate?`${formatVisitDate(c.preferredDate)} · 예약 확정 전`:''],['추가로 전할 말',c.clientNote],['디자이너 답장',c.designerNote]].filter(([,value])=>value).map(([label,value])=>`<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`).join('')}${result?`<div><dt>${isRealtimeHair(result)?'체험 설정':'합성 설정'}</dt><dd>${e(result.bangs || '기본')} · ${e(result.tone || '내추럴')}</dd></div>`:''}</dl>
       ${serviceRecord(c)}
       <p class="c-control-note">${result?`${isRealtimeHair(result)?'기기에서 촬영한 헤어 체험 사진':'AI 생성 참고 이미지'} · 실제 시술 결과와 다를 수 있어요.`:'스타일 예시 · 최종 시술은 상담 후 결정해요.'}</p>
       <button class="btn btn-primary c-full" id="c-show-download">카드 파일로 저장</button>

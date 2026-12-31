@@ -5,6 +5,14 @@ import {hairProfileDescription,visitControls} from '../web/customer-v5.mjs';
 
 const NativeDate=globalThis.Date;
 
+// Observe bound mutations separately from node replacement. The optional buffer
+// reset models the reported native-input hazard; it does not emulate Chrome.
+function observeBounds(input,writes,{resetUnfinished=false}={}) {
+  const set=input.setAttribute,remove=input.removeAttribute;
+  input.setAttribute=(key,value)=>{writes.push({field:input.name,key,value:String(value)});if(resetUnfinished&&['min','max'].includes(key))input.nativeText='';return set(key,value);};
+  input.removeAttribute=key=>{writes.push({field:input.name,key,value:null});if(resetUnfinished&&['min','max'].includes(key))input.nativeText='';return remove(key);};
+}
+
 const escape=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const knownHair={texture:'직모',thickness:'보통',density:'보통',damage:'보통',time:'5분 이내'};
 const savedCard={id:'ui21-card',customerName:'직접 적은 고객',styleId:'bob',styleSelected:true,salonId:'local-salon',salon:'테스트 미용실',status:'draft',sent:false,everSent:false,revision:0,clientNote:'저장된 글',preferredDate:'',preferredTime:'',hairSnapshot:knownHair};
@@ -141,4 +149,47 @@ test('unknown/partial profile display, all-blank refusal and legacy selected val
   const optional=await harness({...savedCard,hairSnapshot:{}},{});
   try{await optional.click('page',{page:'card'});await optional.click('send-card');assert.equal(optional.store.getState().card.status,'pending');assert.ok(Object.values(optional.store.getState().card.hairSnapshot||{}).every(value=>value===''));}
   finally{optional.cleanup();}
+});
+
+test('unchanged visit bounds cause no native mutations while a typed date survives and is sent exactly',async()=>{
+  const h=await harness({...savedCard,preferredDate:'2027-01-05',preferredTime:'15:00'},knownHair,{now:new NativeDate(2026,11,31,14,15)});
+  try{
+    await h.click('page',{page:'card'});const date=h.node('[name="preferredDate"]'),time=h.node('[name="preferredTime"]'),before=h.renders(),writes=[];
+    observeBounds(date,writes,{resetUnfinished:true});observeBounds(time,writes,{resetUnfinished:true});
+    date.nativeText='12';date.value='2027-01-12';date.focus();
+    await h.dispatch('input',date);await h.dispatch('input',date);await h.dispatch('change',date);await h.dispatch('focusout',date,{relatedTarget:{}});
+    assert.deepEqual(writes,[],'unchanged bounds, including an absent time min, must not be rewritten');
+    assert.equal(date.nativeText,'12');assert.equal(date.value,'2027-01-12');assert.strictEqual(globalThis.document.activeElement,date);
+    assert.strictEqual(h.node('[name="preferredDate"]'),date);assert.strictEqual(h.node('[name="preferredTime"]'),time);assert.equal(h.renders(),before);assert.equal(h.actions.length,0);
+    await h.click('send-card');assert.equal(h.store.getState().card.preferredDate,'2027-01-12');assert.equal(h.store.getState().card.preferredTime,'15:00');assert.equal(h.store.getState().card.status,'pending');
+  }finally{h.cleanup();}
+});
+
+test('visit bounds update once when needed and unfinished native time/date still block submission',async()=>{
+  const original={...savedCard,preferredDate:'2027-01-05',preferredTime:'15:00'},h=await harness(original,knownHair,{now:new NativeDate(2026,11,31,14,15)});
+  try{
+    await h.click('page',{page:'card'});const date=h.node('[name="preferredDate"]'),time=h.node('[name="preferredTime"]'),writes=[];
+    observeBounds(date,writes);observeBounds(time,writes);
+    date.value='2026-12-31';await h.dispatch('input',date);await h.dispatch('change',date);
+    assert.deepEqual(writes,[{field:'preferredTime',key:'min',value:'14:16'}]);assert.equal(time.getAttribute('min'),'14:16');
+    time.value='';time.nativeText='14:';time.validity={valid:false,badInput:true};time.focus();await h.dispatch('input',time);await h.dispatch('change',time);await h.click('send-card');
+    assert.equal(writes.length,1);assert.equal(time.nativeText,'14:');assert.equal(h.actions.length,0);assert.equal(h.store.getState().card.preferredDate,original.preferredDate);
+    date.value='2027-01-12';await h.dispatch('input',date);await h.dispatch('change',date);
+    assert.deepEqual(writes.at(-1),{field:'preferredTime',key:'min',value:null});assert.equal(writes.length,2);assert.equal(time.getAttribute('min'),null);
+    time.value='15:00';time.nativeText='';time.validity={valid:true,badInput:false};await h.dispatch('input',time);
+    date.value='';date.nativeText='2027-';date.validity={valid:false,badInput:true};date.focus();await h.dispatch('input',date);await h.click('send-card');
+    assert.equal(writes.length,2);assert.equal(h.actions.length,0);assert.equal(date.nativeText,'2027-');assert.strictEqual(globalThis.document.activeElement,date);assert.match(h.toasts.at(-1),/끝까지/);
+  }finally{h.cleanup();}
+});
+
+test('show-card includes selected morning care exactly once and keeps the saved profile unchanged',async()=>{
+  for(const selected of [knownHair,{time:'5분 이내'},{}]){
+    const h=await harness({...savedCard,hairSnapshot:selected},selected);
+    try{
+      const before=structuredClone(h.store.getState());await h.click('show-card');const html=h.modal().html;
+      assert.equal((html.match(/5분 이내/g)||[]).length,selected.time?1:0);assert.doesNotMatch(html,/<dt>아침 손질<\/dt>/);assert.match(html,/<dt>기록한 모질<\/dt>/);
+      if(selected.time)assert.match(html,/아침 손질 5분 이내/);else assert.match(html,/아직 모질을 적지 않았어요/);
+      assert.deepEqual(h.store.getState(),before);
+    }finally{h.cleanup();}
+  }
 });

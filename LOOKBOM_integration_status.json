@@ -1,186 +1,78 @@
 {
-  "schema": "lookbom-current-ui-release-v21",
+  "schema": "lookbom-current-ui-release-v22",
   "project": "LOOKBOM",
   "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-  "sourceVersion": "21.0.0",
-  "sourceBaseCommit": "6844b8fa9a6088679c5dce17bd089dc26f9431f9",
-  "uiBaselineVersion": 21,
-  "updatedAt": "2026-12-31T05:56:00.548544+00:00",
+  "sourceVersion": "22.0.0",
+  "sourceBaseCommit": "eeae640e013b163408b0d85991d7236758f8be16",
+  "uiBaselineVersion": 22,
+  "updatedAt": "2026-12-31T06:44:14.755386+00:00",
   "deployment": {
-    "version": 21,
+    "version": 22,
     "status": "succeeded",
-    "sourceCommit": "6844b8fa9a6088679c5dce17bd089dc26f9431f9",
+    "sourceCommit": "eeae640e013b163408b0d85991d7236758f8be16",
     "projectId": "appgprj_6b319b755f4481919ecbe6244311e6c3",
-    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_3074240c48048191a5ee525c1e9383b9",
-    "deploymentId": "appgdep_6b35ed4b82048191be3270b690ff3a12",
+    "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_a257c93aca7081919319b67393a5f762",
+    "deploymentId": "appgdep_6b35f7e4f7188191a6a45f2747e2ee9a",
     "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-    "proofSHA256": "2830374131f956bda48b9beeac1fa1b95dc8a84ee6c42b8385ecb62aa7100db6"
+    "proofSHA256": "8452648817fc0e5276576b40c9568fde47f259f4a7a4d0559a484a9bd9fe68f4"
   },
   "verification": {
     "node": {
-      "sourceCommit": "6844b8fa9a6088679c5dce17bd089dc26f9431f9",
+      "sourceCommit": "eeae640e013b163408b0d85991d7236758f8be16",
       "syntaxPassed": true,
-      "testsPassed": 276,
+      "testsPassed": 279,
       "testsFailed": 0,
       "testsSkipped": 0,
       "buildPassed": true,
       "assets": 71,
-      "nativeWindowsWorkerBytes": 10333561,
-      "proofSHA256": "79c8fcb1dd425a225704a5c79a67b1ef957891f0b094aadee9fb71d04565ed5f",
+      "nativeWindowsWorkerBytes": 10333789,
+      "proofSHA256": "14c242cc19578bf38d455242ccb1b1b9d6157bfa8f4c5d9b22ebecce7833988a",
       "testedSource": [
-        {
-          "path": "package-lock.json",
-          "testedWorktree": {
-            "bytes": 20121,
-            "sha256": "00597a35c19f9052044b3ba7589e40a17a96947f2d6e11ddb8bc0b081224ae72"
-          },
-          "canonicalShared": {
-            "bytes": 19508,
-            "sha256": "e14ba834ac905e27141c4bd8e0072b979462e10b279a2a3e3c05782fb0630a1d"
-          },
-          "normalization": "CRLF_TO_LF_ONLY"
-        },
         {
           "path": "package.json",
           "testedWorktree": {
             "bytes": 1909,
-            "sha256": "6d15621d05a58ed049c7d9050e0779ab13f94d804de60acdcd48476ce428c009"
+            "sha256": "761e423c4e7a31a30a3e92ce5baabb0c41101baf7c7c309295b27815d94a77f2"
           },
           "canonicalShared": {
             "bytes": 1886,
-            "sha256": "197b8b7e31e27393b5a75faee8eb5dc530ef03496be331bce7df9f99a349d25a"
+            "sha256": "a194fd64956ee93233499eb64c3260d848e2d53e7ee127c029b499af2f312f19"
           },
           "normalization": "CRLF_TO_LF_ONLY"
         },
         {
-          "path": "test/store-ui21.test.mjs",
+          "path": "package-lock.json",
           "testedWorktree": {
-            "bytes": 8776,
-            "sha256": "f19a85870ce86121a684517d482720c260b12b98ef86025cddfac065bd86bfd2"
+            "bytes": 20121,
+            "sha256": "1bbdb26833e990f6f43c460f7a896dea38aaf397d2ac7084f7af78f650668780"
           },
           "canonicalShared": {
-            "bytes": 8776,
-            "sha256": "f19a85870ce86121a684517d482720c260b12b98ef86025cddfac065bd86bfd2"
+            "bytes": 19508,
+            "sha256": "d0ad73b442433817c64be8f30aba1fc6a41e7cc3babe5512d91dce7786a54915"
           },
-          "normalization": "NONE"
+          "normalization": "CRLF_TO_LF_ONLY"
         },
         {
           "path": "test/ui21-customer.test.mjs",
           "testedWorktree": {
-            "bytes": 16039,
-            "sha256": "cb35da511979a197eb4c7b2cfc66e5cae802ce9a120d4a893740c29e39fc8fba"
+            "bytes": 20654,
+            "sha256": "aaa70b20d6530750c3a3e29c31ca0fe2c36925297ccef952e6aeeb7994c936ee"
           },
           "canonicalShared": {
-            "bytes": 16039,
-            "sha256": "cb35da511979a197eb4c7b2cfc66e5cae802ce9a120d4a893740c29e39fc8fba"
-          },
-          "normalization": "NONE"
-        },
-        {
-          "path": "test/ui21-hair-profile.test.mjs",
-          "testedWorktree": {
-            "bytes": 4158,
-            "sha256": "7ac1863d42730bbd2bd07601ebf5c18fc6c6037b86c48159834be41236931a5c"
-          },
-          "canonicalShared": {
-            "bytes": 4158,
-            "sha256": "7ac1863d42730bbd2bd07601ebf5c18fc6c6037b86c48159834be41236931a5c"
-          },
-          "normalization": "NONE"
-        },
-        {
-          "path": "web/ai-advisor.js",
-          "testedWorktree": {
-            "bytes": 28652,
-            "sha256": "cf471021f720f4cd7850b29d4d57405a7afb9ab836699224590c2e9c876cf5ad"
-          },
-          "canonicalShared": {
-            "bytes": 28354,
-            "sha256": "86e4d6dea180fb7d44cca0be989629c6ec37ee2a1636c832a4f309ea011445b3"
-          },
-          "normalization": "CRLF_TO_LF_ONLY"
-        },
-        {
-          "path": "web/ai-ui.js",
-          "testedWorktree": {
-            "bytes": 47731,
-            "sha256": "1522be5edd938111285ba9d40cdf0d03abe71543926d6e2d2429320c7caff4c6"
-          },
-          "canonicalShared": {
-            "bytes": 47731,
-            "sha256": "1522be5edd938111285ba9d40cdf0d03abe71543926d6e2d2429320c7caff4c6"
+            "bytes": 20654,
+            "sha256": "aaa70b20d6530750c3a3e29c31ca0fe2c36925297ccef952e6aeeb7994c936ee"
           },
           "normalization": "NONE"
         },
         {
           "path": "web/client.js",
           "testedWorktree": {
-            "bytes": 60403,
-            "sha256": "13bb1bd31ce30e860779f60f15a405c3e9a966e398e7d277434403623624058f"
+            "bytes": 60576,
+            "sha256": "20c02c0d30b8c413444ad5eef4a1295f35be698f114d04abbbd43a1a2d8837c9"
           },
           "canonicalShared": {
-            "bytes": 60403,
-            "sha256": "13bb1bd31ce30e860779f60f15a405c3e9a966e398e7d277434403623624058f"
-          },
-          "normalization": "NONE"
-        },
-        {
-          "path": "web/customer-v5.mjs",
-          "testedWorktree": {
-            "bytes": 13535,
-            "sha256": "b05e86343bc27619fb476e0bd68332ba96610fca0b9e80fa6efc8c33b030cace"
-          },
-          "canonicalShared": {
-            "bytes": 13535,
-            "sha256": "b05e86343bc27619fb476e0bd68332ba96610fca0b9e80fa6efc8c33b030cace"
-          },
-          "normalization": "NONE"
-        },
-        {
-          "path": "web/hair-profile.mjs",
-          "testedWorktree": {
-            "bytes": 974,
-            "sha256": "737470b158f9a52d5187cb95e9be6f8e55670c353ba9a16188643aa697ce87aa"
-          },
-          "canonicalShared": {
-            "bytes": 974,
-            "sha256": "737470b158f9a52d5187cb95e9be6f8e55670c353ba9a16188643aa697ce87aa"
-          },
-          "normalization": "NONE"
-        },
-        {
-          "path": "web/store.js",
-          "testedWorktree": {
-            "bytes": 12251,
-            "sha256": "ae319a771ecd31ecc5db42f3a5fe1302c383f228f6fc5f3b4ec91d8c860afbb6"
-          },
-          "canonicalShared": {
-            "bytes": 12251,
-            "sha256": "ae319a771ecd31ecc5db42f3a5fe1302c383f228f6fc5f3b4ec91d8c860afbb6"
-          },
-          "normalization": "NONE"
-        },
-        {
-          "path": "web/team-v5.css",
-          "testedWorktree": {
-            "bytes": 43029,
-            "sha256": "c6977c0ce042b386aa10f31ff521c86137241cb657aada078ddaf6dd1c0e4b68"
-          },
-          "canonicalShared": {
-            "bytes": 43029,
-            "sha256": "c6977c0ce042b386aa10f31ff521c86137241cb657aada078ddaf6dd1c0e4b68"
-          },
-          "normalization": "NONE"
-        },
-        {
-          "path": "worker/api.js",
-          "testedWorktree": {
-            "bytes": 36832,
-            "sha256": "37850dc00af90fa361635a4ffe75ce8f6d6ddfdbfbcfa339009b7ea4154b3ae7"
-          },
-          "canonicalShared": {
-            "bytes": 36832,
-            "sha256": "37850dc00af90fa361635a4ffe75ce8f6d6ddfdbfbcfa339009b7ea4154b3ae7"
+            "bytes": 60576,
+            "sha256": "20c02c0d30b8c413444ad5eef4a1295f35be698f114d04abbbd43a1a2d8837c9"
           },
           "normalization": "NONE"
         }
@@ -193,326 +85,23 @@
     },
     "publicServed": {
       "status": "passed-scoped",
-      "proofSHA256": "51971881d0002b9fb7197be643c71aec0a289b4292bd16395df208c2872c240a",
+      "proofSHA256": "bf96660fc8fa62a24b79d473b2ff79afef3ed1cd9ac7a013b52dbba1ba57295e",
       "sourceComparisons": [
         {
-          "path": "/ai-advisor.js",
-          "publicBytes": 28652,
-          "publicSHA256": "cf471021f720f4cd7850b29d4d57405a7afb9ab836699224590c2e9c876cf5ad",
-          "sharedCanonicalBytes": 28354,
-          "sharedCanonicalSHA256": "86e4d6dea180fb7d44cca0be989629c6ec37ee2a1636c832a4f309ea011445b3",
-          "comparisonBasis": "PUBLIC_TESTED_RAW_SNAPSHOT_EXACT",
-          "normalization": "CRLF_TO_LF_ONLY"
-        },
-        {
-          "path": "/ai-ui.js",
-          "publicBytes": 47731,
-          "publicSHA256": "1522be5edd938111285ba9d40cdf0d03abe71543926d6e2d2429320c7caff4c6",
-          "sharedCanonicalBytes": 47731,
-          "sharedCanonicalSHA256": "1522be5edd938111285ba9d40cdf0d03abe71543926d6e2d2429320c7caff4c6",
-          "comparisonBasis": "PUBLIC_TESTED_RAW_SNAPSHOT_EXACT",
-          "normalization": "NONE"
-        },
-        {
           "path": "/client.js",
-          "publicBytes": 60403,
-          "publicSHA256": "13bb1bd31ce30e860779f60f15a405c3e9a966e398e7d277434403623624058f",
-          "sharedCanonicalBytes": 60403,
-          "sharedCanonicalSHA256": "13bb1bd31ce30e860779f60f15a405c3e9a966e398e7d277434403623624058f",
-          "comparisonBasis": "PUBLIC_TESTED_RAW_SNAPSHOT_EXACT",
-          "normalization": "NONE"
-        },
-        {
-          "path": "/customer-v5.mjs",
-          "publicBytes": 13535,
-          "publicSHA256": "b05e86343bc27619fb476e0bd68332ba96610fca0b9e80fa6efc8c33b030cace",
-          "sharedCanonicalBytes": 13535,
-          "sharedCanonicalSHA256": "b05e86343bc27619fb476e0bd68332ba96610fca0b9e80fa6efc8c33b030cace",
-          "comparisonBasis": "PUBLIC_TESTED_RAW_SNAPSHOT_EXACT",
-          "normalization": "NONE"
-        },
-        {
-          "path": "/hair-profile.mjs",
-          "publicBytes": 974,
-          "publicSHA256": "737470b158f9a52d5187cb95e9be6f8e55670c353ba9a16188643aa697ce87aa",
-          "sharedCanonicalBytes": 974,
-          "sharedCanonicalSHA256": "737470b158f9a52d5187cb95e9be6f8e55670c353ba9a16188643aa697ce87aa",
-          "comparisonBasis": "PUBLIC_TESTED_RAW_SNAPSHOT_EXACT",
-          "normalization": "NONE"
-        },
-        {
-          "path": "/store.js",
-          "publicBytes": 12251,
-          "publicSHA256": "ae319a771ecd31ecc5db42f3a5fe1302c383f228f6fc5f3b4ec91d8c860afbb6",
-          "sharedCanonicalBytes": 12251,
-          "sharedCanonicalSHA256": "ae319a771ecd31ecc5db42f3a5fe1302c383f228f6fc5f3b4ec91d8c860afbb6",
-          "comparisonBasis": "PUBLIC_TESTED_RAW_SNAPSHOT_EXACT",
-          "normalization": "NONE"
-        },
-        {
-          "path": "/team-v5.css",
-          "publicBytes": 43029,
-          "publicSHA256": "c6977c0ce042b386aa10f31ff521c86137241cb657aada078ddaf6dd1c0e4b68",
-          "sharedCanonicalBytes": 43029,
-          "sharedCanonicalSHA256": "c6977c0ce042b386aa10f31ff521c86137241cb657aada078ddaf6dd1c0e4b68",
+          "publicBytes": 60576,
+          "publicSHA256": "20c02c0d30b8c413444ad5eef4a1295f35be698f114d04abbbd43a1a2d8837c9",
+          "sharedCanonicalBytes": 60576,
+          "sharedCanonicalSHA256": "20c02c0d30b8c413444ad5eef4a1295f35be698f114d04abbbd43a1a2d8837c9",
           "comparisonBasis": "PUBLIC_TESTED_RAW_SNAPSHOT_EXACT",
           "normalization": "NONE"
         }
       ],
       "entireSiteIntegrityEstablished": false
-    },
-    "ci": {
-      "conclusion": "success",
-      "databaseId": 52912135830,
-      "headSha": "27516da0682d21783e3534e8eeff470c5dc28784",
-      "jobs": [
-        {
-          "completedAt": "2026-12-31T05:57:20Z",
-          "conclusion": "success",
-          "databaseId": 163811878026,
-          "name": "checks",
-          "startedAt": "2026-12-31T05:57:09Z",
-          "status": "completed",
-          "steps": [
-            {
-              "completedAt": "2026-12-31T05:57:10Z",
-              "conclusion": "success",
-              "name": "Set up job",
-              "number": 1,
-              "startedAt": "2026-12-31T05:57:09Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T05:57:12Z",
-              "conclusion": "success",
-              "name": "Check out source",
-              "number": 2,
-              "startedAt": "2026-12-31T05:57:10Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T05:57:13Z",
-              "conclusion": "success",
-              "name": "Set up Node.js",
-              "number": 3,
-              "startedAt": "2026-12-31T05:57:12Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T05:57:15Z",
-              "conclusion": "success",
-              "name": "Install locked dependencies",
-              "number": 4,
-              "startedAt": "2026-12-31T05:57:13Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T05:57:16Z",
-              "conclusion": "success",
-              "name": "Check JavaScript",
-              "number": 5,
-              "startedAt": "2026-12-31T05:57:15Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T05:57:18Z",
-              "conclusion": "success",
-              "name": "Run automated tests",
-              "number": 6,
-              "startedAt": "2026-12-31T05:57:16Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T05:57:18Z",
-              "conclusion": "success",
-              "name": "Build application",
-              "number": 7,
-              "startedAt": "2026-12-31T05:57:18Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T05:57:18Z",
-              "conclusion": "success",
-              "name": "Validate original bob geometry",
-              "number": 8,
-              "startedAt": "2026-12-31T05:57:18Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T05:57:19Z",
-              "conclusion": "success",
-              "name": "Check Lens Studio authoring plugin source and mock behavior",
-              "number": 9,
-              "startedAt": "2026-12-31T05:57:18Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T05:57:19Z",
-              "conclusion": "success",
-              "name": "Post Set up Node.js",
-              "number": 17,
-              "startedAt": "2026-12-31T05:57:19Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T05:57:19Z",
-              "conclusion": "success",
-              "name": "Post Check out source",
-              "number": 18,
-              "startedAt": "2026-12-31T05:57:19Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T05:57:19Z",
-              "conclusion": "success",
-              "name": "Complete job",
-              "number": 19,
-              "startedAt": "2026-12-31T05:57:19Z",
-              "status": "completed"
-            }
-          ],
-          "url": "https://github.com/KHANABBA/lookbom/actions/runs/52912135830/job/163811878026"
-        }
-      ],
-      "status": "completed",
-      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52912135830",
-      "testsPassed": 276,
-      "testsFailed": 0,
-      "testsSkipped": 0,
-      "syntaxPassed": true,
-      "buildPassed": true,
-      "assets": 71,
-      "linuxWorkerBytes": 10332489,
-      "nativeWindowsWorkerBytes": 10333561,
-      "buildByteEqualityClaimed": false,
-      "logSHA256": "395fb4de6271254f458981da9fa41f067135e39a11609957481656825c276cee"
     }
   },
   "CI": {
-    "conclusion": "success",
-    "databaseId": 52912135830,
-    "headSha": "27516da0682d21783e3534e8eeff470c5dc28784",
-    "jobs": [
-      {
-        "completedAt": "2026-12-31T05:57:20Z",
-        "conclusion": "success",
-        "databaseId": 163811878026,
-        "name": "checks",
-        "startedAt": "2026-12-31T05:57:09Z",
-        "status": "completed",
-        "steps": [
-          {
-            "completedAt": "2026-12-31T05:57:10Z",
-            "conclusion": "success",
-            "name": "Set up job",
-            "number": 1,
-            "startedAt": "2026-12-31T05:57:09Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-12-31T05:57:12Z",
-            "conclusion": "success",
-            "name": "Check out source",
-            "number": 2,
-            "startedAt": "2026-12-31T05:57:10Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-12-31T05:57:13Z",
-            "conclusion": "success",
-            "name": "Set up Node.js",
-            "number": 3,
-            "startedAt": "2026-12-31T05:57:12Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-12-31T05:57:15Z",
-            "conclusion": "success",
-            "name": "Install locked dependencies",
-            "number": 4,
-            "startedAt": "2026-12-31T05:57:13Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-12-31T05:57:16Z",
-            "conclusion": "success",
-            "name": "Check JavaScript",
-            "number": 5,
-            "startedAt": "2026-12-31T05:57:15Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-12-31T05:57:18Z",
-            "conclusion": "success",
-            "name": "Run automated tests",
-            "number": 6,
-            "startedAt": "2026-12-31T05:57:16Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-12-31T05:57:18Z",
-            "conclusion": "success",
-            "name": "Build application",
-            "number": 7,
-            "startedAt": "2026-12-31T05:57:18Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-12-31T05:57:18Z",
-            "conclusion": "success",
-            "name": "Validate original bob geometry",
-            "number": 8,
-            "startedAt": "2026-12-31T05:57:18Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-12-31T05:57:19Z",
-            "conclusion": "success",
-            "name": "Check Lens Studio authoring plugin source and mock behavior",
-            "number": 9,
-            "startedAt": "2026-12-31T05:57:18Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-12-31T05:57:19Z",
-            "conclusion": "success",
-            "name": "Post Set up Node.js",
-            "number": 17,
-            "startedAt": "2026-12-31T05:57:19Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-12-31T05:57:19Z",
-            "conclusion": "success",
-            "name": "Post Check out source",
-            "number": 18,
-            "startedAt": "2026-12-31T05:57:19Z",
-            "status": "completed"
-          },
-          {
-            "completedAt": "2026-12-31T05:57:19Z",
-            "conclusion": "success",
-            "name": "Complete job",
-            "number": 19,
-            "startedAt": "2026-12-31T05:57:19Z",
-            "status": "completed"
-          }
-        ],
-        "url": "https://github.com/KHANABBA/lookbom/actions/runs/52912135830/job/163811878026"
-      }
-    ],
-    "status": "completed",
-    "url": "https://github.com/KHANABBA/lookbom/actions/runs/52912135830",
-    "testsPassed": 276,
-    "testsFailed": 0,
-    "testsSkipped": 0,
-    "syntaxPassed": true,
-    "buildPassed": true,
-    "assets": 71,
-    "linuxWorkerBytes": 10332489,
-    "nativeWindowsWorkerBytes": 10333561,
-    "buildByteEqualityClaimed": false,
-    "logSHA256": "395fb4de6271254f458981da9fa41f067135e39a11609957481656825c276cee"
+    "status": "pending-owner-push"
   },
   "previousRelease17": {
     "schema": "lookbom-current-ui-release-v17",
@@ -914,12 +503,12 @@
       "status": "functional-commit-and-ci-verified-pending-owner-metadata-commit"
     }
   },
-  "sharedFunctionalCommit": "27516da0682d21783e3534e8eeff470c5dc28784",
-  "previousSharedFunctionalCommit": "bff19de46b2eef9f82dffaab9192325aefdb224f",
-  "metadataPhase": "owner-published-and-ci-verified",
+  "sharedFunctionalCommit": null,
+  "previousSharedFunctionalCommit": "27516da0682d21783e3534e8eeff470c5dc28784",
+  "metadataPhase": "staged-owner-review-not-committed",
   "metadataCommitReference": "The eventual enclosing owner commit; no future hash is invented",
   "uiScope": {
-    "release": 21,
+    "release": 22,
     "localOnly": true,
     "browserQAApproved": false,
     "hairCodeChanged": false
@@ -1015,62 +604,39 @@
     }
   },
   "nextRequiredWork": [
-    "UI21 browser/real-phone QA remains unverified after user Escape.",
+    "UI22 browser/real-phone QA remains unverified after user Escape.",
     "Authentication, cross-device sync, SMS, quotas and server retention remain unfinished.",
     "Private experiments/photos/coordinates/masks/profiles remain excluded."
   ],
   "sourceZIP": {
-    "status": "verified-local-and-remote",
-    "sourceCommit": "27516da0682d21783e3534e8eeff470c5dc28784",
-    "archive": "LOOKBOM_external_source_v21_qualified_verified.zip",
-    "bytes": 15055523,
-    "sha256": "3f0160054892a7231fe2c5ebe5ab7f3beec58e5cd467d8c9a4fbba6466cde4fc",
-    "md5": "5479b54f39d8d9057f4ebcc90442409b",
-    "filesVerified": 199,
-    "payloadFilesVerified": 198,
-    "sourceManifestSHA256": "f1215bf8215a8296c10f2b3057a898de0f6db9565bc12bda8826d126a4170a6c",
-    "verifiedAgainst": "Exact canonical Git blobs at sourceCommit",
-    "pathPolicyVerified": true,
-    "secretSignatureScanPassed": true,
-    "secretScanCompleteGuarantee": false,
-    "secretScanScope": [
-      "private-key-header",
-      "openai-key-format",
-      "github-token-format",
-      "aws-access-key-format",
-      "google-api-key-format"
-    ],
-    "originalsPreserved": true,
-    "restore": "Extract into a separate directory; use existing Node24 npm ci/check/test/build/start; configure private env locally.",
-    "remoteFileId": "1UcYdnURzgbVQI-30IEm2S27fqEYSqDb6",
-    "remoteURL": "https://drive.google.com/file/d/1UcYdnURzgbVQI-30IEm2S27fqEYSqDb6/view?usp=drivesdk",
-    "remoteVerified": true
+    "status": "pending-owner-archive-and-remote-verification",
+    "filename": "LOOKBOM_external_source_v22_qualified_verified.zip"
   },
   "proofInputs": {
     "checks": {
-      "file": "work/LOOKBOM_ui_20261231_v21/TEST_BUILD_CHECKPOINT.json",
-      "bytes": 2798,
-      "sha256": "79c8fcb1dd425a225704a5c79a67b1ef957891f0b094aadee9fb71d04565ed5f"
+      "file": "work/LOOKBOM_ui_20261231_v22/TEST_BUILD_CHECKPOINT.json",
+      "bytes": 1502,
+      "sha256": "14c242cc19578bf38d455242ccb1b1b9d6157bfa8f4c5d9b22ebecce7833988a"
     },
     "comparison": {
-      "file": "work/LOOKBOM_ui_20261231_v21/CANONICAL_SOURCE_COMPARISON.json",
-      "bytes": 5438,
-      "sha256": "c8218f0562928e0392d9385842ed0bb22b6ff3a28dd506b7ea347b1002db9238"
+      "file": "work/LOOKBOM_ui_20261231_v22/CANONICAL_SOURCE_COMPARISON.json",
+      "bytes": 1744,
+      "sha256": "f3f79b109bc040309d5fafaae943121b0181f0d3002cadfb7e05f0c322f0954e"
     },
     "saved": {
-      "file": "work/LOOKBOM_ui_20261231_v21/SAVED_VERSION.json",
+      "file": "work/LOOKBOM_ui_20261231_v22/SAVED_VERSION.json",
       "bytes": 576,
-      "sha256": "a4ddfef947b5d7f37421033503ba796ef57add45257503ff1c5ddf23bbb492e2"
+      "sha256": "3cd286a8d4329af71481e15af206da393f0832bfee18303d043ae51e718cc663"
     },
     "deployment": {
-      "file": "work/LOOKBOM_ui_20261231_v21/DEPLOYMENT.json",
+      "file": "work/LOOKBOM_ui_20261231_v22/DEPLOYMENT.json",
       "bytes": 621,
-      "sha256": "2830374131f956bda48b9beeac1fa1b95dc8a84ee6c42b8385ecb62aa7100db6"
+      "sha256": "8452648817fc0e5276576b40c9568fde47f259f4a7a4d0559a484a9bd9fe68f4"
     },
     "public": {
-      "file": "work/LOOKBOM_ui_20261231_v21/PUBLIC_VERIFY.json",
-      "bytes": 2945,
-      "sha256": "51971881d0002b9fb7197be643c71aec0a289b4292bd16395df208c2872c240a"
+      "file": "work/LOOKBOM_ui_20261231_v22/PUBLIC_VERIFY.json",
+      "bytes": 1188,
+      "sha256": "bf96660fc8fa62a24b79d473b2ff79afef3ed1cd9ac7a013b52dbba1ba57295e"
     }
   },
   "previousRelease19": {
@@ -1112,7 +678,7 @@
     },
     "historyURL": "https://github.com/KHANABBA/lookbom/blob/6bdd6610f596185385e339187cdf5745280c28a1/LOOKBOM_integration_status.json"
   },
-  "currentHandoff": "LOOKBOM_v21_개발인계.md",
+  "currentHandoff": "LOOKBOM_v22_개발인계.md",
   "collaboration": {
     "repository": "https://github.com/KHANABBA/lookbom",
     "currentPublicCommit": null,
@@ -1157,12 +723,44 @@
     },
     "historyURL": "https://github.com/KHANABBA/lookbom/blob/815b926fe21aeacac083730f75534a5e6ce9a581/LOOKBOM_integration_status.json"
   },
-  "sourceInputContractSHA256": "cbe9338dadf2f663df16447c02c2c1a9c950a46b1214f11329f30dd875cb5982",
-  "ownerCompletion": {
-    "at": "2026-12-31T06:02:04.757886+00:00",
-    "verifiedRemoteCopies": 4,
-    "verificationURL": "https://drive.google.com/file/d/1yd47emWNzNsTFwTzxbcOd83iCIpTw4Er/view?usp=drivesdk",
-    "archiveSourceCommit": "27516da0682d21783e3534e8eeff470c5dc28784",
-    "metadataOnlyAfterFunctionalSource": true
+  "sourceInputContractSHA256": "72e7418e544a745aaf8174f1374ef8ff3956fd90b39f5a31707138031b8c605a",
+  "previousRelease21": {
+    "sourceCommit": "6844b8fa9a6088679c5dce17bd089dc26f9431f9",
+    "sharedBase": "1803baa7fee28561db9117b2572ff1ab49fdc642",
+    "ownerCompletion": {
+      "at": "2026-12-31T06:02:04.757886+00:00",
+      "verifiedRemoteCopies": 4,
+      "verificationURL": "https://drive.google.com/file/d/1yd47emWNzNsTFwTzxbcOd83iCIpTw4Er/view?usp=drivesdk",
+      "archiveSourceCommit": "27516da0682d21783e3534e8eeff470c5dc28784",
+      "metadataOnlyAfterFunctionalSource": true
+    },
+    "sourceZIP": {
+      "status": "verified-local-and-remote",
+      "sourceCommit": "27516da0682d21783e3534e8eeff470c5dc28784",
+      "archive": "LOOKBOM_external_source_v21_qualified_verified.zip",
+      "bytes": 15055523,
+      "sha256": "3f0160054892a7231fe2c5ebe5ab7f3beec58e5cd467d8c9a4fbba6466cde4fc",
+      "md5": "5479b54f39d8d9057f4ebcc90442409b",
+      "filesVerified": 199,
+      "payloadFilesVerified": 198,
+      "sourceManifestSHA256": "f1215bf8215a8296c10f2b3057a898de0f6db9565bc12bda8826d126a4170a6c",
+      "verifiedAgainst": "Exact canonical Git blobs at sourceCommit",
+      "pathPolicyVerified": true,
+      "secretSignatureScanPassed": true,
+      "secretScanCompleteGuarantee": false,
+      "secretScanScope": [
+        "private-key-header",
+        "openai-key-format",
+        "github-token-format",
+        "aws-access-key-format",
+        "google-api-key-format"
+      ],
+      "originalsPreserved": true,
+      "restore": "Extract into a separate directory; use existing Node24 npm ci/check/test/build/start; configure private env locally.",
+      "remoteFileId": "1UcYdnURzgbVQI-30IEm2S27fqEYSqDb6",
+      "remoteURL": "https://drive.google.com/file/d/1UcYdnURzgbVQI-30IEm2S27fqEYSqDb6/view?usp=drivesdk",
+      "remoteVerified": true
+    },
+    "historyURL": "https://github.com/KHANABBA/lookbom/blob/1803baa7fee28561db9117b2572ff1ab49fdc642/LOOKBOM_integration_status.json"
   }
 }
