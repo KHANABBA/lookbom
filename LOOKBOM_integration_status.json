@@ -156,11 +156,130 @@
       "executedByStager": false
     },
     "ci": {
-      "status": "pending-owner-commit-and-ci",
-      "conclusion": null,
-      "sourceCommit": null,
-      "url": null,
-      "executedByStager": false
+      "conclusion": "success",
+      "databaseId": 52902873658,
+      "headSha": "607886834fd7a2336c0b886ac3b8164b4a52bb7e",
+      "jobs": [
+        {
+          "completedAt": "2026-12-31T04:40:23Z",
+          "conclusion": "success",
+          "databaseId": 163781626638,
+          "name": "checks",
+          "startedAt": "2026-12-31T04:40:06Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-31T04:40:09Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-31T04:40:07Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-31T04:40:11Z",
+              "conclusion": "success",
+              "name": "Check out source",
+              "number": 2,
+              "startedAt": "2026-12-31T04:40:09Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-31T04:40:14Z",
+              "conclusion": "success",
+              "name": "Set up Node.js",
+              "number": 3,
+              "startedAt": "2026-12-31T04:40:11Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-31T04:40:16Z",
+              "conclusion": "success",
+              "name": "Install locked dependencies",
+              "number": 4,
+              "startedAt": "2026-12-31T04:40:14Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-31T04:40:17Z",
+              "conclusion": "success",
+              "name": "Check JavaScript",
+              "number": 5,
+              "startedAt": "2026-12-31T04:40:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-31T04:40:19Z",
+              "conclusion": "success",
+              "name": "Run automated tests",
+              "number": 6,
+              "startedAt": "2026-12-31T04:40:17Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-31T04:40:19Z",
+              "conclusion": "success",
+              "name": "Build application",
+              "number": 7,
+              "startedAt": "2026-12-31T04:40:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-31T04:40:19Z",
+              "conclusion": "success",
+              "name": "Validate original bob geometry",
+              "number": 8,
+              "startedAt": "2026-12-31T04:40:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-31T04:40:19Z",
+              "conclusion": "success",
+              "name": "Check Lens Studio authoring plugin source and mock behavior",
+              "number": 9,
+              "startedAt": "2026-12-31T04:40:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-31T04:40:19Z",
+              "conclusion": "success",
+              "name": "Post Set up Node.js",
+              "number": 17,
+              "startedAt": "2026-12-31T04:40:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-31T04:40:19Z",
+              "conclusion": "success",
+              "name": "Post Check out source",
+              "number": 18,
+              "startedAt": "2026-12-31T04:40:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-31T04:40:19Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 19,
+              "startedAt": "2026-12-31T04:40:19Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/KHANABBA/lookbom/actions/runs/52902873658/job/163781626638"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52902873658",
+      "testsPassed": 243,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "syntaxPassed": true,
+      "buildPassed": true,
+      "assets": 69,
+      "linuxWorkerBytes": 10298560,
+      "nativeWindowsWorkerBytes": 10299772,
+      "buildByteEqualityClaimed": false,
+      "logSHA256": "2397099bbae4e569ed67fdaf32a846aab31a5a58a7f07ebd19d0906d85f55a14"
     },
     "publicServed": {
       "sourceCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
@@ -180,11 +299,130 @@
     }
   },
   "CI": {
-    "status": "pending-owner-commit-and-ci",
-    "conclusion": null,
-    "sourceCommit": null,
-    "url": null,
-    "executedByStager": false
+    "conclusion": "success",
+    "databaseId": 52902873658,
+    "headSha": "607886834fd7a2336c0b886ac3b8164b4a52bb7e",
+    "jobs": [
+      {
+        "completedAt": "2026-12-31T04:40:23Z",
+        "conclusion": "success",
+        "databaseId": 163781626638,
+        "name": "checks",
+        "startedAt": "2026-12-31T04:40:06Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-31T04:40:09Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-31T04:40:07Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-31T04:40:11Z",
+            "conclusion": "success",
+            "name": "Check out source",
+            "number": 2,
+            "startedAt": "2026-12-31T04:40:09Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-31T04:40:14Z",
+            "conclusion": "success",
+            "name": "Set up Node.js",
+            "number": 3,
+            "startedAt": "2026-12-31T04:40:11Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-31T04:40:16Z",
+            "conclusion": "success",
+            "name": "Install locked dependencies",
+            "number": 4,
+            "startedAt": "2026-12-31T04:40:14Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-31T04:40:17Z",
+            "conclusion": "success",
+            "name": "Check JavaScript",
+            "number": 5,
+            "startedAt": "2026-12-31T04:40:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-31T04:40:19Z",
+            "conclusion": "success",
+            "name": "Run automated tests",
+            "number": 6,
+            "startedAt": "2026-12-31T04:40:17Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-31T04:40:19Z",
+            "conclusion": "success",
+            "name": "Build application",
+            "number": 7,
+            "startedAt": "2026-12-31T04:40:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-31T04:40:19Z",
+            "conclusion": "success",
+            "name": "Validate original bob geometry",
+            "number": 8,
+            "startedAt": "2026-12-31T04:40:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-31T04:40:19Z",
+            "conclusion": "success",
+            "name": "Check Lens Studio authoring plugin source and mock behavior",
+            "number": 9,
+            "startedAt": "2026-12-31T04:40:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-31T04:40:19Z",
+            "conclusion": "success",
+            "name": "Post Set up Node.js",
+            "number": 17,
+            "startedAt": "2026-12-31T04:40:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-31T04:40:19Z",
+            "conclusion": "success",
+            "name": "Post Check out source",
+            "number": 18,
+            "startedAt": "2026-12-31T04:40:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-31T04:40:19Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 19,
+            "startedAt": "2026-12-31T04:40:19Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/KHANABBA/lookbom/actions/runs/52902873658/job/163781626638"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/KHANABBA/lookbom/actions/runs/52902873658",
+    "testsPassed": 243,
+    "testsFailed": 0,
+    "testsSkipped": 0,
+    "syntaxPassed": true,
+    "buildPassed": true,
+    "assets": 69,
+    "linuxWorkerBytes": 10298560,
+    "nativeWindowsWorkerBytes": 10299772,
+    "buildByteEqualityClaimed": false,
+    "logSHA256": "2397099bbae4e569ed67fdaf32a846aab31a5a58a7f07ebd19d0906d85f55a14"
   },
   "previousRelease17": {
     "schema": "lookbom-current-ui-release-v17",
@@ -586,9 +824,9 @@
       "status": "functional-commit-and-ci-verified-pending-owner-metadata-commit"
     }
   },
-  "sharedFunctionalCommit": null,
+  "sharedFunctionalCommit": "607886834fd7a2336c0b886ac3b8164b4a52bb7e",
   "previousSharedFunctionalCommit": "2398d96c223b336625234d6d3133edadde37ccb1",
-  "metadataPhase": "staged-owner-review-not-committed",
+  "metadataPhase": "owner-published-and-ci-verified",
   "metadataCommitReference": "The eventual enclosing owner commit; no future hash is invented",
   "uiScope": {
     "submission": "2026-12-31 UI2",
@@ -701,13 +939,31 @@
     "실제 스마트폰 얼굴 추적·OS 카메라 권한·속도·발열·완전 제거·자연스러움 승인은 미완입니다."
   ],
   "sourceZIP": {
-    "status": "pending-owner-canonical-archive-and-remote-verification",
-    "filename": "LOOKBOM_external_source_v19_qualified_verified.zip",
-    "deliveryRecordFolder": "https://drive.google.com/drive/folders/15Uno9p866TSjjMLqVd84oiPxxgpmkSmU",
-    "sha256": null,
-    "remoteFileId": null,
-    "remoteVerified": null,
-    "note": "Owner creates and verifies archive after final shared commit; this stager has not archived/uploaded/sent anything"
+    "status": "verified-local-and-remote",
+    "sourceCommit": "607886834fd7a2336c0b886ac3b8164b4a52bb7e",
+    "archive": "LOOKBOM_external_source_v19_qualified_verified.zip",
+    "bytes": 15012116,
+    "sha256": "92ba5fd970bb91730f839bfc939a17fa96215bcde0745c4c66e2f9f321ef3832",
+    "md5": "d4c178cd55b78c273ca1bb3ba69c2e0c",
+    "filesVerified": 188,
+    "payloadFilesVerified": 187,
+    "sourceManifestSHA256": "41489e9456e85220fb16b5726430c0b95064a96f1c7db7225d7992725f61d600",
+    "verifiedAgainst": "Exact canonical Git blobs at sourceCommit",
+    "pathPolicyVerified": true,
+    "secretSignatureScanPassed": true,
+    "secretScanCompleteGuarantee": false,
+    "secretScanScope": [
+      "private-key-header",
+      "openai-key-format",
+      "github-token-format",
+      "aws-access-key-format",
+      "google-api-key-format"
+    ],
+    "originalsPreserved": true,
+    "restore": "Extract into a separate directory; use existing Node24 npm ci/check/test/build/start; configure private env locally.",
+    "remoteFileId": "1NDc8_j3zr-u8XQ2dEx7IO4FlHxv6vwSN",
+    "remoteURL": "https://drive.google.com/file/d/1NDc8_j3zr-u8XQ2dEx7IO4FlHxv6vwSN/view?usp=drivesdk",
+    "remoteVerified": true
   },
   "proofInputs": {
     "checks": {
@@ -730,5 +986,12 @@
       "bytes": 2587,
       "sha256": "6f86d59beb3f902cd145969739288585e7f519236e64c78d48c2e9d5c3db1a9e"
     }
+  },
+  "ownerCompletion": {
+    "at": "2026-12-31T04:43:53.701839+00:00",
+    "verifiedRemoteCopies": 4,
+    "verificationURL": "https://drive.google.com/file/d/1bA2YJL-Mi941lDKDaMHEFnQ9bDsaRG3L/view?usp=drivesdk",
+    "archiveSourceCommit": "607886834fd7a2336c0b886ac3b8164b4a52bb7e",
+    "metadataOnlyAfterFunctionalSource": true
   }
 }

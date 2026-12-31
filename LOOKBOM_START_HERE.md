@@ -1,3 +1,6 @@
+<!-- LOOKBOM_V19_OWNER_VERIFIED -->
+현재 배포: v19 · 자동 테스트243개/빌드 및 [GitHub CI](https://github.com/KHANABBA/lookbom/actions/runs/52902873658) 통과. [검증된 소스 ZIP](https://drive.google.com/file/d/1NDc8_j3zr-u8XQ2dEx7IO4FlHxv6vwSN/view?usp=drivesdk) · [최종 검증 기록](https://drive.google.com/file/d/1bA2YJL-Mi941lDKDaMHEFnQ9bDsaRG3L/view?usp=drivesdk). 브라우저 직접 조작과 실제 휴대폰 검증은 미완료입니다. ZIP은 기능 커밋 607886834fd7a2336c0b886ac3b8164b4a52bb7e의 원본이며, 이후 저장소 변경은 인계 문서·상태 기록만 갱신합니다. 아래 스테이징 당시 미확정 기록은 이 검증 기록으로 보완합니다.
+
 <!-- LOOKBOM_CURRENT_UI19 -->
 # 현재 기준 — 룩봄 v19 · 방문 희망시간 검증
 
