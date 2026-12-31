@@ -138,13 +138,40 @@
   },
   "appVersion": 22,
   "uiBaselineVersion": 22,
-  "releaseMetadataUpdatedAt": "2026-12-31T06:44:14.756355+00:00",
+  "releaseMetadataUpdatedAt": "2026-12-31T06:59:16.137389+00:00",
   "currentRelease": {
     "version": 22,
     "sourceCommit": "eeae640e013b163408b0d85991d7236758f8be16",
-    "sharedFunctionalCommit": null,
+    "sharedFunctionalCommit": "df603babaa47de268e7e16cc2389d49274f05afe",
     "deploymentId": "appgdep_6b35f7e4f7188191a6a45f2747e2ee9a",
-    "browserQA": "unverified"
+    "browserQA": "unverified",
+    "ci": {
+      "status": "completed",
+      "conclusion": "success",
+      "nativeSourceCommit": "eeae640e013b163408b0d85991d7236758f8be16",
+      "sourceCommit": "df603babaa47de268e7e16cc2389d49274f05afe",
+      "headSha": "df603babaa47de268e7e16cc2389d49274f05afe",
+      "id": 52918178013,
+      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52918178013",
+      "testsPassed": 279,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "syntaxPassed": true,
+      "buildPassed": true,
+      "assets": 71,
+      "linuxWorkerBytes": 10332717,
+      "nativeWindowsWorkerBytes": 10333789,
+      "buildByteEqualityClaimed": false,
+      "proofSHA256": "9834e65f8a685b7cf64fbabc637d690cb614bbc127230e1a4898bcf9ed45b31b",
+      "executedByFinalizer": false
+    },
+    "localArchive": {
+      "sourceCommit": "df603babaa47de268e7e16cc2389d49274f05afe",
+      "archive": "LOOKBOM_external_source_v22_qualified_verified.zip",
+      "sha256": "b6453713a996cbdf09569eab4635072647e0cb18dc977a240b428eb8603642fa",
+      "proofSHA256": "e84b6b5e1e5057136062eecd0c6814b50e537126d5b535d3725a26ba21cd8bcb",
+      "remoteVerificationRecordedHere": false
+    }
   },
   "previousCurrentRelease": {
     "version": 21,
@@ -280,6 +307,8 @@
     }
   },
   "previousApp18Source": "93d2c407e09675e2dff8b6281d9e72200faf135f",
-  "ownerCompletionVerificationURL": "https://drive.google.com/file/d/1yd47emWNzNsTFwTzxbcOd83iCIpTw4Er/view?usp=drivesdk",
-  "currentHandoff": "LOOKBOM_v22_개발인계.md"
+  "currentHandoff": "LOOKBOM_v22_개발인계.md",
+  "historicalOwnerCompletionVerificationURL": "https://drive.google.com/file/d/1yd47emWNzNsTFwTzxbcOd83iCIpTw4Er/view?usp=drivesdk",
+  "ownerCompletionVerificationStatus": "separate-actual-Drive-receipt",
+  "metadataCommitReference": "Enclosing metadata commit; its hash is recorded separately by Root."
 }

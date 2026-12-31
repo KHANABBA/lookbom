@@ -5,7 +5,7 @@
   "sourceVersion": "22.0.0",
   "sourceBaseCommit": "eeae640e013b163408b0d85991d7236758f8be16",
   "uiBaselineVersion": 22,
-  "updatedAt": "2026-12-31T06:44:14.755386+00:00",
+  "updatedAt": "2026-12-31T06:59:16.137389+00:00",
   "deployment": {
     "version": 22,
     "status": "succeeded",
@@ -98,10 +98,47 @@
         }
       ],
       "entireSiteIntegrityEstablished": false
+    },
+    "ci": {
+      "status": "completed",
+      "conclusion": "success",
+      "nativeSourceCommit": "eeae640e013b163408b0d85991d7236758f8be16",
+      "sourceCommit": "df603babaa47de268e7e16cc2389d49274f05afe",
+      "headSha": "df603babaa47de268e7e16cc2389d49274f05afe",
+      "id": 52918178013,
+      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52918178013",
+      "testsPassed": 279,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "syntaxPassed": true,
+      "buildPassed": true,
+      "assets": 71,
+      "linuxWorkerBytes": 10332717,
+      "nativeWindowsWorkerBytes": 10333789,
+      "buildByteEqualityClaimed": false,
+      "proofSHA256": "9834e65f8a685b7cf64fbabc637d690cb614bbc127230e1a4898bcf9ed45b31b",
+      "executedByFinalizer": false
     }
   },
   "CI": {
-    "status": "pending-owner-push"
+    "status": "completed",
+    "conclusion": "success",
+    "nativeSourceCommit": "eeae640e013b163408b0d85991d7236758f8be16",
+    "sourceCommit": "df603babaa47de268e7e16cc2389d49274f05afe",
+    "headSha": "df603babaa47de268e7e16cc2389d49274f05afe",
+    "id": 52918178013,
+    "url": "https://github.com/KHANABBA/lookbom/actions/runs/52918178013",
+    "testsPassed": 279,
+    "testsFailed": 0,
+    "testsSkipped": 0,
+    "syntaxPassed": true,
+    "buildPassed": true,
+    "assets": 71,
+    "linuxWorkerBytes": 10332717,
+    "nativeWindowsWorkerBytes": 10333789,
+    "buildByteEqualityClaimed": false,
+    "proofSHA256": "9834e65f8a685b7cf64fbabc637d690cb614bbc127230e1a4898bcf9ed45b31b",
+    "executedByFinalizer": false
   },
   "previousRelease17": {
     "schema": "lookbom-current-ui-release-v17",
@@ -503,10 +540,10 @@
       "status": "functional-commit-and-ci-verified-pending-owner-metadata-commit"
     }
   },
-  "sharedFunctionalCommit": null,
+  "sharedFunctionalCommit": "df603babaa47de268e7e16cc2389d49274f05afe",
   "previousSharedFunctionalCommit": "27516da0682d21783e3534e8eeff470c5dc28784",
-  "metadataPhase": "staged-owner-review-not-committed",
-  "metadataCommitReference": "The eventual enclosing owner commit; no future hash is invented",
+  "metadataPhase": "functional-ci-and-local-archive-qualified-root-metadata-recorded",
+  "metadataCommitReference": "Enclosing metadata commit M22; no self hash is stored. APP tree remains exact F22.",
   "uiScope": {
     "release": 22,
     "localOnly": true,
@@ -604,13 +641,50 @@
     }
   },
   "nextRequiredWork": [
-    "UI22 browser/real-phone QA remains unverified after user Escape.",
+    "Drive verification is recorded separately; this helper makes no remote claim.",
+    "Browser/native picker and real-phone QA remain unverified after user Escape.",
     "Authentication, cross-device sync, SMS, quotas and server retention remain unfinished.",
     "Private experiments/photos/coordinates/masks/profiles remain excluded."
   ],
   "sourceZIP": {
-    "status": "pending-owner-archive-and-remote-verification",
-    "filename": "LOOKBOM_external_source_v22_qualified_verified.zip"
+    "status": "qualified-local-remote-evidence-separate",
+    "release": 22,
+    "sourceCommit": "df603babaa47de268e7e16cc2389d49274f05afe",
+    "nativeSourceCommit": "eeae640e013b163408b0d85991d7236758f8be16",
+    "sharedBaseCommit": "1803baa7fee28561db9117b2572ff1ab49fdc642",
+    "sourceInputContractSHA256": "72e7418e544a745aaf8174f1374ef8ff3956fd90b39f5a31707138031b8c605a",
+    "scopeSHA256": "a04924fa902cddccdcd178b95eaa70b8945203b580ca5c3b44a260ac5f3dd95f",
+    "ciReceiptSHA256": "9834e65f8a685b7cf64fbabc637d690cb614bbc127230e1a4898bcf9ed45b31b",
+    "ciRunId": 52918178013,
+    "ciRunURL": "https://github.com/KHANABBA/lookbom/actions/runs/52918178013",
+    "ciEvidenceMode": "Root-owned receipt authenticated by expected SHA256; no network revalidation",
+    "canonicalSourceRowsMatched": 4,
+    "archive": "LOOKBOM_external_source_v22_qualified_verified.zip",
+    "bytes": 15059662,
+    "sha256": "b6453713a996cbdf09569eab4635072647e0cb18dc977a240b428eb8603642fa",
+    "md5": "83f19b1fd7a2a71f153be0063b0fd0ac",
+    "filesVerified": 200,
+    "payloadFilesVerified": 199,
+    "sourceManifestSHA256": "68c91b437017f5782c5a55529aaa267cd587763a1938c2f15c09f85f210f78d8",
+    "verifiedAgainst": "Exact canonical Git blobs at sourceCommit",
+    "pathPolicyVerified": true,
+    "secretSignatureScanPassed": true,
+    "secretScanCompleteGuarantee": false,
+    "secretScanScope": [
+      "private-key-header",
+      "openai-key-format",
+      "github-token-format",
+      "aws-access-key-format",
+      "google-api-key-format"
+    ],
+    "originalsPreserved": true,
+    "restore": "Extract into a separate directory; use existing Node24 npm ci/check/test/build/start; configure private env locally.",
+    "filename": "LOOKBOM_external_source_v22_qualified_verified.zip",
+    "archiveProofSHA256": "e84b6b5e1e5057136062eecd0c6814b50e537126d5b535d3725a26ba21cd8bcb",
+    "ZIPRevalidatedByFinalizer": false,
+    "containsFinalMetadataChanges": false,
+    "remoteVerificationRecordedHere": false,
+    "remoteVerificationStatus": "separate-actual-Drive-receipt"
   },
   "proofInputs": {
     "checks": {
@@ -681,8 +755,8 @@
   "currentHandoff": "LOOKBOM_v22_개발인계.md",
   "collaboration": {
     "repository": "https://github.com/KHANABBA/lookbom",
-    "currentPublicCommit": null,
-    "status": "pending-owner-source-commit-push-and-CI"
+    "currentPublicCommit": "df603babaa47de268e7e16cc2389d49274f05afe",
+    "status": "functional-source-pushed-ci-success-root-metadata-recorded"
   },
   "previousRelease20": {
     "sourceCommit": "cc928db1a79edb34cd8245d747251bb5e5e18d16",
@@ -762,5 +836,15 @@
       "remoteVerified": true
     },
     "historyURL": "https://github.com/KHANABBA/lookbom/blob/1803baa7fee28561db9117b2572ff1ab49fdc642/LOOKBOM_integration_status.json"
+  },
+  "ownerCompletion": {
+    "at": "2026-12-31T06:59:16.137389+00:00",
+    "qualifiedLocalSource": true,
+    "qualifiedCI": true,
+    "archiveSourceCommit": "df603babaa47de268e7e16cc2389d49274f05afe",
+    "APPtree": "0319c1b0a2db2fa7833a39dcd9a15b562365864d",
+    "metadataOnlyAfterFunctionalSource": true,
+    "remoteVerificationRecordedHere": false,
+    "nextRecord": "Separate actual Drive checksum verification receipt; no upload claim here."
   }
 }

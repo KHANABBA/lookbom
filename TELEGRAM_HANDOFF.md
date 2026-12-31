@@ -1,3 +1,15 @@
+# UI22 기능 소스·CI·로컬 ZIP 검증 완료 — 원격 검증 별도
+
+기능 커밋 [df603babaa47de268e7e16cc2389d49274f05afe](https://github.com/KHANABBA/lookbom/commit/df603babaa47de268e7e16cc2389d49274f05afe), native source eeae640e013b163408b0d85991d7236758f8be16. [CI 52918178013](https://github.com/KHANABBA/lookbom/actions/runs/52918178013)가 check·279 tests/0실패/0건너뜀·71 assets 빌드에 성공했습니다. Linux worker 10,332,717 B와 Windows worker 10,333,789 B는 플랫폼별 기록이며 바이트 동일성을 주장하지 않습니다.
+
+로컬 `LOOKBOM_external_source_v22_qualified_verified.zip`: 15,059,662 B, SHA-256 `b6453713a996cbdf09569eab4635072647e0cb18dc977a240b428eb8603642fa`, MD5 `83f19b1fd7a2a71f153be0063b0fd0ac`. F22 canonical Git 기준 200 files / 199 payload와 self-excluded manifest를 검증한 Root receipt를 소비했습니다. 이 helper는 ZIP이나 테스트를 다시 실행하지 않았습니다. ZIP은 F22를 보존하며 이 후속 루트 메타데이터 변경을 포함하지 않습니다.
+
+공유 입력 4개 중 2개는 RAW/canonical exact, package JSON 2개는 고정 계약의 CRLF→LF와 JSON 의미 동일성만 허용합니다. 공개 client.js RAW 1개와 HTML root/resource smoke 2개만 확인됐습니다. 전체 사이트·native picker·브라우저 상호작용·실폰·헤어 품질은 승인하지 않습니다.
+
+Drive 검증은 별도 실제 receipt에 기록하며 이 helper는 원격 검증 여부를 주장하지 않습니다. 여기에는 새 원격 ID·URL이나 미래 M22 SHA를 만들지 않았습니다. 앱 트리는 고정 F22와 같고 루트 메타데이터 8개만 갱신합니다. 실제 인증·SMS·기기 간 전달·서버 보관삭제는 미완입니다. 비밀·개인사진·좌표·마스크·프로필·비공개 실험은 공유하지 않습니다.
+
+## Previous handoff text — preserved history
+
 # 현재 기준 — LOOKBOM v22
 
 [공개 앱](https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site) · [현재 상태](LOOKBOM_integration_status.json) · [파일 해시](SOURCE_MANIFEST.json)
