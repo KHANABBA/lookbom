@@ -1,4 +1,5 @@
 import {normalizeCard,transitionCard,localCalendarDate,consultationEditChanged} from './consultation.mjs';
+import {selectedHairValues} from './hair-profile.mjs';
 
 export const styles = [
  {id:'layered',name:'쇄골 레이어드',category:'커트',length:'중간 길이',bangs:'시스루',care:'10분',mood:'내추럴',gender:'여성',photo:0,tags:['묶이는 길이','가벼운 층','자연스러운'],description:'쇄골에 닿는 길이에 자연스러운 층을 더했어요. 묶었을 때도 편안하고, 가볍게 말려도 흐르는 실루엣을 만들 수 있어요.'},
@@ -12,8 +13,8 @@ const KEY='lookbom-interactive-a3-v1';
 export const LOCAL_SALON_ID='local-salon';
 const DEFAULT_SALON='봄결 헤어 성수';
 const defaultCard=()=>({id:'LB-0006',customerName:'',styleId:'layered',styleSelected:false,wants:'',avoids:'',salonId:LOCAL_SALON_ID,salon:DEFAULT_SALON,sent:false,status:'draft',designerNote:'',clientNote:'',updatedAt:''});
-const defaultHair=()=>({texture:'반곱슬',thickness:'보통',density:'보통',damage:'보통',time:'10분 이내'});
-const defaults=()=>({schemaVersion:3,saved:['bob'],selectedStyle:'layered',hair:defaultHair(),card:normalizeCard(defaultCard()),consultationHistory:[],salonSettings:{id:LOCAL_SALON_ID,name:DEFAULT_SALON},salonSelectedConsultationId:null});
+const defaultHair=()=>({texture:'',thickness:'',density:'',damage:'',time:''});
+const defaults=()=>({schemaVersion:3,saved:[],selectedStyle:'layered',hair:defaultHair(),card:normalizeCard(defaultCard()),consultationHistory:[],salonSettings:{id:LOCAL_SALON_ID,name:DEFAULT_SALON},salonSelectedConsultationId:null});
 const copy=value=>structuredClone(value);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const terminal=card=>['completed','cancelled'].includes(card.status);
@@ -29,11 +30,11 @@ function historyCards(values,activeId){
  const seen=new Set([activeId]);return (Array.isArray(values)?values:[]).filter(value=>value&&typeof value==='object'&&typeof value.id==='string'&&value.id&&!seen.has(value.id)&&(seen.add(value.id),true)).map(value=>normalizeCard(copy(value)));
 }
 function restore(saved){
- const base=defaults();if(!saved||!saved.card||!Array.isArray(saved.saved))return base;
+ const base=defaults();if(!saved||typeof saved!=='object'||!saved.card||typeof saved.card!=='object'||Array.isArray(saved.card))return base;
  const salonSettings=settingsOf(saved.salonSettings),hair={...defaultHair(),...saved.hair},card=bindSalon({...defaultCard(),...saved.card,styleSelected:saved.card.styleSelected!==false,salonId:saved.card.salonId??null},salonSettings);
  if(!card.hairSnapshot)card.hairSnapshot={...hair};
  const consultationHistory=historyCards(saved.consultationHistory,card.id).map(value=>bindSalon(value,salonSettings));
- return {...base,...saved,schemaVersion:3,hair,card,salonSettings,consultationHistory,salonSelectedConsultationId:selection(saved.salonSelectedConsultationId,card,consultationHistory)};
+ return {...base,...saved,schemaVersion:3,saved:Array.isArray(saved.saved)?saved.saved:[],hair,card,salonSettings,consultationHistory,salonSelectedConsultationId:selection(saved.salonSelectedConsultationId,card,consultationHistory)};
 }
 let state=defaults();
 try {state=restore(JSON.parse(localStorage.getItem(KEY)));} catch{}
@@ -71,8 +72,8 @@ export function consultationAction(action,payload={},options={}){
  if(action==='edit')requireEditConfirmation(card,payload,options);
  let next=transitionCard(card,action,payload,{today:options.today||localCalendarDate(new Date(now)),now});
  if(action==='send'&&same(next,card))return state;
- if(action==='send')next={...next,hairSnapshot:{...state.hair}};
- if(action==='edit'&&payload.hairChanged===true)next={...next,hairSnapshot:{...state.hair}};
+ if(action==='send')next={...next,hairSnapshot:selectedHairValues(state.hair)};
+ if(action==='edit'&&payload.hairChanged===true)next={...next,hairSnapshot:selectedHairValues(state.hair)};
  return updateCard(next,{...options,cardId:card.id});
 }
 function requireEditConfirmation(card,payload,options){
@@ -80,13 +81,15 @@ function requireEditConfirmation(card,payload,options){
 }
 export function updateHair(nextHair,options={}){
  const allowed={texture:['직모','반곱슬','곱슬'],thickness:['가는','보통','굵은','가는 편','굵음','가늘음'],density:['적음','보통','많음'],damage:['적음','보통','많음'],time:['5분 이내','10분 이내','15분 이상']};
- if(!nextHair||typeof nextHair!=='object'||Array.isArray(nextHair)||!Object.keys(nextHair).length||Object.keys(nextHair).some(key=>!Object.hasOwn(allowed,key)||typeof nextHair[key]!=='string'||!allowed[key].includes(nextHair[key])))throw new Error('모질 선택을 다시 확인해 주세요.');
+ if(!nextHair||typeof nextHair!=='object'||Array.isArray(nextHair)||Object.keys(nextHair).some(key=>!Object.hasOwn(allowed,key)||typeof nextHair[key]!=='string'||nextHair[key]!==''&&!allowed[key].includes(nextHair[key])))throw Object.assign(new Error('모질 선택을 다시 확인해 주세요.'),{code:'HAIR_SELECTION_INVALID'});
+ if(!Object.values(nextHair).some(value=>value!==''))throw Object.assign(new Error('모질에서 가장 가까운 답을 하나 이상 골라 주세요.'),{code:'HAIR_SELECTION_REQUIRED'});
  const hair={...state.hair,...nextHair},current=state.card;
  if(['completed','cancelled'].includes(current.status))return JSON.stringify(hair)===JSON.stringify(state.hair)?state:setState({hair});
- const changed=JSON.stringify(hair)!==JSON.stringify(state.hair)||JSON.stringify(hair)!==JSON.stringify(current.hairSnapshot);
+ const snapshot=selectedHairValues(hair);
+ const changed=!same(hair,state.hair)||!same(snapshot,selectedHairValues(current.hairSnapshot));
  if(!changed)return state;
  requireEditConfirmation(current,{hairChanged:true},options);
- const card={...transitionCard(current,'edit',{hairChanged:true}),hairSnapshot:{...hair},revision:current.revision+1,updatedAt:new Date().toISOString()};
+ const card={...transitionCard(current,'edit',{hairChanged:true}),hairSnapshot:snapshot,revision:current.revision+1,updatedAt:new Date().toISOString()};
  return setState({hair,card});
 }
 export function selectConsultation(cardId,{actor='customer'}={}){

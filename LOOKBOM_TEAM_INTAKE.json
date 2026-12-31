@@ -1,7 +1,7 @@
 {
   "project": "LOOKBOM",
-  "siteVersion": 20,
-  "sourceSiteCommit": "cc928db1a79edb34cd8245d747251bb5e5e18d16",
+  "siteVersion": 21,
+  "sourceSiteCommit": "6844b8fa9a6088679c5dce17bd089dc26f9431f9",
   "inboxFolderId": "1tiEbC3L1qUdEucxs1UJEtG_JXoGlIPrD",
   "reviewFolderId": "1jaFJA389iRvrASdie-o_d56QlXP-vhK_",
   "lastCheck": "2026-12-29T07:55:41.750Z",
@@ -97,6 +97,13 @@
       "localOnly": true,
       "tests": 263,
       "browserQA": "unverified"
+    },
+    {
+      "title": "UI21 local input/consent/unknown-profile/unread fixes",
+      "sourceCommit": "6844b8fa9a6088679c5dce17bd089dc26f9431f9",
+      "localOnly": true,
+      "tests": 276,
+      "browserQA": "unverified"
     }
   ],
   "automaticScheduleCreated": true,
@@ -116,16 +123,23 @@
   "localCanonicalLedger": "work/LOOKBOM_automation/STATE.json",
   "mobile": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site/mobile.html#customer",
   "latestIntegratedSubmission": {
-    "title": "2026-12-31 staff v18 comparison",
-    "sourceCommit": "cc928db1a79edb34cd8245d747251bb5e5e18d16",
+    "title": "UI21 local input/consent/unknown-profile/unread fixes",
+    "sourceCommit": "6844b8fa9a6088679c5dce17bd089dc26f9431f9",
     "localOnly": true,
-    "tests": 263,
+    "tests": 276,
     "browserQA": "unverified"
   },
-  "appVersion": 20,
-  "uiBaselineVersion": 20,
-  "releaseMetadataUpdatedAt": "2026-12-31T05:21:41.729779+00:00",
+  "appVersion": 21,
+  "uiBaselineVersion": 21,
+  "releaseMetadataUpdatedAt": "2026-12-31T05:56:00.549544+00:00",
   "currentRelease": {
+    "version": 21,
+    "sourceCommit": "6844b8fa9a6088679c5dce17bd089dc26f9431f9",
+    "sharedFunctionalCommit": null,
+    "deploymentId": "appgdep_6b35ed4b82048191be3270b690ff3a12",
+    "browserQA": "unverified"
+  },
+  "previousCurrentRelease": {
     "version": 20,
     "sourceCommit": "cc928db1a79edb34cd8245d747251bb5e5e18d16",
     "sharedFunctionalCommit": "bff19de46b2eef9f82dffaab9192325aefdb224f",
@@ -258,154 +272,7 @@
       "logSHA256": "ab43241ea7225051b33aa2d8af5e0a8d36a438245aef38f74766bc68cf2d2e97"
     }
   },
-  "previousCurrentRelease": {
-    "version": 19,
-    "sourceCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
-    "sharedFunctionalCommit": "607886834fd7a2336c0b886ac3b8164b4a52bb7e",
-    "deploymentId": "appgdep_6b35d9bc64708191858d277a66a48871",
-    "ci": {
-      "conclusion": "success",
-      "databaseId": 52902873658,
-      "headSha": "607886834fd7a2336c0b886ac3b8164b4a52bb7e",
-      "jobs": [
-        {
-          "completedAt": "2026-12-31T04:40:23Z",
-          "conclusion": "success",
-          "databaseId": 163781626638,
-          "name": "checks",
-          "startedAt": "2026-12-31T04:40:06Z",
-          "status": "completed",
-          "steps": [
-            {
-              "completedAt": "2026-12-31T04:40:09Z",
-              "conclusion": "success",
-              "name": "Set up job",
-              "number": 1,
-              "startedAt": "2026-12-31T04:40:07Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T04:40:11Z",
-              "conclusion": "success",
-              "name": "Check out source",
-              "number": 2,
-              "startedAt": "2026-12-31T04:40:09Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T04:40:14Z",
-              "conclusion": "success",
-              "name": "Set up Node.js",
-              "number": 3,
-              "startedAt": "2026-12-31T04:40:11Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T04:40:16Z",
-              "conclusion": "success",
-              "name": "Install locked dependencies",
-              "number": 4,
-              "startedAt": "2026-12-31T04:40:14Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T04:40:17Z",
-              "conclusion": "success",
-              "name": "Check JavaScript",
-              "number": 5,
-              "startedAt": "2026-12-31T04:40:16Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T04:40:19Z",
-              "conclusion": "success",
-              "name": "Run automated tests",
-              "number": 6,
-              "startedAt": "2026-12-31T04:40:17Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T04:40:19Z",
-              "conclusion": "success",
-              "name": "Build application",
-              "number": 7,
-              "startedAt": "2026-12-31T04:40:19Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T04:40:19Z",
-              "conclusion": "success",
-              "name": "Validate original bob geometry",
-              "number": 8,
-              "startedAt": "2026-12-31T04:40:19Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T04:40:19Z",
-              "conclusion": "success",
-              "name": "Check Lens Studio authoring plugin source and mock behavior",
-              "number": 9,
-              "startedAt": "2026-12-31T04:40:19Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T04:40:19Z",
-              "conclusion": "success",
-              "name": "Post Set up Node.js",
-              "number": 17,
-              "startedAt": "2026-12-31T04:40:19Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T04:40:19Z",
-              "conclusion": "success",
-              "name": "Post Check out source",
-              "number": 18,
-              "startedAt": "2026-12-31T04:40:19Z",
-              "status": "completed"
-            },
-            {
-              "completedAt": "2026-12-31T04:40:19Z",
-              "conclusion": "success",
-              "name": "Complete job",
-              "number": 19,
-              "startedAt": "2026-12-31T04:40:19Z",
-              "status": "completed"
-            }
-          ],
-          "url": "https://github.com/KHANABBA/lookbom/actions/runs/52902873658/job/163781626638"
-        }
-      ],
-      "status": "completed",
-      "url": "https://github.com/KHANABBA/lookbom/actions/runs/52902873658",
-      "testsPassed": 243,
-      "testsFailed": 0,
-      "testsSkipped": 0,
-      "syntaxPassed": true,
-      "buildPassed": true,
-      "assets": 69,
-      "linuxWorkerBytes": 10298560,
-      "nativeWindowsWorkerBytes": 10299772,
-      "buildByteEqualityClaimed": false,
-      "logSHA256": "2397099bbae4e569ed67fdaf32a846aab31a5a58a7f07ebd19d0906d85f55a14"
-    },
-    "browserQA": {
-      "sourceCommit": "cd6ffa5c1f30a6dc2497f72116e14490c3c9ee07",
-      "status": "STOPPED_BY_USER_ESCAPE",
-      "notVerified": true,
-      "mustNotUseFurtherThisTurn": true,
-      "stagesPassed": null,
-      "actualAppVerified": false,
-      "actualPhoneTested": false,
-      "sdkCalls": null,
-      "cameraCalls": null,
-      "cleanupVerified": null,
-      "proofSHA256": "1aaf570e096835edb1cd226ce988db962edffd014f9afe232b16a86d671a52d1",
-      "executedByStager": false
-    },
-    "scope": "Device-local visit time expiry only; camera/photo-AI/qualified cache unchanged"
-  },
   "previousApp18Source": "93d2c407e09675e2dff8b6281d9e72200faf135f",
   "ownerCompletionVerificationURL": "https://drive.google.com/file/d/1GZOWxEIzcV45h2PRKGIcuZOLFIPey2eT/view?usp=drivesdk",
-  "currentHandoff": "LOOKBOM_v20_개발인계.md"
+  "currentHandoff": "LOOKBOM_v21_개발인계.md"
 }

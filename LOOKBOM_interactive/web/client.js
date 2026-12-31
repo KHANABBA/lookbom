@@ -1,7 +1,8 @@
 import {isRealtimeHair} from './media-kind.mjs';
 import {createSearchInputController} from './search-input.mjs';
-import {cardContent,photoHero,customerNotice,salonDisplayName} from './customer-v5.mjs';
-import {formatVisitDate,visitTimeExpired,VISIT_TIME_SLOTS,consultationEditChanged} from './consultation.mjs';
+import {cardContent,photoHero,customerNotice,salonDisplayName,hairProfileDescription,visitControls} from './customer-v5.mjs';
+import {formatVisitDate,visitTimeExpired,VISIT_TIME_SLOTS,consultationEditChanged,isCalendarDate} from './consultation.mjs';
+import {selectedHairValues} from './hair-profile.mjs';
 
 export function mountCustomer(root, ctx) {
   const e = ctx.escape;
@@ -19,6 +20,8 @@ export function mountCustomer(root, ctx) {
   let bangs = '기본';
   let cardDraft = null;
   let visitWarning = false;
+  const visitIncomplete={preferredDate:false,preferredTime:false};
+  let visitDateBeforeInput;
   let disposed = false;
   let lastCardAIId = ctx.getState().card.aiResultId || null;
   let lastAIResultId = ctx.ai?.getState().currentResultId || null;
@@ -39,7 +42,7 @@ export function mountCustomer(root, ctx) {
   const resultLabel = record => isRealtimeHair(record)?'헤어 체험 사진':'AI 합성 결과';
   const statusBadge = (card) => `<span class="c-status c-status-${e(card.status || 'draft')}">${ico(card.status === 'confirmed' || card.status === 'completed' ? 'check' : 'cards', 14)}${statuses[card.status] || statuses.draft}</span>`;
   const hasCardPhoto = card => !!ctx.ai?.getCardSourceURL?.(card);
-  const hairSummary = h => `${h.texture} · ${h.thickness} 굵기 · 모량 ${h.density} · 손상 ${h.damage}`;
+  const hairSummary = h => hairProfileDescription(h).summary;
 
   function act(action, payload = {}, options = {}) {
     try {ctx.consultationAction(action,payload,options);return true;}
@@ -91,6 +94,46 @@ export function mountCustomer(root, ctx) {
     return draft;
   }
 
+  function refreshVisitControls(now=new Date()) {
+    const controls=visitControls(ensureDraft(),{now,warning:visitWarning,incomplete:Object.values(visitIncomplete).some(Boolean)});
+    const date=root.querySelector('[name="preferredDate"]'),time=root.querySelector('[name="preferredTime"]');
+    date?.setAttribute?.('min',controls.firstDate);date?.setAttribute?.('max',controls.lastDate);
+    if(controls.timeMin)time?.setAttribute?.('min',controls.timeMin);else time?.removeAttribute?.('min');
+    const slots=root.querySelector('.c-visit-slots'),note=root.querySelector('#c-visit-note');
+    if(slots)slots.innerHTML=controls.timeChoices;if(note)note.textContent=controls.dayNote;
+  }
+
+  function updateVisitInput(input,commit=false) {
+    const field=input.name;if(!['preferredDate','preferredTime'].includes(field))return;
+    const draft=ensureDraft();
+    if(field==='preferredDate'&&visitDateBeforeInput===undefined)visitDateBeforeInput=draft.preferredDate;
+    visitIncomplete[field]=input.validity?.badInput===true;
+    if(!visitIncomplete[field])setDraftField(field,input.value);
+    visitWarning=false;
+    if(commit&&field==='preferredDate'&&!visitIncomplete[field]&&input.checkValidity?.()!==false){
+      if(input.value!==visitDateBeforeInput&&isCalendarDate(input.value)&&draft.preferredTime&&visitTimeExpired(draft.preferredDate,draft.preferredTime)){
+        draft.preferredTime='';visitIncomplete.preferredTime=false;const time=root.querySelector('[name="preferredTime"]');if(time)time.value='';
+      }
+      visitDateBeforeInput=undefined;
+    }
+    refreshVisitControls();
+  }
+
+  function visitFieldsValid(unfinishedOnly=false) {
+    for(const field of ['preferredDate','preferredTime']){
+      const input=root.querySelector(`[name="${field}"]`);if(!input)continue;
+      const incomplete=visitIncomplete[field]||input.validity?.badInput===true;
+      if(incomplete||!unfinishedOnly&&input.checkValidity?.()===false){
+        refreshVisitControls();ctx.toast('방문 날짜와 시간을 올바르게 끝까지 입력해 주세요.');input.reportValidity?.();input.focus();return false;
+      }
+    }
+    return true;
+  }
+
+  function unfinishedVisitInput() {
+    return Object.values(visitIncomplete).some(Boolean)||['preferredDate','preferredTime'].some(field=>root.querySelector(`[name="${field}"]`)?.validity?.badInput===true);
+  }
+
   function draftChanged() {
     return !!cardDraft&&consultationEditChanged(ctx.getState().card,draftPatch());
   }
@@ -101,6 +144,8 @@ export function mountCustomer(root, ctx) {
     if(keepSelection)ctx.setState({selectedStyle:selected});
     cardDraft=null;
     visitWarning=false;
+    visitIncomplete.preferredDate=visitIncomplete.preferredTime=false;
+    visitDateBeforeInput=undefined;
   }
 
   function serviceRecord(card) {
@@ -334,13 +379,15 @@ export function mountCustomer(root, ctx) {
   }
 
   function hairModal() {
-    const h=hair();
+    const h=selectedHairValues(hair());
     const fields=[['texture','곱슬 정도',['직모','반곱슬','곱슬']],['thickness','모발 굵기',['가는','보통','굵은']],['density','모량',['적음','보통','많음']],['damage','손상 정도',['적음','보통','많음']],['time','아침 손질 시간',['5분 이내','10분 이내','15분 이상']]];
-    ctx.openModal(`<div class="c-modal c-hair-modal"><span class="c-overline">MY HAIR PROFILE</span><h2>내 머리를 알려주세요</h2><p class="muted">매일 만나는 내 머리, 가장 가까운 답을 골라주세요.</p><form id="c-hair-form">${fields.map(([key,label,values])=>`<fieldset><legend>${label}</legend><div class="c-radio-chips">${values.map(v=>`<label><input type="radio" name="${key}" value="${v}" ${h[key]===v?'checked':''}><span>${v}</span></label>`).join('')}</div></fieldset>`).join('')}<p class="c-control-note">자가 기록 정보예요. 디자이너가 상담 시 확인해요.</p><button class="btn btn-primary c-full" type="submit">내 모질 저장</button></form></div>`,{onMount:(el)=>{
+    ctx.openModal(`<div class="c-modal c-hair-modal"><span class="c-overline">MY HAIR PROFILE</span><h2>내 머리를 알려주세요</h2><p class="muted">아는 항목만 골라주세요. 아직 모르는 항목은 비워 둘 수 있어요.</p><form id="c-hair-form">${fields.map(([key,label,values])=>`<fieldset><legend>${label}</legend><div class="c-radio-chips">${['',...values,...(h[key]&&!values.includes(h[key])?[h[key]]:[])].map(v=>`<label><input type="radio" name="${key}" value="${e(v)}" ${(h[key]||'')===v?'checked':''}><span>${e(v||'아직 모름')}</span></label>`).join('')}</div></fieldset>`).join('')}<p class="c-control-note">자가 기록 정보예요. 디자이너가 상담 시 확인해요.</p><button class="btn btn-primary c-full" type="submit">내 모질 저장</button></form></div>`,{onMount:(el)=>{
       const scope=el?.querySelector?el:document;
       scope.querySelector('#c-hair-form')?.addEventListener('submit',ev=>{
-        ev.preventDefault();const next=Object.fromEntries(new FormData(ev.currentTarget)),target={...ctx.getState().card};
-        const changed=Object.keys(next).some(key=>next[key]!==hair()[key]||next[key]!==target.hairSnapshot?.[key]);
+        ev.preventDefault();const form=new FormData(ev.currentTarget),next=Object.fromEntries(fields.map(([key])=>[key,String(form.get(key)||'')])),target={...ctx.getState().card};
+        if(!Object.values(next).some(value=>value.trim())){ctx.toast('아는 모질 항목을 하나 이상 골라 주세요.');return;}
+        const current=selectedHairValues(hair()),snapshot=selectedHairValues(target.hairSnapshot);
+        const changed=Object.keys(next).some(key=>next[key]!==String(current[key]||'')||next[key]!==String(snapshot[key]||''));
         withEditConsent(target,changed,confirmed=>{try{ctx.updateHair(next,{confirmEdit:confirmed});ctx.closeModal();ctx.toast('내 모질을 기록했어요.');render();}catch(error){ctx.toast(error.message||'모질을 저장하지 못했어요.');}});
       });
     }});
@@ -348,17 +395,18 @@ export function mountCustomer(root, ctx) {
 
   function saveDraft(showToast = true,after) {
     if(['completed','cancelled'].includes(ctx.getState().card.status)){after?.();return true;}
+    if(!visitFieldsValid())return false;
     return editCard(draftPatch(),after,showToast);
   }
 
   function acceptProposal() {
     const target={...ctx.getState().card};
-    const accept=()=>{if(!sameTarget(target)||!act('accept',{}, {cardId:target.id,expectedRevision:target.revision}))return;cardDraft=null;ctx.closeModal();ctx.toast('양쪽이 확인한 상담 내용으로 확정했어요.');render();};
-    if(!draftChanged()){accept();return;}
+    const accept=()=>{if(!sameTarget(target)||!act('accept',{}, {cardId:target.id,expectedRevision:target.revision}))return;cardDraft=null;visitIncomplete.preferredDate=visitIncomplete.preferredTime=false;visitDateBeforeInput=undefined;ctx.closeModal();ctx.toast('양쪽이 확인한 상담 내용으로 확정했어요.');render();};
+    if(!draftChanged()&&!unfinishedVisitInput()){accept();return;}
     ctx.openModal('<div class="c-modal"><h2>작성 중인 변경이 있어요</h2><p>저장된 제안만 확정하거나, 변경 내용을 저장하고 미용실과 다시 상담할 수 있어요. 계속 작성하면 제안과 작성 중 내용이 모두 남아요.</p><button type="button" class="btn btn-primary" id="c-discard-and-accept">작성 중 변경을 버리고 제안 확정</button><button type="button" class="btn btn-secondary" id="c-edit-instead">변경 내용 저장하고 다시 상담</button><button type="button" class="c-text-btn" id="c-keep-writing">계속 작성</button></div>',{onMount:el=>{
       el.querySelector('#c-discard-and-accept').addEventListener('click',accept);
       el.querySelector('#c-keep-writing').addEventListener('click',()=>ctx.closeModal());
-      el.querySelector('#c-edit-instead').addEventListener('click',()=>{if(!sameTarget(target))return;const patch=draftPatch();if(!act('edit',patch,{cardId:target.id,expectedRevision:target.revision,confirmEdit:true}))return;cardDraft=null;ctx.closeModal();ctx.toast('바뀐 내용으로 미용실과 다시 확인해 주세요.');render();});
+      el.querySelector('#c-edit-instead').addEventListener('click',()=>{if(!sameTarget(target))return;ctx.closeModal();if(!visitFieldsValid())return;const patch=draftPatch();if(!act('edit',patch,{cardId:target.id,expectedRevision:target.revision,confirmEdit:true}))return;cardDraft=null;ctx.toast('바뀐 내용으로 미용실과 다시 확인해 주세요.');render();});
     }});
   }
 
@@ -367,7 +415,10 @@ export function mountCustomer(root, ctx) {
     if(!visitTimeExpired(draft.preferredDate,draft.preferredTime,{now}))return false;
     draft.preferredTime='';
     if(visitTimeExpired(draft.preferredDate,'',{now}))draft.preferredDate='';
-    visitWarning=true;page='card';render();
+    visitWarning=true;
+    if(page!=='card'){page='card';render();}else{
+      const date=root.querySelector('[name="preferredDate"]'),time=root.querySelector('[name="preferredTime"]');if(date)date.value=draft.preferredDate;if(time)time.value='';refreshVisitControls(now);
+    }
     root.querySelector('#c-visit-choice')?.scrollIntoView?.({block:'center'});
     const input=root.querySelector(`[name="${draft.preferredDate?'preferredTime':'preferredDate'}"]`);
     input?.focus();
@@ -376,7 +427,7 @@ export function mountCustomer(root, ctx) {
   }
 
   function showCard() {
-    const c=ctx.getState().card,s=style(c.styleId),h=c.hairSnapshot||hair(),result=cardAIResult(c),source=hasCardPhoto(c);
+    const c=ctx.getState().card,s=style(c.styleId),h=selectedHairValues(c.hairSnapshot||hair()),result=cardAIResult(c),source=hasCardPhoto(c);
     ctx.openModal(`<div class="c-modal c-show-card">
       <div class="c-show-card-head"><img src="assets/logo-english.png" alt="lookbom"><span>STYLE CONSULTATION</span></div>
       <h2>${c.customerName?`${e(c.customerName)}님의<br>다음 스타일`:'나의 스타일 상담 카드'}</h2>
@@ -420,8 +471,9 @@ export function mountCustomer(root, ctx) {
     if(a==='visit-time'){
       const value=btn.dataset.value,draft=ensureDraft();
       if(!VISIT_TIME_SLOTS.includes(value))return;
-      if(visitTimeExpired(draft.preferredDate,value)){visitWarning=true;render();return;}
-      draft.preferredTime=value;visitWarning=false;render();
+      if(visitTimeExpired(draft.preferredDate,value)){visitWarning=true;refreshVisitControls();return;}
+      draft.preferredTime=value;visitWarning=false;visitIncomplete.preferredTime=false;
+      const input=root.querySelector('[name="preferredTime"]');if(input)input.value=value;refreshVisitControls();
       root.querySelector(`[data-c="visit-time"][data-value="${value}"]`)?.focus();
     }
     if(a==='toggle-choice'){
@@ -436,7 +488,11 @@ export function mountCustomer(root, ctx) {
       ctx.openModal('<div class="c-modal"><h2>상담을 취소할까요?</h2><p>이전 상담은 기록으로 남아요. 취소한 카드는 수정하거나 확정할 수 없습니다. 매장 예약을 해 두셨다면 미용실에 따로 취소해 주세요.</p><form id="customer-cancel"><label class="c-field-label">취소 사유<textarea class="field" name="reason" rows="3" maxlength="400" placeholder="선택 사항"></textarea></label><button type="submit" class="btn btn-primary">상담 취소하기</button></form></div>',{onMount:el=>el.querySelector('#customer-cancel').addEventListener('submit',ev=>{ev.preventDefault();const reason=new FormData(ev.currentTarget).get('reason')||'';if(act('cancel',{by:'customer',reason},{cardId:target.id,expectedRevision:target.revision})){cardDraft=null;ctx.closeModal();render();ctx.toast('상담을 취소했어요.');}})});
     }
     if(a==='withdraw-promotion'){
-      if(act('withdraw-promotion')){ctx.toast('이 기기의 미용실 화면에 홍보 중단 요청을 남겼어요.');render();}
+      const target={...ctx.getState().card};
+      ctx.openModal('<div class="c-modal"><h2>홍보 사용 동의를 철회할까요?</h2><p>이 기기의 미용실 화면에 홍보 게시 중단 요청을 남깁니다. 사진과 시술 기록은 보관되며 외부 게시물은 미용실에 직접 확인해 주세요.</p><button type="button" class="btn btn-primary" id="c-confirm-withdraw">홍보 동의 철회</button><button type="button" class="btn btn-secondary" id="c-keep-promotion">계속 허용</button></div>',{onMount:el=>{
+        el.querySelector('#c-keep-promotion').addEventListener('click',()=>ctx.closeModal());
+        el.querySelector('#c-confirm-withdraw').addEventListener('click',()=>{if(!sameTarget(target)||!act('withdraw-promotion',{}, {cardId:target.id,expectedRevision:target.revision}))return;ctx.closeModal();ctx.toast('이 기기의 미용실 화면에 홍보 중단 요청을 남겼어요.');render();});
+      }});
     }
     if(a==='delete-result-photo'){
       const target={...ctx.getState().card};
@@ -504,7 +560,9 @@ export function mountCustomer(root, ctx) {
       const card=ctx.getState().card;
       if(['completed','cancelled'].includes(card.status)||card.styleSelected===false){act('send');return;}
       if(card.everSent&&card.status!=='draft'&&!draftChanged()){ctx.toast('변경된 내용이 없어 기존 상담과 제안을 유지했어요.');return;}
+      if(!visitFieldsValid(true))return;
       if(reopenExpiredVisit())return;
+      if(!visitFieldsValid())return;
       if(!ensureDraft().customerName?.trim()){page='card';render();ctx.toast('상담에 사용할 실제 이름을 입력해 주세요.');root.querySelector('[name="customerName"]')?.focus();return;}
       saveDraft(false,()=>{
         try{ctx.consultationAction('send');}
@@ -521,7 +579,7 @@ export function mountCustomer(root, ctx) {
     if(ev.target.id==='c-search'){
       searchInput.input(ev);
     }
-    if(ev.target.closest('#c-card-form') && ev.target.name){setDraftField(ev.target.name,ev.target.value);if(['preferredDate','preferredTime'].includes(ev.target.name))visitWarning=false;}
+    if(ev.target.closest('#c-card-form') && ev.target.name){if(['preferredDate','preferredTime'].includes(ev.target.name))updateVisitInput(ev.target);else setDraftField(ev.target.name,ev.target.value);}
     if(ev.target.classList.contains('c-compare-range')){
       compareValue=Number(ev.target.value);
       const before=root.querySelector('.c-compare-before'),divider=root.querySelector('.c-compare-divider');
@@ -555,11 +613,8 @@ export function mountCustomer(root, ctx) {
       return;
     }
     if(ev.target.closest('#c-card-form') && ev.target.name){
-      const field=ev.target.name,draft=setDraftField(field,ev.target.value);
-      if(['preferredDate','preferredTime'].includes(field)){
-        if(field==='preferredDate'&&draft.preferredTime&&visitTimeExpired(draft.preferredDate,draft.preferredTime))draft.preferredTime='';
-        visitWarning=false;render();root.querySelector(`[name="${field}"]`)?.focus();
-      }
+      const field=ev.target.name;
+      if(['preferredDate','preferredTime'].includes(field))updateVisitInput(ev.target,true);else setDraftField(field,ev.target.value);
     }
   }
 
@@ -572,7 +627,7 @@ export function mountCustomer(root, ctx) {
   function refreshFromState() {
     if(disposed)return;
     const card=ctx.getState().card;
-    if(card.id!==lastConsultationId){lastConsultationId=card.id;cardDraft=null;visitWarning=false;pendingCardNavigation=false;}
+    if(card.id!==lastConsultationId){lastConsultationId=card.id;cardDraft=null;visitWarning=false;visitIncomplete.preferredDate=visitIncomplete.preferredTime=false;visitDateBeforeInput=undefined;pendingCardNavigation=false;}
     const nextCardId=card.aiResultId||null;
     if(nextCardId && nextCardId!==lastCardAIId && cardAIResult(card))pendingCardNavigation=true;
     if(!nextCardId)pendingCardNavigation=false;
@@ -591,6 +646,7 @@ export function mountCustomer(root, ctx) {
   }
 
   function focusout(ev) {
+    if(ev.target?.closest?.('#c-card-form')&&['preferredDate','preferredTime'].includes(ev.target.name))updateVisitInput(ev.target,true);
     // A pointer action must receive its click before a deferred state refresh
     // replaces its button. Keyboard movement within the app follows the same rule.
     if(pointerAction||root.contains(ev.relatedTarget))return;

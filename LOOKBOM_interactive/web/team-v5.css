@@ -37,6 +37,7 @@ body { font-size: 16px; line-height: 1.5; }
 .c-logo { width: 112px; }
 .c-header-center h1 { font-size: 17px; line-height: 1.45; }
 .c-header-actions { gap: 4px; }
+.c-header-actions .icon-btn { position: relative; }
 .c-upload-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(126px, 42%);
@@ -143,8 +144,8 @@ body { font-size: 16px; line-height: 1.5; }
 .c-date-time > label { min-width: 0; }
 .c-visit-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
 .c-visit-slot { min-height: 44px; padding: 8px 2px; border: 1.5px solid #cfd3db; border-radius: 14px; background: #fff; color: #283541; font: inherit; font-size: 13px; cursor: pointer; }
-.c-visit-slot.is-selected { background: #283541; border-color: #283541; color: #fff; font-weight: 600; }
-.c-visit-slot:disabled { background: #f3f4f7; border-color: #f3f4f7; color: #a3a9b3; cursor: default; }
+.c-app .c-visit-slot.is-selected { background: #283541; border-color: #283541; color: #fff; font-weight: 600; }
+.c-app .c-visit-slot:disabled { background: #f3f4f7; border-color: #f3f4f7; color: #a3a9b3; cursor: default; }
 .c-card-section .c-visit-note { margin: 10px 0 0; color: #5b4b85; font-size: 14px; font-weight: 600; }
 .c-visit-note:empty { display: none; }
 .c-readonly-details { margin: 16px 0; }

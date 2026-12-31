@@ -276,7 +276,7 @@ function describeHair(hair) {
   if (Object.keys(hair).some(key => !Object.hasOwn(HAIR_VALUES, key))) throw new APIError(400, 'invalid_options', '모질 기록을 확인해 주세요.');
   const accepted = [];
   for (const [key, allowed] of Object.entries(HAIR_VALUES)) {
-    if (hair[key] === undefined) continue;
+    if (hair[key] === undefined || hair[key] === '') continue;
     if (typeof hair[key] !== 'string' || !allowed.has(hair[key])) throw new APIError(400, 'invalid_options', '모질 기록을 확인해 주세요.');
     accepted.push(`${key}: ${hair[key]}`);
   }

@@ -1,4 +1,5 @@
 import {signInURL} from './navigation.mjs';
+import {selectedHairValues} from './hair-profile.mjs';
 
 const DB_NAME = 'lookbom-ai-media-v1';
 const DB_STORE = 'media';
@@ -424,7 +425,7 @@ export function createAI(ctx) {
       const reference=requestReference||await hairstyleReference(styleFor(options.styleId));
       const body=new FormData();
       body.append('photo',requestSource,'lookbom-photo.jpg');body.append('reference',reference,'lookbom-style.jpg');
-      body.append('referenceMode',options.referenceMode);body.append('styleId',options.styleId);body.append('bangs',options.bangs);body.append('tone',options.tone);body.append('hair',JSON.stringify(ctx.getState().hair));
+      body.append('referenceMode',options.referenceMode);body.append('styleId',options.styleId);body.append('bangs',options.bangs);body.append('tone',options.tone);body.append('hair',JSON.stringify(selectedHairValues(ctx.getState().hair)));
       const response=await fetch('/api/try-on',{method:'POST',body,credentials:'same-origin',signal:requestController.signal});
       let data;
       try{data=await response.json();}catch{throw new Error('서버 응답을 읽지 못했어요. 새로고침 후 결과를 확인해 주세요.');}
