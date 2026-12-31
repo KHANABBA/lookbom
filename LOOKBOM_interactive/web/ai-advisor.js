@@ -259,8 +259,11 @@ export function createAdvisor(ctx) {
     if(available<=marker.length+12){ctx.toast('상담 카드의 추가 요청이 가득 차 있어요. 내용을 조금 줄인 뒤 담아주세요.');return;}
     const room=available-marker.length;
     const snippet=summary.length>room?summary.slice(0,room-1)+'…':summary;
-    ctx.updateCard({clientNote:[existing,marker+snippet].filter(Boolean).join('\n')});
-    ctx.toast('분석 요약을 상담 카드의 추가 요청에 담았어요.');
+    const patch={clientNote:[existing,marker+snippet].filter(Boolean).join('\n')};
+    const applied=()=>ctx.toast('분석 요약을 상담 카드의 추가 요청에 담았어요.');
+    if(ctx.applyCustomerEdit){ctx.applyCustomerEdit(patch,{onApplied:applied});return;}
+    if(ctx.consultationAction)ctx.consultationAction('edit',patch);else ctx.updateCard(patch);
+    applied();
   }
 
   function clearAnalysis() {

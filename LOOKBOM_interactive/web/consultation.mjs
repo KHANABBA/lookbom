@@ -1,7 +1,7 @@
 // Browser-local consultation state. This module performs no network or identity work.
 const STYLE_IDS = new Set(['layered', 'bob', 'parting', 'softbob', 'wave', 'color']);
 const STATUSES = new Set(['draft', 'pending', 'asked', 'proposed', 'confirmed', 'completed', 'cancelled']);
-const EDIT_FIELDS = new Set(['customerName', 'styleId', 'styleOptions', 'bangs', 'tone', 'wants', 'avoids', 'clientNote', 'salon', 'preferredDate', 'preferredTime', 'treatmentHistory', 'photoId', 'aiSourceId', 'aiResultId', 'aiModel', 'aiGeneratedAt']);
+const EDIT_FIELDS = new Set(['customerName', 'styleId', 'styleOptions', 'bangs', 'tone', 'wants', 'avoids', 'clientNote', 'salon', 'salonId', 'preferredDate', 'preferredTime', 'treatmentHistory', 'photoId', 'aiSourceId', 'aiResultId', 'aiModel', 'aiGeneratedAt']);
 const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const text = value => typeof value === 'string' ? value.replace(/\r\n?/g, '\n') : '';
@@ -122,6 +122,7 @@ export function normalizeCard(value = {}) {
     status,
     designerNote,
     clientNote: text(input.clientNote),
+    salonId:typeof input.salonId==='string'&&input.salonId.trim()?input.salonId.trim():null,
     preferredDate: text(input.preferredDate).trim(),
     treatmentHistory: text(input.treatmentHistory),
     photoId: id(input.photoId),
@@ -172,6 +173,16 @@ function editPatch(payload) {
   return patch;
 }
 
+/** Controller/store preflight. Does not mutate the card or grant edit permission. */
+export function consultationEditChanged(value,payload={}) {
+  const card=normalizeCard(value),patch=editPatch(payload);
+  return payload.hairChanged===true||own(patch,'styleId')&&!card.styleSelected||Object.entries(patch).some(([key,field])=>{
+    // A renamed label is presentation; only a different stable salon ID changes the choice.
+    if(key==='salon'&&card.salonId&&(!own(patch,'salonId')||patch.salonId===card.salonId))return false;
+    return card[key]!==field;
+  });
+}
+
 /** Returns a new full card. options.today supports deterministic tests; it is not persisted. */
 export function transitionCard(value, action, payload = {}, options = {}) {
   const card = normalizeCard(value);
@@ -187,6 +198,9 @@ export function transitionCard(value, action, payload = {}, options = {}) {
   switch (action) {
     case 'send':
       if(!card.styleSelected)error('하고 싶은 스타일을 먼저 골라 주세요.');
+      // Clicking resend without an edit must not erase a reply or either approval.
+      if(card.sent&&card.status!=='draft')return card;
+      if(!card.customerName.trim())throw Object.assign(new Error('상담을 전달할 이름을 적어 주세요.'),{code:'CUSTOMER_NAME_REQUIRED'});
       validateDate(card.preferredDate, '방문 희망일', today, true);
       if(card.preferredDate&&card.preferredDate>calendarDatePlusDays(today,13))error('방문 희망일은 오늘부터 14일 안에서 선택해 주세요.');
       if(visitTimeExpired(card.preferredDate,card.preferredTime,{now:clock,today}))throw Object.assign(new Error('골라둔 시간이 지났어요. 다시 골라주세요.'),{code:'VISIT_TIME_EXPIRED'});
@@ -205,6 +219,7 @@ export function transitionCard(value, action, payload = {}, options = {}) {
       return { ...card, status: 'proposed', proposal: { styleId: payload.styleId, note,durationMinutes:duration??null,price }, designerNote: note,messages:appendMessage(card,'salon',note,now,'reply'), salonApproved: true, customerApproved: false };
     }
     case 'accept': {
+      if(Object.keys(payload).length)error('작성 중인 변경을 먼저 확인한 뒤 저장된 제안을 확정해 주세요.');
       if (card.status !== 'proposed' || !card.proposal || !card.salonApproved) error('디자이너가 보낸 제안을 먼저 확인해 주세요.');
       const proposal = card.proposal;
       return { ...card, ...invalidateGeneratedResult(card, proposal.styleId),originalStyleId:card.originalStyleId||card.styleId,requestedStyleId:card.requestedStyleId||card.styleId, styleId: proposal.styleId, status: 'confirmed', proposal: null, designerNote: proposal.note,confirmedAt:now,confirmedVia:'customer-app',agreedDurationMinutes:proposal.durationMinutes,agreedPrice:proposal.price, customerApproved: true, salonApproved: true };
@@ -301,7 +316,7 @@ export function transitionCard(value, action, payload = {}, options = {}) {
     }
     case 'edit': {
       const patch = editPatch(payload);
-      const changed = payload.hairChanged === true || own(patch,'styleId')&&!card.styleSelected || Object.entries(patch).some(([key, field]) => card[key] !== field);
+      const changed = consultationEditChanged(card,payload);
       if (!changed) return card;
       const newMatchedResult = !!patch.aiResultId && patch.aiSourceId === patch.aiResultId;
       const invalidated = newMatchedResult ? {} : invalidateGeneratedResult(card, patch.styleId || card.styleId);

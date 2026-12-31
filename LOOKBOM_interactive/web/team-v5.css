@@ -181,6 +181,8 @@ body { font-size: 16px; line-height: 1.5; }
 .c-text-btn { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; color: var(--v5-accent) !important; white-space: normal; }
 .c-hair-summary { border-radius: 18px; padding: 16px; gap: 12px; background: #f3f0fa; }
 .c-hair-summary b { font-size: 15px; line-height: 1.6; }
+.c-hair-summary > div { min-width: 0; }
+.c-hair-summary .c-text-btn { flex: none; white-space: nowrap; }
 .c-card-actions .btn, .c-designer-note > .btn, .c-card-form .btn { min-height: 50px; font-size: 15px; }
 .c-card-tip, .c-sent-note, .c-sent-note .c-text-btn, .c-local-photo-note, .c-card-ai-context { font-size: 14px; line-height: 1.65; color: var(--muted); }
 .c-local-photo-note, .s-expiry-note { text-wrap: balance; }
@@ -346,6 +348,12 @@ body { font-size: 16px; line-height: 1.5; }
 .s-photo-request-banner, .s-account-notice { min-width: 0; display: flex; align-items: flex-start; gap: 10px; margin-block: 16px; padding: 16px; border: 1px solid #e1daef; border-radius: 18px; background: #f3f0fa; color: var(--v5-accent); font-size: 14px; line-height: 1.65; }
 .s-photo-request-banner > svg, .s-account-notice > svg { flex: none; margin-top: 2px; }
 .s-photo-request-banner p, .s-account-notice p { margin: 0; }
+.s-account-notice { flex-direction: column; align-items: stretch; box-sizing: border-box; width: 100%; max-width: 100%; overflow-wrap: anywhere; }
+.s-account-notice > * { min-width: 0; max-width: 100%; }
+.s-account-notice > .s-actions { width: 100%; display: flex; flex-wrap: wrap; }
+.s-account-notice > .s-actions > .btn { flex: 1 1 180px; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.s-template-replies { display: flex; flex-direction: column; gap: 8px; margin-block: 12px; min-width: 0; }
+.s-template-replies .btn { min-width: 0; max-width: 100%; text-align: left; white-space: normal; overflow-wrap: anywhere; }
 .s-cancel-banner { margin-block: 16px; padding: 18px; border: 1px solid #e6cdd2; border-radius: 18px; background: #fbf2f4; color: var(--v5-danger); font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
 .s-cancel-banner :is(h3, strong) { font-size: 17px; }
 .s-cancel-banner p { margin: 8px 0 0; }

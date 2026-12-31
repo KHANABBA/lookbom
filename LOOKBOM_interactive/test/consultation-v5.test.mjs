@@ -77,8 +77,8 @@ test('local photo access uses actual known basis, calendar day boundaries and le
   assert.equal(consultationPhotoAccess({...noDate,preferredDate:'2027-01-05'},clock).expiresOn,'2027-02-04');
   assert.deepEqual(consultationPhotoAccess({...base(),status:'completed',updatedAt:clock.now},clock),{known:false,expiresOn:null,expired:false,basis:'unknown'});
   assert.equal(normalizeCard({...base(),preferredDate:'2099-03-01'}).preferredDate,'2099-03-01');
-  assert.equal(act({...base(),preferredDate:'2027-01-11'},'send').status,'pending');
-  assert.throws(()=>act({...base(),preferredDate:'2027-01-12'},'send'),/14일/);
+  assert.equal(act({...base(),status:'draft',sent:false,preferredDate:'2027-01-11'},'send').status,'pending');
+  assert.throws(()=>act({...base(),status:'draft',sent:false,preferredDate:'2027-01-12'},'send'),/14일/);
 });
 
 test('structured style options replace values without appending notes and exports use card-specific hair',()=>{
@@ -105,7 +105,7 @@ test('one-card migration preserves IDs and source links; cancelled retry archive
     assert.deepEqual(store.getAllConsultations().find(card=>card.id===before.id),before);
     store.selectConsultation(before.id);assert.equal(store.getState().card.status,'cancelled');assert.ok(store.getAllConsultations().some(card=>card.id===fresh.id));
     const second=store.startNewConsultation({retry:true}).card;assert.notEqual(second.id,fresh.id);assert.equal(store.getAllConsultations().length,3);
-    const persisted=JSON.parse(storage.get(key));assert.equal(persisted.schemaVersion,2);assert.equal(persisted.consultationHistory.length,2);
+    const persisted=JSON.parse(storage.get(key));assert.equal(persisted.schemaVersion,3);assert.equal(persisted.consultationHistory.length,2);
   });
 });
 
@@ -117,7 +117,7 @@ test('completed new consultation selectively carries profile/media only; stale p
     assert.equal(fresh.styleSelected,false);assert.equal(fresh.photoId,'source');assert.equal(fresh.treatmentHistory,'펌');assert.deepEqual(store.getAllConsultations().find(card=>card.id===old.id).serviceRecord,old.serviceRecord);
     assert.throws(()=>store.consultationAction('send',{},clock),/스타일/);
     store.consultationAction('edit',{styleId:'bob'});store.consultationAction('send',{},clock);
-    const current=store.getState().card;store.consultationAction('edit',{photoId:null});store.consultationAction('request-photo');
+    const current=store.getState().card;store.consultationAction('edit',{photoId:null},{confirmEdit:true});store.consultationAction('request-photo');
     const snapshot=store.getState().card;store.consultationAction('cancel',{by:'customer'});
     assert.throws(()=>store.consultationAction('attach-photo',{photoId:'late'},{cardId:snapshot.id,expectedRevision:snapshot.revision}),/内容|내용이 바뀌/);
     assert.equal(store.getState().card.status,'cancelled');assert.equal(store.getState().card.photoId,null);
@@ -129,7 +129,7 @@ test('atomic hair update stores the new snapshot and invalidates agreement in on
   const oldHair={texture:'직모',thickness:'보통',density:'보통',damage:'적음',time:'5분 이내'},newHair={...oldHair,texture:'곱슬',damage:'많음'};
   await browserStore({saved:[],hair:oldHair,card:{...agreed(),hairSnapshot:oldHair}},async store=>{
     const before=store.getState().card,events=[];store.subscribe(value=>events.push(structuredClone(value)));
-    store.updateHair(newHair);assert.equal(events.length,1);assert.deepEqual(events[0].hair,newHair);assert.deepEqual(events[0].card.hairSnapshot,newHair);assert.equal(events[0].card.status,'draft');assert.equal(events[0].card.customerApproved,false);assert.equal(events[0].card.revision,before.revision+1);
+    store.updateHair(newHair,{confirmEdit:true});assert.equal(events.length,1);assert.deepEqual(events[0].hair,newHair);assert.deepEqual(events[0].card.hairSnapshot,newHair);assert.equal(events[0].card.status,'draft');assert.equal(events[0].card.customerApproved,false);assert.equal(events[0].card.revision,before.revision+1);
     assert.deepEqual(events[0].card.messages,before.messages);store.updateHair(newHair);assert.equal(events.length,1);
     const snapshot=structuredClone(store.getState());for(const value of [null,{},[],{texture:'unknown'},{privateFlag:true}])assert.throws(()=>store.updateHair(value),/모질/);assert.deepEqual(store.getState(),snapshot);
   });
@@ -240,7 +240,7 @@ test('visit expiry and the 14-day range use civil dates across local midnight, l
   const moduleURL=new URL('../web/consultation.mjs',import.meta.url).href;
   const source=`import {visitTimeExpired,localCalendarDate,calendarDatePlusDays,transitionCard} from ${JSON.stringify(moduleURL)};
     const expiry=(day,time,instant)=>visitTimeExpired(day,time,{now:new Date(instant)});
-    const send=(day,instant)=>transitionCard({styleId:'bob',preferredDate:day,preferredTime:'23:59'},'send',{}, {now:instant}).status;
+    const send=(day,instant)=>transitionCard({customerName:'QA',styleId:'bob',preferredDate:day,preferredTime:'23:59'},'send',{}, {now:instant}).status;
     console.log(JSON.stringify({
       beforeMidnight:localCalendarDate(new Date('2027-01-01T07:59:00Z')),
       afterMidnight:localCalendarDate(new Date('2027-01-01T08:00:00Z')),

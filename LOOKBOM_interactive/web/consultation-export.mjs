@@ -1,5 +1,5 @@
 /** Explicit public fields only: salonMemo never belongs in a customer handoff. */
-export function publicConsultationDetails(card={},hair={},styles=[]) {
+export function publicConsultationDetails(card={},hair={},styles=[],{omitEmpty=false}={}) {
   hair=card.hairSnapshot||hair;
   const rows=[
     ['원하는 점',card.wants||'상담하며 정할게요'],
@@ -35,5 +35,12 @@ export function publicConsultationDetails(card={},hair={},styles=[]) {
     if(service.nextVisit)rows.push(['다음 방문 추천',service.nextVisit]);
   }
   if(card.status==='cancelled'&&card.cancellation){rows.push(['상담 취소',card.cancellation.by==='salon'?'미용실이 취소했어요':'고객이 취소했어요']);if(card.cancellation.reason)rows.push(['취소 안내',card.cancellation.reason]);}
-  return rows;
+  if(!omitEmpty)return rows;
+  const optional=new Map([
+    ['원하는 점',card.wants],['피하고 싶은 점',card.avoids],['방문 희망일',card.preferredDate],
+    ['최근 1년 시술 이력',card.treatmentHistory],['상담 미용실',card.salon],
+    ['고객 확인 모질',hair.texture],['모발 굵기',hair.thickness],['모발 숱',hair.density],
+    ['손상도',hair.damage],['아침 손질',hair.time]
+  ]);
+  return rows.filter(([label])=>!optional.has(label)||String(optional.get(label)||'').trim());
 }

@@ -173,6 +173,7 @@ test('browser storage restores legacy agreement/source links and all five hair p
 
 test('store consultation actions persist the complete agreement while no-change saves retain approval',async()=>{
   await browserStore(null,async(store,records,listeners,key)=>{
+    store.consultationAction('edit',{styleId:'layered',customerName:'테스트'});
     store.consultationAction('send');
     store.consultationAction('propose',{styleId:'bob',note:'가벼운 끝선으로 진행해요.'});
     const accepted=store.consultationAction('accept');
@@ -181,7 +182,7 @@ test('store consultation actions persist the complete agreement while no-change 
     assert.equal(same.card.customerApproved,true);assert.equal(same.card.salonApproved,true);
     const persisted=JSON.parse(records.get(key));
     assert.equal(persisted.card.status,'confirmed');assert.equal(persisted.card.customerApproved,true);
-    const changed=store.consultationAction('edit',{wants:'기장은 더 길게'});
+    const changed=store.consultationAction('edit',{wants:'기장은 더 길게'},{confirmEdit:true});
     assert.equal(changed.card.status,'draft');assert.equal(changed.card.sent,false);
     assert.equal(JSON.parse(records.get(key)).card.customerApproved,false);
   });

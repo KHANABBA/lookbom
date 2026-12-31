@@ -450,9 +450,10 @@ export function createAI(ctx) {
       ctx.startNewConsultation({retry:card.status==='cancelled',clearDate:true});
     }
     const patch={styleId:record.styleId,styleOptions:{bangs:record.bangs||'기본',tone:record.tone||'내추럴'},photoId:record.id,aiResultId:record.id,aiSourceId:record.id,aiModel:record.model||null,aiGeneratedAt:record.createdAt||null};
+    const applied=()=>{ctx.setState({selectedStyle:record.styleId});ctx.closeModal();ctx.toast(isARRecord(record)?'헤어 체험 사진을 상담 카드에 담았어요.':'합성 결과를 상담 카드에 담았어요.');};
+    if(ctx.applyCustomerEdit){ctx.applyCustomerEdit(patch,{onApplied:applied});return;}
     if(ctx.consultationAction)ctx.consultationAction('edit',patch);else ctx.updateCard({...patch,status:'draft',sent:false,designerNote:''});
-    ctx.setState({selectedStyle:record.styleId});
-    ctx.closeModal();ctx.toast(isARRecord(record)?'헤어 체험 사진을 상담 카드에 담았어요.':'합성 결과를 상담 카드에 담았어요.');
+    applied();
   }
 
   function downloadResult(id=currentResultId) {
