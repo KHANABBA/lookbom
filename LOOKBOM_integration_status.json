@@ -1,13 +1,13 @@
 {
-  "schema": "lookbom-current-ui-release-v23",
+  "schema": "lookbom-current-ui-release-v24",
   "project": "LOOKBOM",
-  "sourceVersion": "23.0.0",
+  "sourceVersion": "24.0.0",
   "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
   "deployment": {
-    "id": "appgdep_6b374cf78ca88191a1ece13266ef442f",
+    "id": "appgdep_6b37951d970081918cda99171dd7bfbe",
     "project_id": "appgprj_6b319b755f4481919ecbe6244311e6c3",
     "title": "룩봄 · 앱 & 살롱 인터랙티브",
-    "version_id": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_6b0eb9d8a10481918fa745d1d92335ca",
+    "version_id": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_2d1e0e26a7808191bb39b5de41ff510c",
     "type": "publish",
     "status": "succeeded",
     "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
@@ -16,58 +16,185 @@
     "provider_deployment_id": "release---6b319dca658c81919ea9fb1b2605a59c",
     "failure_message": null,
     "env_set_revision": 1,
-    "updated_at": "2027-01-01T06:51:46.857335+00:00"
+    "updated_at": "2027-01-01T11:59:39.908137+00:00"
   },
-  "nativeSourceCommit": "0580e272f854c89b440965925cfee4087b0c09a7",
+  "nativeSourceCommit": "6f6b27c033368124adeda390cc234a38527b4292",
   "verification": {
-    "runId": "ui23-aftercare-20270101-root",
-    "release": 23,
-    "scope": "non-camera public aftercare",
-    "nativeParent": "eeae640e013b163408b0d85991d7236758f8be16",
-    "sharedParent": "f882a64a39773fbae6ed4ecf8691bd15e839aa86",
+    "runId": "ui24-drafts-persistence-20270101-root",
+    "release": 24,
+    "sourceVersion": "24.0.0",
+    "scope": "non-camera service drafts, localStorage recovery and public record fixes",
     "projectId": "appgprj_6b319b755f4481919ecbe6244311e6c3",
+    "nativeParent": "0580e272f854c89b440965925cfee4087b0c09a7",
+    "sharedParent": "6d815c9742e0977ab5d3f534ab9b7cf92d6d8d14",
     "sourceRows": [
       {
-        "path": "web/salon.js",
-        "rawBytes": 47831,
-        "rawSHA256": "e8b2cdafc73c9335f9e86f439b455b40e4203edbe61e2039f1e28be62aab5ecd",
-        "canonicalBytes": 47831,
-        "canonicalSHA256": "e8b2cdafc73c9335f9e86f439b455b40e4203edbe61e2039f1e28be62aab5ecd",
-        "normalization": "NONE"
-      },
-      {
-        "path": "test/ui23-salon-service.test.mjs",
-        "rawBytes": 11501,
-        "rawSHA256": "b55f915a9dc5b3d71f5d4c21b6038583efe043691c0dda61b214d049998f83b7",
-        "canonicalBytes": 11501,
-        "canonicalSHA256": "b55f915a9dc5b3d71f5d4c21b6038583efe043691c0dda61b214d049998f83b7",
-        "normalization": "NONE"
-      },
-      {
         "path": "package.json",
-        "rawBytes": 1909,
-        "rawSHA256": "21ff5818a3ee63de1b78765c556a866f1fccbb2c23b286e6c0542b465fbb15b6",
-        "canonicalBytes": 1886,
-        "canonicalSHA256": "7e3c2a955b44c7bf43ab18ea1cbccd35a51afc14e046b20f43d84bcc41f85ce8",
+        "rawBytes": 1952,
+        "rawSHA256": "ccb79a30da1af5ff51b38e83e6119d65edbd87eb5625f14cc67a33dd344038f7",
+        "canonicalBytes": 1929,
+        "canonicalSHA256": "071795fe2c3fba7b8f81541b9fe198703152a3e94945ac57fbdbc02639dfa911",
+        "crlfPairs": 23,
         "normalization": "CRLF_TO_LF_ONLY"
       },
       {
         "path": "package-lock.json",
         "rawBytes": 20121,
-        "rawSHA256": "89f2e02a662302fe8c26f37a1e4ed97b0044069c7ffe472b38afba4567af660a",
+        "rawSHA256": "329f75b22071822fb6012232c5a9fc34d4fe01677d185e212b2a8e0687793207",
         "canonicalBytes": 19508,
-        "canonicalSHA256": "24c5382bb3831e683d7ad294b2975012affbfa498f8712f20167cb5833fa8ade",
+        "canonicalSHA256": "8778c54aab5bc6700ff40daba7733d0c70ab55b73724b90dfe0ce93d6d442f1c",
+        "crlfPairs": 613,
         "normalization": "CRLF_TO_LF_ONLY"
+      },
+      {
+        "path": "web/app.js",
+        "rawBytes": 17748,
+        "rawSHA256": "a0f5da9a9cc47d3193b7be7d44f1f4a395ca95c07261c52642fecde57eda9e80",
+        "canonicalBytes": 17748,
+        "canonicalSHA256": "a0f5da9a9cc47d3193b7be7d44f1f4a395ca95c07261c52642fecde57eda9e80",
+        "crlfPairs": 0,
+        "normalization": "NONE"
+      },
+      {
+        "path": "web/client.js",
+        "rawBytes": 60747,
+        "rawSHA256": "bef820ddcfe8bd460ec9a016f8a821aacd5566b41bf0420a94ced1d92df3f32b",
+        "canonicalBytes": 60747,
+        "canonicalSHA256": "bef820ddcfe8bd460ec9a016f8a821aacd5566b41bf0420a94ced1d92df3f32b",
+        "crlfPairs": 0,
+        "normalization": "NONE"
+      },
+      {
+        "path": "web/consultation-export.mjs",
+        "rawBytes": 3077,
+        "rawSHA256": "68b7489ef1f671e0b6da161760dc6e62ad4afa261e8366095094e30dcbcf132a",
+        "canonicalBytes": 3077,
+        "canonicalSHA256": "68b7489ef1f671e0b6da161760dc6e62ad4afa261e8366095094e30dcbcf132a",
+        "crlfPairs": 0,
+        "normalization": "NONE"
+      },
+      {
+        "path": "web/index.html",
+        "rawBytes": 2428,
+        "rawSHA256": "bb5886f7f990187176ecc465676f3fff201392f504fd06fad62e119102c03487",
+        "canonicalBytes": 2390,
+        "canonicalSHA256": "fbbbb98befe67c341632a7faaceafa7297e199e4490d73169ddebe1cece9edb0",
+        "crlfPairs": 38,
+        "normalization": "CRLF_TO_LF_ONLY"
+      },
+      {
+        "path": "web/mobile.html",
+        "rawBytes": 2785,
+        "rawSHA256": "6889c7090260ea6ef578e9d0c905b9ed2d9e70d7f29fc930c88b4ddd51072df6",
+        "canonicalBytes": 2741,
+        "canonicalSHA256": "7cf95f0e6282e68365cd1e4d4681b13fd34bd6abf8b255ca581f3634889200d3",
+        "crlfPairs": 44,
+        "normalization": "CRLF_TO_LF_ONLY"
+      },
+      {
+        "path": "web/salon.js",
+        "rawBytes": 50816,
+        "rawSHA256": "cf3c3f4c97468872595fadb85e139b80616cb91454148876c6a69d604420204d",
+        "canonicalBytes": 50816,
+        "canonicalSHA256": "cf3c3f4c97468872595fadb85e139b80616cb91454148876c6a69d604420204d",
+        "crlfPairs": 0,
+        "normalization": "NONE"
+      },
+      {
+        "path": "web/store.js",
+        "rawBytes": 14992,
+        "rawSHA256": "b0e31ffa7c41f5d3c24a5eb0309d05e31634c125d6da500e895e70cae785d6c7",
+        "canonicalBytes": 14992,
+        "canonicalSHA256": "b0e31ffa7c41f5d3c24a5eb0309d05e31634c125d6da500e895e70cae785d6c7",
+        "crlfPairs": 0,
+        "normalization": "NONE"
+      },
+      {
+        "path": "web/styles.css",
+        "rawBytes": 10414,
+        "rawSHA256": "c6361171cd9dacc72006103fdb04731f5ce508b2361d4087927e70679fe41923",
+        "canonicalBytes": 10398,
+        "canonicalSHA256": "23ca15a2ac015bc6b4b7d08dd8856a9cffff57fa92f24672829e20967aa7b334",
+        "crlfPairs": 16,
+        "normalization": "CRLF_TO_LF_ONLY"
+      },
+      {
+        "path": "web/persistence-notice.mjs",
+        "rawBytes": 2679,
+        "rawSHA256": "3a3ccb950b0a80b37e1824cec3fc552d5de79a7309d4274739e544c238f4f9c3",
+        "canonicalBytes": 2679,
+        "canonicalSHA256": "3a3ccb950b0a80b37e1824cec3fc552d5de79a7309d4274739e544c238f4f9c3",
+        "crlfPairs": 0,
+        "normalization": "NONE"
+      },
+      {
+        "path": "test/consultation.test.mjs",
+        "rawBytes": 14218,
+        "rawSHA256": "c9ac1ac0074300255700245b8d848675194f6b77fc510136c0abe84e2a93868a",
+        "canonicalBytes": 14218,
+        "canonicalSHA256": "c9ac1ac0074300255700245b8d848675194f6b77fc510136c0abe84e2a93868a",
+        "crlfPairs": 0,
+        "normalization": "NONE"
+      },
+      {
+        "path": "test/ui23-salon-service.test.mjs",
+        "rawBytes": 12035,
+        "rawSHA256": "4aa0e7dd696bf1968d89a4e0d5d2c305b97c9989d22174ad83c37cdcc93a997e",
+        "canonicalBytes": 12035,
+        "canonicalSHA256": "4aa0e7dd696bf1968d89a4e0d5d2c305b97c9989d22174ad83c37cdcc93a997e",
+        "crlfPairs": 0,
+        "normalization": "NONE"
+      },
+      {
+        "path": "test/ui24-persistence-notice.test.mjs",
+        "rawBytes": 2794,
+        "rawSHA256": "6055b25d0e6bd1c190534c92cd45b55f707c32870d510c17847fcadf6e588fea",
+        "canonicalBytes": 2794,
+        "canonicalSHA256": "6055b25d0e6bd1c190534c92cd45b55f707c32870d510c17847fcadf6e588fea",
+        "crlfPairs": 0,
+        "normalization": "NONE"
+      },
+      {
+        "path": "test/ui24-public-record.test.mjs",
+        "rawBytes": 3966,
+        "rawSHA256": "330574e8cf9234e643d7a89ea6bc686dfd0eeb90f0fdcbddff54d29a19f22668",
+        "canonicalBytes": 3966,
+        "canonicalSHA256": "330574e8cf9234e643d7a89ea6bc686dfd0eeb90f0fdcbddff54d29a19f22668",
+        "crlfPairs": 0,
+        "normalization": "NONE"
+      },
+      {
+        "path": "test/ui24-salon-drafts.test.mjs",
+        "rawBytes": 12162,
+        "rawSHA256": "64779e2618d30c634c7107abce6be06ed021865932d1e5e1a5fc6ae4818b73e1",
+        "canonicalBytes": 12162,
+        "canonicalSHA256": "64779e2618d30c634c7107abce6be06ed021865932d1e5e1a5fc6ae4818b73e1",
+        "crlfPairs": 0,
+        "normalization": "NONE"
+      },
+      {
+        "path": "test/ui24-store-persistence.test.mjs",
+        "rawBytes": 12069,
+        "rawSHA256": "61d190ee556c4b3bbb5de1fbdb37fa59d700e70f4cdaa0eac1bd28a54b160863",
+        "canonicalBytes": 12069,
+        "canonicalSHA256": "61d190ee556c4b3bbb5de1fbdb37fa59d700e70f4cdaa0eac1bd28a54b160863",
+        "crlfPairs": 0,
+        "normalization": "NONE"
       }
     ],
     "tests": {
-      "passed": 74,
+      "passed": 88,
       "failed": 0,
       "skipped": 0,
       "fullSuite": false,
-      "chunkId": "2e9fe5",
+      "chunkId": "4c13b0",
+      "log": "RELATED_FINAL.log",
       "files": [
         "ui23-salon-service.test.mjs",
+        "ui24-salon-drafts.test.mjs",
+        "ui24-store-persistence.test.mjs",
+        "ui24-persistence-notice.test.mjs",
+        "ui24-public-record.test.mjs",
         "ui20-salon.test.mjs",
         "consultation.test.mjs",
         "consultation-v5.test.mjs",
@@ -79,157 +206,167 @@
         "ui21-hair-profile.test.mjs"
       ]
     },
-    "red": {
-      "passed": 0,
-      "failed": 3,
-      "chunkId": "98b965"
-    },
-    "focused": {
-      "passed": 3,
-      "failed": 0,
-      "chunkId": "fc5eb7"
+    "regressions": {
+      "publicBeforeFix": {
+        "failed": 3,
+        "chunkId": "f3f075"
+      },
+      "draftBeforeSalonFix": {
+        "failed": 3,
+        "chunkId": "b4b019"
+      },
+      "reviewFollowupsBeforeFix": {
+        "pass": 6,
+        "fail": 3,
+        "chunkId": "f0a7d4"
+      },
+      "reviewFollowupsAfterFix": {
+        "pass": 9,
+        "fail": 0,
+        "chunkId": "09a767"
+      }
     },
     "syntax": {
       "passed": true,
-      "chunkId": "90c151"
+      "chunkId": "4f33e4"
     },
     "build": {
-      "assets": 71,
-      "workerBytes": 10334353,
-      "chunkId": "c23496"
+      "assets": 72,
+      "workerBytes": 10348119,
+      "chunkId": "de7662"
     },
+    "fullSuiteAndCI": "not run; source commit [skip ci] prevents paused camera/lens suites",
     "browserVerified": false,
     "phoneVerified": false,
     "cameraCalls": 0,
-    "sdkInitialization": 0,
+    "SDKInitialization": 0,
     "paidCalls": 0,
-    "CI": "not run; source handoff commit uses [skip ci] because existing CI includes paused camera/lens suites",
-    "knownNextDefect": "localStorage errors swallowed and same-value persistence retry skipped; not yet fixed",
+    "independentReview": "ACCEPT /root/v35_review_resume actual17 RAW source pins; all four review findings closed; reviewer read only, execution evidence attributed to Root",
+    "fixtureCorrections": [
+      "Initial public fixture missing source URL stub and contained(false); corrected before true public red3.",
+      "Existing consultation fixture had fixed today but real now, failing8 cases after real20:00; pinned coherent now without domain changes.",
+      "Existing fake storage-event fixture now updates disk to match the event before dispatch.",
+      "UI23 stale/optional-blank regression now explicitly reviews stale persisted draft before continuing."
+    ],
+    "sourceNormalization": "Fixed rows only: package JSON2, HTML2, styles.css CRLF->LF; allJS/modules/tests raw exact.",
     "storage": {
       "GAvailable": false,
-      "policyAndNoticeReadAttempted": true,
-      "localOriginalsPreserved": true
-    }
+      "localOriginalsRetained": true
+    },
+    "nativeSourceCommit": "6f6b27c033368124adeda390cc234a38527b4292"
   },
   "cameraPaused": true,
   "automationIntervalMinutes": 30,
-  "currentHandoff": "LOOKBOM_v23_개발인계.md",
+  "currentHandoff": "LOOKBOM_v24_개발인계.md",
   "previousRelease": {
-    "version": 22,
+    "version": 23,
     "deployment": {
-      "version": 22,
+      "id": "appgdep_6b374cf78ca88191a1ece13266ef442f",
+      "project_id": "appgprj_6b319b755f4481919ecbe6244311e6c3",
+      "title": "룩봄 · 앱 & 살롱 인터랙티브",
+      "version_id": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_6b0eb9d8a10481918fa745d1d92335ca",
+      "type": "publish",
       "status": "succeeded",
-      "sourceCommit": "eeae640e013b163408b0d85991d7236758f8be16",
-      "projectId": "appgprj_6b319b755f4481919ecbe6244311e6c3",
-      "versionId": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_a257c93aca7081919319b67393a5f762",
-      "deploymentId": "appgdep_6b35f7e4f7188191a6a45f2747e2ee9a",
       "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
-      "proofSHA256": "8452648817fc0e5276576b40c9568fde47f259f4a7a4d0559a484a9bd9fe68f4"
+      "has_mcp": false,
+      "screenshot_asset_pointer": null,
+      "provider_deployment_id": "release---6b319dca658c81919ea9fb1b2605a59c",
+      "failure_message": null,
+      "env_set_revision": 1,
+      "updated_at": "2027-01-01T06:51:46.857335+00:00"
     },
     "verification": {
-      "node": {
-        "sourceCommit": "eeae640e013b163408b0d85991d7236758f8be16",
-        "syntaxPassed": true,
-        "testsPassed": 279,
-        "testsFailed": 0,
-        "testsSkipped": 0,
-        "buildPassed": true,
-        "assets": 71,
-        "nativeWindowsWorkerBytes": 10333789,
-        "proofSHA256": "14c242cc19578bf38d455242ccb1b1b9d6157bfa8f4c5d9b22ebecce7833988a",
-        "testedSource": [
-          {
-            "path": "package.json",
-            "testedWorktree": {
-              "bytes": 1909,
-              "sha256": "761e423c4e7a31a30a3e92ce5baabb0c41101baf7c7c309295b27815d94a77f2"
-            },
-            "canonicalShared": {
-              "bytes": 1886,
-              "sha256": "a194fd64956ee93233499eb64c3260d848e2d53e7ee127c029b499af2f312f19"
-            },
-            "normalization": "CRLF_TO_LF_ONLY"
-          },
-          {
-            "path": "package-lock.json",
-            "testedWorktree": {
-              "bytes": 20121,
-              "sha256": "1bbdb26833e990f6f43c460f7a896dea38aaf397d2ac7084f7af78f650668780"
-            },
-            "canonicalShared": {
-              "bytes": 19508,
-              "sha256": "d0ad73b442433817c64be8f30aba1fc6a41e7cc3babe5512d91dce7786a54915"
-            },
-            "normalization": "CRLF_TO_LF_ONLY"
-          },
-          {
-            "path": "test/ui21-customer.test.mjs",
-            "testedWorktree": {
-              "bytes": 20654,
-              "sha256": "aaa70b20d6530750c3a3e29c31ca0fe2c36925297ccef952e6aeeb7994c936ee"
-            },
-            "canonicalShared": {
-              "bytes": 20654,
-              "sha256": "aaa70b20d6530750c3a3e29c31ca0fe2c36925297ccef952e6aeeb7994c936ee"
-            },
-            "normalization": "NONE"
-          },
-          {
-            "path": "web/client.js",
-            "testedWorktree": {
-              "bytes": 60576,
-              "sha256": "20c02c0d30b8c413444ad5eef4a1295f35be698f114d04abbbd43a1a2d8837c9"
-            },
-            "canonicalShared": {
-              "bytes": 60576,
-              "sha256": "20c02c0d30b8c413444ad5eef4a1295f35be698f114d04abbbd43a1a2d8837c9"
-            },
-            "normalization": "NONE"
-          }
+      "runId": "ui23-aftercare-20270101-root",
+      "release": 23,
+      "scope": "non-camera public aftercare",
+      "nativeParent": "eeae640e013b163408b0d85991d7236758f8be16",
+      "sharedParent": "f882a64a39773fbae6ed4ecf8691bd15e839aa86",
+      "projectId": "appgprj_6b319b755f4481919ecbe6244311e6c3",
+      "sourceRows": [
+        {
+          "path": "web/salon.js",
+          "rawBytes": 47831,
+          "rawSHA256": "e8b2cdafc73c9335f9e86f439b455b40e4203edbe61e2039f1e28be62aab5ecd",
+          "canonicalBytes": 47831,
+          "canonicalSHA256": "e8b2cdafc73c9335f9e86f439b455b40e4203edbe61e2039f1e28be62aab5ecd",
+          "normalization": "NONE"
+        },
+        {
+          "path": "test/ui23-salon-service.test.mjs",
+          "rawBytes": 11501,
+          "rawSHA256": "b55f915a9dc5b3d71f5d4c21b6038583efe043691c0dda61b214d049998f83b7",
+          "canonicalBytes": 11501,
+          "canonicalSHA256": "b55f915a9dc5b3d71f5d4c21b6038583efe043691c0dda61b214d049998f83b7",
+          "normalization": "NONE"
+        },
+        {
+          "path": "package.json",
+          "rawBytes": 1909,
+          "rawSHA256": "21ff5818a3ee63de1b78765c556a866f1fccbb2c23b286e6c0542b465fbb15b6",
+          "canonicalBytes": 1886,
+          "canonicalSHA256": "7e3c2a955b44c7bf43ab18ea1cbccd35a51afc14e046b20f43d84bcc41f85ce8",
+          "normalization": "CRLF_TO_LF_ONLY"
+        },
+        {
+          "path": "package-lock.json",
+          "rawBytes": 20121,
+          "rawSHA256": "89f2e02a662302fe8c26f37a1e4ed97b0044069c7ffe472b38afba4567af660a",
+          "canonicalBytes": 19508,
+          "canonicalSHA256": "24c5382bb3831e683d7ad294b2975012affbfa498f8712f20167cb5833fa8ade",
+          "normalization": "CRLF_TO_LF_ONLY"
+        }
+      ],
+      "tests": {
+        "passed": 74,
+        "failed": 0,
+        "skipped": 0,
+        "fullSuite": false,
+        "chunkId": "2e9fe5",
+        "files": [
+          "ui23-salon-service.test.mjs",
+          "ui20-salon.test.mjs",
+          "consultation.test.mjs",
+          "consultation-v5.test.mjs",
+          "store-ui20.test.mjs",
+          "store-ui21.test.mjs",
+          "ui20-customer.test.mjs",
+          "ui20-editor.test.mjs",
+          "ui21-customer.test.mjs",
+          "ui21-hair-profile.test.mjs"
         ]
       },
-      "actualUI": {
-        "status": "NOT_RUN_USER_STOPPED_PRIOR_CONTROL",
-        "notVerified": true,
-        "actualPhoneTested": false
+      "red": {
+        "passed": 0,
+        "failed": 3,
+        "chunkId": "98b965"
       },
-      "publicServed": {
-        "status": "passed-scoped",
-        "proofSHA256": "bf96660fc8fa62a24b79d473b2ff79afef3ed1cd9ac7a013b52dbba1ba57295e",
-        "sourceComparisons": [
-          {
-            "path": "/client.js",
-            "publicBytes": 60576,
-            "publicSHA256": "20c02c0d30b8c413444ad5eef4a1295f35be698f114d04abbbd43a1a2d8837c9",
-            "sharedCanonicalBytes": 60576,
-            "sharedCanonicalSHA256": "20c02c0d30b8c413444ad5eef4a1295f35be698f114d04abbbd43a1a2d8837c9",
-            "comparisonBasis": "PUBLIC_TESTED_RAW_SNAPSHOT_EXACT",
-            "normalization": "NONE"
-          }
-        ],
-        "entireSiteIntegrityEstablished": false
+      "focused": {
+        "passed": 3,
+        "failed": 0,
+        "chunkId": "fc5eb7"
       },
-      "ci": {
-        "status": "completed",
-        "conclusion": "success",
-        "nativeSourceCommit": "eeae640e013b163408b0d85991d7236758f8be16",
-        "sourceCommit": "df603babaa47de268e7e16cc2389d49274f05afe",
-        "headSha": "df603babaa47de268e7e16cc2389d49274f05afe",
-        "id": 52918178013,
-        "url": "https://github.com/KHANABBA/lookbom/actions/runs/52918178013",
-        "testsPassed": 279,
-        "testsFailed": 0,
-        "testsSkipped": 0,
-        "syntaxPassed": true,
-        "buildPassed": true,
+      "syntax": {
+        "passed": true,
+        "chunkId": "90c151"
+      },
+      "build": {
         "assets": 71,
-        "linuxWorkerBytes": 10332717,
-        "nativeWindowsWorkerBytes": 10333789,
-        "buildByteEqualityClaimed": false,
-        "proofSHA256": "9834e65f8a685b7cf64fbabc637d690cb614bbc127230e1a4898bcf9ed45b31b",
-        "executedByFinalizer": false
+        "workerBytes": 10334353,
+        "chunkId": "c23496"
+      },
+      "browserVerified": false,
+      "phoneVerified": false,
+      "cameraCalls": 0,
+      "sdkInitialization": 0,
+      "paidCalls": 0,
+      "CI": "not run; source handoff commit uses [skip ci] because existing CI includes paused camera/lens suites",
+      "knownNextDefect": "localStorage errors swallowed and same-value persistence retry skipped; not yet fixed",
+      "storage": {
+        "GAvailable": false,
+        "policyAndNoticeReadAttempted": true,
+        "localOriginalsPreserved": true
       }
     },
-    "sourceHistoryCommit": "f882a64a39773fbae6ed4ecf8691bd15e839aa86"
+    "sourceHistoryCommit": "6d815c9742e0977ab5d3f534ab9b7cf92d6d8d14"
   }
 }

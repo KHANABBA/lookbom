@@ -1,0 +1,200 @@
+{
+  "schema": "lookbom-ui24-source-input-contract",
+  "sourceCommit": "6f6b27c033368124adeda390cc234a38527b4292",
+  "sharedParent": "6d815c9742e0977ab5d3f534ab9b7cf92d6d8d14",
+  "sourceRows": [
+    {
+      "path": "package.json",
+      "rawBytes": 1952,
+      "rawSHA256": "ccb79a30da1af5ff51b38e83e6119d65edbd87eb5625f14cc67a33dd344038f7",
+      "canonicalBytes": 1929,
+      "canonicalSHA256": "071795fe2c3fba7b8f81541b9fe198703152a3e94945ac57fbdbc02639dfa911",
+      "crlfPairs": 23,
+      "normalization": "CRLF_TO_LF_ONLY",
+      "sharedPath": "LOOKBOM_interactive/package.json"
+    },
+    {
+      "path": "package-lock.json",
+      "rawBytes": 20121,
+      "rawSHA256": "329f75b22071822fb6012232c5a9fc34d4fe01677d185e212b2a8e0687793207",
+      "canonicalBytes": 19508,
+      "canonicalSHA256": "8778c54aab5bc6700ff40daba7733d0c70ab55b73724b90dfe0ce93d6d442f1c",
+      "crlfPairs": 613,
+      "normalization": "CRLF_TO_LF_ONLY",
+      "sharedPath": "LOOKBOM_interactive/package-lock.json"
+    },
+    {
+      "path": "web/app.js",
+      "rawBytes": 17748,
+      "rawSHA256": "a0f5da9a9cc47d3193b7be7d44f1f4a395ca95c07261c52642fecde57eda9e80",
+      "canonicalBytes": 17748,
+      "canonicalSHA256": "a0f5da9a9cc47d3193b7be7d44f1f4a395ca95c07261c52642fecde57eda9e80",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/app.js"
+    },
+    {
+      "path": "web/client.js",
+      "rawBytes": 60747,
+      "rawSHA256": "bef820ddcfe8bd460ec9a016f8a821aacd5566b41bf0420a94ced1d92df3f32b",
+      "canonicalBytes": 60747,
+      "canonicalSHA256": "bef820ddcfe8bd460ec9a016f8a821aacd5566b41bf0420a94ced1d92df3f32b",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/client.js"
+    },
+    {
+      "path": "web/consultation-export.mjs",
+      "rawBytes": 3077,
+      "rawSHA256": "68b7489ef1f671e0b6da161760dc6e62ad4afa261e8366095094e30dcbcf132a",
+      "canonicalBytes": 3077,
+      "canonicalSHA256": "68b7489ef1f671e0b6da161760dc6e62ad4afa261e8366095094e30dcbcf132a",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/consultation-export.mjs"
+    },
+    {
+      "path": "web/index.html",
+      "rawBytes": 2428,
+      "rawSHA256": "bb5886f7f990187176ecc465676f3fff201392f504fd06fad62e119102c03487",
+      "canonicalBytes": 2390,
+      "canonicalSHA256": "fbbbb98befe67c341632a7faaceafa7297e199e4490d73169ddebe1cece9edb0",
+      "crlfPairs": 38,
+      "normalization": "CRLF_TO_LF_ONLY",
+      "sharedPath": "LOOKBOM_interactive/web/index.html"
+    },
+    {
+      "path": "web/mobile.html",
+      "rawBytes": 2785,
+      "rawSHA256": "6889c7090260ea6ef578e9d0c905b9ed2d9e70d7f29fc930c88b4ddd51072df6",
+      "canonicalBytes": 2741,
+      "canonicalSHA256": "7cf95f0e6282e68365cd1e4d4681b13fd34bd6abf8b255ca581f3634889200d3",
+      "crlfPairs": 44,
+      "normalization": "CRLF_TO_LF_ONLY",
+      "sharedPath": "LOOKBOM_interactive/web/mobile.html"
+    },
+    {
+      "path": "web/salon.js",
+      "rawBytes": 50816,
+      "rawSHA256": "cf3c3f4c97468872595fadb85e139b80616cb91454148876c6a69d604420204d",
+      "canonicalBytes": 50816,
+      "canonicalSHA256": "cf3c3f4c97468872595fadb85e139b80616cb91454148876c6a69d604420204d",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/salon.js"
+    },
+    {
+      "path": "web/store.js",
+      "rawBytes": 14992,
+      "rawSHA256": "b0e31ffa7c41f5d3c24a5eb0309d05e31634c125d6da500e895e70cae785d6c7",
+      "canonicalBytes": 14992,
+      "canonicalSHA256": "b0e31ffa7c41f5d3c24a5eb0309d05e31634c125d6da500e895e70cae785d6c7",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/store.js"
+    },
+    {
+      "path": "web/styles.css",
+      "rawBytes": 10414,
+      "rawSHA256": "c6361171cd9dacc72006103fdb04731f5ce508b2361d4087927e70679fe41923",
+      "canonicalBytes": 10398,
+      "canonicalSHA256": "23ca15a2ac015bc6b4b7d08dd8856a9cffff57fa92f24672829e20967aa7b334",
+      "crlfPairs": 16,
+      "normalization": "CRLF_TO_LF_ONLY",
+      "sharedPath": "LOOKBOM_interactive/web/styles.css"
+    },
+    {
+      "path": "web/persistence-notice.mjs",
+      "rawBytes": 2679,
+      "rawSHA256": "3a3ccb950b0a80b37e1824cec3fc552d5de79a7309d4274739e544c238f4f9c3",
+      "canonicalBytes": 2679,
+      "canonicalSHA256": "3a3ccb950b0a80b37e1824cec3fc552d5de79a7309d4274739e544c238f4f9c3",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/persistence-notice.mjs"
+    },
+    {
+      "path": "test/consultation.test.mjs",
+      "rawBytes": 14218,
+      "rawSHA256": "c9ac1ac0074300255700245b8d848675194f6b77fc510136c0abe84e2a93868a",
+      "canonicalBytes": 14218,
+      "canonicalSHA256": "c9ac1ac0074300255700245b8d848675194f6b77fc510136c0abe84e2a93868a",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/test/consultation.test.mjs"
+    },
+    {
+      "path": "test/ui23-salon-service.test.mjs",
+      "rawBytes": 12035,
+      "rawSHA256": "4aa0e7dd696bf1968d89a4e0d5d2c305b97c9989d22174ad83c37cdcc93a997e",
+      "canonicalBytes": 12035,
+      "canonicalSHA256": "4aa0e7dd696bf1968d89a4e0d5d2c305b97c9989d22174ad83c37cdcc93a997e",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/test/ui23-salon-service.test.mjs"
+    },
+    {
+      "path": "test/ui24-persistence-notice.test.mjs",
+      "rawBytes": 2794,
+      "rawSHA256": "6055b25d0e6bd1c190534c92cd45b55f707c32870d510c17847fcadf6e588fea",
+      "canonicalBytes": 2794,
+      "canonicalSHA256": "6055b25d0e6bd1c190534c92cd45b55f707c32870d510c17847fcadf6e588fea",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/test/ui24-persistence-notice.test.mjs"
+    },
+    {
+      "path": "test/ui24-public-record.test.mjs",
+      "rawBytes": 3966,
+      "rawSHA256": "330574e8cf9234e643d7a89ea6bc686dfd0eeb90f0fdcbddff54d29a19f22668",
+      "canonicalBytes": 3966,
+      "canonicalSHA256": "330574e8cf9234e643d7a89ea6bc686dfd0eeb90f0fdcbddff54d29a19f22668",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/test/ui24-public-record.test.mjs"
+    },
+    {
+      "path": "test/ui24-salon-drafts.test.mjs",
+      "rawBytes": 12162,
+      "rawSHA256": "64779e2618d30c634c7107abce6be06ed021865932d1e5e1a5fc6ae4818b73e1",
+      "canonicalBytes": 12162,
+      "canonicalSHA256": "64779e2618d30c634c7107abce6be06ed021865932d1e5e1a5fc6ae4818b73e1",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/test/ui24-salon-drafts.test.mjs"
+    },
+    {
+      "path": "test/ui24-store-persistence.test.mjs",
+      "rawBytes": 12069,
+      "rawSHA256": "61d190ee556c4b3bbb5de1fbdb37fa59d700e70f4cdaa0eac1bd28a54b160863",
+      "canonicalBytes": 12069,
+      "canonicalSHA256": "61d190ee556c4b3bbb5de1fbdb37fa59d700e70f4cdaa0eac1bd28a54b160863",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/test/ui24-store-persistence.test.mjs"
+    }
+  ],
+  "changedSourceFiles": 17,
+  "newSourceFiles": 5,
+  "sourceAllowlist": [
+    "package.json",
+    "package-lock.json",
+    "web/app.js",
+    "web/client.js",
+    "web/consultation-export.mjs",
+    "web/index.html",
+    "web/mobile.html",
+    "web/salon.js",
+    "web/store.js",
+    "web/styles.css",
+    "web/persistence-notice.mjs",
+    "test/consultation.test.mjs",
+    "test/ui23-salon-service.test.mjs",
+    "test/ui24-persistence-notice.test.mjs",
+    "test/ui24-public-record.test.mjs",
+    "test/ui24-salon-drafts.test.mjs",
+    "test/ui24-store-persistence.test.mjs"
+  ],
+  "generatedNativeDistExcluded": true,
+  "cameraPaused": true
+}

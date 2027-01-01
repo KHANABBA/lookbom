@@ -14,7 +14,7 @@ export const LOCAL_SALON_ID='local-salon';
 const DEFAULT_SALON='봄결 헤어 성수';
 const defaultCard=()=>({id:'LB-0006',customerName:'',styleId:'layered',styleSelected:false,wants:'',avoids:'',salonId:LOCAL_SALON_ID,salon:DEFAULT_SALON,sent:false,status:'draft',designerNote:'',clientNote:'',updatedAt:''});
 const defaultHair=()=>({texture:'',thickness:'',density:'',damage:'',time:''});
-const defaults=()=>({schemaVersion:3,saved:[],selectedStyle:'layered',hair:defaultHair(),card:normalizeCard(defaultCard()),consultationHistory:[],salonSettings:{id:LOCAL_SALON_ID,name:DEFAULT_SALON},salonSelectedConsultationId:null});
+const defaults=()=>({schemaVersion:3,saved:[],selectedStyle:'layered',hair:defaultHair(),card:normalizeCard(defaultCard()),consultationHistory:[],salonSettings:{id:LOCAL_SALON_ID,name:DEFAULT_SALON},salonSelectedConsultationId:null,salonServiceDrafts:{}});
 const copy=value=>structuredClone(value);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const terminal=card=>['completed','cancelled'].includes(card.status);
@@ -29,16 +29,46 @@ function selection(value,card,history){return typeof value==='string'&&[card,...
 function historyCards(values,activeId){
  const seen=new Set([activeId]);return (Array.isArray(values)?values:[]).filter(value=>value&&typeof value==='object'&&typeof value.id==='string'&&value.id&&!seen.has(value.id)&&(seen.add(value.id),true)).map(value=>normalizeCard(copy(value)));
 }
+function serviceDraftsOf(value,cards){
+ const result={},eligible=new Set(cards.filter(card=>card.status==='confirmed').map(card=>card.id));
+ if(!value||typeof value!=='object'||Array.isArray(value))return result;
+ const limits={services:2000,resultNote:4000,salonMemo:4000,nextVisit:10};
+ for(const [id,draft] of Object.entries(value)){
+  if(!eligible.has(id)||!draft||typeof draft!=='object'||Array.isArray(draft)||!Number.isInteger(draft.baseRevision)||draft.baseRevision<0)continue;
+  if(Object.entries(limits).some(([key,max])=>typeof draft[key]!=='string'||draft[key].length>max))continue;
+  Object.defineProperty(result,id,{value:{services:draft.services,resultNote:draft.resultNote,salonMemo:draft.salonMemo,nextVisit:draft.nextVisit,baseRevision:draft.baseRevision},enumerable:true,configurable:true,writable:true});
+ }
+ return result;
+}
 function restore(saved){
  const base=defaults();if(!saved||typeof saved!=='object'||!saved.card||typeof saved.card!=='object'||Array.isArray(saved.card))return base;
  const salonSettings=settingsOf(saved.salonSettings),hair={...defaultHair(),...saved.hair},card=bindSalon({...defaultCard(),...saved.card,styleSelected:saved.card.styleSelected!==false,salonId:saved.card.salonId??null},salonSettings);
  if(!card.hairSnapshot)card.hairSnapshot={...hair};
  const consultationHistory=historyCards(saved.consultationHistory,card.id).map(value=>bindSalon(value,salonSettings));
- return {...base,...saved,schemaVersion:3,saved:Array.isArray(saved.saved)?saved.saved:[],hair,card,salonSettings,consultationHistory,salonSelectedConsultationId:selection(saved.salonSelectedConsultationId,card,consultationHistory)};
+ return {...base,...saved,schemaVersion:3,saved:Array.isArray(saved.saved)?saved.saved:[],hair,card,salonSettings,consultationHistory,salonSelectedConsultationId:selection(saved.salonSelectedConsultationId,card,consultationHistory),salonServiceDrafts:serviceDraftsOf(saved.salonServiceDrafts,[card,...consultationHistory])};
 }
 let state=defaults();
 try {state=restore(JSON.parse(localStorage.getItem(KEY)));} catch{}
 const listeners=new Set();
+const persistenceListeners=new Set();
+let persistence=Object.freeze({pending:false,operation:null,errorCode:null,conflict:false});
+export function getPersistenceState(){return persistence;}
+export function subscribePersistence(fn){persistenceListeners.add(fn);return()=>persistenceListeners.delete(fn);}
+function persistenceStatus(next){
+ if(same(next,persistence))return;
+ persistence=Object.freeze(next);persistenceListeners.forEach(fn=>{try{fn(persistence);}catch{}});
+}
+function persistIntent(operation,{overwrite=false}={}){
+ if(persistence.pending&&persistence.conflict&&!overwrite){persistenceStatus({...persistence,operation});return false;}
+ let failed=false;
+ try{
+  if(operation==='remove')localStorage.removeItem(KEY);
+  else localStorage.setItem(KEY,JSON.stringify(state));
+ }catch{failed=true;}
+ persistenceStatus(failed?{pending:true,operation,errorCode:'STORAGE_WRITE_FAILED',conflict:persistence.conflict}:{pending:false,operation:null,errorCode:null,conflict:false});
+ return !failed;
+}
+export function retryPersistence(options={}){if(persistence.pending)persistIntent(persistence.operation,options);return state;}
 function notify(){listeners.forEach(fn=>fn(state));}
 export function getState(){return state;}
 export function setState(update){
@@ -50,8 +80,9 @@ export function setState(update){
  const consultationHistory=historyCards(partial?.consultationHistory??state.consultationHistory,card.id).map(value=>bindSalon(value,salonSettings));
  const next={...state,...partial,schemaVersion:3,salonSettings,card,hair:{...defaultHair(),...state.hair,...partial?.hair},consultationHistory};
  next.salonSelectedConsultationId=selection(next.salonSelectedConsultationId,card,consultationHistory);
- if(same(next,state))return state;
- state=next;try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}notify();return state;
+ next.salonServiceDrafts=serviceDraftsOf(next.salonServiceDrafts,[card,...consultationHistory]);
+ if(same(next,state))return retryPersistence();
+ state=next;persistIntent('set');notify();return state;
 }
 export function getAllConsultations(){return [state.card,...state.consultationHistory].map(value=>normalizeCard(copy(value)));}
 export function getSalonConsultation(){const card=[state.card,...state.consultationHistory].find(value=>value.id===state.salonSelectedConsultationId);return card?normalizeCard(copy(card)):null;}
@@ -63,7 +94,7 @@ function findCard(options={}){
 }
 export function updateCard(patch,options={}){
  const current=findCard(options),next=normalizeCard({...current,...patch});
- if(JSON.stringify(next)===JSON.stringify(current))return state;
+ if(JSON.stringify(next)===JSON.stringify(current))return retryPersistence();
  const card={...next,revision:current.revision+1,updatedAt:new Date().toISOString()};
  return current.id===state.card.id?setState({card}):setState({consultationHistory:state.consultationHistory.map(value=>value.id===current.id?card:value)});
 }
@@ -71,7 +102,7 @@ export function consultationAction(action,payload={},options={}){
  const card=findCard(options),now=options.now||new Date().toISOString();
  if(action==='edit')requireEditConfirmation(card,payload,options);
  let next=transitionCard(card,action,payload,{today:options.today||localCalendarDate(new Date(now)),now});
- if(action==='send'&&same(next,card))return state;
+ if(action==='send'&&same(next,card))return retryPersistence();
  if(action==='send')next={...next,hairSnapshot:selectedHairValues(state.hair)};
  if(action==='edit'&&payload.hairChanged===true)next={...next,hairSnapshot:selectedHairValues(state.hair)};
  return updateCard(next,{...options,cardId:card.id});
@@ -84,10 +115,10 @@ export function updateHair(nextHair,options={}){
  if(!nextHair||typeof nextHair!=='object'||Array.isArray(nextHair)||Object.keys(nextHair).some(key=>!Object.hasOwn(allowed,key)||typeof nextHair[key]!=='string'||nextHair[key]!==''&&!allowed[key].includes(nextHair[key])))throw Object.assign(new Error('모질 선택을 다시 확인해 주세요.'),{code:'HAIR_SELECTION_INVALID'});
  if(!Object.values(nextHair).some(value=>value!==''))throw Object.assign(new Error('모질에서 가장 가까운 답을 하나 이상 골라 주세요.'),{code:'HAIR_SELECTION_REQUIRED'});
  const hair={...state.hair,...nextHair},current=state.card;
- if(['completed','cancelled'].includes(current.status))return JSON.stringify(hair)===JSON.stringify(state.hair)?state:setState({hair});
+ if(['completed','cancelled'].includes(current.status))return JSON.stringify(hair)===JSON.stringify(state.hair)?retryPersistence():setState({hair});
  const snapshot=selectedHairValues(hair);
  const changed=!same(hair,state.hair)||!same(snapshot,selectedHairValues(current.hairSnapshot));
- if(!changed)return state;
+ if(!changed)return retryPersistence();
  requireEditConfirmation(current,{hairChanged:true},options);
  const card={...transitionCard(current,'edit',{hairChanged:true}),hairSnapshot:snapshot,revision:current.revision+1,updatedAt:new Date().toISOString()};
  return setState({hair,card});
@@ -95,7 +126,7 @@ export function updateHair(nextHair,options={}){
 export function selectConsultation(cardId,{actor='customer'}={}){
  if(!['customer','salon'].includes(actor))throw new Error('상담을 보는 화면을 확인해 주세요.');
  if(actor==='salon'){findCard({cardId});return setState({salonSelectedConsultationId:cardId});}
- if(cardId===state.card.id)return state;
+ if(cardId===state.card.id)return retryPersistence();
  const card=findCard({cardId}),history=[state.card,...state.consultationHistory.filter(value=>value.id!==cardId)];
  return setState({card:copy(card),consultationHistory:history,selectedStyle:card.styleId,...(card.hairSnapshot?{hair:{...card.hairSnapshot}}:{})});
 }
@@ -109,5 +140,16 @@ export function startNewConsultation({retry=false,clearDate=false,cardId=state.c
  return setState({card:normalizeCard(draft),consultationHistory:history,selectedStyle:draft.styleId,hair:profile});
 }
 export function subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);}
-export function reset(){state=defaults();try{localStorage.removeItem(KEY);}catch{}notify();}
-window.addEventListener('storage',e=>{if(e.key===KEY){try{state=restore(JSON.parse(e.newValue));notify();}catch{}}});
+export function reset({discardPending=false}={}){
+ if(persistence.pending&&!discardPending)throw Object.assign(new Error('아직 저장되지 않은 변경이 있어요. 초기화하기 전에 저장하거나 지우는 데 동의해 주세요.'),{code:'PERSISTENCE_PENDING'});
+ state=defaults();persistIntent('remove',{overwrite:discardPending});notify();return state;
+}
+window.addEventListener('storage',e=>{
+ if(e.key!==KEY&&e.key!==null)return;
+ if(persistence.pending){persistenceStatus({...persistence,conflict:true});return;}
+ try{
+  const current=localStorage.getItem(KEY);
+  if(e.key===null?current!==null:e.newValue!==current)return;
+  state=restore(current===null?null:JSON.parse(current));notify();
+ }catch{}
+});

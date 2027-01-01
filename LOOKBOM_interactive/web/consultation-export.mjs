@@ -31,7 +31,7 @@ export function publicConsultationDetails(card={},hair={},styles=[],{omitEmpty=f
   const service=card.serviceRecord||{};
   if(card.status==='completed'){
     if(service.services)rows.push(['진행한 시술',service.services]);
-    if(service.resultNote)rows.push(['시술 결과 안내',service.resultNote]);
+    if(service.resultNote)rows.push(['관리 안내',service.resultNote]);
     if(service.nextVisit)rows.push(['다음 방문 추천',service.nextVisit]);
   }
   if(card.status==='cancelled'&&card.cancellation){rows.push(['상담 취소',card.cancellation.by==='salon'?'미용실이 취소했어요':'고객이 취소했어요']);if(card.cancellation.reason)rows.push(['취소 안내',card.cancellation.reason]);}

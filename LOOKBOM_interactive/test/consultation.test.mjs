@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {normalizeCard, transitionCard, isCalendarDate, localCalendarDate} from '../web/consultation.mjs';
 
-const clock = {today:'2026-12-28'};
+const clock = {today:'2026-12-28',now:'2026-12-28T03:00:00.000Z'};
 const base = () => ({id:'LB-TEST', customerName:'테스트', styleId:'layered', wants:'층을 가볍게', avoids:'짧은 길이', salon:'테스트 미용실', sent:false, status:'draft', designerNote:'', clientNote:'손질이 쉬우면 좋아요.', preferredDate:'2026-12-28', treatmentHistory:'2026-08 염색', photoId:'source-photo', aiSourceId:'legacy-original', aiResultId:'generated-layered', aiModel:'LOOKBOM WebAR', aiGeneratedAt:'2026-12-28T01:00:00Z', salonMemo:'고객에게 보여주지 않는 매장 메모'});
 const step = (card, action, payload={}) => transitionCard(card, action, payload, clock);
 const proposed = (card=base(), styleId='bob') => step(step(card,'send'),'propose',{styleId,note:'턱선 아래로 길이를 맞춰요.'});
@@ -166,6 +166,7 @@ test('browser storage restores legacy agreement/source links and all five hair p
     store.setState({hair:{damage:'많음'}});
     assert.equal(store.getState().hair.texture,'직모');assert.equal(store.getState().hair.density,'많음');
     const external={...legacy,card:{...legacy.card,status:'proposed',designerNote:'같은 스타일로 확인해 주세요.'}};
+    records.set(key,JSON.stringify(external));
     listeners.get('storage')({key,newValue:JSON.stringify(external)});
     assert.equal(store.getState().card.proposal.styleId,'layered');assert.equal(store.getState().card.salonApproved,true);
   });

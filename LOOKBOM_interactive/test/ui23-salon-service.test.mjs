@@ -57,6 +57,12 @@ async function harness(){
         closest:selector=>selector==='button,a.s-brand'?button:null};
       handlers.get('click')({target:button,preventDefault(){}});
     }
+    function clickAction(action,id){
+      const current=card(id),binding=holder(id,current.revision);
+      const button={dataset:{action},type:'button',matches:()=>false,
+        closest:selector=>selector==='button,a.s-brand'?button:selector==='[data-card-id],[data-consultation-id]'?binding:null};
+      handlers.get('click')({target:button,preventDefault(){}});
+    }
     function serviceForm(){
       const markup=/<form\b[^>]*\bid="service-form"[^>]*>[\s\S]*?<\/form>/.exec(root.innerHTML)?.[0];
       assert.ok(markup,'the actual selected confirmed card renders its service form');
@@ -88,7 +94,7 @@ async function harness(){
       handlers.get('submit')({target:form,preventDefault(){prevented=true;}});
       assert.equal(prevented,true);
     }
-    return {store,root,storage,toasts,actions,card,clickCustomer,serviceForm,type,submit,
+    return {store,root,storage,toasts,actions,card,clickCustomer,clickAction,serviceForm,type,submit,
       cleanup(){dispose?.();for(const [name,value]of Object.entries(previous)){
         if(value===undefined)delete globalThis[name];else globalThis[name]=value;
       }}};
@@ -155,7 +161,7 @@ test('public aftercare drafts survive actual card switches and unrelated rerende
   }finally{h.cleanup();}
 });
 
-test('actual completion rejects a stale form revision, then accepts a fresh form with optional blank public care',async()=>{
+test('actual completion rejects a stale form revision, explicitly reviews its draft, then accepts optional blank public care',async()=>{
   const h=await harness();
   try{
     const stale=h.serviceForm();
@@ -169,6 +175,8 @@ test('actual completion rejects a stale form revision, then accepts a fresh form
     assert.match(h.toasts.at(-1),/내용이 바뀌|새 내용을 확인/);
     const failed=h.actions.findLast(value=>value.action==='complete');
     assert.equal(failed.options.expectedRevision,3);
+    assert.ok(h.root.innerHTML.includes('data-action="restore-service-draft"'));
+    h.clickAction('restore-service-draft','service-A');
     const fresh=h.serviceForm();
     const care=fresh.fields.get('resultNote');assert.ok(care,'fresh actual form includes optional aftercare');
     assert.doesNotMatch(care.tag,/\brequired(?:[\s=>])/);

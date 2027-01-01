@@ -76,7 +76,7 @@ export function mountCustomer(root, ctx) {
     return withEditConsent(target,changed,confirmed=>{
       if(changed&&!act('edit',patch,{cardId:target.id,expectedRevision:target.revision,confirmEdit:confirmed}))return;
       if(changed)cardDraft=null;
-      if(showToast)ctx.toast(changed?'상담 내용을 저장했어요.':'변경된 내용이 없어요.');
+      if(showToast)ctx.toast(changed?'상담 내용을 저장했어요.':'변경된 내용이 없어요.',{kind:'success'});
       if(after)after();else render();
     });
   }
@@ -154,7 +154,7 @@ export function mountCustomer(root, ctx) {
     const record=card.serviceRecord,p=card.resultPhoto;
     const media=p?.photoId&&!p.deletedAt?ctx.ai?.getServicePhoto?.(p.photoId):null;
     const valid=media&&media.cardId===card.id;
-    return '<section class="c-card-section c-visit-result"><h3>방문 기록</h3><dl>'+[['시술 내용',record.services],['관리 안내',record.resultNote],['다음 방문 제안',record.nextVisit]].filter(([,value])=>value).map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+e(value)+'</dd></div>').join('')+'</dl>'+(!record.services&&!record.resultNote?'<p>시술을 마쳤어요. 추가 기록은 남기지 않았습니다.</p>':'')+(valid?'<img class="c-result-photo" src="'+e(media.photoURL)+'" alt="동의하고 보관한 시술 결과 사진"><p>'+(p.consentScope==='promotion'&&!p.promotionRevokedAt?'기록 보관과 매장 홍보에 동의한 사진':'방문 기록으로 보관한 사진')+'</p><button class="c-text-btn" data-c="delete-result-photo">결과 사진 지우기</button>'+(p.consentScope==='promotion'&&!p.promotionRevokedAt?'<button class="c-text-btn" data-c="withdraw-promotion">홍보 동의 철회</button>':''):'')+(p?.takedownRequestedAt?'<p class="c-control-note">'+(p.takedownConfirmedAt?'미용실이 홍보 게시 중단 처리를 확인했어요.':'홍보 게시 중단 요청이 이 기기의 미용실 화면에 표시돼요. 외부 게시물은 매장에 직접 확인해 주세요.')+'</p>':'')+'</section>';
+    return '<section class="c-card-section c-visit-result"><h3>방문 기록</h3><dl>'+[['시술 내용',record.services],['관리 안내',record.resultNote],['다음 방문 제안',record.nextVisit]].filter(([,value])=>value).map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+e(value)+'</dd></div>').join('')+'</dl>'+(!record.services&&!record.resultNote&&!record.nextVisit?'<p>시술을 마쳤어요. 추가 기록은 남기지 않았습니다.</p>':'')+(valid?'<img class="c-result-photo" src="'+e(media.photoURL)+'" alt="동의하고 보관한 시술 결과 사진"><p>'+(p.consentScope==='promotion'&&!p.promotionRevokedAt?'기록 보관과 매장 홍보에 동의한 사진':'방문 기록으로 보관한 사진')+'</p><button class="c-text-btn" data-c="delete-result-photo">결과 사진 지우기</button>'+(p.consentScope==='promotion'&&!p.promotionRevokedAt?'<button class="c-text-btn" data-c="withdraw-promotion">홍보 동의 철회</button>':''):'')+(p?.takedownRequestedAt?'<p class="c-control-note">'+(p.takedownConfirmedAt?'미용실이 홍보 게시 중단 처리를 확인했어요.':'홍보 게시 중단 요청이 이 기기의 미용실 화면에 표시돼요. 외부 게시물은 매장에 직접 확인해 주세요.')+'</p>':'')+'</section>';
   }
 
   function proposalSection(card) {
@@ -166,7 +166,7 @@ export function mountCustomer(root, ctx) {
   }
 
   function askDesigner() {
-    ctx.openModal(`<div class="c-modal c-question-modal"><span class="c-overline">TALK ABOUT YOUR LOOK</span><h2>궁금한 점을 남겨주세요</h2><form id="c-question-form"><label class="c-field-label">디자이너에게 물어볼 말<textarea class="field" name="question" rows="4" maxlength="200" required placeholder="예: 제안한 길이도 묶을 수 있나요?"></textarea></label><p class="c-control-note">같은 브라우저의 매장 화면에 질문이 반영돼요.</p><button class="btn btn-primary c-full" type="submit">질문 보내기</button></form></div>`,{onMount:el=>el.querySelector('#c-question-form').addEventListener('submit',ev=>{ev.preventDefault();const note=new FormData(ev.currentTarget).get('question')?.trim();if(!note)return;if(act('ask',{note})){cardDraft=null;ctx.closeModal();ctx.toast('질문을 매장 화면에 남겼어요.');render();}})});
+    ctx.openModal(`<div class="c-modal c-question-modal"><span class="c-overline">TALK ABOUT YOUR LOOK</span><h2>궁금한 점을 남겨주세요</h2><form id="c-question-form"><label class="c-field-label">디자이너에게 물어볼 말<textarea class="field" name="question" rows="4" maxlength="200" required placeholder="예: 제안한 길이도 묶을 수 있나요?"></textarea></label><p class="c-control-note">같은 브라우저의 매장 화면에 질문이 반영돼요.</p><button class="btn btn-primary c-full" type="submit">질문 보내기</button></form></div>`,{onMount:el=>el.querySelector('#c-question-form').addEventListener('submit',ev=>{ev.preventDefault();const note=new FormData(ev.currentTarget).get('question')?.trim();if(!note)return;if(act('ask',{note})){cardDraft=null;ctx.closeModal();ctx.toast('질문을 매장 화면에 남겼어요.',{kind:'success'});render();}})});
   }
 
   function activeAIResult() {
@@ -338,7 +338,7 @@ export function mountCustomer(root, ctx) {
       if(c.status==='proposed')rows.push('디자이너의 답장이 도착했어요. 내용을 확인하고 확정해 주세요.');
       if(c.photoRequest?.requestedAt&&!c.photoRequest?.receivedAt&&!['completed','cancelled'].includes(c.status))rows.push('미용실에서 지금 머리 사진을 요청했어요. 사진만 추가할 수 있어요.');
       if(c.status==='confirmed')rows.push('서로 상담 내용을 확정했어요. 방문 전 한 번 더 확인해요.');
-      if(c.status==='completed')rows.push('시술을 마쳤어요. 방문 기록과 보관한 결과 사진을 확인해 보세요.');
+      if(c.status==='completed')rows.push('시술을 마쳤어요. 보관함에 담아뒀어요.');
       if(c.status==='cancelled')rows.push('상담이 취소됐어요. 이전 기록은 그대로 남아 있어요.');
       if(c.resultPhoto?.takedownConfirmedAt)rows.push('미용실이 홍보 게시 중단 처리를 확인했어요.');
       return rows.map(text=>'<button class="c-card-section" data-c="open-consultation" data-id="'+e(c.id)+'"><strong>'+e(salonDisplayName(c,ctx.getState()))+'</strong><p>'+e(text)+'</p></button>');
@@ -366,7 +366,7 @@ export function mountCustomer(root, ctx) {
     const state=ctx.getState();
     const has=state.saved.includes(id);
     ctx.setState({saved:has?state.saved.filter(x=>x!==id):[...state.saved,id]});
-    ctx.toast(has?'보관함에서 뺐어요.':'보관함에 담았어요.');
+    ctx.toast(has?'보관함에서 뺐어요.':'보관함에 담았어요.',{kind:'success'});
   }
 
   function filtersModal() {
@@ -389,7 +389,7 @@ export function mountCustomer(root, ctx) {
         if(!Object.values(next).some(value=>value.trim())){ctx.toast('아는 모질 항목을 하나 이상 골라 주세요.');return;}
         const current=selectedHairValues(hair()),snapshot=selectedHairValues(target.hairSnapshot);
         const changed=Object.keys(next).some(key=>next[key]!==String(current[key]||'')||next[key]!==String(snapshot[key]||''));
-        withEditConsent(target,changed,confirmed=>{try{ctx.updateHair(next,{confirmEdit:confirmed});ctx.closeModal();ctx.toast('내 모질을 기록했어요.');render();}catch(error){ctx.toast(error.message||'모질을 저장하지 못했어요.');}});
+        withEditConsent(target,changed,confirmed=>{try{ctx.updateHair(next,{confirmEdit:confirmed});ctx.closeModal();ctx.toast('내 모질을 기록했어요.',{kind:'success'});render();}catch(error){ctx.toast(error.message||'모질을 저장하지 못했어요.');}});
       });
     }});
   }
@@ -402,12 +402,12 @@ export function mountCustomer(root, ctx) {
 
   function acceptProposal() {
     const target={...ctx.getState().card};
-    const accept=()=>{if(!sameTarget(target)||!act('accept',{}, {cardId:target.id,expectedRevision:target.revision}))return;cardDraft=null;visitIncomplete.preferredDate=visitIncomplete.preferredTime=false;visitDateBeforeInput=undefined;ctx.closeModal();ctx.toast('양쪽이 확인한 상담 내용으로 확정했어요.');render();};
+    const accept=()=>{if(!sameTarget(target)||!act('accept',{}, {cardId:target.id,expectedRevision:target.revision}))return;cardDraft=null;visitIncomplete.preferredDate=visitIncomplete.preferredTime=false;visitDateBeforeInput=undefined;ctx.closeModal();ctx.toast('양쪽이 확인한 상담 내용으로 확정했어요.',{kind:'success'});render();};
     if(!draftChanged()&&!unfinishedVisitInput()){accept();return;}
     ctx.openModal('<div class="c-modal"><h2>작성 중인 변경이 있어요</h2><p>저장된 제안만 확정하거나, 변경 내용을 저장하고 미용실과 다시 상담할 수 있어요. 계속 작성하면 제안과 작성 중 내용이 모두 남아요.</p><button type="button" class="btn btn-primary" id="c-discard-and-accept">작성 중 변경을 버리고 제안 확정</button><button type="button" class="btn btn-secondary" id="c-edit-instead">변경 내용 저장하고 다시 상담</button><button type="button" class="c-text-btn" id="c-keep-writing">계속 작성</button></div>',{onMount:el=>{
       el.querySelector('#c-discard-and-accept').addEventListener('click',accept);
       el.querySelector('#c-keep-writing').addEventListener('click',()=>ctx.closeModal());
-      el.querySelector('#c-edit-instead').addEventListener('click',()=>{if(!sameTarget(target))return;ctx.closeModal();if(!visitFieldsValid())return;const patch=draftPatch();if(!act('edit',patch,{cardId:target.id,expectedRevision:target.revision,confirmEdit:true}))return;cardDraft=null;ctx.toast('바뀐 내용으로 미용실과 다시 확인해 주세요.');render();});
+      el.querySelector('#c-edit-instead').addEventListener('click',()=>{if(!sameTarget(target))return;ctx.closeModal();if(!visitFieldsValid())return;const patch=draftPatch();if(!act('edit',patch,{cardId:target.id,expectedRevision:target.revision,confirmEdit:true}))return;cardDraft=null;ctx.toast('바뀐 내용으로 미용실과 다시 확인해 주세요.',{kind:'success'});render();});
     }});
   }
 
@@ -468,7 +468,7 @@ export function mountCustomer(root, ctx) {
     if(a==='saved-tab'){savedView=btn.dataset.value;render();}
     if(a==='open-consultation'){const prior=ctx.getState().card.id;ctx.selectConsultation(btn.dataset.id);if(prior!==ctx.getState().card.id)cardDraft=null;page='card';markNoticeRead();try{await ctx.ai.selectCardMedia(ctx.getState().card);}catch(error){ctx.toast(error.message||'상담 사진을 불러오지 못했어요.');}if(!disposed)render();}
     if(a==='saved-result'){ctx.ai.openResult(btn.dataset.id);}
-    if(a==='new-consultation'){startDraft();page='card';render();ctx.toast('이전 기록을 남기고 새 상담을 만들었어요.');}
+    if(a==='new-consultation'){startDraft();page='card';render();ctx.toast('이전 기록을 남기고 새 상담을 만들었어요.',{kind:'success'});}
     if(a==='visit-time'){
       const value=btn.dataset.value,draft=ensureDraft();
       if(!VISIT_TIME_SLOTS.includes(value))return;
@@ -486,13 +486,13 @@ export function mountCustomer(root, ctx) {
     }
     if(a==='cancel-consultation'){
       const target={...ctx.getState().card};
-      ctx.openModal('<div class="c-modal"><h2>상담을 취소할까요?</h2><p>이전 상담은 기록으로 남아요. 취소한 카드는 수정하거나 확정할 수 없습니다. 매장 예약을 해 두셨다면 미용실에 따로 취소해 주세요.</p><form id="customer-cancel"><label class="c-field-label">취소 사유<textarea class="field" name="reason" rows="3" maxlength="400" placeholder="선택 사항"></textarea></label><button type="submit" class="btn btn-primary">상담 취소하기</button></form></div>',{onMount:el=>el.querySelector('#customer-cancel').addEventListener('submit',ev=>{ev.preventDefault();const reason=new FormData(ev.currentTarget).get('reason')||'';if(act('cancel',{by:'customer',reason},{cardId:target.id,expectedRevision:target.revision})){cardDraft=null;ctx.closeModal();render();ctx.toast('상담을 취소했어요.');}})});
+      ctx.openModal('<div class="c-modal"><h2>상담을 취소할까요?</h2><p>이전 상담은 기록으로 남아요. 취소한 카드는 수정하거나 확정할 수 없습니다. 매장 예약을 해 두셨다면 미용실에 따로 취소해 주세요.</p><form id="customer-cancel"><label class="c-field-label">취소 사유<textarea class="field" name="reason" rows="3" maxlength="400" placeholder="선택 사항"></textarea></label><button type="submit" class="btn btn-primary">상담 취소하기</button></form></div>',{onMount:el=>el.querySelector('#customer-cancel').addEventListener('submit',ev=>{ev.preventDefault();const reason=new FormData(ev.currentTarget).get('reason')||'';if(act('cancel',{by:'customer',reason},{cardId:target.id,expectedRevision:target.revision})){cardDraft=null;ctx.closeModal();render();ctx.toast('상담을 취소했어요.',{kind:'success'});}})});
     }
     if(a==='withdraw-promotion'){
       const target={...ctx.getState().card};
       ctx.openModal('<div class="c-modal"><h2>홍보 사용 동의를 철회할까요?</h2><p>이 기기의 미용실 화면에 홍보 게시 중단 요청을 남깁니다. 사진과 시술 기록은 보관되며 외부 게시물은 미용실에 직접 확인해 주세요.</p><button type="button" class="btn btn-primary" id="c-confirm-withdraw">홍보 동의 철회</button><button type="button" class="btn btn-secondary" id="c-keep-promotion">계속 허용</button></div>',{onMount:el=>{
         el.querySelector('#c-keep-promotion').addEventListener('click',()=>ctx.closeModal());
-        el.querySelector('#c-confirm-withdraw').addEventListener('click',()=>{if(!sameTarget(target)||!act('withdraw-promotion',{}, {cardId:target.id,expectedRevision:target.revision}))return;ctx.closeModal();ctx.toast('이 기기의 미용실 화면에 홍보 중단 요청을 남겼어요.');render();});
+        el.querySelector('#c-confirm-withdraw').addEventListener('click',()=>{if(!sameTarget(target)||!act('withdraw-promotion',{}, {cardId:target.id,expectedRevision:target.revision}))return;ctx.closeModal();ctx.toast('이 기기의 미용실 화면에 홍보 중단 요청을 남겼어요.',{kind:'success'});render();});
       }});
     }
     if(a==='delete-result-photo'){
@@ -568,11 +568,11 @@ export function mountCustomer(root, ctx) {
       saveDraft(false,()=>{
         try{ctx.consultationAction('send');}
         catch(error){if(error?.code==='VISIT_TIME_EXPIRED'){reopenExpiredVisit();return;}ctx.toast(error?.message||'상담 상태를 변경하지 못했어요.');return;}
-        ctx.toast('같은 브라우저의 매장 화면에 전달했어요.');render();
+        ctx.toast('같은 브라우저의 매장 화면에 전달했어요.',{kind:'success'});render();
       });
     }
     if(a==='accept')acceptProposal();
-    if(a==='keep-original')saveDraft(false,()=>{if(!act('keep-original'))return;cardDraft=null;ctx.toast('처음 고른 스타일로 다시 요청했어요.');render();});
+    if(a==='keep-original')saveDraft(false,()=>{if(!act('keep-original'))return;cardDraft=null;ctx.toast('처음 고른 스타일로 다시 요청했어요.',{kind:'success'});render();});
     if(a==='ask-designer')saveDraft(false,askDesigner);
   }
 
