@@ -1,3 +1,9 @@
+# 현재 기준 — LOOKBOM v23
+
+매장 시술 완료의 공개 관리 안내 입력을 연결했습니다. 관련 비카메라74검사·변경 파일 구문·71 assets 빌드 통과. 전체 suite/CI/브라우저/실폰은 미검증입니다. 카메라는 사용자 요청으로 보류하며 자동화는30분입니다. [현재 인계](LOOKBOM_v23_개발인계.md) · [검증](LOOKBOM_v23_검증.json)
+
+## 이전 릴리스 기록
+
 # UI22 기능 소스·CI·로컬 ZIP 검증 완료 — 원격 검증 별도
 
 기능 커밋 [df603babaa47de268e7e16cc2389d49274f05afe](https://github.com/KHANABBA/lookbom/commit/df603babaa47de268e7e16cc2389d49274f05afe), native source eeae640e013b163408b0d85991d7236758f8be16. [CI 52918178013](https://github.com/KHANABBA/lookbom/actions/runs/52918178013)가 check·279 tests/0실패/0건너뜀·71 assets 빌드에 성공했습니다. Linux worker 10,332,717 B와 Windows worker 10,333,789 B는 플랫폼별 기록이며 바이트 동일성을 주장하지 않습니다.

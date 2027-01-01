@@ -1,0 +1,92 @@
+{
+  "runId": "ui23-aftercare-20270101-root",
+  "release": 23,
+  "scope": "non-camera public aftercare",
+  "nativeParent": "eeae640e013b163408b0d85991d7236758f8be16",
+  "sharedParent": "f882a64a39773fbae6ed4ecf8691bd15e839aa86",
+  "projectId": "appgprj_6b319b755f4481919ecbe6244311e6c3",
+  "sourceRows": [
+    {
+      "path": "web/salon.js",
+      "rawBytes": 47831,
+      "rawSHA256": "e8b2cdafc73c9335f9e86f439b455b40e4203edbe61e2039f1e28be62aab5ecd",
+      "canonicalBytes": 47831,
+      "canonicalSHA256": "e8b2cdafc73c9335f9e86f439b455b40e4203edbe61e2039f1e28be62aab5ecd",
+      "normalization": "NONE"
+    },
+    {
+      "path": "test/ui23-salon-service.test.mjs",
+      "rawBytes": 11501,
+      "rawSHA256": "b55f915a9dc5b3d71f5d4c21b6038583efe043691c0dda61b214d049998f83b7",
+      "canonicalBytes": 11501,
+      "canonicalSHA256": "b55f915a9dc5b3d71f5d4c21b6038583efe043691c0dda61b214d049998f83b7",
+      "normalization": "NONE"
+    },
+    {
+      "path": "package.json",
+      "rawBytes": 1909,
+      "rawSHA256": "21ff5818a3ee63de1b78765c556a866f1fccbb2c23b286e6c0542b465fbb15b6",
+      "canonicalBytes": 1886,
+      "canonicalSHA256": "7e3c2a955b44c7bf43ab18ea1cbccd35a51afc14e046b20f43d84bcc41f85ce8",
+      "normalization": "CRLF_TO_LF_ONLY"
+    },
+    {
+      "path": "package-lock.json",
+      "rawBytes": 20121,
+      "rawSHA256": "89f2e02a662302fe8c26f37a1e4ed97b0044069c7ffe472b38afba4567af660a",
+      "canonicalBytes": 19508,
+      "canonicalSHA256": "24c5382bb3831e683d7ad294b2975012affbfa498f8712f20167cb5833fa8ade",
+      "normalization": "CRLF_TO_LF_ONLY"
+    }
+  ],
+  "tests": {
+    "passed": 74,
+    "failed": 0,
+    "skipped": 0,
+    "fullSuite": false,
+    "chunkId": "2e9fe5",
+    "files": [
+      "ui23-salon-service.test.mjs",
+      "ui20-salon.test.mjs",
+      "consultation.test.mjs",
+      "consultation-v5.test.mjs",
+      "store-ui20.test.mjs",
+      "store-ui21.test.mjs",
+      "ui20-customer.test.mjs",
+      "ui20-editor.test.mjs",
+      "ui21-customer.test.mjs",
+      "ui21-hair-profile.test.mjs"
+    ]
+  },
+  "red": {
+    "passed": 0,
+    "failed": 3,
+    "chunkId": "98b965"
+  },
+  "focused": {
+    "passed": 3,
+    "failed": 0,
+    "chunkId": "fc5eb7"
+  },
+  "syntax": {
+    "passed": true,
+    "chunkId": "90c151"
+  },
+  "build": {
+    "assets": 71,
+    "workerBytes": 10334353,
+    "chunkId": "c23496"
+  },
+  "browserVerified": false,
+  "phoneVerified": false,
+  "cameraCalls": 0,
+  "sdkInitialization": 0,
+  "paidCalls": 0,
+  "CI": "not run; source handoff commit uses [skip ci] because existing CI includes paused camera/lens suites",
+  "knownNextDefect": "localStorage errors swallowed and same-value persistence retry skipped; not yet fixed",
+  "storage": {
+    "GAvailable": false,
+    "policyAndNoticeReadAttempted": true,
+    "localOriginalsPreserved": true
+  }
+}

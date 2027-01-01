@@ -1,0 +1,53 @@
+{
+  "schema": "lookbom-ui23-source-input-contract",
+  "sourceCommit": "0580e272f854c89b440965925cfee4087b0c09a7",
+  "sharedParent": "f882a64a39773fbae6ed4ecf8691bd15e839aa86",
+  "sourceRows": [
+    {
+      "path": "web/salon.js",
+      "rawBytes": 47831,
+      "rawSHA256": "e8b2cdafc73c9335f9e86f439b455b40e4203edbe61e2039f1e28be62aab5ecd",
+      "canonicalBytes": 47831,
+      "canonicalSHA256": "e8b2cdafc73c9335f9e86f439b455b40e4203edbe61e2039f1e28be62aab5ecd",
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/salon.js"
+    },
+    {
+      "path": "test/ui23-salon-service.test.mjs",
+      "rawBytes": 11501,
+      "rawSHA256": "b55f915a9dc5b3d71f5d4c21b6038583efe043691c0dda61b214d049998f83b7",
+      "canonicalBytes": 11501,
+      "canonicalSHA256": "b55f915a9dc5b3d71f5d4c21b6038583efe043691c0dda61b214d049998f83b7",
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/test/ui23-salon-service.test.mjs"
+    },
+    {
+      "path": "package.json",
+      "rawBytes": 1909,
+      "rawSHA256": "21ff5818a3ee63de1b78765c556a866f1fccbb2c23b286e6c0542b465fbb15b6",
+      "canonicalBytes": 1886,
+      "canonicalSHA256": "7e3c2a955b44c7bf43ab18ea1cbccd35a51afc14e046b20f43d84bcc41f85ce8",
+      "normalization": "CRLF_TO_LF_ONLY",
+      "sharedPath": "LOOKBOM_interactive/package.json"
+    },
+    {
+      "path": "package-lock.json",
+      "rawBytes": 20121,
+      "rawSHA256": "89f2e02a662302fe8c26f37a1e4ed97b0044069c7ffe472b38afba4567af660a",
+      "canonicalBytes": 19508,
+      "canonicalSHA256": "24c5382bb3831e683d7ad294b2975012affbfa498f8712f20167cb5833fa8ade",
+      "normalization": "CRLF_TO_LF_ONLY",
+      "sharedPath": "LOOKBOM_interactive/package-lock.json"
+    }
+  ],
+  "changedSourceFiles": 4,
+  "newSourceFiles": 1,
+  "sourceAllowlist": [
+    "web/salon.js",
+    "test/ui23-salon-service.test.mjs",
+    "package.json",
+    "package-lock.json"
+  ],
+  "generatedNativeDistExcluded": true,
+  "cameraPaused": true
+}

@@ -1,14 +1,13 @@
 {
-  "baselineSiteCommit": "eeae640e013b163408b0d85991d7236758f8be16",
-  "sourceVersion": "22.0.0",
-  "sourceSharedBase": "1803baa7fee28561db9117b2572ff1ab49fdc642",
-  "sourceInputContractSHA256": "72e7418e544a745aaf8174f1374ef8ff3956fd90b39f5a31707138031b8c605a",
+  "sourceVersion": "23.0.0",
+  "baselineSiteCommit": "0580e272f854c89b440965925cfee4087b0c09a7",
+  "sourceSharedBase": "f882a64a39773fbae6ed4ecf8691bd15e839aa86",
+  "sourceInputContractSHA256": "86d1468afbaf160359c7e750049647c9ba8159fdd165cd744994e2a3dc39d2df",
   "canonicalGitIndexBytes": true,
   "selfExcluded": true,
-  "secretPatternScanPassed": true,
-  "secretScanScope": "Restricted path/signature checks; not a complete secret guarantee",
-  "currentStatus": "LOOKBOM_integration_status.json",
-  "currentHandoff": "LOOKBOM_v22_개발인계.md",
+  "restrictedNewSourceKeySignatureScanPassed": true,
+  "secretScanScope": "Restricted new source key signature and tracked path checks, not a complete secret guarantee",
+  "currentHandoff": "LOOKBOM_v23_개발인계.md",
   "files": [
     {
       "path": ".github/PULL_REQUEST_TEMPLATE.md",
@@ -83,9 +82,9 @@
     {
       "path": "LOOKBOM_integration_status.json",
       "mode": "100644",
-      "bytes": 36767,
-      "sha256": "1d1629de3a6062888b005d29c5c8b8cc9212f76cc21e70df9320f7542e1e4e6c",
-      "gitBlob": "7a342d5cdf3984127057473f5058164c8e7f3df4"
+      "bytes": 8578,
+      "sha256": "8fd02fb2d8e57a3f4cf5a5a2d30cf18e90d34eec5310cd588853af77da56b6d9",
+      "gitBlob": "e302b4b20d51f5ca3d2d343a987577083e723b52"
     },
     {
       "path": "LOOKBOM_interactive/.env.example",
@@ -147,15 +146,15 @@
       "path": "LOOKBOM_interactive/package-lock.json",
       "mode": "100644",
       "bytes": 19508,
-      "sha256": "d0ad73b442433817c64be8f30aba1fc6a41e7cc3babe5512d91dce7786a54915",
-      "gitBlob": "746271e3bb4dd61e6b89ad7e31cce0c482fd4c19"
+      "sha256": "24c5382bb3831e683d7ad294b2975012affbfa498f8712f20167cb5833fa8ade",
+      "gitBlob": "ad6c9dc0a480e3e64a9a2c84280a9608e61dcb45"
     },
     {
       "path": "LOOKBOM_interactive/package.json",
       "mode": "100644",
       "bytes": 1886,
-      "sha256": "a194fd64956ee93233499eb64c3260d848e2d53e7ee127c029b499af2f312f19",
-      "gitBlob": "a10203cfe55995094c9cad940b7a2e8f79aba964"
+      "sha256": "7e3c2a955b44c7bf43ab18ea1cbccd35a51afc14e046b20f43d84bcc41f85ce8",
+      "gitBlob": "e8aeb60ccb0e05a40e8caba5c1bd34e9c51f5dd5"
     },
     {
       "path": "LOOKBOM_interactive/sdk/snap-entry.js",
@@ -422,6 +421,13 @@
       "bytes": 4158,
       "sha256": "7ac1863d42730bbd2bd07601ebf5c18fc6c6037b86c48159834be41236931a5c",
       "gitBlob": "d6f81527beb23eead877eceeb27b0a0df30cabcb"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/ui23-salon-service.test.mjs",
+      "mode": "100644",
+      "bytes": 11501,
+      "sha256": "b55f915a9dc5b3d71f5d4c21b6038583efe043691c0dda61b214d049998f83b7",
+      "gitBlob": "ec4e59f0166f7afd6d318c22d612838bd29419c4"
     },
     {
       "path": "LOOKBOM_interactive/test/web-ar-policy.test.mjs",
@@ -881,9 +887,9 @@
     {
       "path": "LOOKBOM_interactive/web/salon.js",
       "mode": "100644",
-      "bytes": 47407,
-      "sha256": "9e2ff83f6df9adf076768e0dbd589b4c6cc853c3105fdc5f4ee1dad61fc077c5",
-      "gitBlob": "6827bae362a6aff27f59068d877477ad338f4841"
+      "bytes": 47831,
+      "sha256": "e8b2cdafc73c9335f9e86f439b455b40e4203edbe61e2039f1e28be62aab5ecd",
+      "gitBlob": "4bc27d1d113bd639778e439b14a87ef7d0a68bfb"
     },
     {
       "path": "LOOKBOM_interactive/web/search-input.mjs",
@@ -1103,6 +1109,27 @@
       "gitBlob": "48c66de8e6068cd0ed1afdbf9d2b24676f2721be"
     },
     {
+      "path": "LOOKBOM_v23_SOURCE_INPUT_CONTRACT.json",
+      "mode": "100644",
+      "bytes": 1974,
+      "sha256": "6ed2ba578f32f7a7babe760de43fec93b74bf8f28c34b7a5771a327c2dd4610f",
+      "gitBlob": "abcc6cf1934b599a8cf74d58e84d553a5bc1796a"
+    },
+    {
+      "path": "LOOKBOM_v23_개발인계.md",
+      "mode": "100644",
+      "bytes": 2417,
+      "sha256": "e8a6edccd2d4b8ad19aefa45a978a3d5c1575e1612d6bb000eb46b2b737f5a44",
+      "gitBlob": "38b326a11808ab057628139b0cdaafe28e651153"
+    },
+    {
+      "path": "LOOKBOM_v23_검증.json",
+      "mode": "100644",
+      "bytes": 2817,
+      "sha256": "7e1dd41aa6bab336e4e9c3237007fe9502bbca19edc153509c41f0175d3e00bc",
+      "gitBlob": "aebcb2422ca5d977a215c4a2dafe2276de2ce10c"
+    },
+    {
       "path": "LOOKBOM_개발자_인계.md",
       "mode": "100644",
       "bytes": 28317,
@@ -1126,9 +1153,9 @@
     {
       "path": "README.md",
       "mode": "100644",
-      "bytes": 26475,
-      "sha256": "eee6b0c3063dc51c70d176a71c888cb4648f06dad3f9c63a10e848803733c905",
-      "gitBlob": "7723fe89a87e70162949da91fcc17e022b9d03c3"
+      "bytes": 26906,
+      "sha256": "6120bfff05043e4e1ad1ca0a74c668bff95ed5628d65435285c57bb41c7d6928",
+      "gitBlob": "9a6e48678635e868af0e99f5c4eaa5ba8e529a77"
     },
     {
       "path": "TELEGRAM_HANDOFF.md",
@@ -1403,12 +1430,5 @@
       "sha256": "8477971e717823df4542011ef45b799c4bb8f68b28cdf72fd7503e92e040a2b2",
       "gitBlob": "98b17bb6e35f859fc450db3bd001608542b9d6fb"
     }
-  ],
-  "sharedFunctionalCommit": "df603babaa47de268e7e16cc2389d49274f05afe",
-  "metadataCommitReference": "Enclosing M22; metadata-only after F22; self hash excluded.",
-  "qualificationProofs": {
-    "CI": "9834e65f8a685b7cf64fbabc637d690cb614bbc127230e1a4898bcf9ed45b31b",
-    "localArchive": "e84b6b5e1e5057136062eecd0c6814b50e537126d5b535d3725a26ba21cd8bcb",
-    "remoteVerificationRecordedHere": false
-  }
+  ]
 }
