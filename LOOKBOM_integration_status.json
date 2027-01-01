@@ -1,13 +1,13 @@
 {
-  "schema": "lookbom-current-ui-release-v24",
+  "schema": "lookbom-current-ui-release-v25",
   "project": "LOOKBOM",
-  "sourceVersion": "24.0.0",
+  "sourceVersion": "25.0.0",
   "site": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
   "deployment": {
-    "id": "appgdep_6b37951d970081918cda99171dd7bfbe",
+    "id": "appgdep_6b37e342e5e88191b5390d3385c727fb",
     "project_id": "appgprj_6b319b755f4481919ecbe6244311e6c3",
     "title": "룩봄 · 앱 & 살롱 인터랙티브",
-    "version_id": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_2d1e0e26a7808191bb39b5de41ff510c",
+    "version_id": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_74da2966d6e481919c3b4273d92dc984",
     "type": "publish",
     "status": "succeeded",
     "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
@@ -16,180 +16,100 @@
     "provider_deployment_id": "release---6b319dca658c81919ea9fb1b2605a59c",
     "failure_message": null,
     "env_set_revision": 1,
-    "updated_at": "2027-01-01T11:59:39.908137+00:00"
+    "updated_at": "2027-01-01T17:33:06.416908+00:00"
   },
-  "nativeSourceCommit": "6f6b27c033368124adeda390cc234a38527b4292",
+  "nativeSourceCommit": "398bf756750b77836c408d86ba998aca6f956ef2",
   "verification": {
-    "runId": "ui24-drafts-persistence-20270101-root",
-    "release": 24,
-    "sourceVersion": "24.0.0",
-    "scope": "non-camera service drafts, localStorage recovery and public record fixes",
+    "runId": "ui25-service-draft-protection-20270102-root",
+    "release": 25,
+    "sourceVersion": "25.0.0",
     "projectId": "appgprj_6b319b755f4481919ecbe6244311e6c3",
-    "nativeParent": "0580e272f854c89b440965925cfee4087b0c09a7",
-    "sharedParent": "6d815c9742e0977ab5d3f534ab9b7cf92d6d8d14",
+    "nativeParent": "6f6b27c033368124adeda390cc234a38527b4292",
+    "sharedParent": "ff3513f1e86e6d7250a6993aa6d5ea857a6e6ec9",
     "sourceRows": [
       {
         "path": "package.json",
         "rawBytes": 1952,
-        "rawSHA256": "ccb79a30da1af5ff51b38e83e6119d65edbd87eb5625f14cc67a33dd344038f7",
+        "rawSHA256": "55802803d3deb26fdc4e1399c01ca72202de1273fb24eb3cb9f105c5180f7246",
         "canonicalBytes": 1929,
-        "canonicalSHA256": "071795fe2c3fba7b8f81541b9fe198703152a3e94945ac57fbdbc02639dfa911",
+        "canonicalSHA256": "76eecda57e48aff97101f78510e8c9d264475669071841df78e2a5dbeea28b7f",
         "crlfPairs": 23,
         "normalization": "CRLF_TO_LF_ONLY"
       },
       {
         "path": "package-lock.json",
         "rawBytes": 20121,
-        "rawSHA256": "329f75b22071822fb6012232c5a9fc34d4fe01677d185e212b2a8e0687793207",
+        "rawSHA256": "ad0b0e7da570f547520c63fba18f968a9630a76630ec976e526237b62a54a8d8",
         "canonicalBytes": 19508,
-        "canonicalSHA256": "8778c54aab5bc6700ff40daba7733d0c70ab55b73724b90dfe0ce93d6d442f1c",
+        "canonicalSHA256": "914d94f7fa8fc2e4208cca3bac40be6b604fc361a12e8bd289c3d7c1271b0cc7",
         "crlfPairs": 613,
         "normalization": "CRLF_TO_LF_ONLY"
       },
       {
-        "path": "web/app.js",
-        "rawBytes": 17748,
-        "rawSHA256": "a0f5da9a9cc47d3193b7be7d44f1f4a395ca95c07261c52642fecde57eda9e80",
-        "canonicalBytes": 17748,
-        "canonicalSHA256": "a0f5da9a9cc47d3193b7be7d44f1f4a395ca95c07261c52642fecde57eda9e80",
+        "path": "web/store.js",
+        "rawBytes": 15496,
+        "rawSHA256": "2ba32eda517c19840223ee8c5dccf5cb44956b8a5f60e2baba4d60866bbe1ea6",
+        "canonicalBytes": 15496,
+        "canonicalSHA256": "2ba32eda517c19840223ee8c5dccf5cb44956b8a5f60e2baba4d60866bbe1ea6",
         "crlfPairs": 0,
         "normalization": "NONE"
-      },
-      {
-        "path": "web/client.js",
-        "rawBytes": 60747,
-        "rawSHA256": "bef820ddcfe8bd460ec9a016f8a821aacd5566b41bf0420a94ced1d92df3f32b",
-        "canonicalBytes": 60747,
-        "canonicalSHA256": "bef820ddcfe8bd460ec9a016f8a821aacd5566b41bf0420a94ced1d92df3f32b",
-        "crlfPairs": 0,
-        "normalization": "NONE"
-      },
-      {
-        "path": "web/consultation-export.mjs",
-        "rawBytes": 3077,
-        "rawSHA256": "68b7489ef1f671e0b6da161760dc6e62ad4afa261e8366095094e30dcbcf132a",
-        "canonicalBytes": 3077,
-        "canonicalSHA256": "68b7489ef1f671e0b6da161760dc6e62ad4afa261e8366095094e30dcbcf132a",
-        "crlfPairs": 0,
-        "normalization": "NONE"
-      },
-      {
-        "path": "web/index.html",
-        "rawBytes": 2428,
-        "rawSHA256": "bb5886f7f990187176ecc465676f3fff201392f504fd06fad62e119102c03487",
-        "canonicalBytes": 2390,
-        "canonicalSHA256": "fbbbb98befe67c341632a7faaceafa7297e199e4490d73169ddebe1cece9edb0",
-        "crlfPairs": 38,
-        "normalization": "CRLF_TO_LF_ONLY"
-      },
-      {
-        "path": "web/mobile.html",
-        "rawBytes": 2785,
-        "rawSHA256": "6889c7090260ea6ef578e9d0c905b9ed2d9e70d7f29fc930c88b4ddd51072df6",
-        "canonicalBytes": 2741,
-        "canonicalSHA256": "7cf95f0e6282e68365cd1e4d4681b13fd34bd6abf8b255ca581f3634889200d3",
-        "crlfPairs": 44,
-        "normalization": "CRLF_TO_LF_ONLY"
       },
       {
         "path": "web/salon.js",
-        "rawBytes": 50816,
-        "rawSHA256": "cf3c3f4c97468872595fadb85e139b80616cb91454148876c6a69d604420204d",
-        "canonicalBytes": 50816,
-        "canonicalSHA256": "cf3c3f4c97468872595fadb85e139b80616cb91454148876c6a69d604420204d",
+        "rawBytes": 50879,
+        "rawSHA256": "178ff0602ccd3ab6b9d6bb01adbc1a98be73117c776465e0dd6038917ebceba0",
+        "canonicalBytes": 50879,
+        "canonicalSHA256": "178ff0602ccd3ab6b9d6bb01adbc1a98be73117c776465e0dd6038917ebceba0",
         "crlfPairs": 0,
         "normalization": "NONE"
       },
       {
-        "path": "web/store.js",
-        "rawBytes": 14992,
-        "rawSHA256": "b0e31ffa7c41f5d3c24a5eb0309d05e31634c125d6da500e895e70cae785d6c7",
-        "canonicalBytes": 14992,
-        "canonicalSHA256": "b0e31ffa7c41f5d3c24a5eb0309d05e31634c125d6da500e895e70cae785d6c7",
+        "path": "web/persistence-notice.mjs",
+        "rawBytes": 3349,
+        "rawSHA256": "071ada0631e801d4617173b36b9ed9e10c048b4aba20f4a1ceb37a5208f8e8a9",
+        "canonicalBytes": 3349,
+        "canonicalSHA256": "071ada0631e801d4617173b36b9ed9e10c048b4aba20f4a1ceb37a5208f8e8a9",
         "crlfPairs": 0,
         "normalization": "NONE"
       },
       {
         "path": "web/styles.css",
-        "rawBytes": 10414,
-        "rawSHA256": "c6361171cd9dacc72006103fdb04731f5ce508b2361d4087927e70679fe41923",
-        "canonicalBytes": 10398,
-        "canonicalSHA256": "23ca15a2ac015bc6b4b7d08dd8856a9cffff57fa92f24672829e20967aa7b334",
+        "rawBytes": 10610,
+        "rawSHA256": "7bf6c1239dfb78af20b64bde60407425a0e7d914678ba94b09be2f76f45ac80f",
+        "canonicalBytes": 10594,
+        "canonicalSHA256": "61dcce7822bc9c139cda2af22164a3d6bb26f81c372689cb67eb97aca3a9e057",
         "crlfPairs": 16,
         "normalization": "CRLF_TO_LF_ONLY"
       },
       {
-        "path": "web/persistence-notice.mjs",
-        "rawBytes": 2679,
-        "rawSHA256": "3a3ccb950b0a80b37e1824cec3fc552d5de79a7309d4274739e544c238f4f9c3",
-        "canonicalBytes": 2679,
-        "canonicalSHA256": "3a3ccb950b0a80b37e1824cec3fc552d5de79a7309d4274739e544c238f4f9c3",
+        "path": "test/ui25-persistence-lifecycle.test.mjs",
+        "rawBytes": 2311,
+        "rawSHA256": "9f71df62bb8bd8fa2edfc1668ac4f41df4ef14bde67200389a67ba09db0dd359",
+        "canonicalBytes": 2311,
+        "canonicalSHA256": "9f71df62bb8bd8fa2edfc1668ac4f41df4ef14bde67200389a67ba09db0dd359",
         "crlfPairs": 0,
         "normalization": "NONE"
       },
       {
-        "path": "test/consultation.test.mjs",
-        "rawBytes": 14218,
-        "rawSHA256": "c9ac1ac0074300255700245b8d848675194f6b77fc510136c0abe84e2a93868a",
-        "canonicalBytes": 14218,
-        "canonicalSHA256": "c9ac1ac0074300255700245b8d848675194f6b77fc510136c0abe84e2a93868a",
-        "crlfPairs": 0,
-        "normalization": "NONE"
-      },
-      {
-        "path": "test/ui23-salon-service.test.mjs",
-        "rawBytes": 12035,
-        "rawSHA256": "4aa0e7dd696bf1968d89a4e0d5d2c305b97c9989d22174ad83c37cdcc93a997e",
-        "canonicalBytes": 12035,
-        "canonicalSHA256": "4aa0e7dd696bf1968d89a4e0d5d2c305b97c9989d22174ad83c37cdcc93a997e",
-        "crlfPairs": 0,
-        "normalization": "NONE"
-      },
-      {
-        "path": "test/ui24-persistence-notice.test.mjs",
-        "rawBytes": 2794,
-        "rawSHA256": "6055b25d0e6bd1c190534c92cd45b55f707c32870d510c17847fcadf6e588fea",
-        "canonicalBytes": 2794,
-        "canonicalSHA256": "6055b25d0e6bd1c190534c92cd45b55f707c32870d510c17847fcadf6e588fea",
-        "crlfPairs": 0,
-        "normalization": "NONE"
-      },
-      {
-        "path": "test/ui24-public-record.test.mjs",
-        "rawBytes": 3966,
-        "rawSHA256": "330574e8cf9234e643d7a89ea6bc686dfd0eeb90f0fdcbddff54d29a19f22668",
-        "canonicalBytes": 3966,
-        "canonicalSHA256": "330574e8cf9234e643d7a89ea6bc686dfd0eeb90f0fdcbddff54d29a19f22668",
-        "crlfPairs": 0,
-        "normalization": "NONE"
-      },
-      {
-        "path": "test/ui24-salon-drafts.test.mjs",
-        "rawBytes": 12162,
-        "rawSHA256": "64779e2618d30c634c7107abce6be06ed021865932d1e5e1a5fc6ae4818b73e1",
-        "canonicalBytes": 12162,
-        "canonicalSHA256": "64779e2618d30c634c7107abce6be06ed021865932d1e5e1a5fc6ae4818b73e1",
-        "crlfPairs": 0,
-        "normalization": "NONE"
-      },
-      {
-        "path": "test/ui24-store-persistence.test.mjs",
-        "rawBytes": 12069,
-        "rawSHA256": "61d190ee556c4b3bbb5de1fbdb37fa59d700e70f4cdaa0eac1bd28a54b160863",
-        "canonicalBytes": 12069,
-        "canonicalSHA256": "61d190ee556c4b3bbb5de1fbdb37fa59d700e70f4cdaa0eac1bd28a54b160863",
+        "path": "test/ui25-service-draft-retention.test.mjs",
+        "rawBytes": 10817,
+        "rawSHA256": "d496b36a9805a5d59e90d478da94fff355842159c5779eada8d0a9859edbb741",
+        "canonicalBytes": 10817,
+        "canonicalSHA256": "d496b36a9805a5d59e90d478da94fff355842159c5779eada8d0a9859edbb741",
         "crlfPairs": 0,
         "normalization": "NONE"
       }
     ],
     "tests": {
-      "passed": 88,
+      "passed": 93,
       "failed": 0,
       "skipped": 0,
       "fullSuite": false,
-      "chunkId": "4c13b0",
+      "chunkId": "f741e2",
       "log": "RELATED_FINAL.log",
       "files": [
+        "ui25-persistence-lifecycle.test.mjs",
+        "ui25-service-draft-retention.test.mjs",
         "ui23-salon-service.test.mjs",
         "ui24-salon-drafts.test.mjs",
         "ui24-store-persistence.test.mjs",
@@ -207,64 +127,60 @@
       ]
     },
     "regressions": {
-      "publicBeforeFix": {
-        "failed": 3,
-        "chunkId": "f3f075"
+      "lifecycleBeforeFix": {
+        "passed": 0,
+        "failed": 1,
+        "chunkId": "127c1e"
       },
-      "draftBeforeSalonFix": {
-        "failed": 3,
-        "chunkId": "b4b019"
+      "serviceBeforeFix": {
+        "passed": 2,
+        "failed": 2,
+        "chunkId": "067677"
       },
-      "reviewFollowupsBeforeFix": {
-        "pass": 6,
-        "fail": 3,
-        "chunkId": "f0a7d4"
-      },
-      "reviewFollowupsAfterFix": {
-        "pass": 9,
-        "fail": 0,
-        "chunkId": "09a767"
+      "focusedAfterFix": {
+        "passed": 8,
+        "failed": 0,
+        "chunkId": "4f6e26"
       }
     },
     "syntax": {
       "passed": true,
-      "chunkId": "4f33e4"
+      "chunkId": "98f0ba"
     },
     "build": {
       "assets": 72,
-      "workerBytes": 10348119,
-      "chunkId": "de7662"
+      "workerBytes": 10350031,
+      "chunkId": "a79a03"
     },
-    "fullSuiteAndCI": "not run; source commit [skip ci] prevents paused camera/lens suites",
+    "independentReview": "ACCEPT /root/v35_review_resume actual8RAW pins; source-only, no execution",
     "browserVerified": false,
     "phoneVerified": false,
+    "stickyScrollVerifiedInBrowser": false,
+    "beforeUnloadDialogVerified": false,
+    "beforeUnloadGuarantee": false,
+    "lifecycleReference": "https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event",
     "cameraCalls": 0,
     "SDKInitialization": 0,
+    "mediaAPICalls": 0,
     "paidCalls": 0,
-    "independentReview": "ACCEPT /root/v35_review_resume actual17 RAW source pins; all four review findings closed; reviewer read only, execution evidence attributed to Root",
-    "fixtureCorrections": [
-      "Initial public fixture missing source URL stub and contained(false); corrected before true public red3.",
-      "Existing consultation fixture had fixed today but real now, failing8 cases after real20:00; pinned coherent now without domain changes.",
-      "Existing fake storage-event fixture now updates disk to match the event before dispatch.",
-      "UI23 stale/optional-blank regression now explicitly reviews stale persisted draft before continuing."
-    ],
-    "sourceNormalization": "Fixed rows only: package JSON2, HTML2, styles.css CRLF->LF; allJS/modules/tests raw exact.",
+    "fullSuiteAndCI": "not run; [skip ci] avoids paused camera/lens suites",
+    "deferredCustomerDraft": "Unexecuted/unimplemented test preserved outside active app, not shipped or counted",
     "storage": {
-      "GAvailable": false,
-      "localOriginalsRetained": true
+      "localOriginalsPreserved": true,
+      "GAvailable": false
     },
-    "nativeSourceCommit": "6f6b27c033368124adeda390cc234a38527b4292"
+    "nativeSourceCommit": "398bf756750b77836c408d86ba998aca6f956ef2"
   },
   "cameraPaused": true,
   "automationIntervalMinutes": 30,
-  "currentHandoff": "LOOKBOM_v24_개발인계.md",
+  "currentHandoff": "LOOKBOM_v25_개발인계.md",
   "previousRelease": {
-    "version": 23,
+    "version": 24,
     "deployment": {
-      "id": "appgdep_6b374cf78ca88191a1ece13266ef442f",
+      "id": "appgdep_6b37951d970081918cda99171dd7bfbe",
       "project_id": "appgprj_6b319b755f4481919ecbe6244311e6c3",
       "title": "룩봄 · 앱 & 살롱 인터랙티브",
-      "version_id": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_6b0eb9d8a10481918fa745d1d92335ca",
+      "version_id": "appgprj_6b319b755f4481919ecbe6244311e6c3~appgver_2d1e0e26a7808191bb39b5de41ff510c",
       "type": "publish",
       "status": "succeeded",
       "url": "https://lookbom-a3-interactive-parkjw.intype88.chatgpt.site",
@@ -273,57 +189,184 @@
       "provider_deployment_id": "release---6b319dca658c81919ea9fb1b2605a59c",
       "failure_message": null,
       "env_set_revision": 1,
-      "updated_at": "2027-01-01T06:51:46.857335+00:00"
+      "updated_at": "2027-01-01T11:59:39.908137+00:00"
     },
     "verification": {
-      "runId": "ui23-aftercare-20270101-root",
-      "release": 23,
-      "scope": "non-camera public aftercare",
-      "nativeParent": "eeae640e013b163408b0d85991d7236758f8be16",
-      "sharedParent": "f882a64a39773fbae6ed4ecf8691bd15e839aa86",
+      "runId": "ui24-drafts-persistence-20270101-root",
+      "release": 24,
+      "sourceVersion": "24.0.0",
+      "scope": "non-camera service drafts, localStorage recovery and public record fixes",
       "projectId": "appgprj_6b319b755f4481919ecbe6244311e6c3",
+      "nativeParent": "0580e272f854c89b440965925cfee4087b0c09a7",
+      "sharedParent": "6d815c9742e0977ab5d3f534ab9b7cf92d6d8d14",
       "sourceRows": [
         {
-          "path": "web/salon.js",
-          "rawBytes": 47831,
-          "rawSHA256": "e8b2cdafc73c9335f9e86f439b455b40e4203edbe61e2039f1e28be62aab5ecd",
-          "canonicalBytes": 47831,
-          "canonicalSHA256": "e8b2cdafc73c9335f9e86f439b455b40e4203edbe61e2039f1e28be62aab5ecd",
-          "normalization": "NONE"
-        },
-        {
-          "path": "test/ui23-salon-service.test.mjs",
-          "rawBytes": 11501,
-          "rawSHA256": "b55f915a9dc5b3d71f5d4c21b6038583efe043691c0dda61b214d049998f83b7",
-          "canonicalBytes": 11501,
-          "canonicalSHA256": "b55f915a9dc5b3d71f5d4c21b6038583efe043691c0dda61b214d049998f83b7",
-          "normalization": "NONE"
-        },
-        {
           "path": "package.json",
-          "rawBytes": 1909,
-          "rawSHA256": "21ff5818a3ee63de1b78765c556a866f1fccbb2c23b286e6c0542b465fbb15b6",
-          "canonicalBytes": 1886,
-          "canonicalSHA256": "7e3c2a955b44c7bf43ab18ea1cbccd35a51afc14e046b20f43d84bcc41f85ce8",
+          "rawBytes": 1952,
+          "rawSHA256": "ccb79a30da1af5ff51b38e83e6119d65edbd87eb5625f14cc67a33dd344038f7",
+          "canonicalBytes": 1929,
+          "canonicalSHA256": "071795fe2c3fba7b8f81541b9fe198703152a3e94945ac57fbdbc02639dfa911",
+          "crlfPairs": 23,
           "normalization": "CRLF_TO_LF_ONLY"
         },
         {
           "path": "package-lock.json",
           "rawBytes": 20121,
-          "rawSHA256": "89f2e02a662302fe8c26f37a1e4ed97b0044069c7ffe472b38afba4567af660a",
+          "rawSHA256": "329f75b22071822fb6012232c5a9fc34d4fe01677d185e212b2a8e0687793207",
           "canonicalBytes": 19508,
-          "canonicalSHA256": "24c5382bb3831e683d7ad294b2975012affbfa498f8712f20167cb5833fa8ade",
+          "canonicalSHA256": "8778c54aab5bc6700ff40daba7733d0c70ab55b73724b90dfe0ce93d6d442f1c",
+          "crlfPairs": 613,
           "normalization": "CRLF_TO_LF_ONLY"
+        },
+        {
+          "path": "web/app.js",
+          "rawBytes": 17748,
+          "rawSHA256": "a0f5da9a9cc47d3193b7be7d44f1f4a395ca95c07261c52642fecde57eda9e80",
+          "canonicalBytes": 17748,
+          "canonicalSHA256": "a0f5da9a9cc47d3193b7be7d44f1f4a395ca95c07261c52642fecde57eda9e80",
+          "crlfPairs": 0,
+          "normalization": "NONE"
+        },
+        {
+          "path": "web/client.js",
+          "rawBytes": 60747,
+          "rawSHA256": "bef820ddcfe8bd460ec9a016f8a821aacd5566b41bf0420a94ced1d92df3f32b",
+          "canonicalBytes": 60747,
+          "canonicalSHA256": "bef820ddcfe8bd460ec9a016f8a821aacd5566b41bf0420a94ced1d92df3f32b",
+          "crlfPairs": 0,
+          "normalization": "NONE"
+        },
+        {
+          "path": "web/consultation-export.mjs",
+          "rawBytes": 3077,
+          "rawSHA256": "68b7489ef1f671e0b6da161760dc6e62ad4afa261e8366095094e30dcbcf132a",
+          "canonicalBytes": 3077,
+          "canonicalSHA256": "68b7489ef1f671e0b6da161760dc6e62ad4afa261e8366095094e30dcbcf132a",
+          "crlfPairs": 0,
+          "normalization": "NONE"
+        },
+        {
+          "path": "web/index.html",
+          "rawBytes": 2428,
+          "rawSHA256": "bb5886f7f990187176ecc465676f3fff201392f504fd06fad62e119102c03487",
+          "canonicalBytes": 2390,
+          "canonicalSHA256": "fbbbb98befe67c341632a7faaceafa7297e199e4490d73169ddebe1cece9edb0",
+          "crlfPairs": 38,
+          "normalization": "CRLF_TO_LF_ONLY"
+        },
+        {
+          "path": "web/mobile.html",
+          "rawBytes": 2785,
+          "rawSHA256": "6889c7090260ea6ef578e9d0c905b9ed2d9e70d7f29fc930c88b4ddd51072df6",
+          "canonicalBytes": 2741,
+          "canonicalSHA256": "7cf95f0e6282e68365cd1e4d4681b13fd34bd6abf8b255ca581f3634889200d3",
+          "crlfPairs": 44,
+          "normalization": "CRLF_TO_LF_ONLY"
+        },
+        {
+          "path": "web/salon.js",
+          "rawBytes": 50816,
+          "rawSHA256": "cf3c3f4c97468872595fadb85e139b80616cb91454148876c6a69d604420204d",
+          "canonicalBytes": 50816,
+          "canonicalSHA256": "cf3c3f4c97468872595fadb85e139b80616cb91454148876c6a69d604420204d",
+          "crlfPairs": 0,
+          "normalization": "NONE"
+        },
+        {
+          "path": "web/store.js",
+          "rawBytes": 14992,
+          "rawSHA256": "b0e31ffa7c41f5d3c24a5eb0309d05e31634c125d6da500e895e70cae785d6c7",
+          "canonicalBytes": 14992,
+          "canonicalSHA256": "b0e31ffa7c41f5d3c24a5eb0309d05e31634c125d6da500e895e70cae785d6c7",
+          "crlfPairs": 0,
+          "normalization": "NONE"
+        },
+        {
+          "path": "web/styles.css",
+          "rawBytes": 10414,
+          "rawSHA256": "c6361171cd9dacc72006103fdb04731f5ce508b2361d4087927e70679fe41923",
+          "canonicalBytes": 10398,
+          "canonicalSHA256": "23ca15a2ac015bc6b4b7d08dd8856a9cffff57fa92f24672829e20967aa7b334",
+          "crlfPairs": 16,
+          "normalization": "CRLF_TO_LF_ONLY"
+        },
+        {
+          "path": "web/persistence-notice.mjs",
+          "rawBytes": 2679,
+          "rawSHA256": "3a3ccb950b0a80b37e1824cec3fc552d5de79a7309d4274739e544c238f4f9c3",
+          "canonicalBytes": 2679,
+          "canonicalSHA256": "3a3ccb950b0a80b37e1824cec3fc552d5de79a7309d4274739e544c238f4f9c3",
+          "crlfPairs": 0,
+          "normalization": "NONE"
+        },
+        {
+          "path": "test/consultation.test.mjs",
+          "rawBytes": 14218,
+          "rawSHA256": "c9ac1ac0074300255700245b8d848675194f6b77fc510136c0abe84e2a93868a",
+          "canonicalBytes": 14218,
+          "canonicalSHA256": "c9ac1ac0074300255700245b8d848675194f6b77fc510136c0abe84e2a93868a",
+          "crlfPairs": 0,
+          "normalization": "NONE"
+        },
+        {
+          "path": "test/ui23-salon-service.test.mjs",
+          "rawBytes": 12035,
+          "rawSHA256": "4aa0e7dd696bf1968d89a4e0d5d2c305b97c9989d22174ad83c37cdcc93a997e",
+          "canonicalBytes": 12035,
+          "canonicalSHA256": "4aa0e7dd696bf1968d89a4e0d5d2c305b97c9989d22174ad83c37cdcc93a997e",
+          "crlfPairs": 0,
+          "normalization": "NONE"
+        },
+        {
+          "path": "test/ui24-persistence-notice.test.mjs",
+          "rawBytes": 2794,
+          "rawSHA256": "6055b25d0e6bd1c190534c92cd45b55f707c32870d510c17847fcadf6e588fea",
+          "canonicalBytes": 2794,
+          "canonicalSHA256": "6055b25d0e6bd1c190534c92cd45b55f707c32870d510c17847fcadf6e588fea",
+          "crlfPairs": 0,
+          "normalization": "NONE"
+        },
+        {
+          "path": "test/ui24-public-record.test.mjs",
+          "rawBytes": 3966,
+          "rawSHA256": "330574e8cf9234e643d7a89ea6bc686dfd0eeb90f0fdcbddff54d29a19f22668",
+          "canonicalBytes": 3966,
+          "canonicalSHA256": "330574e8cf9234e643d7a89ea6bc686dfd0eeb90f0fdcbddff54d29a19f22668",
+          "crlfPairs": 0,
+          "normalization": "NONE"
+        },
+        {
+          "path": "test/ui24-salon-drafts.test.mjs",
+          "rawBytes": 12162,
+          "rawSHA256": "64779e2618d30c634c7107abce6be06ed021865932d1e5e1a5fc6ae4818b73e1",
+          "canonicalBytes": 12162,
+          "canonicalSHA256": "64779e2618d30c634c7107abce6be06ed021865932d1e5e1a5fc6ae4818b73e1",
+          "crlfPairs": 0,
+          "normalization": "NONE"
+        },
+        {
+          "path": "test/ui24-store-persistence.test.mjs",
+          "rawBytes": 12069,
+          "rawSHA256": "61d190ee556c4b3bbb5de1fbdb37fa59d700e70f4cdaa0eac1bd28a54b160863",
+          "canonicalBytes": 12069,
+          "canonicalSHA256": "61d190ee556c4b3bbb5de1fbdb37fa59d700e70f4cdaa0eac1bd28a54b160863",
+          "crlfPairs": 0,
+          "normalization": "NONE"
         }
       ],
       "tests": {
-        "passed": 74,
+        "passed": 88,
         "failed": 0,
         "skipped": 0,
         "fullSuite": false,
-        "chunkId": "2e9fe5",
+        "chunkId": "4c13b0",
+        "log": "RELATED_FINAL.log",
         "files": [
           "ui23-salon-service.test.mjs",
+          "ui24-salon-drafts.test.mjs",
+          "ui24-store-persistence.test.mjs",
+          "ui24-persistence-notice.test.mjs",
+          "ui24-public-record.test.mjs",
           "ui20-salon.test.mjs",
           "consultation.test.mjs",
           "consultation-v5.test.mjs",
@@ -335,38 +378,55 @@
           "ui21-hair-profile.test.mjs"
         ]
       },
-      "red": {
-        "passed": 0,
-        "failed": 3,
-        "chunkId": "98b965"
-      },
-      "focused": {
-        "passed": 3,
-        "failed": 0,
-        "chunkId": "fc5eb7"
+      "regressions": {
+        "publicBeforeFix": {
+          "failed": 3,
+          "chunkId": "f3f075"
+        },
+        "draftBeforeSalonFix": {
+          "failed": 3,
+          "chunkId": "b4b019"
+        },
+        "reviewFollowupsBeforeFix": {
+          "pass": 6,
+          "fail": 3,
+          "chunkId": "f0a7d4"
+        },
+        "reviewFollowupsAfterFix": {
+          "pass": 9,
+          "fail": 0,
+          "chunkId": "09a767"
+        }
       },
       "syntax": {
         "passed": true,
-        "chunkId": "90c151"
+        "chunkId": "4f33e4"
       },
       "build": {
-        "assets": 71,
-        "workerBytes": 10334353,
-        "chunkId": "c23496"
+        "assets": 72,
+        "workerBytes": 10348119,
+        "chunkId": "de7662"
       },
+      "fullSuiteAndCI": "not run; source commit [skip ci] prevents paused camera/lens suites",
       "browserVerified": false,
       "phoneVerified": false,
       "cameraCalls": 0,
-      "sdkInitialization": 0,
+      "SDKInitialization": 0,
       "paidCalls": 0,
-      "CI": "not run; source handoff commit uses [skip ci] because existing CI includes paused camera/lens suites",
-      "knownNextDefect": "localStorage errors swallowed and same-value persistence retry skipped; not yet fixed",
+      "independentReview": "ACCEPT /root/v35_review_resume actual17 RAW source pins; all four review findings closed; reviewer read only, execution evidence attributed to Root",
+      "fixtureCorrections": [
+        "Initial public fixture missing source URL stub and contained(false); corrected before true public red3.",
+        "Existing consultation fixture had fixed today but real now, failing8 cases after real20:00; pinned coherent now without domain changes.",
+        "Existing fake storage-event fixture now updates disk to match the event before dispatch.",
+        "UI23 stale/optional-blank regression now explicitly reviews stale persisted draft before continuing."
+      ],
+      "sourceNormalization": "Fixed rows only: package JSON2, HTML2, styles.css CRLF->LF; allJS/modules/tests raw exact.",
       "storage": {
         "GAvailable": false,
-        "policyAndNoticeReadAttempted": true,
-        "localOriginalsPreserved": true
-      }
+        "localOriginalsRetained": true
+      },
+      "nativeSourceCommit": "6f6b27c033368124adeda390cc234a38527b4292"
     },
-    "sourceHistoryCommit": "6d815c9742e0977ab5d3f534ab9b7cf92d6d8d14"
+    "sourceHistoryCommit": "ff3513f1e86e6d7250a6993aa6d5ea857a6e6ec9"
   }
 }

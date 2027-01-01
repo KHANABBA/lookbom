@@ -30,7 +30,7 @@ function historyCards(values,activeId){
  const seen=new Set([activeId]);return (Array.isArray(values)?values:[]).filter(value=>value&&typeof value==='object'&&typeof value.id==='string'&&value.id&&!seen.has(value.id)&&(seen.add(value.id),true)).map(value=>normalizeCard(copy(value)));
 }
 function serviceDraftsOf(value,cards){
- const result={},eligible=new Set(cards.filter(card=>card.status==='confirmed').map(card=>card.id));
+ const result={},eligible=new Set(cards.filter(card=>!terminal(card)).map(card=>card.id));
  if(!value||typeof value!=='object'||Array.isArray(value))return result;
  const limits={services:2000,resultNote:4000,salonMemo:4000,nextVisit:10};
  for(const [id,draft] of Object.entries(value)){
@@ -92,11 +92,14 @@ function findCard(options={}){
  if(options.expectedRevision!==undefined&&options.expectedRevision!==card.revision)throw new Error('상담 내용이 바뀌었어요. 새 내용을 확인한 뒤 다시 진행해 주세요.');
  return card;
 }
-export function updateCard(patch,options={}){
- const current=findCard(options),next=normalizeCard({...current,...patch});
+function commitCard(current,next,extra={}){
  if(JSON.stringify(next)===JSON.stringify(current))return retryPersistence();
  const card={...next,revision:current.revision+1,updatedAt:new Date().toISOString()};
- return current.id===state.card.id?setState({card}):setState({consultationHistory:state.consultationHistory.map(value=>value.id===current.id?card:value)});
+ return current.id===state.card.id?setState({...extra,card}):setState({...extra,consultationHistory:state.consultationHistory.map(value=>value.id===current.id?card:value)});
+}
+export function updateCard(patch,options={}){
+ const current=findCard(options),next=normalizeCard({...current,...patch});
+ return commitCard(current,next);
 }
 export function consultationAction(action,payload={},options={}){
  const card=findCard(options),now=options.now||new Date().toISOString();
@@ -105,7 +108,11 @@ export function consultationAction(action,payload={},options={}){
  if(action==='send'&&same(next,card))return retryPersistence();
  if(action==='send')next={...next,hairSnapshot:selectedHairValues(state.hair)};
  if(action==='edit'&&payload.hairChanged===true)next={...next,hairSnapshot:selectedHairValues(state.hair)};
- return updateCard(next,{...options,cardId:card.id});
+ next=normalizeCard(next);
+ const draft=state.salonServiceDrafts?.[card.id];
+ const carry=action==='result-photo'&&options.preserveServiceDraft===true&&options.cardId===card.id&&options.expectedRevision===card.revision&&!terminal(card)&&!terminal(next)&&draft?.baseRevision===card.revision&&!same(next,card);
+ const extra=carry?{salonServiceDrafts:{...state.salonServiceDrafts,[card.id]:{...draft,baseRevision:card.revision+1}}}:{};
+ return commitCard(card,next,extra);
 }
 function requireEditConfirmation(card,payload,options){
  if(card.everSent&&['pending','asked','proposed','confirmed'].includes(card.status)&&consultationEditChanged(card,payload)&&options.confirmEdit!==true)throw Object.assign(new Error('전달한 상담을 고치면 다시 확인해야 해요. 카드를 고칠까요?'),{code:'EDIT_CONFIRMATION_REQUIRED'});

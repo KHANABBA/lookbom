@@ -49,7 +49,7 @@ export function mountSalon(root,ctx){
   const requestedId=c=>c.requestedStyleId||c.originalStyleId||c.styleId;
   const rev=c=>Number.isInteger(c.revision)?c.revision:0;
   const snapshot=c=>({cardId:c.id,expectedRevision:rev(c)});
-  function action(card,name,payload={}){mutatingSalonAction=true;try{ctx.consultationAction(name,payload,snapshot(card));return true;}catch(error){ctx.toast(error?.message||'상담이 바뀌었어요. 최신 내용을 확인해 주세요.');return false;}finally{mutatingSalonAction=false;}}
+  function action(card,name,payload={}){mutatingSalonAction=true;try{ctx.consultationAction(name,payload,{...snapshot(card),...(name==='result-photo'?{preserveServiceDraft:true}:{})});return true;}catch(error){ctx.toast(error?.message||'상담이 바뀌었어요. 최신 내용을 확인해 주세요.');return false;}finally{mutatingSalonAction=false;}}
   function choose(id){selectedId=id;lastSalonSelectedId=id;ctx.selectConsultation?.(id,{actor:'salon'});render();}
   const image=(c,kind,klass='',attrs='')=>ctx.photoForCard?ctx.photoForCard(c,kind,klass,attrs):ctx.styles.some(s=>s.id===kind)?ctx.photo(kind,klass,attrs):`<div class="s-photo-empty ${e(klass)}">${ico('image',28)}<span>사진이 없어요</span></div>`;
   const badge=c=>`<span class="s-status s-status-${e(c.status)}">${e(STATUS[c.status]||'상담 확인')}</span>`;

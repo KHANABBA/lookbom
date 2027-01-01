@@ -1,0 +1,101 @@
+{
+  "schema": "lookbom-ui25-source-input-contract",
+  "sourceCommit": "398bf756750b77836c408d86ba998aca6f956ef2",
+  "sharedParent": "ff3513f1e86e6d7250a6993aa6d5ea857a6e6ec9",
+  "sourceRows": [
+    {
+      "path": "package.json",
+      "rawBytes": 1952,
+      "rawSHA256": "55802803d3deb26fdc4e1399c01ca72202de1273fb24eb3cb9f105c5180f7246",
+      "canonicalBytes": 1929,
+      "canonicalSHA256": "76eecda57e48aff97101f78510e8c9d264475669071841df78e2a5dbeea28b7f",
+      "crlfPairs": 23,
+      "normalization": "CRLF_TO_LF_ONLY",
+      "sharedPath": "LOOKBOM_interactive/package.json"
+    },
+    {
+      "path": "package-lock.json",
+      "rawBytes": 20121,
+      "rawSHA256": "ad0b0e7da570f547520c63fba18f968a9630a76630ec976e526237b62a54a8d8",
+      "canonicalBytes": 19508,
+      "canonicalSHA256": "914d94f7fa8fc2e4208cca3bac40be6b604fc361a12e8bd289c3d7c1271b0cc7",
+      "crlfPairs": 613,
+      "normalization": "CRLF_TO_LF_ONLY",
+      "sharedPath": "LOOKBOM_interactive/package-lock.json"
+    },
+    {
+      "path": "web/store.js",
+      "rawBytes": 15496,
+      "rawSHA256": "2ba32eda517c19840223ee8c5dccf5cb44956b8a5f60e2baba4d60866bbe1ea6",
+      "canonicalBytes": 15496,
+      "canonicalSHA256": "2ba32eda517c19840223ee8c5dccf5cb44956b8a5f60e2baba4d60866bbe1ea6",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/store.js"
+    },
+    {
+      "path": "web/salon.js",
+      "rawBytes": 50879,
+      "rawSHA256": "178ff0602ccd3ab6b9d6bb01adbc1a98be73117c776465e0dd6038917ebceba0",
+      "canonicalBytes": 50879,
+      "canonicalSHA256": "178ff0602ccd3ab6b9d6bb01adbc1a98be73117c776465e0dd6038917ebceba0",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/salon.js"
+    },
+    {
+      "path": "web/persistence-notice.mjs",
+      "rawBytes": 3349,
+      "rawSHA256": "071ada0631e801d4617173b36b9ed9e10c048b4aba20f4a1ceb37a5208f8e8a9",
+      "canonicalBytes": 3349,
+      "canonicalSHA256": "071ada0631e801d4617173b36b9ed9e10c048b4aba20f4a1ceb37a5208f8e8a9",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/persistence-notice.mjs"
+    },
+    {
+      "path": "web/styles.css",
+      "rawBytes": 10610,
+      "rawSHA256": "7bf6c1239dfb78af20b64bde60407425a0e7d914678ba94b09be2f76f45ac80f",
+      "canonicalBytes": 10594,
+      "canonicalSHA256": "61dcce7822bc9c139cda2af22164a3d6bb26f81c372689cb67eb97aca3a9e057",
+      "crlfPairs": 16,
+      "normalization": "CRLF_TO_LF_ONLY",
+      "sharedPath": "LOOKBOM_interactive/web/styles.css"
+    },
+    {
+      "path": "test/ui25-persistence-lifecycle.test.mjs",
+      "rawBytes": 2311,
+      "rawSHA256": "9f71df62bb8bd8fa2edfc1668ac4f41df4ef14bde67200389a67ba09db0dd359",
+      "canonicalBytes": 2311,
+      "canonicalSHA256": "9f71df62bb8bd8fa2edfc1668ac4f41df4ef14bde67200389a67ba09db0dd359",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/test/ui25-persistence-lifecycle.test.mjs"
+    },
+    {
+      "path": "test/ui25-service-draft-retention.test.mjs",
+      "rawBytes": 10817,
+      "rawSHA256": "d496b36a9805a5d59e90d478da94fff355842159c5779eada8d0a9859edbb741",
+      "canonicalBytes": 10817,
+      "canonicalSHA256": "d496b36a9805a5d59e90d478da94fff355842159c5779eada8d0a9859edbb741",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/test/ui25-service-draft-retention.test.mjs"
+    }
+  ],
+  "changedSourceFiles": 8,
+  "newSourceFiles": 2,
+  "sourceAllowlist": [
+    "package.json",
+    "package-lock.json",
+    "web/store.js",
+    "web/salon.js",
+    "web/persistence-notice.mjs",
+    "web/styles.css",
+    "test/ui25-persistence-lifecycle.test.mjs",
+    "test/ui25-service-draft-retention.test.mjs"
+  ],
+  "generatedNativeDistExcluded": true,
+  "cameraPaused": true
+}

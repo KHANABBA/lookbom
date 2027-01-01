@@ -20,12 +20,22 @@ export function persistenceToastMessage(message,options={},status={}) {
 }
 
 /** Owns only the notice host, never customer/salon forms or their focus. */
-export function mountPersistenceNotice(root,store,{onRecovered}={}) {
+export function mountPersistenceNotice(root,store,{onRecovered,lifecycle=globalThis.window}={}) {
   if(!root)return()=>{};
-  let disposed=false;
+  let disposed=false,unloadAttached=false;
+  function beforeUnload(event){
+    if(disposed||!store.getPersistenceState().pending)return;
+    event.preventDefault();event.returnValue=true;
+  }
+  function syncUnload(pending){
+    if(typeof lifecycle?.addEventListener!=='function'||typeof lifecycle?.removeEventListener!=='function')return;
+    if(pending&&!unloadAttached){try{lifecycle.addEventListener('beforeunload',beforeUnload);unloadAttached=true;}catch{}}
+    if(!pending&&unloadAttached){try{lifecycle.removeEventListener('beforeunload',beforeUnload);}catch{}unloadAttached=false;}
+  }
   function render(){
     if(disposed)return;
-    const view=persistenceNoticeView(store.getPersistenceState());
+    const status=store.getPersistenceState(),view=persistenceNoticeView(status);
+    syncUnload(status.pending===true);
     root.hidden=view.hidden;
     if(view.hidden){root.replaceChildren();return;}
     root.innerHTML=`<div><strong>${view.title}</strong><p>${view.message}</p></div><button type="button" class="btn btn-secondary" data-persistence-retry>${view.button}</button>`;
@@ -40,5 +50,5 @@ export function mountPersistenceNotice(root,store,{onRecovered}={}) {
   }
   root.addEventListener('click',click);
   const unsubscribe=store.subscribePersistence(render);render();
-  return()=>{disposed=true;unsubscribe?.();root.removeEventListener('click',click);};
+  return()=>{disposed=true;syncUnload(false);unsubscribe?.();root.removeEventListener('click',click);};
 }
