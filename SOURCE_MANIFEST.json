@@ -1,13 +1,13 @@
 {
-  "sourceVersion": "25.0.0",
-  "baselineSiteCommit": "398bf756750b77836c408d86ba998aca6f956ef2",
-  "sourceSharedBase": "ff3513f1e86e6d7250a6993aa6d5ea857a6e6ec9",
-  "sourceInputContractSHA256": "c414e805c118c78174be50cb249daba8e9f5f26ac0dcbc9099c834f8832d374e",
+  "sourceVersion": "26.0.0",
+  "baselineSiteCommit": "4eea453380315284a94fa226a400fe285aff4920",
+  "sourceSharedBase": "a3c8085ddcb714395b095dd478a629525e1b3a3b",
+  "sourceInputContractSHA256": "a254550b8307a75ad067a829475bf96272dbfebd46ab7e97af25b96d1ca81012",
   "canonicalGitIndexBytes": true,
   "selfExcluded": true,
   "restrictedNewSourceKeySignatureScanPassed": true,
   "secretScanScope": "Restricted new source key signature and tracked path checks, not a complete secret guarantee",
-  "currentHandoff": "LOOKBOM_v25_개발인계.md",
+  "currentHandoff": "LOOKBOM_v26_개발인계.md",
   "files": [
     {
       "path": ".github/PULL_REQUEST_TEMPLATE.md",
@@ -82,9 +82,9 @@
     {
       "path": "LOOKBOM_integration_status.json",
       "mode": "100644",
-      "bytes": 16732,
-      "sha256": "cf9b9c5d63f3b8b14604c6472a5e55cbcb984b42a6ec930879012aab84f6192e",
-      "gitBlob": "d726d7408aadd60b4aaeff1cf5e6e15d54a8e741"
+      "bytes": 14354,
+      "sha256": "70c9d9ef30fa03ef05b2fb7c84e67ca77b1e4b9d35b7180eefd8bea4b43d22ab",
+      "gitBlob": "1bcda992622894609e956aef126de1ad5d72608c"
     },
     {
       "path": "LOOKBOM_interactive/.env.example",
@@ -146,15 +146,15 @@
       "path": "LOOKBOM_interactive/package-lock.json",
       "mode": "100644",
       "bytes": 19508,
-      "sha256": "914d94f7fa8fc2e4208cca3bac40be6b604fc361a12e8bd289c3d7c1271b0cc7",
-      "gitBlob": "27d49b1f683cae546eda9bbbd08a1414a8e7b7f6"
+      "sha256": "3be778ac1d5603bb9dc6f5c5ad1a31dbe643dace2a167cd7fc2d8dc29f041139",
+      "gitBlob": "eb4d75c97f3095f1f7733056e783455542d79686"
     },
     {
       "path": "LOOKBOM_interactive/package.json",
       "mode": "100644",
       "bytes": 1929,
-      "sha256": "76eecda57e48aff97101f78510e8c9d264475669071841df78e2a5dbeea28b7f",
-      "gitBlob": "aaa3d1c04eca0cdd8536d109d9a51d7aeeaf75a7"
+      "sha256": "7a7c9c06a982cb9b6ad205255980e060c2a24a7cc6fc5e7c074131d192c9d19d",
+      "gitBlob": "7be2b50294689c9eccfefd7c25c273633ba798e5"
     },
     {
       "path": "LOOKBOM_interactive/sdk/snap-entry.js",
@@ -472,6 +472,27 @@
       "gitBlob": "2ce1c471a2270ce6fdd0611ffd7bbc33eb61380b"
     },
     {
+      "path": "LOOKBOM_interactive/test/ui26-customer-draft-controller.test.mjs",
+      "mode": "100644",
+      "bytes": 19746,
+      "sha256": "876b408b7ae7ea50b91803981f66e533a82bd28b444da17e6bdea704f31144ee",
+      "gitBlob": "c0ab086c9bbd02c8ab168a34cf90a5703c68b622"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/ui26-customer-draft-store.test.mjs",
+      "mode": "100644",
+      "bytes": 20181,
+      "sha256": "273bac97caf0e1f88e62ee967646f86348f498a78d9871edee1d823fc28a82d4",
+      "gitBlob": "0afeace040a3cdd1255acedbf46762a37e15c1a3"
+    },
+    {
+      "path": "LOOKBOM_interactive/test/ui26-persistence-compact.test.mjs",
+      "mode": "100644",
+      "bytes": 2118,
+      "sha256": "7bf8c4a9e8eed1034bd7b86955dcf37f4fd566b7afbc5a64f65352501ac07dbd",
+      "gitBlob": "305d4e55786ccd4def98f4b5e9e150fc69b302a3"
+    },
+    {
       "path": "LOOKBOM_interactive/test/web-ar-policy.test.mjs",
       "mode": "100644",
       "bytes": 1461,
@@ -516,9 +537,9 @@
     {
       "path": "LOOKBOM_interactive/web/app.js",
       "mode": "100644",
-      "bytes": 17748,
-      "sha256": "a0f5da9a9cc47d3193b7be7d44f1f4a395ca95c07261c52642fecde57eda9e80",
-      "gitBlob": "623d518c642fb7a6f6404b5b972d5b292bb4ac13"
+      "bytes": 17894,
+      "sha256": "8db68423d58f69752622636fa903eb36da5120172282e7f8b39aeb69d1788580",
+      "gitBlob": "7b967fb37801d572146b60bafadbdd6d67d72fbe"
     },
     {
       "path": "LOOKBOM_interactive/web/ar-camera.css",
@@ -803,9 +824,9 @@
     {
       "path": "LOOKBOM_interactive/web/client.js",
       "mode": "100644",
-      "bytes": 60747,
-      "sha256": "bef820ddcfe8bd460ec9a016f8a821aacd5566b41bf0420a94ced1d92df3f32b",
-      "gitBlob": "30f7208d0e18de59ff70bcefa7ff9297bde91722"
+      "bytes": 71451,
+      "sha256": "7fe12ad43871f722a44d4ed93b77aa2a18614f80db3380d785bb31e0644d64cd",
+      "gitBlob": "5d45bf0a87142e2e8c2255d7f22dce934dee9338"
     },
     {
       "path": "LOOKBOM_interactive/web/consultation-export.mjs",
@@ -838,9 +859,9 @@
     {
       "path": "LOOKBOM_interactive/web/customer-v5.mjs",
       "mode": "100644",
-      "bytes": 13535,
-      "sha256": "b05e86343bc27619fb476e0bd68332ba96610fca0b9e80fa6efc8c33b030cace",
-      "gitBlob": "d39c398430a278b8df2dffcf919194734a355968"
+      "bytes": 13698,
+      "sha256": "d37e5101daaf44e786d375f36710eb292d0ff6c6addb91ce2ab10b327974d973",
+      "gitBlob": "d9670eb1b8c41f1523d2878d20f58274413092fc"
     },
     {
       "path": "LOOKBOM_interactive/web/hair-lab.css",
@@ -922,9 +943,9 @@
     {
       "path": "LOOKBOM_interactive/web/persistence-notice.mjs",
       "mode": "100644",
-      "bytes": 3349,
-      "sha256": "071ada0631e801d4617173b36b9ed9e10c048b4aba20f4a1ceb37a5208f8e8a9",
-      "gitBlob": "93716c64a8945ea5ecf2183ecbc2906075a52ff5"
+      "bytes": 3595,
+      "sha256": "63d1a234a4d3d61139ee7d3bac08b32980e6686cce8383fd2ca6e9932e96e151",
+      "gitBlob": "430046443a65e46f03c51c4af2f72285e41cb7f2"
     },
     {
       "path": "LOOKBOM_interactive/web/salon.css",
@@ -957,16 +978,16 @@
     {
       "path": "LOOKBOM_interactive/web/store.js",
       "mode": "100644",
-      "bytes": 15496,
-      "sha256": "2ba32eda517c19840223ee8c5dccf5cb44956b8a5f60e2baba4d60866bbe1ea6",
-      "gitBlob": "edd86e97490fa3391204a1b549cc4fc08cf5510a"
+      "bytes": 21468,
+      "sha256": "67ba7247c1c44e3ca3b038938f2f4163f5f18a54c5069ad0ab7e532329da2145",
+      "gitBlob": "e71826c0e50c0aef257eca3d35a23f483b33413c"
     },
     {
       "path": "LOOKBOM_interactive/web/styles.css",
       "mode": "100644",
-      "bytes": 10594,
-      "sha256": "61dcce7822bc9c139cda2af22164a3d6bb26f81c372689cb67eb97aca3a9e057",
-      "gitBlob": "95178ce0cbdd1d14fc68bb2e489bfdc10aa0920e"
+      "bytes": 11439,
+      "sha256": "8ac20030152872467e9c58f916ed6b79f49b02a911efa6ee6bae9304eed3e8c9",
+      "gitBlob": "06b648c43cd339df7a2dc490b279e7d8c7d37e8d"
     },
     {
       "path": "LOOKBOM_interactive/web/team-v5.css",
@@ -1221,6 +1242,27 @@
       "gitBlob": "4f75d027ad5ac4f32c4629113f9110d01ebddccb"
     },
     {
+      "path": "LOOKBOM_v26_SOURCE_INPUT_CONTRACT.json",
+      "mode": "100644",
+      "bytes": 5184,
+      "sha256": "c77ab101a25e2c491c70fa849946b3f8cebe906ba38b488442d5014effcd0893",
+      "gitBlob": "0894efe83229939d0ab3af554c8ff8187b8dd8fa"
+    },
+    {
+      "path": "LOOKBOM_v26_개발인계.md",
+      "mode": "100644",
+      "bytes": 4033,
+      "sha256": "0ee51e72d621d6706bbe80bcf4275ded857d8c738f6a8822ed5844a955f69832",
+      "gitBlob": "c07e20977724bb0a48347a1395f66e381974f3ac"
+    },
+    {
+      "path": "LOOKBOM_v26_검증.json",
+      "mode": "100644",
+      "bytes": 6456,
+      "sha256": "397d3d7f9160f91b243a9b9532ceafa7cf232d2b94c95833892dd6accaefc34e",
+      "gitBlob": "5ff6d3232602f084a76452b1702a168014a3c653"
+    },
+    {
       "path": "LOOKBOM_개발자_인계.md",
       "mode": "100644",
       "bytes": 28317,
@@ -1244,9 +1286,9 @@
     {
       "path": "README.md",
       "mode": "100644",
-      "bytes": 27919,
-      "sha256": "f7a73e815cf7580c07ae4636bf1acbf9ed63b9823d3bf0410a4e96690548220e",
-      "gitBlob": "d051d7efa85a80c1fb0277962b3a87f8e7de66f7"
+      "bytes": 28426,
+      "sha256": "2488c9f738c6d301f5ac4e5e66972d7a2c5f418ceb626bb7bd2813a15a4166d1",
+      "gitBlob": "b40097028355a5f40a979ff47f4e6a72429e8a1a"
     },
     {
       "path": "TELEGRAM_HANDOFF.md",

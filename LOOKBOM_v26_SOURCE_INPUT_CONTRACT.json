@@ -1,0 +1,134 @@
+{
+  "schema": "lookbom-ui26-source-input-contract",
+  "sourceCommit": "4eea453380315284a94fa226a400fe285aff4920",
+  "sharedParent": "a3c8085ddcb714395b095dd478a629525e1b3a3b",
+  "sourceRows": [
+    {
+      "path": "package.json",
+      "rawBytes": 1952,
+      "rawSHA256": "42036e1fe4b57b5d0133fc2657dcc8ac0c4de82db593b25bcc9c8baf6d376156",
+      "canonicalBytes": 1929,
+      "canonicalSHA256": "7a7c9c06a982cb9b6ad205255980e060c2a24a7cc6fc5e7c074131d192c9d19d",
+      "crlfPairs": 23,
+      "normalization": "CRLF_TO_LF_ONLY",
+      "sharedPath": "LOOKBOM_interactive/package.json"
+    },
+    {
+      "path": "package-lock.json",
+      "rawBytes": 20121,
+      "rawSHA256": "c033f933fba39767c26ac40eaef68a656c6b0718d244f97cdae077ac50767647",
+      "canonicalBytes": 19508,
+      "canonicalSHA256": "3be778ac1d5603bb9dc6f5c5ad1a31dbe643dace2a167cd7fc2d8dc29f041139",
+      "crlfPairs": 613,
+      "normalization": "CRLF_TO_LF_ONLY",
+      "sharedPath": "LOOKBOM_interactive/package-lock.json"
+    },
+    {
+      "path": "web/store.js",
+      "rawBytes": 21468,
+      "rawSHA256": "67ba7247c1c44e3ca3b038938f2f4163f5f18a54c5069ad0ab7e532329da2145",
+      "canonicalBytes": 21468,
+      "canonicalSHA256": "67ba7247c1c44e3ca3b038938f2f4163f5f18a54c5069ad0ab7e532329da2145",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/store.js"
+    },
+    {
+      "path": "web/app.js",
+      "rawBytes": 17894,
+      "rawSHA256": "8db68423d58f69752622636fa903eb36da5120172282e7f8b39aeb69d1788580",
+      "canonicalBytes": 17894,
+      "canonicalSHA256": "8db68423d58f69752622636fa903eb36da5120172282e7f8b39aeb69d1788580",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/app.js"
+    },
+    {
+      "path": "web/client.js",
+      "rawBytes": 71451,
+      "rawSHA256": "7fe12ad43871f722a44d4ed93b77aa2a18614f80db3380d785bb31e0644d64cd",
+      "canonicalBytes": 71451,
+      "canonicalSHA256": "7fe12ad43871f722a44d4ed93b77aa2a18614f80db3380d785bb31e0644d64cd",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/client.js"
+    },
+    {
+      "path": "web/customer-v5.mjs",
+      "rawBytes": 13698,
+      "rawSHA256": "d37e5101daaf44e786d375f36710eb292d0ff6c6addb91ce2ab10b327974d973",
+      "canonicalBytes": 13698,
+      "canonicalSHA256": "d37e5101daaf44e786d375f36710eb292d0ff6c6addb91ce2ab10b327974d973",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/customer-v5.mjs"
+    },
+    {
+      "path": "web/persistence-notice.mjs",
+      "rawBytes": 3595,
+      "rawSHA256": "63d1a234a4d3d61139ee7d3bac08b32980e6686cce8383fd2ca6e9932e96e151",
+      "canonicalBytes": 3595,
+      "canonicalSHA256": "63d1a234a4d3d61139ee7d3bac08b32980e6686cce8383fd2ca6e9932e96e151",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/web/persistence-notice.mjs"
+    },
+    {
+      "path": "web/styles.css",
+      "rawBytes": 11455,
+      "rawSHA256": "eb6859193fa8f8242d97e099a8241ac5f7b40f802c3026cc76468f92b5a3b721",
+      "canonicalBytes": 11439,
+      "canonicalSHA256": "8ac20030152872467e9c58f916ed6b79f49b02a911efa6ee6bae9304eed3e8c9",
+      "crlfPairs": 16,
+      "normalization": "CRLF_TO_LF_ONLY",
+      "sharedPath": "LOOKBOM_interactive/web/styles.css"
+    },
+    {
+      "path": "test/ui26-customer-draft-store.test.mjs",
+      "rawBytes": 20181,
+      "rawSHA256": "273bac97caf0e1f88e62ee967646f86348f498a78d9871edee1d823fc28a82d4",
+      "canonicalBytes": 20181,
+      "canonicalSHA256": "273bac97caf0e1f88e62ee967646f86348f498a78d9871edee1d823fc28a82d4",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/test/ui26-customer-draft-store.test.mjs"
+    },
+    {
+      "path": "test/ui26-customer-draft-controller.test.mjs",
+      "rawBytes": 19746,
+      "rawSHA256": "876b408b7ae7ea50b91803981f66e533a82bd28b444da17e6bdea704f31144ee",
+      "canonicalBytes": 19746,
+      "canonicalSHA256": "876b408b7ae7ea50b91803981f66e533a82bd28b444da17e6bdea704f31144ee",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/test/ui26-customer-draft-controller.test.mjs"
+    },
+    {
+      "path": "test/ui26-persistence-compact.test.mjs",
+      "rawBytes": 2118,
+      "rawSHA256": "7bf8c4a9e8eed1034bd7b86955dcf37f4fd566b7afbc5a64f65352501ac07dbd",
+      "canonicalBytes": 2118,
+      "canonicalSHA256": "7bf8c4a9e8eed1034bd7b86955dcf37f4fd566b7afbc5a64f65352501ac07dbd",
+      "crlfPairs": 0,
+      "normalization": "NONE",
+      "sharedPath": "LOOKBOM_interactive/test/ui26-persistence-compact.test.mjs"
+    }
+  ],
+  "changedSourceFiles": 11,
+  "newSourceFiles": 3,
+  "sourceAllowlist": [
+    "package.json",
+    "package-lock.json",
+    "web/store.js",
+    "web/app.js",
+    "web/client.js",
+    "web/customer-v5.mjs",
+    "web/persistence-notice.mjs",
+    "web/styles.css",
+    "test/ui26-customer-draft-store.test.mjs",
+    "test/ui26-customer-draft-controller.test.mjs",
+    "test/ui26-persistence-compact.test.mjs"
+  ],
+  "generatedNativeDistExcluded": true,
+  "cameraPaused": true
+}

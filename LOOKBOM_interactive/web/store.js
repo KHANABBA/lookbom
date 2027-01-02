@@ -14,7 +14,7 @@ export const LOCAL_SALON_ID='local-salon';
 const DEFAULT_SALON='봄결 헤어 성수';
 const defaultCard=()=>({id:'LB-0006',customerName:'',styleId:'layered',styleSelected:false,wants:'',avoids:'',salonId:LOCAL_SALON_ID,salon:DEFAULT_SALON,sent:false,status:'draft',designerNote:'',clientNote:'',updatedAt:''});
 const defaultHair=()=>({texture:'',thickness:'',density:'',damage:'',time:''});
-const defaults=()=>({schemaVersion:3,saved:[],selectedStyle:'layered',hair:defaultHair(),card:normalizeCard(defaultCard()),consultationHistory:[],salonSettings:{id:LOCAL_SALON_ID,name:DEFAULT_SALON},salonSelectedConsultationId:null,salonServiceDrafts:{}});
+const defaults=()=>({schemaVersion:3,saved:[],selectedStyle:'layered',hair:defaultHair(),card:normalizeCard(defaultCard()),consultationHistory:[],salonSettings:{id:LOCAL_SALON_ID,name:DEFAULT_SALON},salonSelectedConsultationId:null,salonServiceDrafts:{},customerCardDrafts:{}});
 const copy=value=>structuredClone(value);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const terminal=card=>['completed','cancelled'].includes(card.status);
@@ -40,12 +40,46 @@ function serviceDraftsOf(value,cards){
  }
  return result;
 }
+const CUSTOMER_DRAFT_LIMITS=Object.freeze({customerName:4000,wants:4000,avoids:4000,clientNote:4000,salonId:4000,treatmentHistory:4000,preferredDate:10,preferredTime:5});
+const draftRecord=value=>!!value&&typeof value==='object'&&!Array.isArray(value)&&(Object.getPrototypeOf(value)===Object.prototype||Object.getPrototypeOf(value)===null);
+const draftRevision=value=>Number.isSafeInteger(value)&&value>=0;
+function customerFieldsOf(value){
+ if(!draftRecord(value)||Reflect.ownKeys(value).some(key=>typeof key!=='string'||!Object.hasOwn(CUSTOMER_DRAFT_LIMITS,key)))return null;
+ const fields={};
+ for(const key of Reflect.ownKeys(value)){
+  if(typeof value[key]!=='string'||value[key].length>CUSTOMER_DRAFT_LIMITS[key])return null;
+  fields[key]=value[key];
+ }
+ return fields;
+}
+function unfinishedVisitOf(value){
+ if(!draftRecord(value)||Reflect.ownKeys(value).length!==2||!Object.hasOwn(value,'preferredDate')||!Object.hasOwn(value,'preferredTime')||typeof value.preferredDate!=='boolean'||typeof value.preferredTime!=='boolean')return null;
+ return{preferredDate:value.preferredDate,preferredTime:value.preferredTime};
+}
+function customerDraftOf(value){
+ if(!draftRecord(value)||Reflect.ownKeys(value).length!==3||!Object.hasOwn(value,'baseRevision')||!Object.hasOwn(value,'fields')||!Object.hasOwn(value,'unfinishedVisit')||!draftRevision(value.baseRevision))return null;
+ const fields=customerFieldsOf(value.fields),unfinishedVisit=unfinishedVisitOf(value.unfinishedVisit);
+ return fields&&unfinishedVisit?{baseRevision:value.baseRevision,fields,unfinishedVisit}:null;
+}
+function customerDraftsOf(value,cards){
+ const result={},known=new Map(cards.map(card=>[card.id,card]));
+ if(!draftRecord(value))return result;
+ for(const [id,valueDraft]of Object.entries(value)){
+  const card=known.get(id),draft=customerDraftOf(valueDraft);
+  if(!card||!draft||draft.baseRevision>card.revision)continue;
+  Object.defineProperty(result,id,{value:draft,enumerable:true,configurable:true,writable:true});
+ }
+ return result;
+}
+function customerDraftError(message='작성 중인 내용을 다시 확인해 주세요.',code='CUSTOMER_DRAFT_INVALID'){
+ return Object.assign(new Error(message),{code});
+}
 function restore(saved){
  const base=defaults();if(!saved||typeof saved!=='object'||!saved.card||typeof saved.card!=='object'||Array.isArray(saved.card))return base;
  const salonSettings=settingsOf(saved.salonSettings),hair={...defaultHair(),...saved.hair},card=bindSalon({...defaultCard(),...saved.card,styleSelected:saved.card.styleSelected!==false,salonId:saved.card.salonId??null},salonSettings);
  if(!card.hairSnapshot)card.hairSnapshot={...hair};
  const consultationHistory=historyCards(saved.consultationHistory,card.id).map(value=>bindSalon(value,salonSettings));
- return {...base,...saved,schemaVersion:3,saved:Array.isArray(saved.saved)?saved.saved:[],hair,card,salonSettings,consultationHistory,salonSelectedConsultationId:selection(saved.salonSelectedConsultationId,card,consultationHistory),salonServiceDrafts:serviceDraftsOf(saved.salonServiceDrafts,[card,...consultationHistory])};
+ return {...base,...saved,schemaVersion:3,saved:Array.isArray(saved.saved)?saved.saved:[],hair,card,salonSettings,consultationHistory,salonSelectedConsultationId:selection(saved.salonSelectedConsultationId,card,consultationHistory),salonServiceDrafts:serviceDraftsOf(saved.salonServiceDrafts,[card,...consultationHistory]),customerCardDrafts:customerDraftsOf(saved.customerCardDrafts,[card,...consultationHistory])};
 }
 let state=defaults();
 try {state=restore(JSON.parse(localStorage.getItem(KEY)));} catch{}
@@ -81,6 +115,7 @@ export function setState(update){
  const next={...state,...partial,schemaVersion:3,salonSettings,card,hair:{...defaultHair(),...state.hair,...partial?.hair},consultationHistory};
  next.salonSelectedConsultationId=selection(next.salonSelectedConsultationId,card,consultationHistory);
  next.salonServiceDrafts=serviceDraftsOf(next.salonServiceDrafts,[card,...consultationHistory]);
+ next.customerCardDrafts=customerDraftsOf(next.customerCardDrafts,[card,...consultationHistory]);
  if(same(next,state))return retryPersistence();
  state=next;persistIntent('set');notify();return state;
 }
@@ -92,16 +127,55 @@ function findCard(options={}){
  if(options.expectedRevision!==undefined&&options.expectedRevision!==card.revision)throw new Error('상담 내용이 바뀌었어요. 새 내용을 확인한 뒤 다시 진행해 주세요.');
  return card;
 }
+function customerDraftCard(cardId){
+ if(typeof cardId!=='string'||!cardId)throw customerDraftError('상담 카드를 다시 선택해 주세요.');
+ return findCard({cardId});
+}
+export function getCustomerDraft(cardId){
+ const drafts=state.customerCardDrafts;
+ return typeof cardId==='string'&&drafts&&Object.hasOwn(drafts,cardId)?copy(drafts[cardId]):null;
+}
+export function saveCustomerDraft(cardId,fields,{baseRevision,unfinishedVisit}={}){
+ const card=customerDraftCard(cardId),patch=customerFieldsOf(fields),unfinished=unfinishedVisitOf(unfinishedVisit),previous=getCustomerDraft(cardId);
+ if(terminal(card))throw customerDraftError('종료한 상담의 초안은 확인하거나 버릴 수만 있어요.','CUSTOMER_DRAFT_TERMINAL');
+ if(!patch||!unfinished||!draftRevision(baseRevision))throw customerDraftError();
+ if(baseRevision!==card.revision||previous&&previous.baseRevision!==baseRevision)throw customerDraftError('상담이 바뀌었어요. 최신 내용을 확인한 뒤 초안을 다시 불러와 주세요.','CUSTOMER_DRAFT_STALE');
+ const entry={baseRevision,fields:{...previous?.fields,...patch},unfinishedVisit:unfinished};
+ return setState({customerCardDrafts:{...state.customerCardDrafts,[cardId]:entry}});
+}
+export function rebaseCustomerDraft(cardId,{expectedRevision,expectedBaseRevision}={}){
+ const card=customerDraftCard(cardId),draft=getCustomerDraft(cardId);
+ if(terminal(card))throw customerDraftError('종료한 상담의 초안은 확인하거나 버릴 수만 있어요.','CUSTOMER_DRAFT_TERMINAL');
+ if(!draft||!draftRevision(expectedRevision)||!draftRevision(expectedBaseRevision)||expectedRevision!==card.revision||expectedBaseRevision!==draft.baseRevision)throw customerDraftError('상담이나 초안이 바뀌었어요. 내용을 다시 확인해 주세요.','CUSTOMER_DRAFT_STALE');
+ return setState({customerCardDrafts:{...state.customerCardDrafts,[cardId]:{...draft,baseRevision:expectedRevision}}});
+}
+export function dropCustomerDraft(cardId,{expectedBaseRevision}={}){
+ customerDraftCard(cardId);const draft=getCustomerDraft(cardId);
+ if(expectedBaseRevision!==undefined&&(!draftRevision(expectedBaseRevision)||!draft||draft.baseRevision!==expectedBaseRevision))throw customerDraftError('초안이 바뀌었어요. 내용을 다시 확인해 주세요.','CUSTOMER_DRAFT_STALE');
+ if(!draft)return retryPersistence();
+ const drafts={...state.customerCardDrafts};delete drafts[cardId];
+ return setState({customerCardDrafts:drafts});
+}
+function customerDraftConsumption(card,options,extra={}){
+ if(options.consumeCustomerDraft!==true)return extra;
+ const draft=getCustomerDraft(card.id);
+ if(terminal(card)||options.cardId!==card.id||options.expectedRevision!==card.revision||!draft||draft.baseRevision!==card.revision)throw customerDraftError('상담이나 초안이 바뀌었어요. 내용을 다시 확인해 주세요.','CUSTOMER_DRAFT_STALE');
+ if(draft.unfinishedVisit.preferredDate||draft.unfinishedVisit.preferredTime)throw customerDraftError('방문 날짜와 시간을 끝까지 입력하거나 명시적으로 지워 주세요.','CUSTOMER_DRAFT_UNFINISHED');
+ const drafts={...state.customerCardDrafts};delete drafts[card.id];
+ return{...extra,customerCardDrafts:drafts};
+}
 function commitCard(current,next,extra={}){
- if(JSON.stringify(next)===JSON.stringify(current))return retryPersistence();
+ if(JSON.stringify(next)===JSON.stringify(current))return Object.keys(extra).length?setState(extra):retryPersistence();
  const card={...next,revision:current.revision+1,updatedAt:new Date().toISOString()};
  return current.id===state.card.id?setState({...extra,card}):setState({...extra,consultationHistory:state.consultationHistory.map(value=>value.id===current.id?card:value)});
 }
 export function updateCard(patch,options={}){
+ if(options.consumeCustomerDraft===true)return consultationAction('edit',patch,options);
  const current=findCard(options),next=normalizeCard({...current,...patch});
  return commitCard(current,next);
 }
 export function consultationAction(action,payload={},options={}){
+ if(options.consumeCustomerDraft===true&&action!=='edit')throw customerDraftError('초안은 상담 내용을 명시적으로 저장할 때만 반영할 수 있어요.');
  const card=findCard(options),now=options.now||new Date().toISOString();
  if(action==='edit')requireEditConfirmation(card,payload,options);
  let next=transitionCard(card,action,payload,{today:options.today||localCalendarDate(new Date(now)),now});
@@ -112,7 +186,7 @@ export function consultationAction(action,payload={},options={}){
  const draft=state.salonServiceDrafts?.[card.id];
  const carry=action==='result-photo'&&options.preserveServiceDraft===true&&options.cardId===card.id&&options.expectedRevision===card.revision&&!terminal(card)&&!terminal(next)&&draft?.baseRevision===card.revision&&!same(next,card);
  const extra=carry?{salonServiceDrafts:{...state.salonServiceDrafts,[card.id]:{...draft,baseRevision:card.revision+1}}}:{};
- return commitCard(card,next,extra);
+ return commitCard(card,next,customerDraftConsumption(card,options,extra));
 }
 function requireEditConfirmation(card,payload,options){
  if(card.everSent&&['pending','asked','proposed','confirmed'].includes(card.status)&&consultationEditChanged(card,payload)&&options.confirmEdit!==true)throw Object.assign(new Error('전달한 상담을 고치면 다시 확인해야 해요. 카드를 고칠까요?'),{code:'EDIT_CONFIRMATION_REQUIRED'});

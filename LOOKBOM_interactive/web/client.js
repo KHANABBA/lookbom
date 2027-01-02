@@ -4,6 +4,9 @@ import {cardContent,photoHero,customerNotice,salonDisplayName,hairProfileDescrip
 import {formatVisitDate,visitTimeExpired,VISIT_TIME_SLOTS,consultationEditChanged,isCalendarDate} from './consultation.mjs';
 import {selectedHairValues} from './hair-profile.mjs';
 
+const PRIVATE_CUSTOMER_FIELDS=Object.freeze(['customerName','wants','avoids','clientNote','salonId','preferredDate','preferredTime','treatmentHistory']);
+const PRIVATE_CUSTOMER_LABELS={customerName:'고객 이름',wants:'원하는 점',avoids:'피하고 싶은 점',clientNote:'디자이너에게 전할 말',salonId:'미용실 번호',preferredDate:'방문 희망일',preferredTime:'희망 시간',treatmentHistory:'최근 시술'};
+
 export function mountCustomer(root, ctx) {
   const e = ctx.escape;
   const ico = (name, size = 22) => ctx.icon(name, size);
@@ -19,6 +22,8 @@ export function mountCustomer(root, ctx) {
   let tone = '내추럴';
   let bangs = '기본';
   let cardDraft = null;
+  let draftCardId=null,draftBaseRevision=null,draftRecordSignature=null,writingPrivateDraft=false,privateWarningKey='';
+  let lastCardRevision=ctx.getState().card.revision,lastCardStatus=ctx.getState().card.status;
   let visitWarning = false;
   const visitIncomplete={preferredDate:false,preferredTime:false};
   let visitDateBeforeInput;
@@ -49,6 +54,47 @@ export function mountCustomer(root, ctx) {
     catch(error){ctx.toast(error?.message||'상담 상태를 변경하지 못했어요.');return false;}
   }
 
+  const terminalCard=card=>['completed','cancelled'].includes(card.status);
+  const storedDraft=(id=ctx.getState().card.id)=>ctx.getCustomerDraft?.(id)||null;
+  function privateDraftSignature(value){return value?JSON.stringify([value.baseRevision,PRIVATE_CUSTOMER_FIELDS.filter(field=>Object.hasOwn(value.fields,field)).map(field=>[field,value.fields[field]]),value.unfinishedVisit.preferredDate,value.unfinishedVisit.preferredTime]):null;}
+  function privateSnapshotCurrent(id,expected){
+    if(privateDraftSignature(storedDraft(id))===expected)return true;
+    ctx.closeModal();resetLocalDraft();page='card';pendingRefresh=false;
+    ctx.toast('이 기기의 작성 초안이 바뀌었어요. 최신 작성 내용을 다시 확인해 주세요.');render();return false;
+  }
+  function resetLocalDraft(){cardDraft=null;draftCardId=null;draftBaseRevision=null;draftRecordSignature=null;visitIncomplete.preferredDate=visitIncomplete.preferredTime=false;visitDateBeforeInput=undefined;privateWarningKey='';}
+  function privateMutation(operation){
+    writingPrivateDraft=true;
+    try{operation();return true;}catch(error){ctx.toast(error?.message||'작성 초안을 다시 확인해 주세요.');return false;}
+    finally{writingPrivateDraft=false;}
+  }
+  function privateDraftBlocked(present=false){
+    const card=ctx.getState().card,saved=storedDraft(card.id),blocked=terminalCard(card)||saved&&saved.baseRevision!==card.revision;
+    if(!blocked)return false;
+    const key=`${card.id}:${card.revision}:${card.status}:${saved?.baseRevision??''}`;
+    if(present||privateWarningKey!==key){ctx.toast(terminalCard(card)?'종료된 상담은 기록으로 남아요. 작성 초안은 확인하거나 버릴 수 있어요.':'상담이 바뀌었어요. 최신 내용을 확인한 뒤 작성 초안을 다시 불러와 주세요.');privateWarningKey=key;}
+    pendingRefresh=true;if(present){page='card';render();}
+    return true;
+  }
+  function persistPrivateDraft(fields={}){
+    const card=ctx.getState().card;if(terminalCard(card))return false;
+    if(typeof ctx.saveCustomerDraft!=='function')return true;
+    const patch=Object.fromEntries(PRIVATE_CUSTOMER_FIELDS.filter(field=>Object.hasOwn(fields,field)&&typeof fields[field]==='string').map(field=>[field,fields[field]]));
+    return privateMutation(()=>ctx.saveCustomerDraft(card.id,patch,{baseRevision:draftBaseRevision,unfinishedVisit:{preferredDate:visitIncomplete.preferredDate,preferredTime:visitIncomplete.preferredTime}}));
+  }
+  function consumePrivateOptions(target,requested,saved=storedDraft(target.id)){
+    return requested&&saved&&saved.baseRevision===target.revision&&!saved.unfinishedVisit.preferredDate&&!saved.unfinishedVisit.preferredTime?{consumeCustomerDraft:true}:{};
+  }
+  function privateDraftText(saved){
+    return PRIVATE_CUSTOMER_FIELDS.filter(field=>Object.hasOwn(saved.fields,field)||saved.unfinishedVisit[field]===true).map(field=>`${PRIVATE_CUSTOMER_LABELS[field]}: ${saved.unfinishedVisit[field]===true?'입력 미완료 — 다시 입력하거나 지워 주세요.':saved.fields[field]||'(비움)'}`).join('\n');
+  }
+  function privateDraftBanner(card){
+    const saved=storedDraft(card.id);if(!saved)return'';
+    const terminal=terminalCard(card),stale=saved.baseRevision!==card.revision,unfinished=saved.unfinishedVisit.preferredDate||saved.unfinishedVisit.preferredTime;
+    const message=terminal?'종료된 상담의 작성 초안이 이 기기에 남아 있어요. 기존 기록에는 적용하지 않으며 확인·복사·버리기만 할 수 있어요.':stale?'상담 내용이 바뀌었어요. 최신 상담과 보관된 작성 내용을 확인한 뒤 다시 불러오거나 버려 주세요.':unfinished?'날짜와 시간을 다시 입력하거나 명시적으로 지워 주세요. 끝내지 않은 입력값은 자동으로 되살리지 않아요.':'작성 중인 내용은 이 기기에만 보관돼요. 저장·전달 전에는 미용실에 보이지 않아요.';
+    return `<section class="c-card-section" data-customer-draft-banner role="status"><p>${message}</p><details><summary>보관된 작성 내용 보기</summary><textarea class="field" readonly rows="5" aria-label="보관된 작성 초안" data-customer-draft-text>${e(privateDraftText(saved))}</textarea></details><div class="c-modal-actions">${!terminal&&stale?'<button type="button" class="btn btn-secondary" data-c="recover-customer-draft">최신 상담 확인 후 초안 다시 불러오기</button>':''}${!terminal&&!stale&&unfinished?'<button type="button" class="btn btn-secondary" data-c="clear-unfinished-visit">끝내지 않은 날짜·시간 지우기</button>':''}<button type="button" class="c-text-btn" data-c="copy-customer-draft">복사할 내용 선택</button><button type="button" class="c-text-btn" data-c="discard-customer-draft">작성 초안 버리기</button></div></section>`;
+  }
+
   function markNoticeRead(card=ctx.getState().card) {
     const notice=customerNotice(card);if(!notice||ctx.getState().customerNoticeSeen?.[card.id]===notice.key)return;
     ctx.setState({customerNoticeSeen:{...ctx.getState().customerNoticeSeen,[card.id]:notice.key}});
@@ -70,12 +116,14 @@ export function mountCustomer(root, ctx) {
     return false;
   }
 
-  function editCard(patch,after,showToast=false) {
-    const target={...ctx.getState().card};let changed;
+  function editCard(patch,after,showToast=false,{consumeCustomerDraft=false}={}) {
+    const target={...ctx.getState().card},privateBefore=storedDraft(target.id),privateSignature=privateDraftSignature(privateBefore);let changed;
     try{changed=consultationEditChanged(target,patch);}catch(error){ctx.toast(error.message||'상담 내용을 확인해 주세요.');return false;}
     return withEditConsent(target,changed,confirmed=>{
-      if(changed&&!act('edit',patch,{cardId:target.id,expectedRevision:target.revision,confirmEdit:confirmed}))return;
-      if(changed)cardDraft=null;
+      if(!sameTarget(target)||!privateSnapshotCurrent(target.id,privateSignature))return;
+      const consume=consumePrivateOptions(target,consumeCustomerDraft,privateBefore);
+      if((changed||consume.consumeCustomerDraft)&&!act('edit',patch,{cardId:target.id,expectedRevision:target.revision,confirmEdit:confirmed,...consume}))return;
+      if(changed||consume.consumeCustomerDraft)resetLocalDraft();
       if(showToast)ctx.toast(changed?'상담 내용을 저장했어요.':'변경된 내용이 없어요.',{kind:'success'});
       if(after)after();else render();
     });
@@ -88,9 +136,11 @@ export function mountCustomer(root, ctx) {
     return draft;
   }
 
-  function setDraftField(name,value) {
+  function setDraftField(name,value,{persist=true}={}) {
+    if(!PRIVATE_CUSTOMER_FIELDS.includes(name)||typeof value!=='string'||privateDraftBlocked())return cardDraft;
     const draft=ensureDraft();draft[name]=value;
     if(name==='salonId')draft.salon=value===ctx.getState().salonSettings?.id?ctx.getState().salonSettings.name:ctx.getState().card.salon;
+    if(persist)persistPrivateDraft({[name]:value});
     return draft;
   }
 
@@ -106,33 +156,38 @@ export function mountCustomer(root, ctx) {
 
   function updateVisitInput(input,commit=false) {
     const field=input.name;if(!['preferredDate','preferredTime'].includes(field))return;
+    if(privateDraftBlocked())return;
     const draft=ensureDraft();
+    const patch={};
     if(field==='preferredDate'&&visitDateBeforeInput===undefined)visitDateBeforeInput=draft.preferredDate;
-    visitIncomplete[field]=input.validity?.badInput===true;
-    if(!visitIncomplete[field])setDraftField(field,input.value);
+    visitIncomplete[field]=input.validity?.badInput===true||(commit&&visitIncomplete[field]&&input.value==='');
+    if(!visitIncomplete[field]){setDraftField(field,input.value,{persist:false});patch[field]=input.value;}
     visitWarning=false;
     if(commit&&field==='preferredDate'&&!visitIncomplete[field]&&input.checkValidity?.()!==false){
       if(input.value!==visitDateBeforeInput&&isCalendarDate(input.value)&&draft.preferredTime&&visitTimeExpired(draft.preferredDate,draft.preferredTime)){
-        draft.preferredTime='';visitIncomplete.preferredTime=false;const time=root.querySelector('[name="preferredTime"]');if(time)time.value='';
+        draft.preferredTime='';patch.preferredTime='';visitIncomplete.preferredTime=false;const time=root.querySelector('[name="preferredTime"]');if(time)time.value='';
       }
       visitDateBeforeInput=undefined;
     }
-    refreshVisitControls();
+    persistPrivateDraft(patch);refreshVisitControls();
   }
 
   function visitFieldsValid(unfinishedOnly=false) {
+    const saved=storedDraft(),matching=!!saved&&saved.baseRevision===ctx.getState().card.revision;
     for(const field of ['preferredDate','preferredTime']){
-      const input=root.querySelector(`[name="${field}"]`);if(!input)continue;
-      const incomplete=visitIncomplete[field]||input.validity?.badInput===true;
-      if(incomplete||!unfinishedOnly&&input.checkValidity?.()===false){
-        refreshVisitControls();ctx.toast('방문 날짜와 시간을 올바르게 끝까지 입력해 주세요.');input.reportValidity?.();input.focus();return false;
+      const input=root.querySelector(`[name="${field}"]`);
+      const incomplete=visitIncomplete[field]||matching&&saved.unfinishedVisit[field]||input?.validity?.badInput===true;
+      if(incomplete||!unfinishedOnly&&input?.checkValidity?.()===false){
+        if(!input){page='card';render();}
+        refreshVisitControls();ctx.toast('방문 날짜와 시간을 올바르게 끝까지 입력해 주세요.');const target=input||root.querySelector(`[name="${field}"]`);target?.reportValidity?.();target?.focus();return false;
       }
     }
     return true;
   }
 
   function unfinishedVisitInput() {
-    return Object.values(visitIncomplete).some(Boolean)||['preferredDate','preferredTime'].some(field=>root.querySelector(`[name="${field}"]`)?.validity?.badInput===true);
+    const saved=storedDraft(),matching=!!saved&&saved.baseRevision===ctx.getState().card.revision;
+    return Object.values(visitIncomplete).some(Boolean)||matching&&Object.values(saved.unfinishedVisit).some(Boolean)||['preferredDate','preferredTime'].some(field=>root.querySelector(`[name="${field}"]`)?.validity?.badInput===true);
   }
 
   function draftChanged() {
@@ -308,16 +363,25 @@ export function mountCustomer(root, ctx) {
   }
 
   function ensureDraft() {
-    if (!cardDraft) {
-      const c=ctx.getState().card;
+    const c=ctx.getState().card,saved=storedDraft(c.id),signature=privateDraftSignature(saved)??'';
+    const storedChanged=typeof ctx.getCustomerDraft==='function'&&!cardFormFocused()&&!writingPrivateDraft&&draftRecordSignature!==signature;
+    if (!cardDraft||draftCardId!==c.id||draftBaseRevision!==c.revision||storedChanged) {
       cardDraft={customerName:c.customerName,wants:c.wants,avoids:c.avoids,clientNote:c.clientNote||'',salon:c.salon,salonId:c.salonId||ctx.getState().salonSettings?.id||'local-salon',preferredDate:c.preferredDate||'',preferredTime:c.preferredTime||'',treatmentHistory:c.treatmentHistory||''};
+      draftCardId=c.id;draftBaseRevision=c.revision;draftRecordSignature=signature;visitDateBeforeInput=undefined;
+      visitIncomplete.preferredDate=visitIncomplete.preferredTime=false;
+      if(!terminalCard(c)&&saved&&saved.baseRevision===c.revision){
+        for(const field of PRIVATE_CUSTOMER_FIELDS)if(Object.hasOwn(saved.fields,field))cardDraft[field]=saved.fields[field];
+        for(const field of ['preferredDate','preferredTime']){visitIncomplete[field]=saved.unfinishedVisit[field]===true;if(visitIncomplete[field])cardDraft[field]='';}
+        if(cardDraft.salonId===ctx.getState().salonSettings?.id)cardDraft.salon=ctx.getState().salonSettings.name;
+      }
     }
     return cardDraft;
   }
 
   function card() {
-    const c=ctx.getState().card;
-    return header('상담 카드','<button class="icon-btn" data-c="export" aria-label="상담 카드 파일 저장">'+ico('download',22)+'</button>')+'<div class="c-scroll c-card-scroll">'+cardContent({ctx,draft:ensureDraft(),style:style(c.styleId),img,proposal:proposalSection(c),service:serviceRecord(c),badge:statusBadge,visitWarning})+'<div class="c-bottom-space"></div></div>';
+    const c=ctx.getState().card,saved=storedDraft(c.id),display={...ensureDraft()};
+    for(const field of ['preferredDate','preferredTime'])if(visitIncomplete[field])display[field]='';
+    return header('상담 카드','<button class="icon-btn" data-c="export" aria-label="상담 카드 파일 저장">'+ico('download',22)+'</button>')+'<div class="c-scroll c-card-scroll">'+privateDraftBanner(c)+cardContent({ctx,draft:display,style:style(c.styleId),img,proposal:proposalSection(c),service:serviceRecord(c),badge:statusBadge,visitWarning,draftLocked:!terminalCard(c)&&!!saved&&saved.baseRevision!==c.revision})+'<div class="c-bottom-space"></div></div>';
   }
 
   function saved() {
@@ -395,27 +459,32 @@ export function mountCustomer(root, ctx) {
   }
 
   function saveDraft(showToast = true,after) {
-    if(['completed','cancelled'].includes(ctx.getState().card.status)){after?.();return true;}
+    if(privateDraftBlocked(true))return false;
     if(!visitFieldsValid())return false;
-    return editCard(draftPatch(),after,showToast);
+    return editCard(draftPatch(),after,showToast,{consumeCustomerDraft:true});
   }
 
   function acceptProposal() {
+    if(privateDraftBlocked(true))return;
     const target={...ctx.getState().card};
-    const accept=()=>{if(!sameTarget(target)||!act('accept',{}, {cardId:target.id,expectedRevision:target.revision}))return;cardDraft=null;visitIncomplete.preferredDate=visitIncomplete.preferredTime=false;visitDateBeforeInput=undefined;ctx.closeModal();ctx.toast('양쪽이 확인한 상담 내용으로 확정했어요.',{kind:'success'});render();};
+    const privateBefore=storedDraft(target.id),privateSignature=privateDraftSignature(privateBefore);
+    const accept=(discardPrivate=false)=>{if(!sameTarget(target)||!privateSnapshotCurrent(target.id,privateSignature)||!act('accept',{}, {cardId:target.id,expectedRevision:target.revision}))return;if(discardPrivate&&privateBefore&&privateBefore.baseRevision===target.revision&&typeof ctx.dropCustomerDraft==='function'){if(!privateSnapshotCurrent(target.id,privateSignature))return;privateMutation(()=>ctx.dropCustomerDraft(target.id,{expectedBaseRevision:privateBefore.baseRevision}));}resetLocalDraft();ctx.closeModal();ctx.toast('양쪽이 확인한 상담 내용으로 확정했어요.',{kind:'success'});render();};
     if(!draftChanged()&&!unfinishedVisitInput()){accept();return;}
     ctx.openModal('<div class="c-modal"><h2>작성 중인 변경이 있어요</h2><p>저장된 제안만 확정하거나, 변경 내용을 저장하고 미용실과 다시 상담할 수 있어요. 계속 작성하면 제안과 작성 중 내용이 모두 남아요.</p><button type="button" class="btn btn-primary" id="c-discard-and-accept">작성 중 변경을 버리고 제안 확정</button><button type="button" class="btn btn-secondary" id="c-edit-instead">변경 내용 저장하고 다시 상담</button><button type="button" class="c-text-btn" id="c-keep-writing">계속 작성</button></div>',{onMount:el=>{
-      el.querySelector('#c-discard-and-accept').addEventListener('click',accept);
+      el.querySelector('#c-discard-and-accept').addEventListener('click',()=>accept(true));
       el.querySelector('#c-keep-writing').addEventListener('click',()=>ctx.closeModal());
-      el.querySelector('#c-edit-instead').addEventListener('click',()=>{if(!sameTarget(target))return;ctx.closeModal();if(!visitFieldsValid())return;const patch=draftPatch();if(!act('edit',patch,{cardId:target.id,expectedRevision:target.revision,confirmEdit:true}))return;cardDraft=null;ctx.toast('바뀐 내용으로 미용실과 다시 확인해 주세요.',{kind:'success'});render();});
+      el.querySelector('#c-edit-instead').addEventListener('click',()=>{if(!sameTarget(target)||!privateSnapshotCurrent(target.id,privateSignature))return;ctx.closeModal();if(!visitFieldsValid())return;const patch=draftPatch();if(!act('edit',patch,{cardId:target.id,expectedRevision:target.revision,confirmEdit:true,...consumePrivateOptions(target,true,privateBefore)}))return;resetLocalDraft();ctx.toast('바뀐 내용으로 미용실과 다시 확인해 주세요.',{kind:'success'});render();});
     }});
   }
 
   function reopenExpiredVisit(now=new Date()) {
+    if(privateDraftBlocked(true))return false;
     const draft=ensureDraft();
     if(!visitTimeExpired(draft.preferredDate,draft.preferredTime,{now}))return false;
     draft.preferredTime='';
     if(visitTimeExpired(draft.preferredDate,'',{now}))draft.preferredDate='';
+    visitIncomplete.preferredDate=visitIncomplete.preferredTime=false;
+    persistPrivateDraft({preferredDate:draft.preferredDate,preferredTime:''});
     visitWarning=true;
     if(page!=='card'){page='card';render();}else{
       const date=root.querySelector('[name="preferredDate"]'),time=root.querySelector('[name="preferredTime"]');if(date)date.value=draft.preferredDate;if(time)time.value='';refreshVisitControls(now);
@@ -464,25 +533,32 @@ export function mountCustomer(root, ctx) {
   async function click(ev) {
     const btn=ev.target.closest('[data-c]');if(!btn||!root.contains(btn)||btn.disabled)return;
     const a=btn.dataset.c;
+    if(a==='copy-customer-draft'){const text=root.querySelector('[data-customer-draft-text]');text?.focus?.();text?.select?.();ctx.toast('선택된 작성 내용을 복사해 주세요.');return;}
+    if(a==='discard-customer-draft'){const card=ctx.getState().card,saved=storedDraft(card.id);if(saved&&typeof ctx.dropCustomerDraft==='function'&&privateMutation(()=>ctx.dropCustomerDraft(card.id,{expectedBaseRevision:saved.baseRevision}))){resetLocalDraft();render();}return;}
+    if(a==='recover-customer-draft'){const card=ctx.getState().card,saved=storedDraft(card.id);if(!terminalCard(card)&&saved&&typeof ctx.rebaseCustomerDraft==='function'&&privateMutation(()=>ctx.rebaseCustomerDraft(card.id,{expectedRevision:card.revision,expectedBaseRevision:saved.baseRevision}))){resetLocalDraft();ensureDraft();render();}return;}
+    if(a==='clear-unfinished-visit'){if(privateDraftBlocked(true))return;const draft=ensureDraft(),saved=storedDraft(),patch={};for(const field of ['preferredDate','preferredTime'])if(visitIncomplete[field]||saved?.unfinishedVisit[field]){draft[field]='';patch[field]='';visitIncomplete[field]=false;}visitDateBeforeInput=undefined;visitWarning=false;persistPrivateDraft(patch);render();return;}
     if(a==='hero-photo'){photoIntent='hero';root.querySelector('#c-consult-photo-input')?.click();}
     if(a==='saved-tab'){savedView=btn.dataset.value;render();}
     if(a==='open-consultation'){const prior=ctx.getState().card.id;ctx.selectConsultation(btn.dataset.id);if(prior!==ctx.getState().card.id)cardDraft=null;page='card';markNoticeRead();try{await ctx.ai.selectCardMedia(ctx.getState().card);}catch(error){ctx.toast(error.message||'상담 사진을 불러오지 못했어요.');}if(!disposed)render();}
     if(a==='saved-result'){ctx.ai.openResult(btn.dataset.id);}
     if(a==='new-consultation'){startDraft();page='card';render();ctx.toast('이전 기록을 남기고 새 상담을 만들었어요.',{kind:'success'});}
     if(a==='visit-time'){
+      if(privateDraftBlocked(true))return;
       const value=btn.dataset.value,draft=ensureDraft();
       if(!VISIT_TIME_SLOTS.includes(value))return;
       if(visitTimeExpired(draft.preferredDate,value)){visitWarning=true;refreshVisitControls();return;}
       draft.preferredTime=value;visitWarning=false;visitIncomplete.preferredTime=false;
+      persistPrivateDraft({preferredTime:value});
       const input=root.querySelector('[name="preferredTime"]');if(input)input.value=value;refreshVisitControls();
       root.querySelector(`[data-c="visit-time"][data-value="${value}"]`)?.focus();
     }
     if(a==='toggle-choice'){
+      if(privateDraftBlocked(true))return;
       const d=ensureDraft(),key=btn.dataset.field,value=btn.dataset.value;
       if(!['wants','avoids','treatmentHistory'].includes(key))return;
       let values=String(d[key]||'').split(/\s*[·,]\s*/).filter(Boolean);
       values=values.includes(value)?values.filter(x=>x!==value):value==='없음'?['없음']:[...values.filter(x=>x!=='없음'),value];
-      d[key]=values.join(' · ');render();
+      setDraftField(key,values.join(' · '));render();
     }
     if(a==='cancel-consultation'){
       const target={...ctx.getState().card};
@@ -559,6 +635,7 @@ export function mountCustomer(root, ctx) {
     if(a==='salon')ctx.navigateMode('salon');
     if(a==='send-card'){
       const card=ctx.getState().card;
+      if(privateDraftBlocked(true))return;
       if(['completed','cancelled'].includes(card.status)||card.styleSelected===false){act('send');return;}
       if(card.everSent&&card.status!=='draft'&&!draftChanged()){ctx.toast('변경된 내용이 없어 기존 상담과 제안을 유지했어요.');return;}
       if(!visitFieldsValid(true))return;
@@ -580,7 +657,7 @@ export function mountCustomer(root, ctx) {
     if(ev.target.id==='c-search'){
       searchInput.input(ev);
     }
-    if(ev.target.closest('#c-card-form') && ev.target.name){if(['preferredDate','preferredTime'].includes(ev.target.name))updateVisitInput(ev.target);else setDraftField(ev.target.name,ev.target.value);}
+    if(cardFormCurrent(ev.target)&&ev.target.name){if(['preferredDate','preferredTime'].includes(ev.target.name))updateVisitInput(ev.target);else setDraftField(ev.target.name,ev.target.value);}
     if(ev.target.classList.contains('c-compare-range')){
       compareValue=Number(ev.target.value);
       const before=root.querySelector('.c-compare-before'),divider=root.querySelector('.c-compare-divider');
@@ -613,13 +690,20 @@ export function mountCustomer(root, ctx) {
       });
       return;
     }
-    if(ev.target.closest('#c-card-form') && ev.target.name){
+    if(cardFormCurrent(ev.target)&&ev.target.name){
       const field=ev.target.name;
       if(['preferredDate','preferredTime'].includes(field))updateVisitInput(ev.target,true);else setDraftField(field,ev.target.value);
     }
   }
 
-  function submit(ev){if(ev.target.id==='c-card-form'){ev.preventDefault();saveDraft();}}
+  function submit(ev){if(ev.target.id==='c-card-form'){ev.preventDefault();if(cardFormCurrent(ev.target))saveDraft();}}
+
+  function cardFormCurrent(element){
+    if(!root.contains(element))return false;
+    const form=element.id==='c-card-form'?element:element.closest?.('#c-card-form');if(!form)return false;
+    const card=ctx.getState().card,id=form.dataset?.cardId??draftCardId,revision=form.dataset?.revision!==undefined?Number(form.dataset.revision):draftBaseRevision;
+    return id===card.id&&revision===card.revision;
+  }
 
   function cardFormFocused() {
     return root.contains(document.activeElement) && !!document.activeElement?.closest('#c-card-form');
@@ -628,7 +712,12 @@ export function mountCustomer(root, ctx) {
   function refreshFromState() {
     if(disposed)return;
     const card=ctx.getState().card;
-    if(card.id!==lastConsultationId){lastConsultationId=card.id;cardDraft=null;visitWarning=false;visitIncomplete.preferredDate=visitIncomplete.preferredTime=false;visitDateBeforeInput=undefined;pendingCardNavigation=false;}
+    const boundaryChanged=card.id!==lastConsultationId||card.revision!==lastCardRevision||card.status!==lastCardStatus;
+    lastCardRevision=card.revision;lastCardStatus=card.status;
+    // Inputs already saved their private entry. A changed canonical target must
+    // not leave the former editable/native form active, even while focused.
+    if(boundaryChanged){lastConsultationId=card.id;resetLocalDraft();visitWarning=false;pendingCardNavigation=false;}
+    if(writingPrivateDraft&&!boundaryChanged)return;
     const nextCardId=card.aiResultId||null;
     if(nextCardId && nextCardId!==lastCardAIId && cardAIResult(card))pendingCardNavigation=true;
     if(!nextCardId)pendingCardNavigation=false;
@@ -640,14 +729,14 @@ export function mountCustomer(root, ctx) {
       const result=activeAIResult();
       if(result){bangs=result.bangs||'기본';tone=result.tone||'내추럴';compare=false;}
     }
-    if(cardFormFocused()||pointerAction||(page==='discover'&&root.contains(document.activeElement)&&document.activeElement?.id==='c-search')){pendingRefresh=true;return;}
+    if(!boundaryChanged&&(cardFormFocused()||pointerAction||(page==='discover'&&root.contains(document.activeElement)&&document.activeElement?.id==='c-search'))){pendingRefresh=true;return;}
     if(pendingCardNavigation){page='card';pendingCardNavigation=false;}
     pendingRefresh=false;
     render();
   }
 
   function focusout(ev) {
-    if(ev.target?.closest?.('#c-card-form')&&['preferredDate','preferredTime'].includes(ev.target.name))updateVisitInput(ev.target,true);
+    if(cardFormCurrent(ev.target)&&['preferredDate','preferredTime'].includes(ev.target.name))updateVisitInput(ev.target,true);
     // A pointer action must receive its click before a deferred state refresh
     // replaces its button. Keyboard movement within the app follows the same rule.
     if(pointerAction||root.contains(ev.relatedTarget))return;

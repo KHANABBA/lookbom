@@ -37,8 +37,9 @@ export function mountPersistenceNotice(root,store,{onRecovered,lifecycle=globalT
     const status=store.getPersistenceState(),view=persistenceNoticeView(status);
     syncUnload(status.pending===true);
     root.hidden=view.hidden;
+    root.setAttribute?.('data-persistence-caution',String(status.conflict===true||status.operation==='remove'));
     if(view.hidden){root.replaceChildren();return;}
-    root.innerHTML=`<div><strong>${view.title}</strong><p>${view.message}</p></div><button type="button" class="btn btn-secondary" data-persistence-retry>${view.button}</button>`;
+    root.innerHTML=`<div><strong class="persistence-title-full">${view.title}</strong><strong class="persistence-title-compact" aria-hidden="true">아직 저장하지 못했어요</strong><p>${view.message}</p></div><button type="button" class="btn btn-secondary" data-persistence-retry>${view.button}</button>`;
   }
   function click(event){
     const button=event.target.closest?.('[data-persistence-retry]');

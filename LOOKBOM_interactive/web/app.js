@@ -1,4 +1,4 @@
-import {styles,getState,setState,updateCard,consultationAction,subscribe,reset,getAllConsultations,getSalonConsultation,selectConsultation,startNewConsultation,updateHair,getPersistenceState,subscribePersistence,retryPersistence} from './store.js';
+import {styles,getState,setState,updateCard,consultationAction,subscribe,reset,getAllConsultations,getSalonConsultation,selectConsultation,startNewConsultation,updateHair,getPersistenceState,subscribePersistence,retryPersistence,getCustomerDraft,saveCustomerDraft,rebaseCustomerDraft,dropCustomerDraft} from './store.js';
 import {mountPersistenceNotice,persistenceToastMessage} from './persistence-notice.mjs';
 import {createCustomerEditor} from './customer-edit.mjs';
 import {publicConsultationDetails} from './consultation-export.mjs';
@@ -76,7 +76,7 @@ function exportCard(){
  })});
 }
 function photoForCard(card,kind='source',className='',attrs='') {return photo(kind==='source'?'card-source':kind==='result'?'card-result':kind,className,attrs,card);}
-const ctx={styles,getState,setState,updateCard,consultationAction,subscribe,icon,photo,photoForCard,escape,toast,openModal,closeModal,navigateMode:renderMode,exportCard,clearDemo,getAllConsultations,getSalonConsultation,selectConsultation,startNewConsultation,updateHair};
+const ctx={styles,getState,setState,updateCard,consultationAction,subscribe,icon,photo,photoForCard,escape,toast,openModal,closeModal,navigateMode:renderMode,exportCard,clearDemo,getAllConsultations,getSalonConsultation,selectConsultation,startNewConsultation,updateHair,getCustomerDraft,saveCustomerDraft,rebaseCustomerDraft,dropCustomerDraft};
 ctx.applyCustomerEdit=createCustomerEditor(ctx);
 ai=createAI(ctx);ctx.ai=ai;
 ctx.advisor=createAdvisor(ctx);

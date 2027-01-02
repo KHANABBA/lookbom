@@ -20,3 +20,6 @@ dialog{border:none;padding:34px;width:min(560px,calc(100vw - 28px));max-height:9
 
 @media(max-width:800px){.persistence-notice{top:64px}}
 .lookbom-mobile .persistence-notice{top:calc(var(--mobile-header) + var(--mobile-top));max-width:480px}
+
+.persistence-title-compact{display:none}
+@media(max-width:640px){.persistence-notice[data-persistence-caution="false"]{width:calc(100% - 16px);flex-wrap:nowrap;gap:8px;margin:8px auto;padding:8px 10px;border-radius:12px}.persistence-notice[data-persistence-caution="false"]>div{min-width:0;flex:1}.persistence-notice[data-persistence-caution="false"] .persistence-title-full,.persistence-notice[data-persistence-caution="false"] p{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.persistence-notice[data-persistence-caution="false"] .persistence-title-compact{display:block;font-size:14px;line-height:1.4;white-space:nowrap}.persistence-notice[data-persistence-caution="false"] .btn{flex-shrink:0;min-height:40px;padding:8px 10px;font-size:14px;white-space:nowrap}}
